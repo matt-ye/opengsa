@@ -356,6 +356,14 @@ def semantic_digest(blocks, attachments):
     return digest([[normalized(b["text"]) for b in blocks], attachments])
 
 
+def _initial_kind(source):
+    if source.get("format"):
+        return source["format"]
+    if urlsplit(source["url"]).path.lower().endswith(".pdf"):
+        return "pdf"
+    return "html"
+
+
 def scan(config, previous=None, fetcher=None, resolved=None):
     previous = previous or {"documents": {}, "pending": {}}
     state = deepcopy(previous)
@@ -367,10 +375,10 @@ def scan(config, previous=None, fetcher=None, resolved=None):
     sources = [s for s in config["sources"] if s.get("enabled", True)]
     start = state.get("next_source_index", 0) % max(1, len(sources))
     ordered = sources[start:] + sources[:start]
-    queue = [(source, source["url"], source.get("format","html")) for source in ordered]
+    queue = [(source, source["url"], _initial_kind(source), False) for source in ordered]
     deferred_index = None
     while queue:
-        source, original_url, kind = queue.pop(0)
+        source, original_url, kind, is_attachment = queue.pop(0)
         old = previous["documents"].get(original_url, {})
         profile = digest([VERSION, source])
         fetch_previous = old if old.get("profile_sha256") == profile else {}
@@ -393,10 +401,16 @@ def scan(config, previous=None, fetcher=None, resolved=None):
             elif status == 200:
                 content_type = response["headers"].get("content-type", "").lower()
                 if kind == "html" and "text/html" not in content_type:
-                    raise ScanError("unexpected_content_type")
+                    if source.get("format") is None and (
+                        "application/pdf" in content_type or response["body"].lstrip()[:5] == b"%PDF-"
+                    ):
+                        kind = "pdf"
+                        report["kind"] = "pdf"
+                    else:
+                        raise ScanError("unexpected_content_type")
                 if kind == "pdf":
                     blocks, attachments = pdf_document(response["body"]), []
-                    if source.get("format")=="pdf":
+                    if not is_attachment and source.get("required_markers"):
                         text=re.sub(r"\s+",""," ".join(b["text"] for b in blocks))
                         if any(re.sub(r"\s+","",term) not in text for term in source["required_markers"]):
                             raise ScanError("required_marker_missing")
@@ -433,11 +447,11 @@ def scan(config, previous=None, fetcher=None, resolved=None):
             state["documents"][original_url] = document
             state["failures"].pop(original_url, None)
             if kind == "html":
-                queue.extend((source, item["url"], "pdf") for item in document.get("attachments", []))
+                queue.extend((source, item["url"], "pdf", True) for item in document.get("attachments", []))
         except (ScanError, subprocess.TimeoutExpired) as error:
             report["status"] = str(error) if isinstance(error, ScanError) else "parser_or_request_timeout"
             report["retained_previous"] = bool(old)
-            if kind == "html" and deferred_index is None and report["status"] in ("run_budget_exhausted", "changed_document_budget_deferred"):
+            if not is_attachment and deferred_index is None and report["status"] in ("run_budget_exhausted", "changed_document_budget_deferred"):
                 deferred_index = sources.index(source)
             # 只有真的花了請求而失敗才算；輪不到、額度用完、被同主機連累、佇列滿都不是來源的問題。
             if fetcher.count > spent and report["status"] not in ("review_backlog_full", "run_budget_exhausted"):

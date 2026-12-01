@@ -171,6 +171,7 @@ def publish(output, branch, title, repository, token, runner=subprocess.run):
 
 
 INBOX_TITLE = "待審資料收件匣"
+INBOX_BOT_LOGINS = {"app/github-actions", "github-actions[bot]"}
 
 
 def inbox_body(owner):
@@ -195,12 +196,18 @@ def notify(output, repository, token, owner, runner=subprocess.run):
         text += "\n" + (output / "pr-body.md").read_text(encoding="utf-8")
     (output / "inbox-comment.md").write_text(text, encoding="utf-8")
     env = {**os.environ, "GH_TOKEN": token}
-    # 用作者篩選再比對完整標題，不用全文搜尋：搜尋索引有延遲，剛開的 Issue 會找不到而重複開。
-    listed = runner(["gh", "issue", "list", "--repo", repository, "--state", "open", "--author", "app/github-actions",
-                     "--limit", "200", "--json", "number,title"], env=env, capture_output=True, text=True)
+    # 不依賴搜尋索引也不傳 --author app/github-actions（實測 gh CLI 會回空陣列）；
+    # 改在本地核對標題與 author.login，避免重複開立收件匣也防止他人開同名 Issue 劫持。
+    listed = runner(["gh", "issue", "list", "--repo", repository, "--state", "open",
+                     "--limit", "200", "--json", "number,title,author"], env=env, capture_output=True, text=True)
     if listed.returncode:
         raise RuntimeError("inbox_list_failed")
-    found = [row["number"] for row in json.loads(listed.stdout or "[]") if row["title"] == INBOX_TITLE]
+    found = [
+        row["number"]
+        for row in json.loads(listed.stdout or "[]")
+        if row.get("title") == INBOX_TITLE
+        and (row.get("author") or {}).get("login") in INBOX_BOT_LOGINS
+    ]
     if found:
         number = str(min(found))
     else:

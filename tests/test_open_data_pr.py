@@ -166,12 +166,31 @@ class OpenDataPrTests(unittest.TestCase):
         number, calls, out = self.inbox()
         self.assertEqual(number, "42")
         self.assertEqual([c[:3] for c in calls], [["gh", "issue", "list"], ["gh", "issue", "create"], ["gh", "issue", "comment"]])
+        self.assertNotIn("--author", calls[0])
+        self.assertIn("number,title,author", calls[0])
         self.assertIn("@owner", (out / "inbox-body.md").read_text(encoding="utf-8"))
         text = (out / "inbox-comment.md").read_text(encoding="utf-8")
         self.assertIn("請從這裡開", text)
         self.assertIn("提案接受 1 筆", text)
-        number, calls, _ = self.inbox(issues=[{"number": 7, "title": INBOX_TITLE}, {"number": 8, "title": "別的"}])
+        number, calls, _ = self.inbox(issues=[
+            {"number": 7, "title": INBOX_TITLE, "author": {"login": "app/github-actions"}},
+            {"number": 8, "title": "別的", "author": {"login": "app/github-actions"}},
+        ])
         self.assertEqual(number, "7")
+        self.assertFalse([c for c in calls if c[:3] == ["gh", "issue", "create"]])
+
+    def test_inbox_ignores_non_bot_same_title_and_accepts_github_actions_bot(self):
+        number, calls, _ = self.inbox(issues=[
+            {"number": 5, "title": INBOX_TITLE, "author": {"login": "external-user"}},
+        ])
+        self.assertEqual(number, "42")
+        self.assertTrue([c for c in calls if c[:3] == ["gh", "issue", "create"]])
+        number, calls, _ = self.inbox(issues=[
+            {"number": 5, "title": INBOX_TITLE, "author": {"login": "external-user"}},
+            {"number": 160, "title": INBOX_TITLE, "author": {"login": "github-actions[bot]"}},
+            {"number": 161, "title": INBOX_TITLE, "author": {"login": "app/github-actions"}},
+        ])
+        self.assertEqual(number, "160")
         self.assertFalse([c for c in calls if c[:3] == ["gh", "issue", "create"]])
 
     def test_inbox_stays_quiet_without_a_proposal(self):

@@ -2,12 +2,6 @@
 
 最後更新：2026-12-01。做完的項目移到對應的 PR 或查核紀錄，這裡只留還沒做的。最新全庫健檢與四階段擴展藍圖見 [docs/audits/health-and-expansion-roadmap-2026-12-01.md](audits/health-and-expansion-roadmap-2026-12-01.md)（由 Gemini 盤點建檔）。
 
-## 階段 A：排程止血與基礎修復（優先）
-
-- **解除週一 `data-pr` 脆性測試阻斷**：`tests/test_radar_metadata.py` 與 `tests/test_radar_proposal.py` 有 3 支測試依賴活資料舊 `revision_id`，導致 2026-11-23 與 11-30 連續兩週 `unittest` 失敗，改以獨立樣本測試。
-- **修復 PDF 來源 `unexpected_content_type`**：`status/pipeline.json` 有 66 筆 PDF／下載型來源因未標 `format: "pdf"` 而被 `scripts/scan_sources.py` 誤拒；改為依 `.pdf` 路徑或回應 `application/pdf`／`%PDF-` 自動識別並維護游標。
-- **修復收件匣重複開立（`#160`、`#161`）**：`scripts/open_data_pr.py` 的 `gh issue list --author app/github-actions` 查無結果，改由腳本讀取 `author.login` 過濾（合併修復 PR 後關閉重複的 `#161`）。
-
 ## 階段 B～D：萃取品質、探索版圖、GEO/UI 優化與社群自動分發（規劃）
 
 - **階段 B（萃取與版圖）**：修正 `eligibility.degrees`（目前 216/242 為空、`k12` 為 0）與明確截止日覆蓋率（未來有效僅 6 筆）；補 `model_limits` 後評估啟用免費 LLM 局部補抽＋原文驗證；處理 Issue `#130` 已勾選 3 校（澎科大 U033、勤益 U034、靜宜 U047），擴充 K-12 法定／基金會、AI 學術算力與國外雙邊／頂會獎學金。
@@ -90,3 +84,4 @@
 - **最後一張手寫卡**：臺大醫學院醫學生出席國際會議及海外實習服務交換獎學金。方案名稱只出現在選單，使用者決定保留。
 - **agentic skill**：把「找來源→重跑→抽查→開 PR」包成一個 skill。
 - **不成卡原因的統計**：排程掃描的報告也列出各原因的數量，現在只有整批重跑和民眾提交才有。
+- **收件匣整理**：階段 A 修復 PR 合併後，關閉重複開立的「待審資料收件匣」`#161`（保留 `#160` 作為唯一收件匣）。

@@ -446,6 +446,63 @@ class ScannerTests(unittest.TestCase):
         after,_=scan(config,fetcher=self.fetcher(config,transport),resolved=resolved)
         self.assertEqual(after['pending'],{})
 
+    def test_pdf_url_without_format_scans_as_pdf_with_10mb_limit(self):
+        config=self.config();source=config['sources'][0]
+        source.pop('format',None)
+        source['url']=source['url'].rstrip('/')+'/notice.pdf'
+        source['required_markers']=[]
+        limits=[]
+        def transport(url,headers,limit):
+            if url.endswith('robots.txt'): return response(status=404)
+            limits.append(limit)
+            return response(text_pdf(),**{'content-type':'application/pdf'})
+        state,report=scan(config,fetcher=self.fetcher(config,transport))
+        self.assertEqual(limits,[10*1024*1024])
+        self.assertEqual(report['documents'][0]['kind'],'pdf')
+        self.assertEqual(report['documents'][0]['status'],'changed')
+        self.assertIn(source['url'],state['documents'])
+
+    def test_download_url_returning_pdf_without_format_auto_switches_to_pdf(self):
+        config=self.config();source=config['sources'][0]
+        source.pop('format',None)
+        source['url']=source['url'].rstrip('/')+'/index.php?Action=downloadfile&file=abc'
+        source['required_markers']=[]
+        def transport(url,headers,limit):
+            if url.endswith('robots.txt'): return response(status=404)
+            return response(text_pdf(),**{'content-type':'application/pdf'})
+        _,report=scan(config,fetcher=self.fetcher(config,transport))
+        self.assertEqual(report['documents'][0]['kind'],'pdf')
+        self.assertEqual(report['documents'][0]['status'],'changed')
+
+    def test_explicit_html_format_or_non_pdf_binary_still_raises_unexpected_content_type(self):
+        config=self.config();source=config['sources'][0]
+        source['format']='html'
+        def pdf_transport(url,headers,limit):
+            return response(status=404) if url.endswith('robots.txt') else response(text_pdf(),**{'content-type':'application/pdf'})
+        _,report=scan(config,fetcher=self.fetcher(config,pdf_transport))
+        self.assertEqual(report['documents'][0]['status'],'unexpected_content_type')
+
+        config2=self.config();source2=config2['sources'][0]
+        source2.pop('format',None)
+        def json_transport(url,headers,limit):
+            return response(status=404) if url.endswith('robots.txt') else response(b'{"ok":true}',**{'content-type':'application/json'})
+        _,report2=scan(config2,fetcher=self.fetcher(config2,json_transport))
+        self.assertEqual(report2['documents'][0]['status'],'unexpected_content_type')
+
+    def test_top_level_pdf_budget_exhausted_advances_cursor(self):
+        config=self.config(2);config['max_requests']=2
+        first,second=config['sources']
+        first['url']=first['url'].rstrip('/')+'/first.html'
+        second['url']=second['url'].rstrip('/')+'/second.pdf'
+        second['required_markers']=[]
+        def transport(url,headers,limit):
+            if url.endswith('robots.txt'): return response(status=404)
+            if url==first['url']: return response(fixture(first))
+            return response(text_pdf(),**{'content-type':'application/pdf'})
+        state,report=scan(config,fetcher=self.fetcher(config,transport))
+        self.assertEqual(report['documents'][1]['status'],'run_budget_exhausted')
+        self.assertEqual(state['next_source_index'],1)
+
 
 class HostSpacingDefaultTests(unittest.TestCase):
     """測試可以跳過同站間隔，正式執行不行：沒指定 sleeper 時一定照間隔等。"""
