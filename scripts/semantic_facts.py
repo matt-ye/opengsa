@@ -283,12 +283,39 @@ def is_student_document(blocks):
             and not any(re.search(r'學校彙|學院彙|系所彙整',b['text']) for b in blocks))
 
 
+_EN_MONTH_RE = (
+    r'(?:january|jan|february|feb|march|mar|april|apr|may|june|jun|'
+    r'july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)\.?'
+)
+_EN_DAY_RE = r'\d{1,2}(?:st|nd|rd|th)?'
+_EN_CONN_RE = r'\s*(?:to|through|until|[-~–—])\s*'
+_EN_EXPLICIT_DATE_RE = (
+    r'20\d{2}[/-]\d{1,2}[/-]\d{1,2}'
+    r'|' + _EN_MONTH_RE + r'\s*' + _EN_DAY_RE + r'(?:\s*,?\s*20\d{2})?(?:' + _EN_CONN_RE + r'(?:' + _EN_MONTH_RE + r'\s*)?' + _EN_DAY_RE + r')?\s*,?\s*20\d{2}'
+    r'|' + _EN_DAY_RE + r'\s*' + _EN_MONTH_RE + r'(?:\s*,?\s*20\d{2})?(?:' + _EN_CONN_RE + _EN_DAY_RE + r'\s*' + _EN_MONTH_RE + r')?\s*,?\s*20\d{2}'
+    r'|' + _EN_DAY_RE + _EN_CONN_RE + _EN_DAY_RE + r'\s*' + _EN_MONTH_RE + r'\s*,?\s*20\d{2}'
+)
+_EN_LABEL_RE = (
+    r'(?:application|submission|nomination|registration)?\s*deadline'
+    r'|applications?\s*(?:close|due)'
+    r'|apply\s*by'
+    r'|due\s*date'
+    r'|closing\s*date'
+    r'|submission\s*window'
+    r'|open\s*(?:from|until|through)'
+)
+_EN_TAIL_RE = re.compile(
+    r'^[:：\s]*(?:(?:on|by|is|for|from|until|through|before)[:：\s]*){0,2}(?P<date>(?:' + _EN_EXPLICIT_DATE_RE + r')(?!\d))',
+    re.I,
+)
+
+
 def labelled_date_clause(clause):
     """Parse a date adjacent to the application label, never the first page date."""
     year=r'(?:20\d{2}|1\d{2})[年/.\-]|[一二三四五六七八九〇零]{3}年'
     prefix=r'^[：:自從為截至即日起公告日\s]*(?:民國)?(?:'+year+r')'
     for pattern in (r'申請期間|申請時間|申請時程|申請日期|受理期間|收件期間|收件日期|報名期間|報名時間',
-                    r'截止(?:日期|時間)?(?:為|至)?|(?:申請|兌換|報名)期限(?:為)?|(?:最遲)?應於|請於|申請至|收件至|報名至|從即日起至|自即日起至|自公告日起至'):
+                    r'(?:申請|報名|收件|受理)?截止(?:日期?|時間)?(?:為|至)?|(?:申請|兌換|報名|收件|受理)期限(?:為)?|(?:最遲)?應於|請於|申請至|收件至|報名至|從即日起至|自即日起至|自公告日起至'):
         for label in reversed(list(re.finditer(pattern,clause))):
             tail=clause[label.end():]
             if re.match(prefix,tail):
@@ -296,4 +323,9 @@ def labelled_date_clause(clause):
     m_pre=re.search(r'(自(?:民國)?(?:'+year+r')[^。；;\n]{4,40}止)(?:受理(?:線上)?申請|開放(?:線上)?申請)',clause)
     if m_pre:
         return m_pre.group(1)
+    for label in reversed(list(re.finditer(_EN_LABEL_RE,clause,re.I))):
+        tail=clause[label.end():]
+        m_en=_EN_TAIL_RE.match(tail)
+        if m_en:
+            return tail[m_en.start('date'):]
     return None
