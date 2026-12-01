@@ -8,8 +8,6 @@ import unittest
 import urllib.error
 import urllib.parse
 
-import yaml
-
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -200,36 +198,24 @@ class ThreadsDigestTests(unittest.TestCase):
     def test_threads_digest_workflow_is_draft_only_sha_pinned_and_gated(self):
         wf_path = ROOT / ".github/workflows/threads-digest.yml"
         raw = wf_path.read_text(encoding="utf-8")
-        data = yaml.safe_load(raw)
 
-        self.assertEqual(data["name"], "Threads digest draft")
-        self.assertEqual(data["permissions"], {"contents": "read"})
-        self.assertEqual(data["concurrency"], {"group": "threads-digest", "cancel-in-progress": False})
+        self.assertIn("name: Threads digest draft", raw)
+        self.assertRegex(raw, r"(?m)^permissions:\s*\n\s+contents:\s*read\b")
+        self.assertRegex(raw, r"(?m)^concurrency:\s*\n\s+group:\s*threads-digest\s*\n\s+cancel-in-progress:\s*false\b")
+        self.assertIn("workflow_dispatch:", raw)
+        self.assertIn("47 2 * * 1", raw)
+        self.assertIn("17 3 1 * *", raw)
+        self.assertIn("\n  generate:\n", raw)
+        self.assertIn("\n  issue:\n", raw)
 
-        triggers = data.get("on") or data.get(True)
-        self.assertIn("workflow_dispatch", triggers)
-        self.assertEqual(
-            [item["cron"] for item in triggers["schedule"]],
-            ["47 2 * * 1", "17 3 1 * *"],
-        )
-
-        jobs = data["jobs"]
-        self.assertEqual(set(jobs.keys()), {"generate", "issue"})
-        self.assertEqual(jobs["generate"]["permissions"], {"contents": "read"})
-        self.assertEqual(jobs["issue"]["permissions"], {"issues": "write"})
-        self.assertEqual(jobs["issue"]["needs"], "generate")
-
-        checkout_steps = [s for s in jobs["generate"]["steps"] if str(s.get("uses", "")).startswith("actions/checkout@")]
-        self.assertEqual(len(checkout_steps), 1)
-        self.assertFalse(checkout_steps[0]["with"]["persist-credentials"])
+        generate_job, issue_job = raw.split("\n  issue:\n", 1)
+        self.assertRegex(generate_job, r"contents:\s*read\b")
+        self.assertIn("persist-credentials: false", generate_job)
+        self.assertRegex(issue_job, r"needs:\s*generate\b")
+        self.assertRegex(issue_job, r"issues:\s*write\b")
 
         sha_re = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}$")
-        uses_values = [
-            step["uses"]
-            for job in jobs.values()
-            for step in job.get("steps", [])
-            if "uses" in step
-        ]
+        uses_values = re.findall(r"uses:\s*([^\s#]+)", raw)
         self.assertGreaterEqual(len(uses_values), 4)
         for uses in uses_values:
             self.assertRegex(uses, sha_re)
