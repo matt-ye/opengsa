@@ -75,14 +75,71 @@ class RadarMetadataTests(unittest.TestCase):
         self.assertFalse(any(record(candidate)['known'].values()))
 
     def test_own_document_timeline_requires_the_same_url_and_revision(self):
+        from scripts.scan_sources import digest
         from scripts.source_chains import timeline_metadata
-        bundle=read('candidates/source-review.json');chain=read('source-chains.json')
-        c=next(c for c in bundle['candidates'] if c['program_key'].startswith('discovery-') and any(
-            d['url']==c['source_metadata']['url'] and d.get('revision_id')==c['source_metadata']['revision_id'] and d['events'] for d in chain['documents']))
-        contexts=timeline_metadata(chain,bundle)['records'][c['candidate_id']]['contexts']
+        base_cand = deepcopy(read('candidates/source-review.json')['candidates'][0])
+        url = 'https://example.test/synth-own-timeline'
+        rev = 'a' * 64
+        doc_id = 'doc-' + digest(url)[:24]
+        base_cand['candidate_id'] = 'SYNTH-own-timeline'
+        base_cand['program_key'] = 'synth-own-binding'
+        base_cand['source_metadata']['url'] = url
+        base_cand['source_metadata']['revision_id'] = rev
+        for e in base_cand.get('field_evidence', []):
+            if 'revision_id' in e:
+                e['revision_id'] = rev
+        bundle = {'candidates': [base_cand]}
+        event = {
+            'program_key': 'synth-own-doc',
+            'scope': 'general',
+            'cycle': '115',
+            'phase': 'round1',
+            'kind': 'student_deadline',
+            'value': '2026-12-20',
+            'document_id': doc_id,
+            'revision_id': rev,
+            'locator': 'body / text-block 1',
+            'basis': 'explicit',
+            'certainty': 'announced',
+            'review_status': 'pending',
+            'application_year': 2026,
+            'block_sha256': 'c' * 64,
+            'timezone': 'Asia/Taipei',
+        }
+        event['id'] = 'event-' + digest(event)[:24]
+        chain = {
+            'schema_version': 'source-chain-1',
+            'generated_at': '2026-11-01T00:00:00+00:00',
+            'model_calls': 0,
+            'official_data_modified': False,
+            'scopes': [{'id': 'general', 'label': '通用'}],
+            'relations': [],
+            'http_requests': 0,
+            'reports': [],
+            'documents': [{
+                'id': doc_id,
+                'url': url,
+                'format': 'html',
+                'status': 'unchanged',
+                'evidence_mode': 'hash_only',
+                'observed_at': '2026-11-01T00:00:00+00:00',
+                'revision_id': rev,
+                'links': [],
+                'candidate_ids': ['SYNTH-own-timeline'],
+                'events': [event],
+            }],
+            'candidate_bindings': [{
+                'candidate_id': 'SYNTH-own-timeline',
+                'program_key': 'synth-own-binding',
+                'phase': 'all',
+                'historical_baseline_allowed': False,
+            }],
+        }
+        contexts = timeline_metadata(chain, bundle)['records'][base_cand['candidate_id']]['contexts']
         self.assertTrue(any(v['events'] or v['baselines'] for v in contexts))
-        changed=deepcopy(bundle);next(row for row in changed['candidates'] if row['candidate_id']==c['candidate_id'])['source_metadata']['revision_id']='0'*64
-        self.assertFalse(timeline_metadata(chain,changed)['records'][c['candidate_id']]['contexts'])
+        changed = deepcopy(bundle)
+        changed['candidates'][0]['source_metadata']['revision_id'] = '0' * 64
+        self.assertFalse(timeline_metadata(chain, changed)['records'][base_cand['candidate_id']]['contexts'])
 
 
 if __name__=='__main__':unittest.main()
