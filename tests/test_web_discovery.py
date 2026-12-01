@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 import io
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -250,6 +251,26 @@ class WebDiscoveryTests(unittest.TestCase):
             self.assertEqual(no_keys["http_calls"], 0)
             self.assertEqual(no_keys["active_providers"], [])
             self.assertEqual(set(no_keys["missing_keys"]), {"tavily", "serpapi"})
+
+    def test_web_discovery_workflow_enforces_least_privilege_and_safe_inputs(self):
+        wf_path = ROOT / ".github/workflows/web-discovery.yml"
+        workflow = wf_path.read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("schedule:", workflow)
+        self.assertIn("persist-credentials: false", workflow)
+        self.assertRegex(workflow, r"(?m)^permissions:\s*\n\s+contents: read\b")
+        self.assertIn("path: work/web-discovery", workflow)
+        self.assertIn("python scripts/discover_web_sources.py", workflow)
+        # Disallow direct expression interpolation inside shell run blocks.
+        self.assertNotRegex(workflow, r"\$\{\{\s*inputs\.")
+        uses_refs = re.findall(r"uses:\s*([^\s#]+)", workflow)
+        self.assertGreaterEqual(len(uses_refs), 6)
+        for ref in uses_refs:
+            self.assertRegex(ref, r"@[0-9a-f]{40}$", f"Unpinned action reference: {ref}")
+        issue_job = workflow.split("\n  issue:\n", 1)[1]
+        self.assertIn("issues: write", issue_job)
+        self.assertNotIn("OPENGSA_TAVILY_API_KEY", issue_job)
+        self.assertNotIn("OPENGSA_SERPAPI_API_KEY", issue_job)
 
 
 if __name__ == "__main__":
