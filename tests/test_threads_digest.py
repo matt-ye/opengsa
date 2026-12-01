@@ -2,10 +2,13 @@
 import io
 import json
 from pathlib import Path
+import re
 import sys
 import unittest
 import urllib.error
 import urllib.parse
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -193,6 +196,51 @@ class ThreadsDigestTests(unittest.TestCase):
         bad = refresh_threads_token(old_token, transport=err_transport)
         self.assertFalse(bad["ok"])
         self.assertNotIn(old_token, bad["reason"])
+
+    def test_threads_digest_workflow_is_draft_only_sha_pinned_and_gated(self):
+        wf_path = ROOT / ".github/workflows/threads-digest.yml"
+        raw = wf_path.read_text(encoding="utf-8")
+        data = yaml.safe_load(raw)
+
+        self.assertEqual(data["name"], "Threads digest draft")
+        self.assertEqual(data["permissions"], {"contents": "read"})
+        self.assertEqual(data["concurrency"], {"group": "threads-digest", "cancel-in-progress": False})
+
+        triggers = data.get("on") or data.get(True)
+        self.assertIn("workflow_dispatch", triggers)
+        self.assertEqual(
+            [item["cron"] for item in triggers["schedule"]],
+            ["47 2 * * 1", "17 3 1 * *"],
+        )
+
+        jobs = data["jobs"]
+        self.assertEqual(set(jobs.keys()), {"generate", "issue"})
+        self.assertEqual(jobs["generate"]["permissions"], {"contents": "read"})
+        self.assertEqual(jobs["issue"]["permissions"], {"issues": "write"})
+        self.assertEqual(jobs["issue"]["needs"], "generate")
+
+        checkout_steps = [s for s in jobs["generate"]["steps"] if str(s.get("uses", "")).startswith("actions/checkout@")]
+        self.assertEqual(len(checkout_steps), 1)
+        self.assertFalse(checkout_steps[0]["with"]["persist-credentials"])
+
+        sha_re = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}$")
+        uses_values = [
+            step["uses"]
+            for job in jobs.values()
+            for step in job.get("steps", [])
+            if "uses" in step
+        ]
+        self.assertGreaterEqual(len(uses_values), 4)
+        for uses in uses_values:
+            self.assertRegex(uses, sha_re)
+
+        for forbidden in ("--publish", "OPENGSA_THREADS_ACCESS_TOKEN", "OPENGSA_THREADS_USER_ID"):
+            self.assertNotIn(forbidden, raw)
+
+        self.assertIn("should_publish", raw)
+        self.assertIn("--output work/threads-digest", raw)
+        self.assertIn("Threads 週報草稿（待貼上發布）", raw)
+        self.assertIn("Threads 月報草稿（待貼上發布）", raw)
 
 
 if __name__ == "__main__":

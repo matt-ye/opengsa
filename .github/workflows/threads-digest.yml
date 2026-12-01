@@ -1,0 +1,121 @@
+name: Threads digest draft
+
+# Stage D-2b：純草稿 Issue 版 Threads 週／月報（docs/THREADS-DIGEST-DESIGN.md）。
+# 在 Meta API 憑證尚未開通前，透過排程或手動產出可複製貼上的 Threads 串文草稿並開／更新單一草稿 Issue。
+on:
+  workflow_dispatch:
+    inputs:
+      period:
+        description: '週期（weekly / monthly）'
+        type: choice
+        required: false
+        default: 'weekly'
+        options:
+          - weekly
+          - monthly
+      as_of:
+        description: '篩選基準日 YYYY-MM-DD（留空代表臺北今日）'
+        type: string
+        required: false
+        default: ''
+      dry_run:
+        description: '乾跑（產出草稿與 artifact，但不建立或留言 Issue）'
+        type: boolean
+        required: false
+        default: false
+  schedule:
+    # 每週一 10:47（臺北時間 02:47 UTC）產出週報草稿。
+    - cron: '47 2 * * 1'
+    # 每月 1 日 11:17（臺北時間 03:17 UTC）產出月報草稿。
+    - cron: '17 3 1 * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: threads-digest
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Generate Threads digest draft
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_PERIOD: ${{ inputs.period }}
+          AS_OF: ${{ github.event_name == 'schedule' && '' || inputs.as_of }}
+        shell: bash
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            if [ "$EVENT_SCHEDULE" = "17 3 1 * *" ]; then
+              PERIOD="monthly"
+            else
+              PERIOD="weekly"
+            fi
+          else
+            PERIOD="${INPUT_PERIOD:-weekly}"
+          fi
+          if [ -n "$AS_OF" ]; then
+            python scripts/threads_digest.py --period "$PERIOD" --output work/threads-digest --as-of "$AS_OF"
+          else
+            python scripts/threads_digest.py --period "$PERIOD" --output work/threads-digest
+          fi
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: threads-digest
+          path: |
+            work/threads-digest/draft.json
+            work/threads-digest/issue.md
+          retention-days: 30
+
+  issue:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: threads-digest
+      - name: Create or update Threads digest draft Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+        shell: bash
+        run: |
+          should_publish=$(python3 -c "import json; d=json.load(open('draft.json', encoding='utf-8')); print('true' if d.get('should_publish') else 'false')")
+          period=$(python3 -c "import json; d=json.load(open('draft.json', encoding='utf-8')); print((d.get('digest') or {}).get('period', 'weekly'))")
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run enabled (should_publish=$should_publish, period=$period); skipping issue creation or comment."
+            exit 0
+          fi
+          if [ "$should_publish" != "true" ]; then
+            echo "should_publish is false for period=$period; skipping issue creation or comment."
+            exit 0
+          fi
+          if [ "$period" = "monthly" ]; then
+            title="Threads 月報草稿（待貼上發布）"
+          else
+            title="Threads 週報草稿（待貼上發布）"
+          fi
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -z "$number" ]; then
+            gh issue create --title "$title" --body-file issue.md
+          else
+            gh issue comment "$number" --body-file issue.md
+          fi

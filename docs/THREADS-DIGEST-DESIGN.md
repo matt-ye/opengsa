@@ -45,5 +45,7 @@
 
 ## 4. 兩階段上線建議
 
-- **第一階段（立即可啟用）**：每週／每月在 Actions 執行 `python scripts/threads_digest.py --period weekly` 產出草稿 Issue 供維護者複製或確認。
+- **第一階段（立即可啟用，`.github/workflows/threads-digest.yml`）**：
+  - 已透過 `.github/workflows/threads-digest.yml` 建立純草稿 Issue 版排程與手動 workflow：每週一 `10:47` 臺北時間（`47 2 * * 1`）產出週報草稿、每月 1 日 `11:17` 臺北時間（`17 3 1 * *`）產出月報草稿，並支援手動 `workflow_dispatch`（`period`、`as_of`、`dry_run`）。
+  - 預設僅執行 `python scripts/threads_digest.py --period ... --output work/threads-digest` 產出 `draft.json` 與 `issue.md` artifact，並於 `should_publish == true` 且非 `dry_run` 時自動建立或更新「`Threads 週報草稿（待貼上發布）`」／「`Threads 月報草稿（待貼上發布）`」Issue 供維護者複製貼上，完全不需任何 Meta 憑證。
 - **第二階段（憑證備齊後）**：加入帶 `--publish` 的排程與每月 1 次 `--refresh-token` 輪換 workflow，即完成全自動週／月報發文閉環。
