@@ -916,6 +916,100 @@ class ExtractionVerificationDeadlineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             provider_settings("siliconflow", {})
 
+    def test_create_model_adapter_from_env_wires_verified_model_limits_and_fail_closes_unverified(self):
+        import json
+        from scripts.extract_candidates import create_model_adapter_from_env
+
+        class FakeResp:
+            def __init__(self, payload):
+                self._payload = payload
+                self.headers = {}
+
+            def read(self):
+                return json.dumps(self._payload).encode("utf-8")
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        source = {
+            "id": "SYNTH-env-adapter",
+            "title": "SYNTH 獎學金",
+            "url": "https://example.test/synth",
+            "evidence_mode": "short_excerpt",
+        }
+        blocks = [{"locator": "p#1", "text": "申請資格：博士班在學學生。申請截止：2026-12-31。"}]
+        draft = extract_from_in_memory_blocks(source, blocks, "a" * 64, "2026-12-01T09:00:00+08:00")[0]
+
+        with unittest.mock.patch.dict(os.environ, {}, clear=True):
+            self.assertIsInstance(create_model_adapter_from_env(), DisabledModelAdapter)
+        with unittest.mock.patch.dict(os.environ, {"OPENGSA_MODEL_MODE": "off"}, clear=True):
+            self.assertIsInstance(create_model_adapter_from_env(), DisabledModelAdapter)
+
+        with unittest.mock.patch.dict(
+            os.environ,
+            {"OPENGSA_MODEL_MODE": "extract", "OPENGSA_MODEL_PROVIDER": "groq", "OPENGSA_MODEL_API_KEY": "synthetic"},
+            clear=True,
+        ):
+            adapter = create_model_adapter_from_env()
+            self.assertIsInstance(adapter, OpenAICompatibleAdapter)
+            self.assertTrue(adapter.enabled)
+            self.assertEqual(adapter.provider_name, "groq")
+            self.assertEqual(adapter.model_limits["model"], "qwen/qwen3.8-27b")
+            self.assertTrue(adapter.model_limits["reviewed"])
+            self.assertTrue(callable(adapter.count_tokens))
+            adapter.use_cache = False
+            adapter.request_open = lambda req, timeout=90: FakeResp(
+                {"choices": [{"finish_reason": "stop", "message": {"content": '{"extracted_fields": [], "audit_findings": []}'}}]}
+            )
+            res = adapter.run_dual_track(source, blocks, draft, mode="extract")
+            self.assertNotIn("_skipped_reason", res)
+            self.assertEqual(adapter.last_preparation.get("chunks_planned"), 1)
+            self.assertTrue(adapter.last_preparation.get("complete"))
+
+        mock_catalog = {
+            "data": [
+                {
+                    "id": "google/gemma-4-26b-a4b-it:free",
+                    "pricing": {"prompt": "0", "completion": "0"},
+                }
+            ]
+        }
+        with (
+            unittest.mock.patch.dict(
+                os.environ,
+                {"OPENGSA_MODEL_MODE": "both", "OPENGSA_MODEL_PROVIDER": "openrouter", "OPENGSA_OPENROUTER_API_KEY": "synthetic"},
+                clear=True,
+            ),
+            unittest.mock.patch("scripts.audit_providers.request_json", return_value=(200, mock_catalog, {})),
+        ):
+            or_adapter = create_model_adapter_from_env()
+            self.assertIsInstance(or_adapter, OpenAICompatibleAdapter)
+            self.assertTrue(or_adapter.enabled)
+            self.assertEqual(or_adapter.provider_name, "openrouter")
+            self.assertEqual(or_adapter.model_limits["context_limit"], 32768)
+            self.assertEqual(or_adapter.model_limits["output_limit"], 4096)
+            self.assertTrue(callable(or_adapter.count_tokens))
+
+        with unittest.mock.patch.dict(
+            os.environ,
+            {
+                "OPENGSA_MODEL_MODE": "extract",
+                "OPENGSA_MODEL_PROVIDER": "groq",
+                "OPENGSA_MODEL_NAME": "SYNTH-unverified-model",
+                "OPENGSA_MODEL_API_KEY": "synthetic",
+            },
+            clear=True,
+        ):
+            unverified = create_model_adapter_from_env()
+            self.assertIsInstance(unverified, OpenAICompatibleAdapter)
+            self.assertIsNone(unverified.model_limits)
+            self.assertIsNone(unverified.count_tokens)
+            skipped = unverified.run_dual_track(source, blocks, draft, mode="extract")
+            self.assertEqual(skipped, {"_skipped_reason": "model_capabilities_required"})
+
 
 
     def test_phase_2_deterministic_extractors_for_dragon_assistant_and_ta(self):

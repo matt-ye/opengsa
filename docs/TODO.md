@@ -5,8 +5,9 @@
 ## 階段 B～D：萃取品質、探索版圖、GEO/UI 優化與社群自動分發（規劃）
 
 - **階段 B（萃取與版圖）**：
-  - 全教育階段 7 級 `eligibility.degrees` 規格、萃取器、靜態頁與前端標籤已完成統一（`feat/full-spectrum-degree-extraction`）；既有 242 筆來源摘要將於後續重掃／重萃時自動補齊學歷欄位。
-  - 下一步（階段 B-2）：補齊 `model_limits` 後評估啟用免費 LLM 局部補抽＋原文驗證提升明確截止日覆蓋率（目前未來有效僅 6 筆）；處理 Issue `#130` 已勾選 3 校（澎科大 U033、勤益 U034、靜宜 U047），擴充 K-12 法定／基金會、AI 學術算力與國外雙邊／頂會獎學金。
+  - 全教育階段 7 級 `eligibility.degrees` 規格、萃取器、靜態頁與前端標籤已完成統一（PR #164）；既有 242 筆來源摘要將於後續重掃／重萃時自動補齊學歷欄位。
+  - `create_model_adapter_from_env()` 已串接已核對之免費模型能力規格（`model_limits`）與保守 token 估算器，未驗證模型仍預設拒絕呼叫（`feat/wire-adapter-model-limits`）。
+  - 下一步（階段 B-2b）：處理 Issue `#130` 已勾選 3 校（澎科大 U033、勤益 U034、靜宜 U047，`allowed_hosts` 待核可）、評估免費 LLM 局部補抽提升明確截止日覆蓋率（目前未來有效僅 6 筆），並擴充 K-12 法定／基金會、AI 學術算力與國外雙邊／頂會獎學金。
 - **階段 C（SEO/AEO/GEO 與 UI 瘦身）**：修復 `seo-check` 28 頁過長標題與 2 頁重複標題、新增靜態主題彙整頁與近期截止頁、串接 Bing 索引推播與確認 Cloudflare AI 爬蟲分流；依 `unslop-ui` 原則精簡首頁說明層級、頁首按鈕與預設視圖。
 - **階段 D（陌生探索與 Threads 自動發布）**：評估免費網頁搜尋 API 定期發掘新來源；建立 Meta Threads API 週／月報串文自動產製、發布與 30 天 Token 自動續期機制。
 
