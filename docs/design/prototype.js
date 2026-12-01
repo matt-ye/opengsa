@@ -5,7 +5,7 @@ const DAY = 86400000;
 const labels = {
  category: {all_abroad:"出國與境外總覽",all_k12:"各級教育弱勢扶助",living_tuition:"生活／學費",living_emergency:"急難支持",phd_research:"博士研究",outcome_award:"成果獎",international_conference:"國際會議",overseas_research:"境外研究",indirect_support:"聘任入口",research_tools:"研究工具／算力"},
  source: {government:"政府",university:"學校",foundation:"基金會／學會",enterprise:"企業／產學",research_institute:"研究法人／中研院",unknown:"來源待查"},
- degree: {all:"全部學歷與身分",master_phd:"碩士與博士",master:"碩士",phd:"博士",candidate:"博士候選人",undergraduate:"大學部／大專",senior_high:"高中職／五專",basic_k12:"國中小／幼兒"},
+ degree: {all:"全部學歷與身分",master_phd:"碩士與博士",master:"碩士",phd:"博士",candidate:"博士候選人",undergraduate:"大學部／大專",senior_high:"高中職／五專",junior_high:"國中",elementary:"國小",preschool:"幼兒",basic_k12:"國中小／幼兒"},
  year: {unlimited:"明示不限年級",range:"限定年級",freshman:"新生入學",graduating:"畢業／論文期",unknown:"年級待確認"},
  compatibility: {allowed:"可兼領（限已查範圍）",conditional:"兼領有條件",prohibited:"不可兼領",unknown:"兼領待確認"},
  hardship: {required:"清寒限定",not_exclusive:"非僅清寒",unknown:"清寒限定待確認"},
@@ -584,7 +584,8 @@ function filterItems(items, filters) {
             (item.title && /出國|境外|海外|國際會議/.test(item.title));
     }
     if(wanted==="all_k12" || wanted==="k12_all") {
-     return (item.id && item.id.includes("k12")) ||
+     return (Array.isArray(item.degrees) && item.degrees.some(d => ["preschool", "elementary", "junior_high", "senior_high"].includes(d))) ||
+            (item.id && item.id.includes("k12")) ||
             (item.audience && /elementary|junior_high|senior_high|vocational|preschool/i.test(item.audience)) ||
             (item.title && /小學|國中|高中|高職|幼兒|兒少|弱勢助學|就學助學金/.test(item.title));
     }
@@ -807,7 +808,7 @@ function evaluateSubordination(checks={}){
  if(score===1) return {score:1,level:"review_needed",recommendedTiers:["TIER 01","TIER 02"],disclaimer,summary:"已勾選 1 項指標：具部分從屬或學習分流爭點。建議核對勞動部指導原則第 2～4 點及書面協議，確認工時與給付是否相符（2026 最低時薪 196 元）；必要時洽 TIER 01 系院或 TIER 02 校級窗口釐清。"+disclaimer};
  return {score,level:"high_subordination",recommendedTiers:["TIER 02","TIER 04","TIER 05"],disclaimer,summary:"已勾選 "+score+" 項指標：高度呈現人格、經濟或組織從屬性（常見「假學習真勞動」爭點）。依勞動部指導原則實質認定原則，若受指揮監督並提供勞務獲取對價，不能只按給付名稱排除適用保障；勞基法、2026最低工資與退休金須分別依關係、身分及進用依據確認。建議參考下方 TIER 02 校內申訴、TIER 04（地方主管機關勞檢／勞工局調解）或 TIER 05 高教工會。"+disclaimer};
 }
-const api={linkDocuments,closeInspect,subTours,guideStepTitles,dayNumber,iso,taipeiToday,addDays,makeDemo,makeDrafts,timePresentation,windowState,filterItems,partitionItems,clarity,groupDocuments,issueUrl,officialUrl,UNKNOWN_LABEL,unknownValue,workspaceItems,domain,position,centerScroll,geometry,noticeWindow,conferencePlan,monthsBefore,makeConferenceItem,conferenceEntries,personaPresets,activePersona,applyPersona,evaluateSubordination,isNA,fieldText,resultText,methodText,startLabel,deadlineText,applyTimeline,timelineDates,itemMatchesQuery,parseUrlParams,serializeStateToParams};
+const api={linkDocuments,closeInspect,subTours,guideStepTitles,dayNumber,iso,taipeiToday,addDays,makeDemo,makeDrafts,timePresentation,windowState,filterItems,partitionItems,clarity,groupDocuments,issueUrl,officialUrl,UNKNOWN_LABEL,unknownValue,workspaceItems,domain,position,centerScroll,geometry,noticeWindow,conferencePlan,monthsBefore,makeConferenceItem,conferenceEntries,personaPresets,activePersona,applyPersona,evaluateSubordination,isNA,itemTags,fieldText,resultText,methodText,startLabel,deadlineText,applyTimeline,timelineDates,itemMatchesQuery,parseUrlParams,serializeStateToParams};
 if(typeof module!=="undefined" && module.exports) module.exports=api;
 if(typeof document==="undefined") return;
 

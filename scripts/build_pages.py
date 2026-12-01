@@ -19,7 +19,17 @@ CATEGORY_LABELS = {
     "indirect_support": "聘任入口",
     "research_tools": "研究工具／算力",
 }
-DEGREE_LABELS = {"phd": "博士生", "master": "碩士生", "bachelor": "大學生", "k12": "中小學生"}
+DEGREE_LABELS = {
+    "phd": "博士生",
+    "master": "碩士生",
+    "undergraduate": "大學部／大專",
+    "senior_high": "高中職／五專",
+    "junior_high": "國中",
+    "elementary": "國小",
+    "preschool": "幼兒",
+    "bachelor": "大學生",
+    "k12": "中小學生",
+}
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 
 

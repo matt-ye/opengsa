@@ -383,10 +383,12 @@ def verify_candidate(candidate, in_memory_blocks=None, now_iso=None, schema=None
             if not re.search(verbs[role],text) or any(name not in text for name in fact['text'].split('／')):
                 ev_errors.append('unsupported_organization_role:'+role)
     if in_memory_blocks is not None and ev_by_path.get('eligibility.degrees'):
+        from scripts.semantic_facts import DEGREE_PATTERNS
         text=re.sub(r'\s+','',''.join(block_map.get(e['locator'],'') for e in ev_by_path['eligibility.degrees']))
         for degree in elig.get('degrees',[]):
-            pattern=r'博士|碩[、及或與]?博' if degree=='phd' else r'碩士|碩[、及或與]?博'
-            if not re.search(pattern,text):ev_errors.append('unsupported_degree_rule:'+degree)
+            pattern=DEGREE_PATTERNS.get(degree)
+            if pattern is None or not pattern.search(text):
+                ev_errors.append('unsupported_degree_rule:'+degree)
 
     if elig.get("employment_status") not in (None, "unknown"):
         if "eligibility.employment_status" not in ev_by_path:

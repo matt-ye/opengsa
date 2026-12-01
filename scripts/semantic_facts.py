@@ -47,11 +47,51 @@ def safe_units(blocks):
         yield compact(text),units
 
 
+DEGREE_ORDER = (
+    'preschool',
+    'elementary',
+    'junior_high',
+    'senior_high',
+    'undergraduate',
+    'master',
+    'phd',
+)
+DEGREE_ZH = {
+    'preschool': '幼兒',
+    'elementary': '國小',
+    'junior_high': '國中',
+    'senior_high': '高中職／五專',
+    'undergraduate': '大學部／大專',
+    'master': '碩士班',
+    'phd': '博士班',
+}
+DEGREE_PATTERNS = {
+    'preschool': re.compile(r'幼兒|學齡前|教保服務'),
+    'elementary': re.compile(r'國小|國民小學|小學|高級中等以下學校|高中職?以下'),
+    'junior_high': re.compile(r'國中|國民中學|高級中等以下學校|高中職?以下'),
+    'senior_high': re.compile(r'高中|高職|高級中等|五專'),
+    'undergraduate': re.compile(r'學士|大學部|大學生|大專|二技|四技|專科'),
+    'master': re.compile(r'碩士|碩[、及或與]?博'),
+    'phd': re.compile(r'博士|碩[、及或與]?博|ph\.?d|doctoral', re.I),
+}
+
+
 def degree_terms(text):
-    degrees=[]
-    if re.search(r'碩士|碩[、及或與]?博',text):degrees.append('master')
-    if re.search(r'博士|碩[、及或與]?博|ph\.?d|doctoral',text,re.I):degrees.append('phd')
-    return degrees
+    return [degree for degree in DEGREE_ORDER if DEGREE_PATTERNS[degree].search(text)]
+
+
+def _degree_summary(degrees):
+    if degrees == ['master', 'phd']:
+        return '碩、博士班學生'
+    if degrees == ['phd']:
+        return '博士班學生'
+    if degrees == ['master']:
+        return '碩士班學生'
+    if degrees == ['preschool']:
+        return '幼兒'
+    if degrees:
+        return '、'.join(DEGREE_ZH[d] for d in degrees) + '學生'
+    return '在學學生'
 
 
 # 通用規則分不出來就留白，讀者看來源。規則來自 2026-11-08 對真實頁面的抽查：
@@ -97,19 +137,19 @@ def audience_clause(blocks,category):
     for clause,units in safe_units(blocks):
         if units[0].get('kind')=='heading':continue
         if audience.search(clause) and rule.search(clause):
-            return {'text':text,'degrees':[],'units':units,'kind':'eligibility_clause'}
+            return {'text':text,'degrees':degree_terms(clause),'units':units,'kind':'eligibility_clause'}
     # 資格常寫在「四、申請資格」這種小標題底下，段落本身不再重複「申請資格」：取小標題後第一段寫到身分的。
     for i,block in enumerate(blocks):
         if block.get('kind')=='heading' and rule.search(compact(block['text'])):
             for other in blocks[i+1:i+4]:
                 if other.get('kind')=='heading':break
                 if audience.search(compact(other['text'])) and not (INJECTION.search(other['text']) or PRIVATE.search(other['text'])):
-                    return {'text':text,'degrees':[],'units':[other],'kind':'eligibility_clause'}
+                    return {'text':text,'degrees':degree_terms(compact(other['text'])),'units':[other],'kind':'eligibility_clause'}
     # 學生優惠的產品頁常把資格放在動態載入的區塊；標題寫明對象（例如「for Students」）就以標題為據，細節讓讀者看來源。
     if category=='ai':
         for clause,units in safe_units(blocks):
             if units[0].get('kind')=='heading' and PERK_TITLE.search(clause):
-                return {'text':text,'degrees':[],'units':units,'kind':'eligibility_clause'}
+                return {'text':text,'degrees':degree_terms(clause),'units':units,'kind':'eligibility_clause'}
     return None
 
 
@@ -149,14 +189,15 @@ def discover_identity(blocks,category=None):
         if re.search(r'成績單|學位證書|每月|每年.{0,8}元|支給|薪資|給付|上限|下限',text):continue
         student=bool(re.search(r'(?:PhD|doctoral|graduate)students?|students?.{0,40}(?:enrolled|pursuing)|eligible.{0,12}students?|'
             r'(?:學士班|大學部|醫學系).{0,8}學生|醫學生|'
-            r'在學.{0,16}(?:學生|研究生)|(?:現正|現)?就讀.{0,36}(?:博士|碩士)|'
+            r'(?:高中|高職|高級中等|國中|國小|大專校院).{0,10}(?:學生|在學)|'
+            r'在學.{0,16}(?:學生|研究生)|(?:現正|現)?就讀.{0,36}(?:博士|碩士|大專|大學|高中|高職|五專|國中|國小|小學|幼兒園)|'
             r'(?:博士班|碩士班|碩[、及或與]?博(?:士)?班).{0,10}(?:學生|研究生)|研究生[：:].{0,30}(?:博士|碩士)',text))
         if not student:continue
         if re.search(r'鼓勵|吸引|發揮潛能|目的',text) and not re.search(r'申請資格|凡|應具|須具|現正就讀',text):continue
         positive=[part for part in re.split(r'[，,；;。]',text)
             if not re.search(r'不得|不含|不包括|排除|不適用',part)]
         degrees=degree_terms('；'.join(positive))
-        parts=[('碩、博士班學生' if len(degrees)==2 else '博士班學生' if degrees==['phd'] else '碩士班學生' if degrees==['master'] else '在學學生')]
+        parts=[_degree_summary(degrees)]
         # 「限本院在學或畢業三年內之學生」：校友也能申請，只寫「在學學生」會把資格說窄。
         alumni=next((m for sentence in re.split(r'[。；;]',text) if not re.search(r'不得|不可|不適用',sentence)
                      for m in [ALUMNI.search(sentence)] if m),None)
