@@ -46,6 +46,8 @@ python -m http.server 8771 --bind 127.0.0.1 --directory dist/site
 
 部署job採GitHub Pages官方OIDC流程，只取得`pages:write`與`id-token:write`；不需新增私人API key或PAT。Action固定完整commit SHA，checkout不留存憑證，部署使用github-pages環境並避免同時發布。
 
+部署完成後，僅在 `main` 分支執行的選用 `notify-bing` job 會下載建置產生的 `sitemap.xml`，透過 `scripts/submit_bing_urls.py`（讀取 `BING_WEBMASTER_API_KEY` 或 `OPENGSA_BING_WEBMASTER_API_KEY` Secret）先檢查 Bing Webmaster 剩餘額度，再以首頁、主題／截止專頁優先的順序分批提交同網域 HTTPS 網址（單批上限 500 筆）。未設定 Secret 時會安全略過，並設定 `continue-on-error: true`，不影響網站部署成敗。
+
 首次將repo的Pages來源設為GitHub Actions。官方依據：[自訂Pages工作流程](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。這是網站建置及發布流程；pages.yml沒有schedule，不抓取獎學金來源。來源巡檢由獨立的 [scan-sources.yml](SCANNER.md) 負責：週一到週六排程，週一那輪開每週的資料 PR，排程不呼叫模型；另提供受成本限制的手動模型／provider audit。`model-catalog.yml` 每週日更新模型型號清單。不建立D1或送出訂閱通知。
 
 ## 分享與回饋
