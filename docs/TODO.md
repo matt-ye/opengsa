@@ -15,7 +15,8 @@
   - 後續項目：評估串接 Bing 索引推播與確認 Cloudflare AI 爬蟲分流、預設視圖調優。
 - **階段 D（陌生探索與 Threads 自動發布）**：
   - 階段 D-1 已完成免費搜尋 API（`OPENGSA_TAVILY_API_KEY`／`OPENGSA_SERPAPI_API_KEY`）四軌探索引擎（PR #167）與 `.github/workflows/web-discovery.yml` 排程／手動工作流（PR #168）。
-  - 下一步（階段 D-2）：建立 Meta Threads API 週／月報串文自動產製、發布與 30 天 Token 自動續期機制。
+  - 階段 D-2a 已完成 `scripts/threads_digest.py` 週／月報串文自動產製、草稿檢視輸出與 Meta Threads API 兩段式發布／60 天 Token 續期客戶端（`feat/threads-digest-publisher`）。
+  - 下一步（階段 D-2b）：可先新增只產製草稿 Issue 的排程 workflow；待 Meta Threads App 憑證（`OPENGSA_THREADS_USER_ID`、`OPENGSA_THREADS_ACCESS_TOKEN`）就緒後再啟用自動發文與 30 天 Token 續期。
 
 ## 已定案的決定（2026-11-10）
 
