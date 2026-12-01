@@ -8,6 +8,7 @@ from collections import Counter
 from html import escape
 import json
 import re
+from urllib.parse import urlparse
 
 CATEGORY_LABELS = {
     "living_tuition": "生活／學費",
@@ -31,6 +32,53 @@ DEGREE_LABELS = {
     "k12": "中小學生",
 }
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+K12_DEGREES = {"preschool", "elementary", "junior_high", "senior_high", "k12"}
+K12_KEYWORDS_RE = re.compile(r"幼兒園|教保|國小|國民小學|國中|國民中學|高中|高職|高級中等|五專|中小學|學產基金")
+
+TOPIC_HUBS = (
+    {
+        "id": "phd",
+        "path": "topics/phd",
+        "label": "博士研究與成果獎助",
+        "title": "博士研究與成果獎助總覽",
+        "description": "彙整臺灣博士班研究獎助、論文撰寫獎勵、博士候選人培育及研究成果獎，附官方來源連結。",
+    },
+    {
+        "id": "ai-student-tools",
+        "path": "topics/ai-student-tools",
+        "label": "AI 學術算力與學生工具",
+        "title": "AI 學術算力與學生工具總覽",
+        "description": "彙整學生與研究人員可用的免費 AI 開發工具、雲端研究算力配額、校園授權與青年 AI 補助。",
+    },
+    {
+        "id": "overseas-grants",
+        "path": "topics/overseas-grants",
+        "label": "出國研究與國際會議",
+        "title": "出國研究與國際會議獎助總覽",
+        "description": "彙整博士生赴國外研究、千里馬計畫、國際研討會差旅補助與海外交流獎助方案與官方來源。",
+    },
+    {
+        "id": "k12",
+        "path": "topics/k12",
+        "label": "K-12 國中小與高中職獎助",
+        "title": "K-12 國中小與高中職獎助總覽",
+        "description": "彙整幼兒園、國小、國中、高中職與五專學生可申請的法定補助、學產基金及民間公益獎助學金。",
+    },
+    {
+        "id": "emergency-aid",
+        "path": "topics/emergency-aid",
+        "label": "急難救助與生活扶助",
+        "title": "急難救助與生活扶助方案總覽",
+        "description": "彙整各部會、縣市政府與大專校院學生急難慰助、學產基金急難補助及弱勢生活扶助方案。",
+    },
+    {
+        "id": "upcoming",
+        "path": "deadlines/upcoming",
+        "label": "近期申請截止獎助",
+        "title": "近期申請截止獎助清單",
+        "description": "依已知官方日期排序目前尚未截止的各級獎助學金、研究補助與工具方案，申請前請查對來源。",
+    },
+)
 
 
 def programme_slugs(opportunities):
@@ -117,6 +165,74 @@ def page_description(o, title=None):
     return text + suffix
 
 
+def _cjk_ratio(text):
+    if not text:
+        return 0.0
+    cjk = sum(1 for ch in text if "\u3400" <= ch <= "\u9fff" or "\uf900" <= ch <= "\ufaff")
+    return cjk / len(text)
+
+
+def _dedupe_title_segments(segments):
+    cleaned = [re.sub(r"\s+", " ", s).strip() for s in segments]
+    cleaned = [
+        s for s in cleaned
+        if s and s not in ("OpenGSA", "法規內容", "國家科學及技術委員會主管法規共用系統")
+    ]
+    kept = []
+    for i, seg in enumerate(cleaned):
+        if len(seg) >= 3 and any(j != i and len(other) >= len(seg) and seg in other and not (len(other) == len(seg) and j > i) for j, other in enumerate(cleaned)):
+            continue
+        if seg not in kept:
+            kept.append(seg)
+    return kept
+
+
+def _fit_title_core(text, max_len):
+    if len(text) <= max_len:
+        return text
+    cut = text[: max_len - 1].rstrip(" 　·|｜—–-－:：,，、/（(")
+    return (cut or text[: max_len - 1]) + "…"
+
+
+def seo_title_core(raw_title):
+    """精簡 <title> 資訊核心：去重複段與過長後綴，確保 SERP 與 SEO 檢核不超長、不重複。"""
+    text = re.sub(r"\s+", " ", (raw_title or "")).strip()
+    text = re.sub(r"^國家科學及技術委員會主管法規共用系統\s*-\s*法規內容\s*-\s*", "", text)
+    text = re.sub(r"\s+-\s+國立[^-]*College of Management,\s*NSYSU$", "", text)
+    segs = re.split(r"\s*[·|｜—–]\s*", text)
+    kept = _dedupe_title_segments(segs)
+    joined = " · ".join(kept) if kept else text
+    max_len = 36 if _cjk_ratio(joined) > 0.3 else 54
+    res = _fit_title_core(joined, max_len)
+    # 截斷後若中文字比例提高跨過 0.3 門檻，須再以中文上限收斂。
+    final_limit = 36 if _cjk_ratio(res) > 0.3 else 54
+    if len(res) > final_limit:
+        res = _fit_title_core(res.rstrip("…"), final_limit)
+    # 再次確認分隔段落之間無包含重複。
+    post_segs = _dedupe_title_segments(re.split(r"\s*[·|｜—–]\s*", res))
+    return " · ".join(post_segs) if post_segs else res
+
+
+def seo_page_titles(titles):
+    """依 page_titles 產生唯一且符合 SEO 長度限制的 <title> 核心。"""
+    raw_cores = {slug: seo_title_core(title) for slug, title in sorted(titles.items())}
+    counts = Counter(raw_cores.values())
+    seen_index = {}
+    out = {}
+    for slug in sorted(titles):
+        base = raw_cores[slug]
+        if counts[base] == 1:
+            out[slug] = base
+            continue
+        idx = seen_index.get(base, 0) + 1
+        seen_index[base] = idx
+        suffix = f"（{idx}）"
+        max_len = (38 if _cjk_ratio(base) > 0.3 else 58) - len(suffix)
+        trimmed = _fit_title_core(base, max_len) if len(base) > max_len else base
+        out[slug] = f"{trimmed}{suffix}"
+    return out
+
+
 def page_titles(groups, sources_by_id):
     """slug → 頁面標題。同名方案（不同學校轉發、不同梯次）在標題後加上區分，避免多頁共用同一個 <title>。
     依序試公告單位、梯次、來源標題、來源網域，取第一個能讓同名方案彼此不同的。"""
@@ -190,7 +306,7 @@ def _card_body(o, heading):
 
 
 def render_programme(cards, slug, sources, unverified_ids, site_url, head_extra, footer_html, as_of, title,
-                     sources_by_id=None):
+                     sources_by_id=None, seo_title=None, related_links=None, topic_links=None, date_modified=None):
     o = cards[0]
     # 卡片標題相同時，小標改用各自的來源名稱，否則頁內兩段看起來一模一樣。
     headings = [c["title"] for c in cards]
@@ -221,12 +337,43 @@ def render_programme(cards, slug, sources, unverified_ids, site_url, head_extra,
         f'<a href="{site_url}?tab=detail&amp;id={escape(c["id"])}">{"開啟互動詳情" if len(cards) == 1 else escape(h)}</a>'
         for c, h in zip(cards, headings)
     )
+    category_label = CATEGORY_LABELS.get(o.get("category"), "獎助")
+    degrees = "、".join(DEGREE_LABELS.get(d, d) for d in (o.get("eligibility") or {}).get("degrees") or [])
+    future_dates = sorted(
+        s["deadline"]["value"][:10]
+        for c in cards for s in (c.get("schedule") or c).get("steps", [])
+        if isinstance((s.get("deadline") or {}).get("value"), str)
+        and re.match(r"^\d{4}-\d{2}-\d{2}", s["deadline"]["value"])
+        and s["deadline"]["value"][:10] >= as_of
+    )
+    lead_parts = [f"本頁整理《{title}》（{category_label}）之公開來源摘要"]
+    if degrees:
+        lead_parts.append(f"適用學歷涵蓋{degrees}")
+    if future_dates:
+        lead_parts.append(f"目前已載明之最近截止／步驟日期為 {future_dates[0]}")
+    else:
+        lead_parts.append("實際申請資格與期限請以官方最新公告為準")
+    lead_summary = "，".join(lead_parts) + "。"
+
+    related_html = ""
+    if topic_links or related_links:
+        topic_list = "、".join(f'<a href="{site_url}{escape(t["path"])}/">{escape(t["label"])}</a>' for t in (topic_links or []))
+        peer_items = "".join(f'<li><a href="{site_url}p/{escape(r["slug"])}/">{escape(r["title"])}</a></li>' for r in (related_links or []))
+        related_html = (
+            "<section><h2>主題專區與相關方案</h2>"
+            + (f"<p>所屬專區：{topic_list}</p>" if topic_list else "")
+            + (f"<ul>{peer_items}</ul>" if peer_items else "")
+            + "</section>"
+        )
+
+    page_title = seo_title or title
     description = page_description(o, title)
+    modified = date_modified or max((s.get("checked_on") or "" for s in sources), default="") or as_of
     ld = {
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": description,
-             "inLanguage": "zh-Hant", "isPartOf": {"@id": f"{site_url}#website"}},
+             "dateModified": modified, "inLanguage": "zh-Hant", "isPartOf": {"@id": f"{site_url}#website"}},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "OpenGSA", "item": site_url},
                 {"@type": "ListItem", "position": 2, "name": title, "item": url},
@@ -238,12 +385,12 @@ def render_programme(cards, slug, sources, unverified_ids, site_url, head_extra,
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)}｜OpenGSA</title>
+<title>{escape(page_title)}｜OpenGSA</title>
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="{escape(title)}｜OpenGSA">
+<meta property="og:title" content="{escape(page_title)}｜OpenGSA">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{site_url}assets/opengsa-social-preview.jpg">
@@ -269,10 +416,12 @@ footer{{color:var(--muted);font-size:.85rem;padding-bottom:32px;margin-top:28px}
 <main>
 <h1>{escape(title)}</h1>
 {warning}
+<p>{escape(lead_summary)}</p>
 <p>OpenGSA 整理的來源摘要，非資格核定；申請前請以官方來源為準。資料快照 {escape(as_of)}。</p>
 {body}
 <section><h2>官方來源</h2>{f'<ul>{source_items}</ul>' if source_items else '<p>尚無可公開的來源連結。</p>'}</section>
 <section><h2>在 OpenGSA 中比較與安排</h2><p>{links}：與其他方案並排比較、加入我的時間軸。</p></section>
+{related_html}
 </main>
 <footer>{footer_html}</footer>
 </body>
@@ -280,8 +429,174 @@ footer{{color:var(--muted);font-size:.85rem;padding-bottom:32px;margin-top:28px}
 """
 
 
-def index_section(groups, titles, unverified_ids):
-    """首頁的純 HTML 方案索引：不執行 JS 也讀得到每一個方案頁。"""
+def card_future_deadlines(card, as_of):
+    """回傳某張卡在 as_of（含）之後的官方 ISO 步驟截止日（升冪）。"""
+    found = []
+    for step in card.get("steps") or []:
+        val = (step.get("deadline") or {}).get("value")
+        if isinstance(val, str) and re.match(r"^\d{4}-\d{2}-\d{2}", val) and val[:10] >= as_of:
+            found.append(val[:10])
+    return sorted(set(found))
+
+
+def match_topic_hubs(card, as_of):
+    """回傳此卡應納入的主題與近期截止專區 id 列表。"""
+    cat = card.get("category")
+    elig = card.get("eligibility") or {}
+    degrees = set(elig.get("degrees") or [])
+    text = f"{card.get('title', '')} {_text(elig.get('identity')) or ''}"
+    matched = []
+    if cat in ("phd_research", "outcome_award") or "phd" in degrees:
+        matched.append("phd")
+    if cat == "research_tools":
+        matched.append("ai-student-tools")
+    if cat in ("overseas_research", "international_conference"):
+        matched.append("overseas-grants")
+    if (degrees & K12_DEGREES) or K12_KEYWORDS_RE.search(text):
+        matched.append("k12")
+    if cat == "living_emergency":
+        matched.append("emergency-aid")
+    if card_future_deadlines(card, as_of):
+        matched.append("upcoming")
+    return matched
+
+
+def render_topic_hub(hub, entries, site_url, head_extra, footer_html, as_of, total_programmes):
+    """輸出靜態 SSR 主題或近期截止彙整頁（含統計摘要、語意 table 與來源出處）。"""
+    url = f"{site_url}{hub['path']}/"
+    nav_links = " · ".join(
+        f'<a href="{site_url}{escape(h["path"])}/">{escape(h["label"])}</a>'
+        for h in TOPIC_HUBS
+    )
+    if hub["id"] == "upcoming":
+        summary = (
+            f"截至 {as_of}，全庫 {total_programmes} 項方案中共有 {len(entries)} 項具備明確未來官方截止日；"
+            "其餘由各校系／單位另行公告期限者請查閱各主題專區或首頁雷達。"
+        )
+        rss_note = f'<p>可透過 <a href="{site_url}feed-deadlines.xml">截止倒數 RSS</a> 追蹤即將截止之方案。</p>'
+    else:
+        with_dl = sum(1 for e in entries if e["future_deadlines"])
+        summary = (
+            f"截至 {as_of}，本專區共收錄 {len(entries)} 項「{hub['label']}」相關公開來源摘要"
+            f"（其中 {with_dl} 項載明未來有效截止日），每列均附站內方案頁與官方來源連結。"
+        )
+        rss_note = ""
+
+    rows_html = []
+    for entry in entries:
+        cat_label = CATEGORY_LABELS.get(entry["category"], "獎助")
+        deg_label = "、".join(DEGREE_LABELS.get(d, d) for d in entry["degrees"]) or "依來源公告"
+        identity_text = entry["identity"] or "依來源公告"
+        if len(identity_text) > 48:
+            identity_text = identity_text[:47] + "…"
+        if entry["future_deadlines"]:
+            dl_text = f"近期截止 {entry['future_deadlines'][0]}"
+        elif entry["reason"]:
+            dl_text = entry["reason"]
+        else:
+            dl_text = "見官方來源"
+        if entry["source_url"]:
+            src_cell = f'<a href="{escape(entry["source_url"])}" rel="noopener">官方來源 ↗</a>'
+        else:
+            src_cell = "待補連結"
+        warn_badge = " <small>⚠ 未經來源查證</small>" if entry["unverified"] else ""
+        rows_html.append(
+            "<tr>"
+            f'<td><a href="{site_url}p/{escape(entry["slug"])}/">{escape(entry["title"])}</a>{warn_badge}</td>'
+            f"<td>{escape(cat_label)}</td>"
+            f"<td>{escape(deg_label)}</td>"
+            f"<td>{escape(identity_text)}</td>"
+            f"<td>{escape(dl_text)}</td>"
+            f"<td>{src_cell}</td>"
+            "</tr>"
+        )
+    table_html = (
+        '<table class="hub-table">'
+        f"<caption>{escape(hub['title'])}（共 {len(entries)} 項，快照 {escape(as_of)}）</caption>"
+        '<thead><tr><th scope="col">方案名稱</th><th scope="col">類別</th><th scope="col">適用學歷</th>'
+        '<th scope="col">資格摘要</th><th scope="col">期限與受理狀態</th><th scope="col">官方來源</th></tr></thead>'
+        f"<tbody>{''.join(rows_html)}</tbody>"
+        "</table>"
+        if rows_html
+        else "<p>目前尚無符合條件之公開來源摘要。</p>"
+    )
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": url,
+                "url": url,
+                "name": hub["title"],
+                "description": hub["description"],
+                "dateModified": as_of,
+                "numberOfItems": len(entries),
+                "inLanguage": "zh-Hant",
+                "isPartOf": {"@id": f"{site_url}#website"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "OpenGSA", "item": site_url},
+                    {"@type": "ListItem", "position": 2, "name": hub["label"], "item": url},
+                ],
+            },
+        ],
+    }
+    return f"""<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(hub["title"])}｜OpenGSA</title>
+<meta name="description" content="{escape(hub["description"])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="{escape(hub["title"])}｜OpenGSA">
+<meta property="og:description" content="{escape(hub["description"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{site_url}assets/opengsa-social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>
+:root{{--bg:#faf8f3;--fg:#1f2a24;--muted:#5d6b63;--line:#d9d3c4;--accent:#1f5c45;--card:#ffffff}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#141a17;--fg:#e8eee9;--muted:#a6b3ab;--line:#33403a;--accent:#7fc4a6;--card:#1b221e}}}}
+body{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,"Noto Sans TC",sans-serif}}
+main,header,footer{{max-width:1040px;margin:0 auto;padding:0 16px}}
+header{{padding-top:20px}} a{{color:var(--accent)}}
+.topic-nav{{margin-top:8px;font-size:.92rem;color:var(--muted)}}
+h1{{font-size:1.6rem;line-height:1.35;margin:.5em 0}}
+.hub-summary{{font-weight:500}}
+.table-wrap{{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}}
+.hub-table{{width:100%;border-collapse:collapse;font-size:.92rem}}
+.hub-table caption{{text-align:left;padding:10px 12px;color:var(--muted);font-size:.85rem}}
+.hub-table th,.hub-table td{{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}}
+.hub-table thead th{{border-top:0;background:rgba(31,92,69,.08);white-space:nowrap}}
+small{{color:var(--muted)}}
+footer{{color:var(--muted);font-size:.85rem;padding-bottom:32px;margin-top:28px}}
+</style>
+{head_extra}
+</head>
+<body>
+<header>
+  <a href="{site_url}">← 回 OpenGSA 首頁（全庫互動檢索與甘特圖）</a>
+  <nav class="topic-nav" aria-label="主題與截止專區">專區切換：{nav_links}</nav>
+</header>
+<main>
+  <h1>{escape(hub["title"])}</h1>
+  <p class="hub-summary">{escape(summary)}</p>
+  {rss_note}
+  <div class="table-wrap">{table_html}</div>
+</main>
+<footer>{footer_html}</footer>
+</body>
+</html>
+"""
+
+
+def index_section(groups, titles, unverified_ids, topic_hubs=TOPIC_HUBS):
+    """首頁的純 HTML 方案索引：不執行 JS 也讀得到每一個方案頁與主題專區。"""
     by_cat = {}
     for slug, cards in sorted(groups.items(), key=lambda kv: titles[kv[0]]):
         by_cat.setdefault(cards[0].get("category"), []).append((slug, cards))
@@ -297,16 +612,23 @@ def index_section(groups, titles, unverified_ids):
             for slug, cards in items
         )
         blocks.append(f"<h3>{escape(CATEGORY_LABELS[cat])}（{len(items)}）</h3><ul>{lis}</ul>")
+    hub_links = " · ".join(
+        f'<a href="{escape(h["path"])}/">{escape(h["label"])}</a>'
+        for h in (topic_hubs or ())
+    )
+    hub_nav = f'<nav aria-label="主題與截止專區"><p>依主題與截止日瀏覽：{hub_links}</p></nav>' if hub_links else ""
     return (
         '<section id="programme-index" class="programme-index" aria-labelledby="programme-index-title">'
         f'<h2 id="programme-index-title">收錄方案一覽（{len(groups)} 個）</h2>'
         "<p>每個方案都有獨立頁面，附官方來源連結。</p>"
+        f"{hub_nav}"
         f'<details><summary>展開全部方案</summary>{"".join(blocks)}</details></section>'
     )
 
 
-def sitemap_xml(site_url, slugs):
-    urls = [site_url] + [f"{site_url}p/{s}/" for s in sorted(set(slugs.values()))]
+def sitemap_xml(site_url, slugs, extra_paths=()):
+    extras = [f"{site_url}{p.strip('/')}/" for p in extra_paths]
+    urls = [site_url] + extras + [f"{site_url}p/{s}/" for s in sorted(set(slugs.values()))]
     body = "".join(f"<url><loc>{escape(u)}</loc></url>" for u in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>\n'
 

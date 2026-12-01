@@ -13,8 +13,24 @@ for p in (ROOT, ROOT / "scripts"):
 from export_wireframes import export
 from scripts.build_review_workspace import candidate_preview_data
 from scripts.build_feed import SITE_URL, build_feeds
-from scripts.build_pages import (index_section, page_titles, programme_groups, programme_slugs, programme_sources, render_programme,
-    not_found_html, robots_txt, sitemap_xml, website_jsonld)
+from scripts.build_pages import (
+    DEGREE_LABELS,
+    TOPIC_HUBS,
+    card_future_deadlines,
+    index_section,
+    match_topic_hubs,
+    not_found_html,
+    page_titles,
+    programme_groups,
+    programme_slugs,
+    programme_sources,
+    render_programme,
+    render_topic_hub,
+    robots_txt,
+    seo_page_titles,
+    sitemap_xml,
+    website_jsonld,
+)
 from scripts.check_data import validate_candidate_snapshot
 from scripts.radar_metadata import known_hand_authored, pending_extractor, radar_metadata
 from scripts.review_candidates import dismissed_candidate_ids
@@ -177,8 +193,15 @@ def build(output):
     unverified = known_hand_authored() | pending_extractor()
     sources_by_id = {src["id"]: src for src in preview["sources"]}
     titles = page_titles(groups, sources_by_id)
-    replace_once("</main>", index_section(groups, titles, unverified) + "</main>")
+    seo_titles = seo_page_titles(titles)
+    replace_once("</main>", index_section(groups, titles, unverified, TOPIC_HUBS) + "</main>")
     page.write_text(html, encoding="utf-8")
+
+    as_of = preview["as_of"]
+    hub_by_id = {hub["id"]: hub for hub in TOPIC_HUBS}
+    hub_entries = {hub["id"]: [] for hub in TOPIC_HUBS}
+    by_category = {}
+    programme_sources_map = {}
     for slug, cards in groups.items():
         sources, seen = [], set()
         for card in cards:
@@ -186,13 +209,68 @@ def build(output):
                 if src["id"] not in seen:
                     seen.add(src["id"])
                     sources.append(src)
+        programme_sources_map[slug] = sources
+        by_category.setdefault(cards[0].get("category"), []).append({"slug": slug, "title": titles[slug]})
+    for cat in by_category:
+        by_category[cat].sort(key=lambda item: (item["title"], item["slug"]))
+
+    for slug, cards in groups.items():
+        sources = programme_sources_map[slug]
+        cat = cards[0].get("category")
+        related = [item for item in by_category.get(cat, []) if item["slug"] != slug][:5]
+        matched_ids = sorted({hid for c in cards for hid in match_topic_hubs(c, as_of)})
+        topic_links = [hub for hub in TOPIC_HUBS if hub["id"] in matched_ids]
         target = output / "p" / slug / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render_programme(
-            cards, slug, sources, unverified, URL, ANALYTICS_HEAD, footer_html, preview["as_of"], titles[slug],
+            cards, slug, sources, unverified, URL, ANALYTICS_HEAD, footer_html, as_of, titles[slug],
             sources_by_id,
+            seo_title=seo_titles[slug],
+            related_links=related,
+            topic_links=topic_links,
         ), encoding="utf-8")
-    (output / "sitemap.xml").write_text(sitemap_xml(URL, slugs), encoding="utf-8")
+
+        all_degrees = {d for c in cards for d in (c.get("eligibility") or {}).get("degrees") or []}
+        ordered_degrees = [d for d in DEGREE_LABELS if d in all_degrees]
+        future_deadlines = sorted({d for c in cards for d in card_future_deadlines(c, as_of)})
+        identity_text = ((cards[0].get("eligibility") or {}).get("identity") or {}).get("text") or ""
+        reason_text = (cards[0].get("application") or {}).get("reason") or ""
+        entry = {
+            "slug": slug,
+            "title": titles[slug],
+            "category": cat,
+            "degrees": ordered_degrees,
+            "identity": identity_text,
+            "reason": reason_text,
+            "future_deadlines": future_deadlines,
+            "source_url": sources[0]["url"] if sources else "",
+            "unverified": any(c["id"] in unverified for c in cards),
+        }
+        for hid in matched_ids:
+            if hid in hub_by_id:
+                hub_entries[hid].append(entry)
+
+    hub_paths = []
+    for hub in TOPIC_HUBS:
+        entries = hub_entries[hub["id"]]
+        if hub["id"] == "upcoming":
+            entries.sort(key=lambda e: (e["future_deadlines"][0], e["title"], e["slug"]))
+        else:
+            entries.sort(key=lambda e: (
+                0 if e["future_deadlines"] else 1,
+                e["future_deadlines"][0] if e["future_deadlines"] else "9999-99-99",
+                e["title"],
+                e["slug"],
+            ))
+        hub_dir = output / hub["path"]
+        hub_dir.mkdir(parents=True, exist_ok=True)
+        (hub_dir / "index.html").write_text(
+            render_topic_hub(hub, entries, URL, ANALYTICS_HEAD, footer_html, as_of, len(groups)),
+            encoding="utf-8",
+        )
+        hub_paths.append(hub["path"])
+
+    (output / "sitemap.xml").write_text(sitemap_xml(URL, slugs, extra_paths=hub_paths), encoding="utf-8")
     (output / "robots.txt").write_text(robots_txt(URL), encoding="utf-8")
     (output / "404.html").write_text(not_found_html(URL), encoding="utf-8")
     assets = output / "assets"
@@ -200,7 +278,7 @@ def build(output):
     shutil.copy2(ROOT / "docs/assets/opengsa-social-preview.jpg", assets / "opengsa-social-preview.jpg")
     build_feeds(output, candidates["candidates"], observations)
     (output / ".nojekyll").touch()
-    print(f"Built public site: index.html, {len(groups)} programme pages, sitemap.xml, robots.txt, feeds, assets, .nojekyll")
+    print(f"Built public site: index.html, {len(groups)} programme pages, {len(hub_paths)} topic hubs, sitemap.xml, robots.txt, feeds, assets, .nojekyll")
 
 
 if __name__ == "__main__":

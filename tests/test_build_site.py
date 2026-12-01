@@ -86,10 +86,13 @@ console.log(items.length+' items: temporal labels, geometry, ambiguous years, in
                 self.assertNotRegex(segment.split(");")[0], r"\.value|location|href|query", line.strip()[:120])
 
     def test_only_public_artifacts_are_published(self):
+        from scripts.build_pages import TOPIC_HUBS
         files = {p.relative_to(self.output).as_posix() for p in self.output.rglob("*") if p.is_file()}
         pages = {f for f in files if f.startswith("p/")}
+        hubs = {f"{h['path']}/index.html" for h in TOPIC_HUBS}
         self.assertTrue(all(re.fullmatch(r"p/[a-z0-9][a-z0-9-]*/index\.html", f) for f in pages), pages)
-        self.assertEqual(files - pages, {"index.html", "assets/opengsa-social-preview.jpg", ".nojekyll", "feed.xml",
+        self.assertTrue(hubs.issubset(files), hubs - files)
+        self.assertEqual(files - pages - hubs, {"index.html", "assets/opengsa-social-preview.jpg", ".nojekyll", "feed.xml",
             "feed-deadlines.xml", "sitemap.xml", "robots.txt", "404.html"})
         self.assertEqual((self.output / "assets/opengsa-social-preview.jpg").read_bytes(), (ROOT / "docs/assets/opengsa-social-preview.jpg").read_bytes())
 
@@ -161,10 +164,12 @@ console.log(items.length+' items: temporal labels, geometry, ambiguous years, in
         self.assertEqual({a["href"] for a in index.select('a[href^="p/"]')}, {f"p/{p.parent.name}/" for p in pages})
 
     def test_sitemap_and_robots_point_at_every_page(self):
+        from scripts.build_pages import TOPIC_HUBS
         sitemap = (self.output / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
         pages = {f"https://opengsa.mattye.dev/p/{p.parent.name}/" for p in (self.output / "p").glob("*/index.html")}
-        self.assertEqual(set(locs), pages | {"https://opengsa.mattye.dev/"})
+        hubs = {f"https://opengsa.mattye.dev/{h['path']}/" for h in TOPIC_HUBS}
+        self.assertEqual(set(locs), pages | hubs | {"https://opengsa.mattye.dev/"})
         robots = (self.output / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("Sitemap: https://opengsa.mattye.dev/sitemap.xml", robots)
         self.assertNotIn("Disallow: /" + chr(10), robots)
@@ -347,6 +352,43 @@ console.log(items.length+' items: temporal labels, geometry, ambiguous years, in
         for raw_key in ("preschool", "elementary", "junior_high", "senior_high", "undergraduate"):
             self.assertNotIn(f"<dd>{raw_key}", html)
             self.assertNotIn(f"、{raw_key}", html)
+
+    def test_topic_hubs_seo_titles_and_programme_geo_metadata(self):
+        from scripts.build_pages import TOPIC_HUBS, _cjk_ratio
+        all_html_pages = list((self.output / "p").glob("*/index.html")) + [
+            self.output / h["path"] / "index.html" for h in TOPIC_HUBS
+        ]
+        seen_titles = set()
+        for page in all_html_pages:
+            html = page.read_text(encoding="utf-8")
+            title_tag = re.search(r"<title>([^<]+)</title>", html)[1]
+            self.assertNotIn(title_tag, seen_titles, str(page))
+            seen_titles.add(title_tag)
+            core = title_tag.rsplit("｜OpenGSA", 1)[0]
+            limit = 40 if _cjk_ratio(core) > 0.3 else 60
+            self.assertLessEqual(len(core), limit, f"{page}: {core}")
+            segs = [s.strip() for s in re.split(r"\s*[·|｜—–]\s*", title_tag) if len(s.strip()) >= 3]
+            for i, s1 in enumerate(segs):
+                for j, s2 in enumerate(segs):
+                    if i != j:
+                        self.assertNotIn(s1, s2, f"{page}: repeated {s1!r} in {title_tag!r}")
+
+        for hub in TOPIC_HUBS:
+            hub_html = (self.output / hub["path"] / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("noindex", hub_html)
+            self.assertIn(f'<link rel="canonical" href="https://opengsa.mattye.dev/{hub["path"]}/">', hub_html)
+            ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', hub_html, re.S)[1])
+            types = {node["@type"] for node in ld["@graph"]}
+            self.assertEqual(types, {"CollectionPage", "BreadcrumbList"})
+            self.assertIn('<table class="hub-table">', hub_html)
+            self.assertIn('href="https://opengsa.mattye.dev/"', hub_html)
+            self.assertIn(f'href="{hub["path"]}/"', self.html)
+
+        sample_prog = next((self.output / "p").glob("*/index.html")).read_text(encoding="utf-8")
+        prog_ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', sample_prog, re.S)[1])
+        webpage = next(n for n in prog_ld["@graph"] if n["@type"] == "WebPage")
+        self.assertRegex(webpage.get("dateModified", ""), r"^\d{4}-\d{2}-\d{2}$")
+        self.assertIn("主題專區與相關方案", sample_prog)
 
 
 if __name__ == "__main__":
