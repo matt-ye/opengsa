@@ -316,6 +316,38 @@ console.log(items.length+' items: temporal labels, geometry, ambiguous years, in
         self.assertIn('時間類型／規則', table.get_text())
         self.assertIsNotNone(table.caption)
 
+    def test_programme_page_renders_full_spectrum_chinese_degree_labels(self):
+        from scripts.build_pages import render_programme
+        card = {
+            "id": "SYNTH-k12-ug",
+            "title": "合成全教育階段獎學金",
+            "category": "living_tuition",
+            "eligibility": {
+                "degrees": ["preschool", "elementary", "junior_high", "senior_high", "undergraduate"],
+                "identity": {"text": "全教育階段在學學生"},
+            },
+            "organizations": {},
+            "application": {},
+            "steps": [],
+            "open_questions": [],
+        }
+        html = render_programme(
+            [card],
+            "synth-k12-ug",
+            [{"url": "https://example.test/k12", "title": "合成來源"}],
+            set(),
+            "https://opengsa.mattye.dev/",
+            "",
+            "",
+            "2026-12-01",
+            "合成全教育階段獎學金",
+        )
+        for label in ("幼兒", "國小", "國中", "高中職／五專", "大學部／大專"):
+            self.assertIn(label, html)
+        for raw_key in ("preschool", "elementary", "junior_high", "senior_high", "undergraduate"):
+            self.assertNotIn(f"<dd>{raw_key}", html)
+            self.assertNotIn(f"、{raw_key}", html)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -224,5 +224,43 @@ class SemanticFactsTests(unittest.TestCase):
         self.assertIn('unfetched_attachment:https://example.test/manual.pdf',result['candidates'][0]['gaps_and_conflicts']['missing_fields'])
         self.assertTrue(report['plans'][0]['full_replay']);self.assertEqual(report['model_calls'],0)
 
+    def test_full_spectrum_degrees_cover_k12_undergraduate_and_cross_level(self):
+        from scripts.semantic_facts import degree_terms
+        self.assertEqual(
+            degree_terms('限就讀幼兒園、國小、國中、高中職及大學部或碩士、博士班之學生'),
+            ['preschool', 'elementary', 'junior_high', 'senior_high', 'undergraduate', 'master', 'phd'],
+        )
+        self.assertEqual(degree_terms('高級中等以下學校學生'), ['elementary', 'junior_high', 'senior_high'])
+
+        _, k12 = extract(units=blocks('申請資格：現正就讀高中、國中或國小之在學學生。'))
+        self.assertEqual(k12['eligibility']['degrees'], ['elementary', 'junior_high', 'senior_high'])
+        self.assertIn('國小、國中、高中職／五專學生', k12['eligibility']['identity']['text'])
+        self.assertNotIn('碩、博士班學生', k12['eligibility']['identity']['text'])
+        self.assertEqual(k12['verification']['errors'], [])
+
+        _, ug = extract(units=blocks('申請資格：本校大學部在學學生。'))
+        self.assertEqual(ug['eligibility']['degrees'], ['undergraduate'])
+        self.assertIn('大學部／大專學生', ug['eligibility']['identity']['text'])
+        self.assertEqual(ug['verification']['errors'], [])
+
+        _, cross = extract(units=blocks('申請資格：大學部及碩、博士班在學學生。'))
+        self.assertEqual(cross['eligibility']['degrees'], ['undergraduate', 'master', 'phd'])
+        self.assertIn('大學部／大專、碩士班、博士班學生', cross['eligibility']['identity']['text'])
+        self.assertEqual(cross['verification']['errors'], [])
+
+        _, preschool = extract(units=blocks('申請資格：就讀幼兒園之幼兒。'))
+        self.assertEqual(preschool['eligibility']['degrees'], ['preschool'])
+        self.assertEqual(preschool['verification']['errors'], [])
+
+    def test_multi_window_application_periods_in_one_block_are_all_extracted(self):
+        _, cand = extract(units=blocks(
+            '申請資格：現正就讀高中職或大專校院之在學學生。',
+            '申請期間：2026/03/01~2026/03/31、2026/09/16~2026/10/15。',
+        ))
+        deadlines = [s['deadline']['value'] for s in cand['schedule']['steps'] if s['actor'] == 'student' and s['deadline']['value']]
+        self.assertEqual(deadlines, ['2026-03-31', '2026-10-15'])
+        self.assertEqual(cand['schedule']['application_start']['value'], '2026-03-01')
+        self.assertEqual(cand['verification']['errors'], [])
+
 
 if __name__=='__main__':unittest.main()

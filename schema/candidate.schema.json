@@ -1616,6 +1616,11 @@
               "type": "array",
               "items": {
                 "enum": [
+                  "preschool",
+                  "elementary",
+                  "junior_high",
+                  "senior_high",
+                  "undergraduate",
                   "master",
                   "phd"
                 ]

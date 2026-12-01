@@ -1081,3 +1081,25 @@ test("同方案的文件互相列為相關文件，欄位不拼接，個人與�
  assert.equal(linked[3].relatedDocuments, undefined);
  assert.equal(linked[4].relatedDocuments, undefined);
 });
+
+test("全教育階段 degrees 陣列可直接命中篩選器並輸出中文學歷標籤", () => {
+ const items = [
+  {id:"deg-preschool", title:"學前補助方案", audience:"", degrees:["preschool"], rawState:"open", category:"living_tuition", source:"government", year:"unknown", compatibility:"unknown", hardship:"unknown"},
+  {id:"deg-elem", title:"國小助學方案", audience:"", degrees:["elementary", "junior_high"], rawState:"open", category:"living_tuition", source:"government", year:"unknown", compatibility:"unknown", hardship:"unknown"},
+  {id:"deg-sh", title:"高中職助學方案", audience:"", degrees:["senior_high"], rawState:"open", category:"living_tuition", source:"foundation", year:"unknown", compatibility:"unknown", hardship:"unknown"},
+  {id:"deg-ug", title:"大學生獎學金", audience:"", degrees:["undergraduate"], rawState:"open", category:"living_tuition", source:"university", year:"unknown", compatibility:"unknown", hardship:"unknown"}
+ ];
+ assert.deepEqual(core.filterItems(items, {category:"all_k12"}).map(x => x.id), ["deg-preschool", "deg-elem", "deg-sh"]);
+ assert.deepEqual(core.filterItems(items, {degree:"senior_high"}).map(x => x.id), ["deg-sh"]);
+ assert.deepEqual(core.filterItems(items, {degree:"basic_k12"}).map(x => x.id), ["deg-preschool", "deg-elem"]);
+ assert.deepEqual(core.filterItems(items, {degree:"undergraduate"}).map(x => x.id), ["deg-ug"]);
+
+ const tags = core.itemTags({source:"government", degrees:["preschool", "elementary", "junior_high", "senior_high", "undergraduate"], year:"unknown", compatibility:"unknown", hardship:"unknown"});
+ const joined = tags.join(" ");
+ for (const label of ["幼兒", "國小", "國中", "高中職／五專", "大學部／大專"]) {
+  assert.ok(joined.includes(label), "應包含中文學歷標籤：" + label);
+ }
+ for (const raw of ["preschool", "elementary", "junior_high", "senior_high", "undergraduate"]) {
+  assert.ok(!joined.includes(raw), "不應直接顯示英文代號：" + raw);
+ }
+});

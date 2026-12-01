@@ -2303,40 +2303,56 @@ def _time_facts(cand,blocks,sid,revision_id,evidence_mode,step_note=None):
             # 「一、申請時間：」自成一段、日期在下一段時，把標籤接到下一段一起判斷。
             text,label=label+text,(text if TIME_LABEL_ONLY.fullmatch(text) else '')
             if label:continue
+            rules=[]
             rule=recurring_time(text)
+            if rule:
+                rules=[rule]
             # 「即日起至115年11月26日(四)下午5時止受理申請」：公告常這樣寫收件期限，沒有「申請期間」標籤。
-            if not rule and not TIME_LABEL.search(text) and '即日起至' in text:
+            elif not TIME_LABEL.search(text) and '即日起至' in text:
                 rule=_since_today_window(text,student_document,step_note)
-            if (not rule and TIME_LABEL.search(text)
+                if rule:rules=[rule]
+            elif (TIME_LABEL.search(text)
                     and not re.search(r'每年|修正|生效|購買|支出|出國期間|公布結果|出生|年齡',text)):
-                labelled=labelled_date_clause(text)
-                start,end=parse_date_range_from_text(labelled or '')
-                kind,value=parse_roc_or_iso_date_from_text(labelled or '') if not end else ('date',end)
-                if end:
-                    tail=re.split(r'至|到|[~～]',labelled)[-1]
-                    end_kind,end_value=parse_roc_or_iso_date_from_text(tail,int(end[:4])-1911)
-                    if end_value and end_value[:10]==end:kind,value=end_kind,end_value
+                labelled=labelled_date_clause(text) or ''
                 actor=time_actor(text)
                 # 和時間軌相同的判斷：對象是學生的文件，沒寫主詞的期間算學生的。
                 if actor=='unit' and student_document and not re.search(r'學校|學院|系所|彙送|推薦名單|備函',text):actor='student'
-                if value:
-                    rule={'actor':actor,'action':'依來源明示期間辦理'+('（'+start+'至'+end+'）' if start and end else ''),
-                        'deadline':{'kind':kind,'value':value,'timezone':'Asia/Taipei','note':step_note or '角色依本段辨識；未載學生期限時不以其他層級回填'}}
-                    if start and actor=='student' and not cand['schedule']['application_start'].get('value'):
-                        cand['schedule']['application_start']={'kind':'date','value':start,'timezone':'Asia/Taipei','certainty':'confirmed','note':'學生受理期間明示起日'}
-                        evidence('schedule.application_start',[block])
-            if not rule:continue
-            key=(rule['actor'],rule['deadline']['kind'],rule['deadline']['value'],rule['deadline']['note'])
-            if key in seen:continue
-            seen.add(key)
+                parts=[p for p in re.split(r'[、；;]',labelled) if p]
+                ranges=[(p,*parse_date_range_from_text(p)) for p in parts]
+                ranges=[(p,s,e) for p,s,e in ranges if s and e]
+                if len(ranges)<2:
+                    start,end=parse_date_range_from_text(labelled)
+                    ranges=[(labelled,start,end)] if end else []
+                starts=[]
+                if ranges:
+                    for part,start,end in ranges:
+                        tail=re.split(r'至|到|[~～]',part)[-1]
+                        end_kind,end_value=parse_roc_or_iso_date_from_text(tail,int(end[:4])-1911)
+                        kind,value=(end_kind,end_value) if (end_value and end_value[:10]==end) else ('date',end)
+                        rules.append({'actor':actor,'action':'依來源明示期間辦理（'+start+'至'+end+'）',
+                            'deadline':{'kind':kind,'value':value,'timezone':'Asia/Taipei','note':step_note or '角色依本段辨識；未載學生期限時不以其他層級回填'}})
+                        if start:starts.append(start)
+                else:
+                    kind,value=parse_roc_or_iso_date_from_text(labelled)
+                    if value:
+                        rules=[{'actor':actor,'action':'依來源明示期間辦理',
+                            'deadline':{'kind':kind,'value':value,'timezone':'Asia/Taipei','note':step_note or '角色依本段辨識；未載學生期限時不以其他層級回填'}}]
+                if starts and actor=='student' and not cand['schedule']['application_start'].get('value'):
+                    cand['schedule']['application_start']={'kind':'date','value':min(starts),'timezone':'Asia/Taipei','certainty':'confirmed','note':'學生受理期間明示起日'}
+                    evidence('schedule.application_start',[block])
+            if not rules:continue
             steps=cand['schedule']['steps']
             if any(s['deadline']['kind']!='unknown' and any(r['locator']==block['locator'] for r in s['refs']) for s in steps):continue
-            index=next((i for i,s in enumerate(steps) if s['deadline']['kind']=='unknown'
-                and any(r['locator']==block['locator'] for r in s['refs'])),len(steps))
-            rule['refs']=[{'source':sid,'locator':block['locator']}]
-            if index==len(steps):steps.append(rule)
-            else:steps[index]=rule
-            evidence(f'schedule.steps/{index}/deadline',[block])
+            for rule in rules:
+                key=(rule['actor'],rule['deadline']['kind'],rule['deadline']['value'],rule['deadline']['note'])
+                if key in seen:continue
+                seen.add(key)
+                index=next((i for i,s in enumerate(steps) if s['deadline']['kind']=='unknown'
+                    and any(r['locator']==block['locator'] for r in s['refs'])),len(steps))
+                rule['refs']=[{'source':sid,'locator':block['locator']}]
+                if index==len(steps):steps.append(rule)
+                else:steps[index]=rule
+                evidence(f'schedule.steps/{index}/deadline',[block])
 
 
 POLICY_SOURCES = {
@@ -2922,7 +2938,8 @@ def withhold_unsure_generic_fields(cand, blocks, source_id, revision_id, evidenc
             cand["benefit"] = {"summary": _format_benefit_summary(item), "items": [item], "refs": [ref]}
             cand["field_evidence"].append(make_field_evidence("benefit.items/0", source_id, revision_id, block, evidence_mode))
     text = "".join(b["text"] for b in blocks)
-    if elig["degrees"] and OTHER_LEVELS.search(text):
+    doc_degrees = set(degree_terms(text))
+    if elig["degrees"] and (doc_degrees - set(elig["degrees"])):
         elig["degrees"] = []
         elig["identity"] = {"text": PLACEHOLDER, "refs": elig["identity"]["refs"]}
         drop_evidence("eligibility.degrees")
