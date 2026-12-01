@@ -1,0 +1,212 @@
+{
+  "schema_version": "web-discovery-queries-1",
+  "note": "全網陌生獎助資源探索查詢庫（docs/WEB-SEARCH-DISCOVERY-DESIGN.md）。嚴守免費額度上限，探索結果須經人工勾選核可後方可納入巡檢。",
+  "tracks": {
+    "tw_scholarships": "臺灣國內獎助學金與急難救助",
+    "k12": "K-12 國中小／高中職與幼兒獎助學金",
+    "ai_academic": "AI 學術算力與學生研究資源",
+    "overseas": "國外官方獎學金、頂會差旅與博士研究計畫"
+  },
+  "queries": [
+    {
+      "id": "Q-TW-01",
+      "track": "tw_scholarships",
+      "category": "living",
+      "query": "獎助學金 申請辦法 公告 site:gov.tw",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-TW-02",
+      "track": "tw_scholarships",
+      "category": "living",
+      "query": "學生 急難救助 慰助金 申請 社會局 OR 教育局",
+      "locale": "tw",
+      "provider_hint": "serpapi",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-TW-03",
+      "track": "tw_scholarships",
+      "category": "living",
+      "query": "基金會 獎助學金 申請簡章 大專生 OR 研究生 site:org.tw",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-TW-04",
+      "track": "tw_scholarships",
+      "category": "scholarship",
+      "query": "碩博士 研究生 優秀論文獎 研究獎助 申請",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-TW-05",
+      "track": "tw_scholarships",
+      "category": "living",
+      "query": "新住民子女 OR 原住民族 獎助學金 申請公告",
+      "locale": "tw",
+      "provider_hint": "serpapi",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-K12-01",
+      "track": "k12",
+      "category": "living",
+      "query": "高中職 五專 國中 國小 獎助學金 申請辦法 site:edu.tw OR site:gov.tw",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-K12-02",
+      "track": "k12",
+      "category": "living",
+      "query": "教育部 學產基金 低收入戶 助學金 急難慰問金 申請",
+      "locale": "tw",
+      "provider_hint": "serpapi",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-K12-03",
+      "track": "k12",
+      "category": "living",
+      "query": "清寒 國中 國小 高中 獎學金 基金會 簡章 site:org.tw",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-K12-04",
+      "track": "k12",
+      "category": "living",
+      "query": "幼兒園 教保 托育 補助 免學費 申請辦法 site:gov.tw",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-K12-05",
+      "track": "k12",
+      "category": "living",
+      "query": "失業勞工子女 OR 退除役官兵子女 OR 農漁民子女 就學補助 申請",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-AI-01",
+      "track": "ai_academic",
+      "category": "ai",
+      "query": "\"researcher access\" OR \"academic grant\" OR \"credits\" AI students university",
+      "locale": "global",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-AI-02",
+      "track": "ai_academic",
+      "category": "ai",
+      "query": "cloud compute credits OR GPU grant academic research university application",
+      "locale": "global",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-AI-03",
+      "track": "ai_academic",
+      "category": "ai",
+      "query": "free student developer pack OR AI coding assistant education university verify",
+      "locale": "global",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-AI-04",
+      "track": "ai_academic",
+      "category": "ai",
+      "query": "國網中心 OR 大專校院 AI 算力 學術研究 申請 OR 青年 AI 認證補助",
+      "locale": "tw",
+      "provider_hint": "serpapi",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-AI-05",
+      "track": "ai_academic",
+      "category": "ai",
+      "query": "\"for education\" OR \"for students\" OR \"campus\" AI LLM API free academic",
+      "locale": "global",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-OV-01",
+      "track": "overseas",
+      "category": "scholarship",
+      "query": "臺灣學生 留學 獎學金 外國政府 OR 駐台辦事處 申請簡章",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-OV-02",
+      "track": "overseas",
+      "category": "scholarship",
+      "query": "教育部 公費留學 OR 百大獎學金 OR 歐盟獎學金 簡章 申請 site:edu.tw OR site:gov.tw",
+      "locale": "tw",
+      "provider_hint": "serpapi",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-OV-03",
+      "track": "overseas",
+      "category": "scholarship",
+      "query": "\"student travel grant\" OR \"financial aid\" conference PhD NeurIPS ICML ACL CHI CVPR",
+      "locale": "global",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-OV-04",
+      "track": "overseas",
+      "category": "scholarship",
+      "query": "\"PhD fellowship\" computer science OR biomedical open applications international students",
+      "locale": "global",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-OV-05",
+      "track": "overseas",
+      "category": "scholarship",
+      "query": "Fulbright OR Chevening OR DAAD OR MEXT scholarship Taiwan apply deadline",
+      "locale": "global",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    }
+  ]
+}
