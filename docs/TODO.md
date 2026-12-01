@@ -12,7 +12,9 @@
 - **階段 C（SEO/AEO/GEO 與 UI 瘦身）**：
   - 階段 C-1 已於 `build_pages.py`／`build_site.py` 修復全站過長與重複 `<title>`、新增 6 個靜態主題／近期截止專頁，並補齊方案頁 `dateModified`、首段結論與相關方案內部連結（`feat/seo-aeo-topic-hubs-and-titles`）。
   - 下一步（階段 C-2）：依 `unslop-ui` 原則精簡首頁說明層級、頁首按鈕與預設視圖，並串接 Bing 索引推播與確認 Cloudflare AI 爬蟲分流。
-- **階段 D（陌生探索與 Threads 自動發布）**：評估免費網頁搜尋 API 定期發掘新來源；建立 Meta Threads API 週／月報串文自動產製、發布與 30 天 Token 自動續期機制。
+- **階段 D（陌生探索與 Threads 自動發布）**：
+  - 階段 D-1 已完成免費搜尋 API（`OPENGSA_TAVILY_API_KEY`／`OPENGSA_SERPAPI_API_KEY`）四軌探索引擎（PR #167）與 `.github/workflows/web-discovery.yml` 排程／手動工作流（`feat/web-discovery-workflow`）。
+  - 下一步（階段 D-2）：建立 Meta Threads API 週／月報串文自動產製、發布與 30 天 Token 自動續期機制。
 
 ## 已定案的決定（2026-11-10）
 

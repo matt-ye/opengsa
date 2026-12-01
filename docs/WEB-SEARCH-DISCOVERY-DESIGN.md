@@ -56,8 +56,10 @@ python scripts/run_hand_replacement.py --targets work/web-discovery/approved-tar
 
 ---
 
-## 5. 下一階段 Workflow 規劃（待維護者核可後新增）
+## 5. GitHub Actions Workflow 實作（`.github/workflows/web-discovery.yml`）
 
-- `.github/workflows/web-discovery.yml`（建議先開放手動 `workflow_dispatch`，確認實測品質後再啟用每週日排程）：
-  - `discover` job：讀取 `OPENGSA_TAVILY_API_KEY` 與 `OPENGSA_SERPAPI_API_KEY`，透過 Actions cache 續存 `work/web-discovery/`，上傳 `report.json` 與 `issue.md`。
-  - `issue` job：僅具 `issues: write` 權限，負責建立或更新「全網陌生獎助資源探索」Issue 並保留既有 `[x]` 勾選。
+- **觸發時機**：支援手動 `workflow_dispatch`（可指定 `track`、`providers`、`tavily_cap`、`serpapi_cap`、`dry_run`），以及每週日臺北 `10:17` 例行排程（避開每日 09:17 掃描、週六 10:37 大專校院探索與週日 09:47 型號清單）。
+- **最小權限與安全隔離**：
+  - 頂層 `permissions: { contents: read }`，`checkout` 設定 `persist-credentials: false`。
+  - `discover` job：僅讀取 `OPENGSA_TAVILY_API_KEY` 與 `OPENGSA_SERPAPI_API_KEY`，透過 `actions/cache` 續存 `work/web-discovery/`（保留月額度台帳與輪替游標），並上傳 `report.json` 與 `issue.md`。
+  - `issue` job：僅具 `issues: write` 權限、不帶搜尋 API Secret，負責開立「全網陌生獎助資源探索」Issue；若已有開啟中的同名 Issue 且本輪有新候選，改以留言追加，完整保留先前已勾選的項目。
