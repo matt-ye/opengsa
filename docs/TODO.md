@@ -1,6 +1,18 @@
 # 規劃與待辦
 
-最後更新：2026-11-10。做完的項目移到對應的 PR 或查核紀錄，這裡只留還沒做的。
+最後更新：2026-12-01。做完的項目移到對應的 PR 或查核紀錄，這裡只留還沒做的。最新全庫健檢與四階段擴展藍圖見 [docs/audits/health-and-expansion-roadmap-2026-12-01.md](audits/health-and-expansion-roadmap-2026-12-01.md)（由 Gemini 盤點建檔）。
+
+## 階段 A：排程止血與基礎修復（優先）
+
+- **解除週一 `data-pr` 脆性測試阻斷**：`tests/test_radar_metadata.py` 與 `tests/test_radar_proposal.py` 有 3 支測試依賴活資料舊 `revision_id`，導致 2026-11-23 與 11-30 連續兩週 `unittest` 失敗，改以獨立樣本測試。
+- **修復 PDF 來源 `unexpected_content_type`**：`status/pipeline.json` 有 66 筆 PDF／下載型來源因未標 `format: "pdf"` 而被 `scripts/scan_sources.py` 誤拒；改為依 `.pdf` 路徑或回應 `application/pdf`／`%PDF-` 自動識別並維護游標。
+- **修復收件匣重複開立（`#160`、`#161`）**：`scripts/open_data_pr.py` 的 `gh issue list --author app/github-actions` 查無結果，改由腳本讀取 `author.login` 過濾（合併修復 PR 後關閉重複的 `#161`）。
+
+## 階段 B～D：萃取品質、探索版圖、GEO/UI 優化與社群自動分發（規劃）
+
+- **階段 B（萃取與版圖）**：修正 `eligibility.degrees`（目前 216/242 為空、`k12` 為 0）與明確截止日覆蓋率（未來有效僅 6 筆）；補 `model_limits` 後評估啟用免費 LLM 局部補抽＋原文驗證；處理 Issue `#130` 已勾選 3 校（澎科大 U033、勤益 U034、靜宜 U047），擴充 K-12 法定／基金會、AI 學術算力與國外雙邊／頂會獎學金。
+- **階段 C（SEO/AEO/GEO 與 UI 瘦身）**：修復 `seo-check` 28 頁過長標題與 2 頁重複標題、新增靜態主題彙整頁與近期截止頁、串接 Bing 索引推播與確認 Cloudflare AI 爬蟲分流；依 `unslop-ui` 原則精簡首頁說明層級、頁首按鈕與預設視圖。
+- **階段 D（陌生探索與 Threads 自動發布）**：評估免費網頁搜尋 API 定期發掘新來源；建立 Meta Threads API 週／月報串文自動產製、發布與 30 天 Token 自動續期機制。
 
 ## 已定案的決定（2026-11-10）
 
