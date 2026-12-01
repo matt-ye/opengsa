@@ -1103,3 +1103,16 @@ test("全教育階段 degrees 陣列可直接命中篩選器並輸出中文學�
   assert.ok(!joined.includes(raw), "不應直接顯示英文代號：" + raw);
  }
 });
+
+test("UI 減負防回歸（unslop-ui）：移除裝飾性英文眉標與序號，正式站預設隱藏開發模式切換列", () => {
+ const fs = require("node:fs");
+ const path = require("node:path");
+ const html = fs.readFileSync(path.join(__dirname, "../docs/design/wireframes.html"), "utf8");
+ const js = fs.readFileSync(path.join(__dirname, "../docs/design/prototype.js"), "utf8");
+
+ for (const slop of ["01 / DISCOVER", "02 / UNDERSTAND", "03 / PREPARE", "04 / KNOW YOUR RIGHTS", "LEVEL 01", "① 方案來源", "pulse-subtle"]) {
+  assert.ok(!html.includes(slop), "不應保留裝飾性反模式字串：" + slop);
+ }
+ assert.ok(html.includes('body[data-radar-view="true"]:not([data-show-demo="true"]) .mode-row{display:none}'), "正式站預設應隱藏示範切換列");
+ assert.ok(js.includes('dataset.showDemo="true"'), "URL 指定 ?mode=demo 時仍應可開啟示範模式");
+});
