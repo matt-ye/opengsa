@@ -25,7 +25,17 @@ from scripts.extract_candidates import (
     CONTACT,
     PII_REDACT_RE,
 )
-from scripts.providers import PROVIDERS, provider_settings
+from scripts.providers import (
+    MICRO_CHUNK_INPUT_LIMIT,
+    MICRO_CHUNK_OUTPUT_RESERVE,
+    MICRO_CHUNK_SAFETY_TOKENS,
+    PROVIDERS,
+    VERIFIED_MODELS_BY_HOST,
+    VERIFIED_PROVIDER_CAPABILITIES,
+    build_model_limits,
+    conservative_token_estimate,
+    provider_settings,
+)
 from scripts.semantic_facts import time_actor, labelled_date_clause
 from scripts.audit_providers import NoRedirect
 
@@ -40,11 +50,6 @@ FIELDS = (
     "schedule.result_date",
 )
 
-# Free-tier safe micro-chunking capabilities across all 8 providers:
-# input_limit=2200 (effective cap=2000 after safety_tokens=200), output_reserve=600
-MICRO_CHUNK_INPUT_LIMIT = 2200
-MICRO_CHUNK_OUTPUT_RESERVE = 600
-MICRO_CHUNK_SAFETY_TOKENS = 200
 DEFAULT_HTTP_TIMEOUT = 90
 
 PROVIDER_POOL_ORDER = (
@@ -57,107 +62,6 @@ PROVIDER_POOL_ORDER = (
     "siliconflow",
     "nvidia",
 )
-
-VERIFIED_PROVIDER_CAPABILITIES = {
-    "groq": {
-        "host": "api.groq.com",
-        "model": "qwen/qwen3.8-27b",
-        "context_limit": 131042,
-        "output_limit": 16384,
-        "min_interval": 8.0,
-        "uses_qwen_tokenizer": True,
-    },
-    "gemini": {
-        "host": "generativelanguage.googleapis.com",
-        "model": "gemini-3.5-flash-lite",
-        "context_limit": 128000,
-        "output_limit": 8192,
-        "min_interval": 4.0,
-        "uses_qwen_tokenizer": False,
-    },
-    "cerebras": {
-        "host": "api.cerebras.ai",
-        "model": "gpt-oss-120b",
-        "context_limit": 65536,
-        "output_limit": 8192,
-        "min_interval": 2.0,
-        "uses_qwen_tokenizer": False,
-    },
-    "mistral": {
-        "host": "api.mistral.ai",
-        "model": "mistral-small-latest",
-        "context_limit": 32768,
-        "output_limit": 8192,
-        "min_interval": 2.0,
-        "uses_qwen_tokenizer": False,
-    },
-    "sambanova": {
-        "host": "api.sambanova.ai",
-        "model": "Meta-Llama-3.3-70B-Instruct",
-        "context_limit": 16384,
-        "output_limit": 4096,
-        "min_interval": 3.0,
-        "uses_qwen_tokenizer": False,
-    },
-    "openrouter": {
-        "host": "openrouter.ai",
-        "model": "google/gemma-4-26b-a4b-it:free",
-        "context_limit": 32768,
-        "output_limit": 4096,
-        "min_interval": 3.0,
-        "uses_qwen_tokenizer": False,
-    },
-    "siliconflow": {
-        "host": "api.siliconflow.com",
-        "model": "Qwen/Qwen2.5-7B-Instruct",
-        "context_limit": 32768,
-        "output_limit": 4096,
-        "min_interval": 2.0,
-        "uses_qwen_tokenizer": False,
-    },
-    "nvidia": {
-        "host": "integrate.api.nvidia.com",
-        "model": "openai/gpt-oss-20b",
-        "context_limit": 32768,
-        "output_limit": 4096,
-        "min_interval": 2.5,
-        "uses_qwen_tokenizer": False,
-    },
-}
-
-VERIFIED_MODELS_BY_HOST = {
-    (spec["host"], spec["model"]): name
-    for name, spec in VERIFIED_PROVIDER_CAPABILITIES.items()
-}
-
-
-def build_model_limits(model_name, context_limit=131042, output_limit=16384, input_limit=MICRO_CHUNK_INPUT_LIMIT, output_reserve=MICRO_CHUNK_OUTPUT_RESERVE, safety_tokens=MICRO_CHUNK_SAFETY_TOKENS):
-    return {
-        "model": model_name,
-        "reviewed": True,
-        "checked_on": "2026-11-03",
-        "input_limit": int(input_limit),
-        "context_limit": int(context_limit),
-        "output_limit": int(output_limit),
-        "output_reserve": int(output_reserve),
-        "shared_context": True,
-        "thinking_reserve": 0,
-        "safety_tokens": int(safety_tokens),
-        "max_request_bytes": 120000,
-    }
-
-
-def conservative_token_estimate(payload):
-    """Deterministic upper-bound token estimator for CJK + JSON envelopes across providers."""
-    total = 128
-    messages = payload.get("messages", []) if isinstance(payload, dict) else []
-    for msg in messages:
-        content = str(msg.get("content", "") if isinstance(msg, dict) else msg)
-        cjk_chars = len(re.findall(r"[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]", content))
-        non_cjk_len = max(0, len(content) - cjk_chars)
-        est = math.ceil(cjk_chars * 0.8 + non_cjk_len / 4.0)
-        total += est + 32
-    return int(total)
 
 
 def make_token_counter(tokenizer=None):

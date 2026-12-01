@@ -773,7 +773,12 @@ class OpenAICompatibleAdapter(BaseModelAdapter):
         return self.run_dual_track(source, blocks, draft_candidate, mode=self.mode)
 
 
-from scripts.providers import PROVIDERS, provider_settings
+from scripts.providers import (
+    PROVIDERS,
+    conservative_token_estimate,
+    provider_settings,
+    verified_model_limits,
+)
 
 PROVIDER_DEFAULTS = {name: {"base_url":p["base_url"], "default_model":p["model"], "api_key_envs":p["key_envs"]} for name,p in PROVIDERS.items()}
 
@@ -796,11 +801,15 @@ def create_model_adapter_from_env():
         status, catalog, _ = request_json(base_url + "/models", os.environ.get(api_key_env, ""))
         if status != 200 or not any(m.get("id") == model_name and zero_price(m) for m in model_catalog(catalog)):
             return DisabledModelAdapter()
+    limits = verified_model_limits(base_url, model_name)
     return OpenAICompatibleAdapter(
         base_url=base_url,
         model=model_name,
         api_key_env=api_key_env,
         mode=mode,
+        model_limits=limits,
+        count_tokens=conservative_token_estimate if limits else None,
+        provider_name=provider,
     )
 
 
