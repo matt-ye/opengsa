@@ -10,10 +10,11 @@
   - Issue `#130` 已勾選 3 校（澎科大 U033、勤益 U034、靜宜 U047）之網域與 6 個入口頁已於 2026-11-18 納管至 `allowed_hosts` 與 `data/entry-pages.json`（剩餘慈濟 U054 待勾選）。
   - 後續擴展：啟用受控免費 LLM 局部補抽提升明確截止日覆蓋率，並持續擴充 K-12 法定／基金會、AI 學術算力與國外雙邊／頂會獎學金。
 - **階段 C（SEO/AEO/GEO 與 UI 瘦身）**：
-  - 階段 C-1 已於 `build_pages.py`／`build_site.py` 修復全站過長與重複 `<title>`、新增 6 個靜態主題／近期截止專頁，並補齊方案頁 `dateModified`、首段結論與相關方案內部連結（`feat/seo-aeo-topic-hubs-and-titles`）。
-  - 下一步（階段 C-2）：依 `unslop-ui` 原則精簡首頁說明層級、頁首按鈕與預設視圖，並串接 Bing 索引推播與確認 Cloudflare AI 爬蟲分流。
+  - 階段 C-1 已於 `build_pages.py`／`build_site.py` 修復全站過長與重複 `<title>`、新增 6 個靜態主題／近期截止專頁，並補齊方案頁 `dateModified`、首段結論與相關方案內部連結（PR #166）。
+  - 階段 C-2 已依 `unslop-ui` 原則清除裝飾性英文大寫眉標、非步驟序號與無限脈動動畫，將燈號說明收進折疊面板並於正式站預設隱藏原型切換列（`feat/ui-ux-unslop-declutter`）。
+  - 後續項目：評估串接 Bing 索引推播與確認 Cloudflare AI 爬蟲分流、預設視圖調優。
 - **階段 D（陌生探索與 Threads 自動發布）**：
-  - 階段 D-1 已完成免費搜尋 API（`OPENGSA_TAVILY_API_KEY`／`OPENGSA_SERPAPI_API_KEY`）四軌探索引擎（PR #167）與 `.github/workflows/web-discovery.yml` 排程／手動工作流（`feat/web-discovery-workflow`）。
+  - 階段 D-1 已完成免費搜尋 API（`OPENGSA_TAVILY_API_KEY`／`OPENGSA_SERPAPI_API_KEY`）四軌探索引擎（PR #167）與 `.github/workflows/web-discovery.yml` 排程／手動工作流（PR #168）。
   - 下一步（階段 D-2）：建立 Meta Threads API 週／月報串文自動產製、發布與 30 天 Token 自動續期機制。
 
 ## 已定案的決定（2026-11-10）

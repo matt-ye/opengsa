@@ -1878,7 +1878,10 @@ window.addEventListener("popstate",()=>{
 
 // Read and apply URL parameters on initial startup
 const urlParams=parseUrlParams(window.location.search,window.location.hash);
-if(urlParams.mode) mode=urlParams.mode;
+if(urlParams.mode){
+ mode=urlParams.mode;
+ if(mode==="demo"&&radarView)document.body.dataset.showDemo="true";
+}
 if(urlParams.view) view=urlParams.view;
 if(urlParams.query!==undefined){
  state.query=urlParams.query;
