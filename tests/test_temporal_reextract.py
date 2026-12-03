@@ -305,6 +305,141 @@ class TemporalReplayTests(unittest.TestCase):
         self.assertGreater(all_tracks.get('other', 0), 0)
         self.assertGreater(all_tracks.get('enterprise', 0), 0)
 
+    def test_select_announcement_pdf_links_supports_download_routes_and_excludes_forms(self):
+        from scripts.temporal_reextract import select_announcement_pdf_links
+
+        parent = 'https://www.zlsh.tp.edu.tw/news/123'
+        links = [
+            {'url': 'https://other.example.org/notice.pdf', 'label': '外站獎學金公告'},
+            {'url': 'https://www.zlsh.tp.edu.tw/files/獎學金辦法.docx', 'label': '獎學金辦法.docx'},
+            {'url': 'https://www.zlsh.tp.edu.tw/files/申請表.pdf', 'label': '獎學金申請表'},
+            {'url': 'https://www.zlsh.tp.edu.tw/files/application_form.pdf', 'label': '獎學金公告附件'},
+            {'url': 'https://www.zlsh.tp.edu.tw/files/attach2.pdf', 'label': '附件二'},
+            {'url': 'https://www.zlsh.tp.edu.tw/view-doc/987', 'label': '獎學金實施計畫'},
+            {'url': 'https://www.zlsh.tp.edu.tw/download.php?id=55', 'label': '獎學金公告公文'},
+            {'url': 'https://www.zlsh.tp.edu.tw/wp-content/uploads/2026/09/notice.pdf', 'label': '獎學金公告簡章'},
+        ]
+        selected = select_announcement_pdf_links(links, parent)
+        self.assertEqual(
+            [item['url'] for item in selected],
+            [
+                'https://www.zlsh.tp.edu.tw/wp-content/uploads/2026/09/notice.pdf',
+                'https://www.zlsh.tp.edu.tw/download.php?id=55',
+                'https://www.zlsh.tp.edu.tw/view-doc/987',
+            ],
+        )
+
+    def test_follow_attachments_reuses_parent_links_and_binds_documents(self):
+        from io import BytesIO
+        import shutil
+        from pypdf import PdfWriter
+        from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+        from scripts.temporal_reextract import follow_attachments
+
+        def make_pdf_bytes(text):
+            writer = PdfWriter()
+            page = writer.add_blank_page(width=200, height=200)
+            font = DictionaryObject({
+                NameObject('/Type'): NameObject('/Font'),
+                NameObject('/Subtype'): NameObject('/Type1'),
+                NameObject('/BaseFont'): NameObject('/Helvetica'),
+            })
+            page[NameObject('/Resources')] = DictionaryObject({NameObject('/Font'): DictionaryObject({NameObject('/F1'): font})})
+            stream = DecodedStreamObject()
+            stream.set_data(f'BT /F1 10 Tf 10 100 Td ({text}) Tj ET'.encode('ascii'))
+            page[NameObject('/Contents')] = stream
+            buf = BytesIO()
+            writer.write(buf)
+            return buf.getvalue()
+
+        bundle = json.loads((ROOT / 'data/candidates/source-review.json').read_text(encoding='utf-8'))
+        sid_with_pdf = 'discovery-dd1d6aadae79b974f'
+        sid_no_pdf = 'discovery-issue-580a5041a60d'
+        cand_pdf = next(c for c in bundle['candidates'] if c['source_metadata']['source_id'] == sid_with_pdf)
+        cand_no = next(c for c in bundle['candidates'] if c['source_metadata']['source_id'] == sid_no_pdf)
+
+        html_with_link = (
+            '<html><head><title>清寒優秀學生獎學金申請公告</title></head><body><main>'
+            '<h1>115學年度「清寒優秀學生獎學金」申請公告</h1>'
+            '<p>本案轉知相關獎學金資訊，凡就讀本校符合清寒優秀資格之在學學生皆可申請，詳細資格及申請日期請參閱以下附件公文與簡章說明。</p>'
+            '<p><a href="https://www.zlsh.tp.edu.tw/view-doc/999">獎學金公告公文</a></p>'
+            '<p><a href="https://www.zlsh.tp.edu.tw/view-doc/form1.pdf">獎學金申請表</a></p>'
+            '</main></body></html>'
+        ).encode('utf-8')
+        html_no_link = (
+            '<html><head><title>優秀人才獎學金申請公告</title></head><body><main>'
+            '<h1>2026 優秀人才獎學金申請公告</h1>'
+            '<p>歡迎國內各大專校院大學部與碩博士班在學優秀學生踴躍參加推薦報名，本獎學金旨在鼓勵優秀學術研究與技術創新人才，相關獎勵名額、評選審查程序與注意事項請依本公告說明辦理，如有疑問請洽承辦單位。</p>'
+            '</main></body></html>'
+        ).encode('utf-8')
+        pdf_bytes = make_pdf_bytes(
+            'Scholarship notice without explicit calendar date tokens for eligible full-time university and high school students. '
+            'Applicants should review the eligibility criteria, required recommendation documents, and submission instructions carefully with their department office before applying.'
+        )
+
+        requested_urls = []
+
+        def fake_transport(url, headers, limit):
+            requested_urls.append(url)
+            if url.endswith('/robots.txt'):
+                return {'status': 200, 'headers': {'content-type': 'text/plain'}, 'body': b'User-agent: *\nAllow: /\n', 'url': url}
+            if url == cand_pdf['source_metadata']['url']:
+                return {'status': 200, 'headers': {'content-type': 'text/html; charset=utf-8'}, 'body': html_with_link, 'url': url}
+            if url == cand_no['source_metadata']['url']:
+                return {'status': 200, 'headers': {'content-type': 'text/html; charset=utf-8'}, 'body': html_no_link, 'url': url}
+            if url == 'https://www.zlsh.tp.edu.tw/view-doc/999':
+                return {'status': 200, 'headers': {'content-type': 'application/pdf'}, 'body': pdf_bytes, 'url': url}
+            return {'status': 404, 'headers': {'content-type': 'text/plain'}, 'body': b'', 'url': url}
+
+        work_dir = ROOT / 'work/test-attachment-reuse'
+        shutil.rmtree(work_dir, ignore_errors=True)
+        try:
+            rules_dir = work_dir / 'rules'
+            rules_state = replay(
+                rules_dir,
+                source_ids=[sid_with_pdf, sid_no_pdf],
+                max_round_requests=10,
+                transport=fake_transport,
+            )
+            self.assertTrue((rules_dir / 'parent-links.json').is_file())
+
+            requested_urls.clear()
+            seen_docs = []
+
+            def on_doc(candidate, units, revision, observed, doc_url=None, doc_raw_sha256=None):
+                seen_docs.append((candidate['source_metadata']['source_id'], doc_url, doc_raw_sha256))
+
+            att_state = follow_attachments(
+                work_dir / 'attachments',
+                rules_dir / 'temporal-observations.json',
+                [sid_with_pdf, sid_no_pdf],
+                transport=fake_transport,
+                max_round_requests=10,
+                on_document=on_doc,
+            )
+            # Neither parent URL may be re-fetched when parent-links.json matches!
+            self.assertNotIn(cand_pdf['source_metadata']['url'], requested_urls)
+            self.assertNotIn(cand_no['source_metadata']['url'], requested_urls)
+            self.assertIn('https://www.zlsh.tp.edu.tw/view-doc/999', requested_urls)
+            # Attachment-bearing source must bind documents even if regex rules extracted nothing,
+            # and forward doc_url / doc_raw_sha256 to on_document.
+            rec_pdf = att_state['records'][cand_pdf['candidate_id']]
+            self.assertEqual(rec_pdf['attachment_attempts'][-1]['status'], 'read')
+            self.assertTrue(rec_pdf['attachment_attempts'][-1]['parent_reused'])
+            self.assertEqual(len(rec_pdf['documents']), 1)
+            self.assertEqual(rec_pdf['documents'][0]['url'], 'https://www.zlsh.tp.edu.tw/view-doc/999')
+            self.assertEqual(len(seen_docs), 1)
+            self.assertEqual(seen_docs[0][0], sid_with_pdf)
+
+            rec_no = att_state['records'][cand_no['candidate_id']]
+            self.assertEqual(rec_no['attachment_attempts'][-1]['status'], 'blocked')
+            self.assertEqual(rec_no['attachment_attempts'][-1]['reason'], 'no_direct_announcement_pdf')
+            self.assertTrue(rec_no['attachment_attempts'][-1]['parent_reused'])
+
+            self.assertEqual(validate_temporal_snapshot(bundle, att_state), [])
+        finally:
+            shutil.rmtree(work_dir, ignore_errors=True)
+
 
 if __name__=='__main__':
     unittest.main()
