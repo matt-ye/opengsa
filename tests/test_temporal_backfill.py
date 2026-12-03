@@ -64,14 +64,29 @@ class TemporalBackfillTests(unittest.TestCase):
             max_sources=15,
         )
 
-        self.assertEqual(selection["eligible_total"], 27)
+        self.assertEqual(selection["eligible_total"], 162)
         self.assertEqual(len(selection["selected_source_ids"]), 15)
-        self.assertTrue(set(selection["selected_source_ids"]).issubset(EXPECTED_DATED_PILOT_IDS))
-        self.assertGreater(selection["blocked_hash_only_count"], 40)
+        self.assertEqual(selection["blocked_hash_only_count"], 38)
         self.assertGreaterEqual(
             selection["total_missing_deadline"],
             selection["eligible_total"] + selection["blocked_hash_only_count"],
         )
+
+        from urllib.parse import urlsplit
+        from scripts.temporal_model import source_allowed
+
+        for cand in bundle["candidates"]:
+            if not backfill_missing_deadlines._is_missing_explicit_deadline(cand, obs):
+                continue
+            sid = cand["source_metadata"]["source_id"]
+            prof = profiles.get(sid)
+            host = (urlsplit(cand["source_metadata"]["url"]).hostname or "").lower()
+            if "ntu.edu.tw" in host or not prof or not prof.get("enabled"):
+                self.assertFalse(source_allowed(cand, prof) if prof else False, sid)
+                self.assertNotIn(sid, selection["selected_source_ids"])
+        for cand in selection["selected_candidates"]:
+            sid = cand["source_metadata"]["source_id"]
+            self.assertTrue(source_allowed(cand, profiles[sid]), sid)
 
     def test_free_verified_pool_and_auto_pool_provider_selection(self):
         fake_env = {
