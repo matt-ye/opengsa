@@ -135,6 +135,123 @@ class DiscoverTest(unittest.TestCase):
         body = "- [x] T001 示範（rule）網域：osa.demo.edu.tw\n- [ ] T002 另一所（rule）網域：osa.other.edu.tw\n"
         self.assertEqual(du.approved_targets(body, results), [{"url": "https://osa.demo.edu.tw/aid", "category": du.CATEGORY}])
 
+    def test_two_hop_rule_discovery_finds_sub_office_aid_entry(self):
+        two_hop_pages = {
+            "https://www.twohop.edu.tw/": (
+                '<html><head><title>兩跳示範大學</title></head><body><nav>'
+                '<a href="https://www.twohop.edu.tw/units">行政單位</a></nav></body></html>'
+            ),
+            "https://www.twohop.edu.tw/units": (
+                '<html><head><title>行政單位</title></head><body>'
+                '<a href="https://osa.twohop.edu.tw/life">生活輔導組</a></body></html>'
+            ),
+            "https://osa.twohop.edu.tw/life": (
+                '<html><head><title>生活輔導組</title></head><body>'
+                '<a href="https://osa.twohop.edu.tw/aid">獎助學金資訊</a></body></html>'
+            ),
+            "https://osa.twohop.edu.tw/aid": (
+                '<html><head><title>獎助學金資訊</title></head><body><main>'
+                '<a href="/a1">校內獎學金</a><a href="/a2">急難救助</a><a href="/a3">弱勢助學</a>'
+                '</main></body></html>'
+            ),
+        }
+
+        def two_hop_transport(url, headers, limit):
+            if url.endswith("/robots.txt"):
+                return {"status": 404, "headers": {}, "body": b""}
+            body = two_hop_pages.get(url)
+            if body is None:
+                return {"status": 404, "headers": {"content-type": "text/html"}, "body": b""}
+            return {"status": 200, "headers": {"content-type": "text/html; charset=utf-8"}, "body": body.encode()}
+
+        local_browser = du.Browser(50, transport=two_hop_transport, sleeper=lambda _: None)
+        result = du.discover({"id": "T201", "name": "兩跳大學", "url": "https://www.twohop.edu.tw/"}, local_browser, None, None, {"model_calls": 0})
+        self.assertEqual(result["status"], "found")
+        self.assertEqual([e["url"] for e in result["entries"]], ["https://osa.twohop.edu.tw/aid"])
+
+    def test_office_url_pattern_finds_osa_subdomain_even_with_generic_label(self):
+        url_pages = {
+            "https://www.urldemo.edu.tw/": (
+                '<html><head><title>網址模式大學</title></head><body>'
+                '<a href="https://osa.urldemo.edu.tw/home">學生專區</a></body></html>'
+            ),
+            "https://osa.urldemo.edu.tw/home": (
+                '<html><head><title>學生專區</title></head><body>'
+                '<a href="https://osa.urldemo.edu.tw/aid">獎學金申請專區</a></body></html>'
+            ),
+            "https://osa.urldemo.edu.tw/aid": (
+                '<html><head><title>獎學金申請專區</title></head><body><main>'
+                '<a href="/a1">獎學金一</a><a href="/a2">獎學金二</a><a href="/a3">急難救助金</a>'
+                '</main></body></html>'
+            ),
+        }
+
+        def url_transport(url, headers, limit):
+            if url.endswith("/robots.txt"):
+                return {"status": 404, "headers": {}, "body": b""}
+            body = url_pages.get(url)
+            if body is None:
+                return {"status": 404, "headers": {"content-type": "text/html"}, "body": b""}
+            return {"status": 200, "headers": {"content-type": "text/html; charset=utf-8"}, "body": body.encode()}
+
+        local_browser = du.Browser(50, transport=url_transport, sleeper=lambda _: None)
+        result = du.discover({"id": "T202", "name": "網址模式大學", "url": "https://www.urldemo.edu.tw/"}, local_browser, None, None, {"model_calls": 0})
+        self.assertEqual(result["status"], "found")
+        self.assertEqual([e["url"] for e in result["entries"]], ["https://osa.urldemo.edu.tw/aid"])
+
+    def test_auto_pool_fails_over_on_groq_429_to_openrouter(self):
+        import io
+        import urllib.error
+        used_providers = []
+        answers = iter([{"action": "open", "n": 1}, {"action": "answer", "n": [1]}])
+
+        def fake_ask(provider, messages, cache):
+            used_providers.append(provider)
+            if provider == "groq":
+                raise urllib.error.HTTPError("https://api", 429, "Too Many Requests", {}, io.BytesIO(b'{"error":"quota"}'))
+            return {"raw": "{}", "action": next(answers)}, False
+
+        budget = {"model_calls": 10}
+        with mock.patch.object(du, "confirmed_free_list", return_value=["groq", "openrouter"]), \
+             mock.patch.object(du, "ask_model", fake_ask), \
+             mock.patch.object(du.time, "sleep"):
+            result = du.discover(SCHOOL, browser(), "auto_pool", None, budget)
+        self.assertEqual(result["source"], "model")
+        self.assertEqual([e["url"] for e in result["entries"]], ["https://osa.demo.edu.tw/aid"])
+        self.assertIn("groq", budget["paused_providers"])
+        self.assertEqual(used_providers, ["groq", "openrouter", "openrouter"])
+
+    def test_retry_not_found_cli_requeues_only_not_found_schools(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            state_path = out_dir / "state.json"
+            state_path.write_text(json.dumps({
+                "done": {
+                    "T1": {"id": "T1", "name": "Found", "status": "found", "source": "rule", "entries": [{"url": "https://a.edu.tw/aid", "label": "獎學金", "basis": "索引頁"}]},
+                    "T2": {"id": "T2", "name": "Missing", "status": "not_found", "entries": []},
+                    "T3": {"id": "T3", "name": "Down", "status": "home_unreachable:timeout", "entries": []},
+                }
+            }), encoding="utf-8")
+            fake_roster = [
+                {"id": "T1", "name": "Found", "url": "https://a.edu.tw/"},
+                {"id": "T2", "name": "Missing", "url": "https://b.edu.tw/"},
+                {"id": "T3", "name": "Down", "url": "https://c.edu.tw/"},
+            ]
+            seen_ids = []
+
+            def fake_discover(school, br, prov, cache, budget):
+                seen_ids.append(school["id"])
+                return {"id": school["id"], "name": school["name"], "status": "not_found", "entries": []}
+
+            with mock.patch.object(du, "schools_without_cards", return_value=fake_roster), \
+                 mock.patch.object(du, "discover", fake_discover), \
+                 mock.patch("sys.argv", ["discover_universities.py", "--output", str(out_dir), "--provider", "", "--retry-not-found"]):
+                du.main()
+        self.assertEqual(seen_ids, ["T2"])
+
 
 if __name__ == "__main__":
     unittest.main()
