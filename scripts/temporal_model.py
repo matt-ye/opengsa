@@ -345,26 +345,43 @@ def source_allowed(candidate, profile):
     )
 
 
+TIME_UNIT_RE = re.compile(
+    r"受理|收件|送件|報名|截止|期限|期間|期程|時程|日期|起至|至[^\n]{0,16}止|日[前後]|日前|每年|每學期|補件|公布|公告日|結果|隨到隨審|全年|常態|梯次|學年度"
+    r"|\d{2,4}\s*年\s*\d{1,2}\s*月|\d{1,2}\s*月\s*\d{1,2}\s*日|\d{2,4}[/.-]\d{1,2}(?:[/.-]\d{1,2})?"
+    r"|\b(?:deadline|apply\s+by|application\s+(?:window|period|deadline|open|close)|rolling|annual|semester|"
+    r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b",
+    re.I,
+)
+EXCEPTION_UNIT_RE = re.compile(r"例外|不得|不予|不含|除外|但")
+
+
 def temporal_units(blocks):
     """Field-scoped input, not a claim to cover every non-temporal source field.
 
-    Keep all time/date clauses, qualifications, definitions and exceptions plus
-    adjacent same-section continuations. No first-N truncation or ID routing.
+    Keep blocks with timing/date/cadence cues plus same-page/same-section adjacent
+    continuations, and direct exception clauses without neighborhood bloat.
+    Returns empty list when a document contains zero timing cues.
     """
     units = prepare_document(blocks)["units"]
-    keep = set()
-    pattern = r"申請|受理|截止|期限|期間|日[前後]|每年|每學期|補件|購買|訂閱|公布|結果|資格|對象|條件|例外|不得|不予|不含|除外|但|以下簡稱|\d{2,4}[年/.-]\d{1,2}[月/.-]"
+    time_indices = [i for i, unit in enumerate(units) if TIME_UNIT_RE.search(unit["text"])]
+    if not time_indices:
+        return [], len(units)
+    keep = set(time_indices)
+    for i in time_indices:
+        unit = units[i]
+        for j in (i - 1, i + 1):
+            if (
+                0 <= j < len(units)
+                and units[j].get("page") == unit.get("page")
+                and units[j].get("section_path", []) == unit.get("section_path", [])
+                and unit.get("kind") != "table_cell"
+                and units[j].get("kind") != "table_cell"
+            ):
+                if j == i - 1 or units[j].get("kind") != "heading":
+                    keep.add(j)
     for i, unit in enumerate(units):
-        if unit.get("kind") == "heading" or re.search(pattern, unit["text"]):
+        if EXCEPTION_UNIT_RE.search(unit["text"]):
             keep.add(i)
-            for j in (i - 1, i + 1):
-                if (
-                    0 <= j < len(units)
-                    and units[j].get("page") == unit.get("page")
-                    and units[j].get("section_path", []) == unit.get("section_path", [])
-                ):
-                    if unit.get("kind") != "table_cell" and units[j].get("kind") not in ("heading", "table_cell"):
-                        keep.add(j)
     return [u for i, u in enumerate(units) if i in keep], len(units)
 
 
