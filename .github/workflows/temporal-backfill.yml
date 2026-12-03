@@ -26,10 +26,10 @@ on:
         required: false
         default: '12'
       max_calls:
-        description: '本輪免費 LLM 推論上限（上限 24，預設 24）'
+        description: '本輪免費 LLM 推論上限（上限 60，預設 48）'
         type: string
         required: false
-        default: '24'
+        default: '48'
       attachments:
         description: '是否有限追蹤同公告官方辦法 PDF（預設開啟）'
         type: boolean
@@ -83,7 +83,7 @@ jobs:
           OPENGSA_NVIDIA_API_KEY: ${{ secrets.OPENGSA_NVIDIA_API_KEY }}
           PROVIDER_POOL: ${{ inputs.provider_pool || 'auto_pool' }}
           MAX_SOURCES: ${{ inputs.max_sources || '12' }}
-          MAX_CALLS: ${{ inputs.max_calls || '24' }}
+          MAX_CALLS: ${{ inputs.max_calls || '48' }}
           ATTACHMENTS: ${{ inputs.attachments }}
           SOURCE_IDS: ${{ inputs.source_ids || '' }}
           DRY_RUN: ${{ inputs.dry_run }}

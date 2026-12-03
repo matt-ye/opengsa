@@ -40,7 +40,8 @@ from scripts.time_policy import validate_temporal_snapshot  # noqa: E402
 FREE_VERIFIED_POLICIES = ("user_reported_free", "zero_price_free_only")
 MAX_SOURCES_HARD_CAP = 15
 MAX_REQUESTS_HARD_CAP = 40
-MAX_CALLS_HARD_CAP = 24
+MAX_CALLS_HARD_CAP = 60
+DEFAULT_MAX_CALLS = 48
 MICRO_BATCH_SIZE = 8
 MICRO_BATCH_HTTP_LIMIT = 20
 DEFAULT_OUTPUT_DIR = ROOT / "work/temporal-backfill"
@@ -136,7 +137,7 @@ def build_free_verified_pool(
     *,
     provider_pool: str = "auto_pool",
     tokenizer_path: Path | None = None,
-    max_calls: int = MAX_CALLS_HARD_CAP,
+    max_calls: int = DEFAULT_MAX_CALLS,
 ):
     """Build a bounded adapter/pool from user-confirmed free providers or strict free_verified subset."""
     raw_env = dict(os.environ if environ is None else environ)
@@ -333,7 +334,7 @@ def run_backfill(
     *,
     max_sources: int = 12,
     max_requests: int = MAX_REQUESTS_HARD_CAP,
-    max_calls: int = MAX_CALLS_HARD_CAP,
+    max_calls: int = DEFAULT_MAX_CALLS,
     provider_pool: str = "auto_pool",
     attachments: bool = False,
     dry_run: bool = False,
@@ -530,7 +531,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--max-sources", type=int, default=12)
     parser.add_argument("--max-requests", type=int, default=MAX_REQUESTS_HARD_CAP)
-    parser.add_argument("--max-calls", type=int, default=MAX_CALLS_HARD_CAP)
+    parser.add_argument("--max-calls", type=int, default=DEFAULT_MAX_CALLS)
     parser.add_argument(
         "--provider-pool",
         choices=("auto_pool", "free_verified", *VERIFIED_PROVIDER_CAPABILITIES.keys()),
