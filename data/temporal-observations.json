@@ -1,48 +1,50 @@
 {
   "version": "temporal-replay-1",
-  "observed_at": "2026-12-03T08:15:09+00:00",
-  "http_requests": 25,
+  "observed_at": "2026-12-03T09:21:05+00:00",
+  "http_requests": 30,
   "model_calls": 0,
   "published": false,
   "batches": [
     {
-      "http_requests": 15,
+      "http_requests": 17,
       "attempted_urls": [
-        "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-115%E5%B9%B4%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E8%87%BA%E6%9D%B1%E7%B8%A3%E6%9E%97%E5%9D%A4%E6%B1%A0%E5%9F%BA%E9%87%91%E6%9C%83%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91-95436169",
-        "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-%E7%A5%90%E7%94%9F%E7%A0%94%E7%A9%B6%E5%9F%BA%E9%87%91%E6%9C%832026%E5%B9%B4%E5%BA%A6%E7%A2%A9%E5%A3%AB%E5%AD%B8%E4%BD%8D%E8%AB%96%E6%96%87%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E5%85%AC%E5%91%8A-72173792",
-        "https://www.chtf.org.tw/news/928",
-        "https://w3.tnua.edu.tw/115%E5%AD%B8%E5%B9%B4%E5%BA%A6-%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E5%8B%B5%E5%AD%B8%E7%8D%8E%E5%AD%B8%E9%87%91%E9%87%9D%E5%B0%8D114-2%E6%9C%AA%E8%BE%A6%E7%90%86%E5%B0%B1%E5%AD%B8/",
-        "https://student.hwai.edu.tw/static/file/14/1014/img/868087132.pdf",
-        "https://life.dsa.fju.edu.tw/newsDetail.jsp?newsID=2556&newsClassID=12",
-        "https://www.foxconnfoundation.org/news/7b09cc55fbc5",
-        "https://www.hgsh.hc.edu.tw/news/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8Cstem%E4%BA%BA%E6%89%8D%E5%9F%B9%E8%82%B2%E7%8D%8E%E5%AD%B8%E9%87%91%E3%80%8D%E6%AD%A1%E8%BF%8E%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D9-16%E6%88%AA%E6%AD%A2/"
+        "https://edu.google.com/programs/credits/research/",
+        "https://www.nstc.gov.tw/sci/ch/detail/24ad4e4a-bd37-4ba0-9955-5b2e2ffd5ac6",
+        "https://youth.tycg.gov.tw/News_Content.aspx?n=5622&s=1617472",
+        "https://www.wda.gov.tw/News_Content.aspx?n=31&s=19491&sms=10306",
+        "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelUxTDNCMFlWOHpNakExTjE4Mk5UQXdNRGs1WHpJd05UZzVMbkJrWmc9PQ==&fname=WSGG01QKUSPO11HH50POSWXW143025RLRKFGDCICTXZTCC40USNKOPUWEC54OKGHSSCCGGMPA4NOLOYWMOMOQL00",
+        "https://www.vac.gov.tw/cp-2103-4073-1.html",
+        "https://osa.npust.edu.tw/wp-content/uploads/2026/06/%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D-115-1%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D%E9%A0%88%E7%9F%A5.pdf",
+        "https://www.hgsh.hc.edu.tw/news/%E5%85%AC%E5%91%8A115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80/"
       ],
-      "observed_at": "2026-12-03T08:15:10+00:00"
+      "observed_at": "2026-12-03T09:21:06+00:00"
     },
     {
       "http_requests": 4,
       "attempted_urls": [
-        "https://life.dsa.fju.edu.tw/DownloadNewsFileServlet?file=1154",
-        "https://www.hgsh.hc.edu.tw/view-doc/8/%E5%8F%B0%E7%A9%8D%E9%9B%BBSTEM%E4%BA%BA%E6%89%8D%E5%9F%B9%E8%82%B2%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E.pdf"
+        "https://www.nstc.gov.tw/nstc/attachments/8b000cff-36d5-4098-9550-3c926c751e9f",
+        "https://www.hgsh.hc.edu.tw/view-doc/10/%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91%E3%80%8D6%E9%A0%85%E7%8D%8E%E5%AD%B8%E9%87%91.pdf"
       ],
       "kind": "linked_pdf",
-      "observed_at": "2026-12-03T08:16:53+00:00"
+      "observed_at": "2026-12-03T09:23:05+00:00"
     },
     {
-      "http_requests": 6,
+      "http_requests": 7,
       "attempted_urls": [
-        "https://www.osa.nchu.edu.tw/osa/laa/sys/uploads/tadnews/file/nsn_2092_1_77H.pdf",
-        "https://www.osa.nchu.edu.tw/osa/laa/sys/uploads/tadnews/file/nsn_2292_3.pdf",
-        "https://scholarship.ntut.edu.tw/p/405-1043-151280%2Cc13136.php",
-        "https://scholarship.ntut.edu.tw/p/404-1043-151610.php"
+        "https://admissionu01.usc.edu.tw/p/412-1045-3017.php?Lang=zh-tw",
+        "https://assistance-osa.ncku.edu.tw/p/412-1051-28653.php?Lang=zh-tw",
+        "https://admissionu01.usc.edu.tw/var/file/45/1045/img/508/777240027.pdf",
+        "https://www.wrp.org.tw/OnePage.aspx?mid=39&id=85"
       ],
-      "observed_at": "2026-12-03T08:17:12+00:00"
+      "observed_at": "2026-12-03T09:23:36+00:00"
     },
     {
-      "http_requests": 0,
-      "attempted_urls": [],
+      "http_requests": 2,
+      "attempted_urls": [
+        "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/2502/scholarship16_11108.pdf"
+      ],
       "kind": "linked_pdf",
-      "observed_at": "2026-12-03T08:17:41+00:00"
+      "observed_at": "2026-12-03T09:24:03+00:00"
     }
   ],
   "records": {
@@ -4529,13 +4531,13 @@
       ]
     },
     "cand-discovery-r110-3abe4115": {
-      "candidate_sha256": "cf9b7f0cc5b046d32e28ec0717bfea6927bdc0409f983158a3c8e271c0b17480",
+      "candidate_sha256": "4ef15a13d41750639cfd36604d31a53886a7da4a8f266d8e144a502d44ca42be",
       "url": "https://edu.google.com/programs/credits/research/",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-03T15:50:58+00:00",
-      "raw_sha256": "b27e98b17fcd171a40da0ac289c93a6df872fe43e001dcafb11fc1f90c394850",
-      "revision_id": "50ddfd5e3fe69e0abc2a9e480b4c1ce99f280fe067c1f2311d5af3dc88268817",
+      "observed_at": "2026-12-03T09:21:06+00:00",
+      "raw_sha256": "5c81f08a0b4d56e465c43c3dbd0f8b6df0547e87af2f86863e4d94bb0a5b42a9",
+      "revision_id": "0d2c6a117d582d40cfa7110988bf37e052102e358d67f7ba6820dad0d0df06cf",
       "format": "html",
       "policy": {
         "version": "time-policy-1",
@@ -4554,7 +4556,7 @@
             "source_refs": [
               {
                 "source": "discovery-r110",
-                "revision_id": "50ddfd5e3fe69e0abc2a9e480b4c1ce99f280fe067c1f2311d5af3dc88268817",
+                "revision_id": "0d2c6a117d582d40cfa7110988bf37e052102e358d67f7ba6820dad0d0df06cf",
                 "locator": "main / text-block 59",
                 "evidence_path": "temporal_replay/submission"
               }
@@ -4563,7 +4565,7 @@
         ],
         "gaps": []
       },
-      "parser_sha256": "ec844c87cd2b826ebe631e069f5268a4fae1370b1b34bd3ff6ae4c348078c475",
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "main / text-block 59",
@@ -4616,6 +4618,14 @@
             "unknown",
             null
           ]
+        }
+      ],
+      "attachment_attempts": [
+        {
+          "parent_url": "https://edu.google.com/programs/credits/research/",
+          "status": "blocked",
+          "parent_reused": true,
+          "reason": "no_direct_announcement_pdf"
         }
       ]
     },
@@ -8194,13 +8204,13 @@
       ]
     },
     "cand-discovery-r425-68009666": {
-      "candidate_sha256": "859ebc8b63b8ac261bd931f98f7a529ebcb8b3b35a3f74b2a7aa8d9cdeb004ab",
+      "candidate_sha256": "c38e92e3ac92f1192c167bf1a068eb108418b06542deed7bb57603e7c8cb5e3b",
       "url": "https://www.nstc.gov.tw/sci/ch/detail/24ad4e4a-bd37-4ba0-9955-5b2e2ffd5ac6",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-03T15:50:27+00:00",
-      "raw_sha256": "0344de9090e7959a913a1d2bcb76cffbff11da4ee9548ee7817cee797f655701",
-      "revision_id": "c5d4cdc745435f488c9e0a838bf13bc601e14eff19482c7cf3b1cfba46581a86",
+      "observed_at": "2026-12-03T09:23:05+00:00",
+      "raw_sha256": "dddd20ad58b546a58d96a9a273ad82bc06dfa8e92252e4fedfb4140aab8fc3ad",
+      "revision_id": "afa462488649b08e2bcf5b8124bf80f2216d72c75f8f089ad36897620316b820",
       "format": "html",
       "policy": {
         "version": "time-policy-1",
@@ -8219,7 +8229,7 @@
             "source_refs": [
               {
                 "source": "discovery-r425",
-                "revision_id": "b1941c2d9e77d2b7f7e9bba274df777e798904cc5cbc1d5654e71237dd9ad895",
+                "revision_id": "a41b75a98590c007dd910f47f7574ea5ed43636b7fdf492dbae0b5230e9c2a96",
                 "locator": "PDF page 2 + PDF page 2",
                 "evidence_path": "temporal_replay/submission",
                 "url": "https://www.nstc.gov.tw/nstc/attachments/8b000cff-36d5-4098-9550-3c926c751e9f"
@@ -8231,7 +8241,7 @@
           "student_window_not_recorded"
         ]
       },
-      "parser_sha256": "ec844c87cd2b826ebe631e069f5268a4fae1370b1b34bd3ff6ae4c348078c475",
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "body / text-block 23",
@@ -8260,23 +8270,25 @@
           ]
         }
       ],
+      "undetermined_subkind": "needs_linked_document",
       "attachment_attempts": [
         {
           "parent_url": "https://www.nstc.gov.tw/sci/ch/detail/24ad4e4a-bd37-4ba0-9955-5b2e2ffd5ac6",
           "status": "read",
+          "parent_reused": true,
           "url": "https://www.nstc.gov.tw/nstc/attachments/8b000cff-36d5-4098-9550-3c926c751e9f",
           "submission_mode": "recurring"
         }
       ],
       "history": [
         {
-          "candidate_sha256": "859ebc8b63b8ac261bd931f98f7a529ebcb8b3b35a3f74b2a7aa8d9cdeb004ab",
+          "candidate_sha256": "c38e92e3ac92f1192c167bf1a068eb108418b06542deed7bb57603e7c8cb5e3b",
           "url": "https://www.nstc.gov.tw/sci/ch/detail/24ad4e4a-bd37-4ba0-9955-5b2e2ffd5ac6",
           "status": "replayed",
           "reason": null,
-          "observed_at": "2026-11-03T15:50:05+00:00",
-          "raw_sha256": "0344de9090e7959a913a1d2bcb76cffbff11da4ee9548ee7817cee797f655701",
-          "revision_id": "e4dcb76e461b74d79517abf52a48604213ac2c50e7be1f5b2e3c6f735880702b",
+          "observed_at": "2026-12-03T09:21:06+00:00",
+          "raw_sha256": "dddd20ad58b546a58d96a9a273ad82bc06dfa8e92252e4fedfb4140aab8fc3ad",
+          "revision_id": "afa462488649b08e2bcf5b8124bf80f2216d72c75f8f089ad36897620316b820",
           "format": "html",
           "policy": {
             "version": "time-policy-1",
@@ -8287,7 +8299,7 @@
               "time_not_projected"
             ]
           },
-          "parser_sha256": "ec844c87cd2b826ebe631e069f5268a4fae1370b1b34bd3ff6ae4c348078c475",
+          "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
           "diagnostics": [
             {
               "locator": "body / text-block 23",
@@ -8316,10 +8328,12 @@
               ]
             }
           ],
+          "undetermined_subkind": "needs_linked_document",
           "attachment_attempts": [
             {
               "parent_url": "https://www.nstc.gov.tw/sci/ch/detail/24ad4e4a-bd37-4ba0-9955-5b2e2ffd5ac6",
               "status": "read",
+              "parent_reused": true,
               "url": "https://www.nstc.gov.tw/nstc/attachments/8b000cff-36d5-4098-9550-3c926c751e9f",
               "submission_mode": "recurring"
             }
@@ -8329,10 +8343,10 @@
       "documents": [
         {
           "url": "https://www.nstc.gov.tw/nstc/attachments/8b000cff-36d5-4098-9550-3c926c751e9f",
-          "revision_id": "b1941c2d9e77d2b7f7e9bba274df777e798904cc5cbc1d5654e71237dd9ad895",
+          "revision_id": "a41b75a98590c007dd910f47f7574ea5ed43636b7fdf492dbae0b5230e9c2a96",
           "raw_sha256": "eeef346009c8529b7af04fc3c40cdcd54d26542109b42b09dfebc2c0659be031",
           "parent_url": "https://www.nstc.gov.tw/sci/ch/detail/24ad4e4a-bd37-4ba0-9955-5b2e2ffd5ac6",
-          "parent_raw_sha256": "0344de9090e7959a913a1d2bcb76cffbff11da4ee9548ee7817cee797f655701",
+          "parent_raw_sha256": "dddd20ad58b546a58d96a9a273ad82bc06dfa8e92252e4fedfb4140aab8fc3ad",
           "format": "pdf"
         }
       ]
@@ -9167,13 +9181,13 @@
       }
     },
     "cand-discovery-r482-c6e0ca4a": {
-      "candidate_sha256": "0f75f89f3a2b5611fd7799efd4134404fc40167d0da0c34bb0db86693b1040be",
+      "candidate_sha256": "4f899ca5596c5a33b733726070dd2b552c4218c47deab5cb38ab069548f164ef",
       "url": "https://youth.tycg.gov.tw/News_Content.aspx?n=5622&s=1617472",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-03T15:51:26+00:00",
-      "raw_sha256": "f4be63f7b71c6b8a07e89baad16a461cf136380e559dacdc25acb03a4c2421f7",
-      "revision_id": "2b41e2cf82278ef5324b41eff8e042b42eedf697b9c3946347511b0a47d96544",
+      "observed_at": "2026-12-03T09:21:06+00:00",
+      "raw_sha256": "fc96fea871fbd17851147dace46b792b7a23e5ffcbdb7fbce1887acce5e72f35",
+      "revision_id": "98634725c7f6d9eae819e3ba749364b4a845df2d9614af189e108fd1f9922630",
       "format": "html",
       "policy": {
         "version": "time-policy-1",
@@ -9192,8 +9206,8 @@
             "source_refs": [
               {
                 "source": "discovery-r482",
-                "revision_id": "2b41e2cf82278ef5324b41eff8e042b42eedf697b9c3946347511b0a47d96544",
-                "locator": "main / text-block 19 + main / text-block 20 + main / text-block 21 + main / text-block 22",
+                "revision_id": "98634725c7f6d9eae819e3ba749364b4a845df2d9614af189e108fd1f9922630",
+                "locator": "main / text-block 18 + main / text-block 19 + main / text-block 20 + main / text-block 21",
                 "evidence_path": "temporal_replay/submission"
               }
             ]
@@ -9201,10 +9215,23 @@
         ],
         "gaps": []
       },
-      "parser_sha256": "ec844c87cd2b826ebe631e069f5268a4fae1370b1b34bd3ff6ae4c348078c475",
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "main / text-block 9 + main / text-block 10 + main / text-block 11 + main / text-block 12",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 18 + main / text-block 19 + main / text-block 20 + main / text-block 21",
           "has_deadline": false,
           "has_student": false,
           "parsed_range": [
@@ -9230,20 +9257,7 @@
           ]
         },
         {
-          "locator": "main / text-block 20 + main / text-block 21 + main / text-block 22 + main / text-block 23",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 23 + main / text-block 24 + main / text-block 25 + main / text-block 26",
+          "locator": "main / text-block 22 + main / text-block 23 + main / text-block 24 + main / text-block 25",
           "has_deadline": false,
           "has_student": false,
           "parsed_range": [
@@ -9349,13 +9363,13 @@
       ]
     },
     "cand-discovery-r468-d4034175": {
-      "candidate_sha256": "785583ae9c88d51c45e71fdb6425299ca9aa7169f1de9edc7ade0b63a9bdf6ce",
+      "candidate_sha256": "5015aa188aca8268944ba007135c08aa2a8ed1b4d219bd9a051a38eadf672e94",
       "url": "https://www.wda.gov.tw/News_Content.aspx?n=31&s=19491&sms=10306",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-04T03:04:21+00:00",
-      "raw_sha256": "443f834ba3d578368f924423809307b37fdbf7fc40a6652fde67792afeed2235",
-      "revision_id": "eb5d0bf56d1695fe843ee9a0ab22d852b1c87e38141556ef0693cdc932242124",
+      "observed_at": "2026-12-03T09:21:06+00:00",
+      "raw_sha256": "14c9f92c7b42e86910ed00f109224c2f37dd9edfbe728004340e005b9b2c3810",
+      "revision_id": "98f2db9f2468105b1b5038d7bd747ba53346af1a44cd27e93b7d2a0bb929ebc2",
       "format": "html",
       "policy": {
         "version": "time-policy-1",
@@ -9374,7 +9388,7 @@
             "source_refs": [
               {
                 "source": "discovery-r468",
-                "revision_id": "eb5d0bf56d1695fe843ee9a0ab22d852b1c87e38141556ef0693cdc932242124",
+                "revision_id": "98f2db9f2468105b1b5038d7bd747ba53346af1a44cd27e93b7d2a0bb929ebc2",
                 "locator": "[role=main] / text-block 31",
                 "evidence_path": "temporal_replay/submission"
               }
@@ -9383,7 +9397,7 @@
         ],
         "gaps": []
       },
-      "parser_sha256": "8db935983c568d462d492c8fba80d535acc78e20a86137f37a70052c05e2445e",
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "[role=main] / text-block 28",
@@ -14563,15 +14577,14 @@
       "candidate_sha256": "ddf7ba19a1a3edd892057d7500e0cd401574f91410d6f6d2f86d20e7d9f5d1a7"
     },
     "cand-discovery-d68dbf24967e5108a-66d496de": {
+      "candidate_sha256": "d4d5f36f1153eb17faa0d82bdf7bff3255ee04023bd159da9316f4d7fb5b054a",
       "url": "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelUxTDNCMFlWOHpNakExTjE4Mk5UQXdNRGs1WHpJd05UZzVMbkJrWmc9PQ==&fname=WSGG01QKUSPO11HH50POSWXW143025RLRKFGDCICTXZTCC40USNKOPUWEC54OKGHSSCCGGMPA4NOLOYWMOMOQL00",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-07T21:31:46+00:00",
+      "observed_at": "2026-12-03T09:21:06+00:00",
       "raw_sha256": "211ef3c0863dc2fdd19dd4c754d8047df63c8749fff136ebc21f678b58399858",
-      "revision_id": "de6d10712e777a38cffe6f8900bb48dee1a921224f789ea1fadf20b547d5084e",
-      "format": "html",
-      "parser_sha256": "4ebbfb6d4d36a1b423d0466be1276004bc2da196fcaef1a4d8526b691de237ea",
-      "card_revision_id": "66d496de374c6f9b4436fa76b149428b24b48db518986a9eb0bc899c5cb8d6c8",
+      "revision_id": "a02a22c625edcd35aff732718e2aad8832af6401859f942fdd6c1f8cecf264f7",
+      "format": "pdf",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "mixed",
@@ -14589,7 +14602,7 @@
             "source_refs": [
               {
                 "source": "discovery-d68dbf24967e5108a",
-                "revision_id": "de6d10712e777a38cffe6f8900bb48dee1a921224f789ea1fadf20b547d5084e",
+                "revision_id": "a02a22c625edcd35aff732718e2aad8832af6401859f942fdd6c1f8cecf264f7",
                 "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
                 "evidence_path": "temporal_replay/submission"
               }
@@ -14607,7 +14620,7 @@
             "source_refs": [
               {
                 "source": "discovery-d68dbf24967e5108a",
-                "revision_id": "de6d10712e777a38cffe6f8900bb48dee1a921224f789ea1fadf20b547d5084e",
+                "revision_id": "a02a22c625edcd35aff732718e2aad8832af6401859f942fdd6c1f8cecf264f7",
                 "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
                 "evidence_path": "temporal_replay/submission"
               }
@@ -14616,6 +14629,7 @@
         ],
         "gaps": []
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
@@ -14942,8 +14956,7 @@
             null
           ]
         }
-      ],
-      "candidate_sha256": "69d3c925f9850ab2fa02fdbc1453f875141f7976ef6071a185f4f9f41ec6251c"
+      ]
     },
     "cand-discovery-de19a3358a3348201-33bed182": {
       "url": "https://www.foxconnfoundation.org/plan/scholar/university",
@@ -15431,15 +15444,14 @@
       "candidate_sha256": "4728ca71855e2129b9bdca9db38da24178d5824002780f6606350ee68fb0a807"
     },
     "cand-discovery-da21797d782e64e6c-853bc26f": {
+      "candidate_sha256": "8d7cab8c3664aab88202e2954fbe7feb5e791f2978750d74f4382b85c47f4980",
       "url": "https://admissionu01.usc.edu.tw/p/412-1045-3017.php?Lang=zh-tw",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-07T21:46:56+00:00",
-      "raw_sha256": "af34a4b08b3b8c61575c170c3e10eb8a0d3661292fd47e9d7ef03635e889dcb7",
-      "revision_id": "cbc8a4d29bc0980c3937c97aed42273c97eb79455dddd6dd50fbf805d9a460b5",
+      "observed_at": "2026-12-03T09:23:36+00:00",
+      "raw_sha256": "9783c9c35f4cb8b5bdcecdda6b2774072bce1375f6221ca40d41569c73dc05a3",
+      "revision_id": "93d2dfbfd49c69449f96167ef6606e777d6ea272d2d308f5b010be99432664be",
       "format": "html",
-      "parser_sha256": "4ebbfb6d4d36a1b423d0466be1276004bc2da196fcaef1a4d8526b691de237ea",
-      "card_revision_id": "853bc26fda5d7f5f68759e68f48f1480417e54f1ba4bce13dc58be2591f0f5cb",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "undetermined",
@@ -15449,9 +15461,10 @@
           "time_not_projected"
         ]
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
-          "locator": "main / text-block 7 + main / text-block 8",
+          "locator": ".mcont / text-block 2 + .mcont / text-block 3",
           "has_deadline": false,
           "has_student": false,
           "parsed_range": [
@@ -15464,7 +15477,7 @@
           ]
         },
         {
-          "locator": "main / text-block 9",
+          "locator": ".mcont / text-block 4",
           "has_deadline": false,
           "has_student": true,
           "parsed_range": [
@@ -15477,7 +15490,7 @@
           ]
         },
         {
-          "locator": "main / text-block 10",
+          "locator": ".mcont / text-block 5",
           "has_deadline": false,
           "has_student": false,
           "parsed_range": [
@@ -15490,7 +15503,7 @@
           ]
         },
         {
-          "locator": "main / text-block 11",
+          "locator": ".mcont / text-block 6",
           "has_deadline": false,
           "has_student": false,
           "parsed_range": [
@@ -15503,7 +15516,7 @@
           ]
         },
         {
-          "locator": "main / text-block 12 + main / text-block 13 + main / text-block 14",
+          "locator": ".mcont / text-block 7 + .mcont / text-block 8 + .mcont / text-block 9",
           "has_deadline": false,
           "has_student": true,
           "parsed_range": [
@@ -15516,7 +15529,7 @@
           ]
         },
         {
-          "locator": "main / text-block 13 + main / text-block 14",
+          "locator": ".mcont / text-block 8 + .mcont / text-block 9",
           "has_deadline": false,
           "has_student": true,
           "parsed_range": [
@@ -15529,7 +15542,7 @@
           ]
         },
         {
-          "locator": "main / text-block 14",
+          "locator": ".mcont / text-block 9",
           "has_deadline": false,
           "has_student": true,
           "parsed_range": [
@@ -15543,30 +15556,55 @@
         }
       ],
       "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "9f55652c9bfd1e71c5f7e306d0eb9e1d9d8bd8f247f0f2f16ccbfe7e8c4ec51d"
+      "attachment_attempts": [
+        {
+          "parent_url": "https://admissionu01.usc.edu.tw/p/412-1045-3017.php?Lang=zh-tw",
+          "status": "blocked",
+          "parent_reused": true,
+          "reason": "no_direct_announcement_pdf"
+        }
+      ]
     },
     "cand-discovery-d4acb394f3cca0650-d31689ed": {
+      "candidate_sha256": "57377df7b8e6980dd04ca699c7fe086d1ee550a80f3a1dc05dceac412aac5024",
       "url": "https://assistance-osa.ncku.edu.tw/p/412-1051-28653.php?Lang=zh-tw",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-07T22:10:07+00:00",
-      "raw_sha256": "a192192b55d7ca36939354d6499855fb25cdda8d37f5442b1aa517cb9c9cb25a",
-      "revision_id": "b816727cf1cc55429dceb4ce3dcbf0af86bcc11875613fd73843cda67488c986",
+      "observed_at": "2026-12-03T09:24:03+00:00",
+      "raw_sha256": "71dc95470f97e0509691578edc8c2367af9b7970e58ff774a98f8f7cf8ae7b64",
+      "revision_id": "6ca5718667bb8674c4f5d44bcd4ea4a3cf1864efebf1118630d1561993816665",
       "format": "html",
-      "parser_sha256": "4ebbfb6d4d36a1b423d0466be1276004bc2da196fcaef1a4d8526b691de237ea",
-      "card_revision_id": "d31689ed158e60b20d5c9346326a81a441ffcca9326d2d7d8f522ca726110b07",
       "policy": {
         "version": "time-policy-1",
-        "submission_mode": "undetermined",
+        "submission_mode": "recurring",
         "review_mode": "not_stated",
-        "rules": [],
-        "gaps": [
-          "time_not_projected"
-        ]
+        "rules": [
+          {
+            "rule_id": "merged/0",
+            "kind": "recurring",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源明示週期性受理；當期具體日期另查",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-d4acb394f3cca0650",
+                "revision_id": "a53257783d7996f4fdc66b687632f634aa697d3d40a204e49d99757173224733",
+                "locator": "PDF page 1 + PDF page 1",
+                "evidence_path": "temporal_replay/submission",
+                "url": "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/2502/scholarship16_11108.pdf"
+              }
+            ]
+          }
+        ],
+        "gaps": []
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
-          "locator": "main / text-block 3",
+          "locator": ".mcont / text-block 1",
           "has_deadline": false,
           "has_student": false,
           "parsed_range": [
@@ -15579,8 +15617,73 @@
           ]
         }
       ],
-      "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "5613b06c395358c248ad704759df693ed09f5f7a82e83d698de916a20ab2f19f"
+      "undetermined_subkind": "needs_linked_document",
+      "attachment_attempts": [
+        {
+          "parent_url": "https://assistance-osa.ncku.edu.tw/p/412-1051-28653.php?Lang=zh-tw",
+          "status": "read",
+          "parent_reused": true,
+          "url": "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/2502/scholarship16_11108.pdf",
+          "submission_mode": "recurring"
+        }
+      ],
+      "history": [
+        {
+          "candidate_sha256": "57377df7b8e6980dd04ca699c7fe086d1ee550a80f3a1dc05dceac412aac5024",
+          "url": "https://assistance-osa.ncku.edu.tw/p/412-1051-28653.php?Lang=zh-tw",
+          "status": "replayed",
+          "reason": null,
+          "observed_at": "2026-12-03T09:23:36+00:00",
+          "raw_sha256": "71dc95470f97e0509691578edc8c2367af9b7970e58ff774a98f8f7cf8ae7b64",
+          "revision_id": "6ca5718667bb8674c4f5d44bcd4ea4a3cf1864efebf1118630d1561993816665",
+          "format": "html",
+          "policy": {
+            "version": "time-policy-1",
+            "submission_mode": "undetermined",
+            "review_mode": "not_stated",
+            "rules": [],
+            "gaps": [
+              "time_not_projected"
+            ]
+          },
+          "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
+          "diagnostics": [
+            {
+              "locator": ".mcont / text-block 1",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            }
+          ],
+          "undetermined_subkind": "needs_linked_document",
+          "attachment_attempts": [
+            {
+              "parent_url": "https://assistance-osa.ncku.edu.tw/p/412-1051-28653.php?Lang=zh-tw",
+              "status": "read",
+              "parent_reused": true,
+              "url": "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/2502/scholarship16_11108.pdf",
+              "submission_mode": "recurring"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/2502/scholarship16_11108.pdf",
+          "revision_id": "a53257783d7996f4fdc66b687632f634aa697d3d40a204e49d99757173224733",
+          "raw_sha256": "aa39e4d09baa08508a35d9c306455433ff22138b8dd8b90e13446552cb54d6fc",
+          "parent_url": "https://assistance-osa.ncku.edu.tw/p/412-1051-28653.php?Lang=zh-tw",
+          "parent_raw_sha256": "71dc95470f97e0509691578edc8c2367af9b7970e58ff774a98f8f7cf8ae7b64",
+          "format": "pdf"
+        }
+      ]
     },
     "cand-discovery-issue-1fd3dbaebdf2-f77a7b6b": {
       "url": "https://www.ta-yung.com.tw/news/5",
@@ -23029,296 +23132,11 @@
       "candidate_sha256": "1d8ff0f0713346ddccb9140181e2d38ec26f47ee17f2acfbfff99980cc0c8ebb"
     },
     "cand-discovery-issue-85ca26f6d5fb-96eb14be": {
+      "candidate_sha256": "dc45d9de1e84195178dc772739a95d98b565b39d03b8ff1784af0db6c5a6ee9f",
       "url": "https://www.vac.gov.tw/cp-2103-4073-1.html",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-11-07T22:07:22+00:00",
-      "raw_sha256": "3a62b1064f54a83a2dc446a96657adf0dcc672aa2c2e2a78ed243ec5bb4b319a",
-      "revision_id": "438cf41b754cc56d1afddc7c9cc5d3f6c9babd5ece13116019aae1e27a14bc7e",
-      "format": "html",
-      "parser_sha256": "4ebbfb6d4d36a1b423d0466be1276004bc2da196fcaef1a4d8526b691de237ea",
-      "card_revision_id": "96eb14be6282a9ee0778a49d464a0753c244d1cfb4e9bc03d3fa7299ac837be2",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "recurring",
-        "review_mode": "not_stated",
-        "rules": [
-          {
-            "rule_id": "schedule.steps/1/deadline",
-            "kind": "recurring",
-            "actor": "unit",
-            "stage": "submission",
-            "summary": "來源常態月日：9月1日；9月30日；不換算為當期日期，起訖與程序依原文確認",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-issue-85ca26f6d5fb",
-                "revision_id": "438cf41b754cc56d1afddc7c9cc5d3f6c9babd5ece13116019aae1e27a14bc7e",
-                "locator": "article / text-block 4",
-                "evidence_path": "schedule.steps/1/deadline"
-              }
-            ]
-          },
-          {
-            "rule_id": "replay/1",
-            "kind": "text_rule",
-            "actor": "student",
-            "stage": "submission",
-            "summary": "來源列示月日：9月1日、9月30日；年份與起訖角色須查原文",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-issue-85ca26f6d5fb",
-                "revision_id": "438cf41b754cc56d1afddc7c9cc5d3f6c9babd5ece13116019aae1e27a14bc7e",
-                "locator": "article / text-block 3 + article / text-block 4",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          }
-        ],
-        "gaps": []
-      },
-      "diagnostics": [
-        {
-          "locator": "article / text-block 3 + article / text-block 4",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "datetime",
-            "2026-09-01T00:00:00+08:00"
-          ]
-        },
-        {
-          "locator": "article / text-block 4",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "datetime",
-            "2026-09-01T00:00:00+08:00"
-          ]
-        },
-        {
-          "locator": "article / text-block 5 + article / text-block 6 + article / text-block 7",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 6 + article / text-block 7",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 8",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 10",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 11",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 12",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 13 + article / text-block 14",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 16",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 22",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 24 + article / text-block 25",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 27 + article / text-block 28",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 33",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 34",
-          "has_deadline": true,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 35",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 37",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "article / text-block 39",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        }
-      ],
-      "candidate_sha256": "3f1c1dd9529476e146a842276d02917e1682a32e2bd051d413abf27239a56212"
+      "status": "blocked",
+      "reason": "transport_error",
+      "observed_at": "2026-12-03T09:21:06+00:00"
     },
     "cand-discovery-d43fc410a0da128c1-b91da53f": {
       "candidate_sha256": "12cd8240b3fc1a8d7bee15d3b22529ccb9a3240d7f75a64b3a56a5389a2584fb",
@@ -26221,15 +26039,14 @@
       "candidate_sha256": "6fb5927a18bc9f7f795d2da42016afec1aa2a5e023a241e36963e4cb51b06c14"
     },
     "cand-discovery-d9b21414e41a33c84-5dfa64ea": {
+      "candidate_sha256": "208fb153812969e63928e83cd4e78570190afee5f4ae682f811b6191f36d24c7",
       "url": "https://admissionu01.usc.edu.tw/var/file/45/1045/img/508/777240027.pdf",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-07T21:34:15+00:00",
+      "observed_at": "2026-12-03T09:23:36+00:00",
       "raw_sha256": "4a9cfd8448bf605fe422796f5559f6bf22f860c85dc8ba109533262ea9a740d4",
-      "revision_id": "430db27259adefef6544ac9dc16ecb427f4cd5ef555bf6f03fb036253c95a351",
+      "revision_id": "390ed2977d3049fa5edb1e1c656890f052d3d8434450d2c16b045127bd9aa1cd",
       "format": "pdf",
-      "parser_sha256": "4ebbfb6d4d36a1b423d0466be1276004bc2da196fcaef1a4d8526b691de237ea",
-      "card_revision_id": "5dfa64ea3ea74bef9cc1fb6471a79cf95218f49ab6307ecd600b062f2091aa79",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "undetermined",
@@ -26239,6 +26056,7 @@
           "time_not_projected"
         ]
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
@@ -26424,7 +26242,14 @@
         }
       ],
       "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "62d460dd70d38b5861855d9dc321fa4404b66641f75635e9ae033d86eda7ea31"
+      "attachment_attempts": [
+        {
+          "parent_url": "https://admissionu01.usc.edu.tw/var/file/45/1045/img/508/777240027.pdf",
+          "status": "blocked",
+          "parent_reused": true,
+          "reason": "no_direct_announcement_pdf"
+        }
+      ]
     },
     "cand-discovery-dd9aa03af8249f283-a93f73f4": {
       "candidate_sha256": "998710aa6fc14ed16a227661893b8a39de1f87db10c375108a239deae9ab1398",
@@ -34678,15 +34503,14 @@
       "candidate_sha256": "ea8c9b03e4f1ba8a3ce6c02122a254215b8e1fb9955982026f349cf3e83c765d"
     },
     "cand-discovery-issue-ce8ed040d42f-b807397c": {
+      "candidate_sha256": "1de4f957eefacd34e876a5e85064d2f3fecd701e9c9dc448079a724c4f98deb9",
       "url": "https://www.wrp.org.tw/OnePage.aspx?mid=39&id=85",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-08T05:43:12+00:00",
-      "raw_sha256": "647f62a23d0d1c80648556630e4e9b4d693cbb99b0eb7e23e35b4ec135285d69",
-      "revision_id": "a3d1179e86931bbca8a21f2fd3aae36128ec7ab10246f96edbf6b355ad94e757",
+      "observed_at": "2026-12-03T09:23:36+00:00",
+      "raw_sha256": "5b51d299ef7246322844b65d13db34994dbbd9237b49533f76c3ebc8d063f2f4",
+      "revision_id": "10883083d1dbd8ea35e1e7ec485e8f3a93d7e4d96c02ecb400bd5d0caeaa8f33",
       "format": "html",
-      "parser_sha256": "ff94f0acbfaef5944e61973e5f3501e60ffa07b3509971972dd3dd0364b09f3f",
-      "card_revision_id": "b807397c4752afd8741d89472490615baf047b054aa791ac83b2cc7a8000e1ce",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "mixed",
@@ -34694,42 +34518,6 @@
         "rules": [
           {
             "rule_id": "replay/0",
-            "kind": "recurring",
-            "actor": "unit",
-            "stage": "submission",
-            "summary": "來源明示週期性受理；當期具體日期另查",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-issue-ce8ed040d42f",
-                "revision_id": "a3d1179e86931bbca8a21f2fd3aae36128ec7ab10246f96edbf6b355ad94e757",
-                "locator": "body / text-block 25 + body / text-block 26",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          },
-          {
-            "rule_id": "replay/1",
-            "kind": "text_rule",
-            "actor": "unit",
-            "stage": "submission",
-            "summary": "來源列示月日：2月24日、3月25日；年份與起訖角色須查原文",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-issue-ce8ed040d42f",
-                "revision_id": "a3d1179e86931bbca8a21f2fd3aae36128ec7ab10246f96edbf6b355ad94e757",
-                "locator": "body / text-block 39 + body / text-block 40",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          },
-          {
-            "rule_id": "replay/2",
             "kind": "recurring",
             "actor": "student",
             "stage": "submission",
@@ -34740,8 +34528,26 @@
             "source_refs": [
               {
                 "source": "discovery-issue-ce8ed040d42f",
-                "revision_id": "a3d1179e86931bbca8a21f2fd3aae36128ec7ab10246f96edbf6b355ad94e757",
-                "locator": "body / text-block 53",
+                "revision_id": "10883083d1dbd8ea35e1e7ec485e8f3a93d7e4d96c02ecb400bd5d0caeaa8f33",
+                "locator": "body / text-block 25 + body / text-block 26",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          },
+          {
+            "rule_id": "replay/1",
+            "kind": "text_rule",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源列示月日：2月24日、3月25日；年份與起訖角色須查原文",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-issue-ce8ed040d42f",
+                "revision_id": "10883083d1dbd8ea35e1e7ec485e8f3a93d7e4d96c02ecb400bd5d0caeaa8f33",
+                "locator": "body / text-block 39 + body / text-block 40",
                 "evidence_path": "temporal_replay/submission"
               }
             ]
@@ -34749,6 +34555,7 @@
         ],
         "gaps": []
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "body / text-block 23",
@@ -34971,8 +34778,7 @@
             null
           ]
         }
-      ],
-      "candidate_sha256": "5d1e8bd2f132f16bfcf51f9dacf38b4d6b7cd1b3c4f9cdfd2ebde5009734dc60"
+      ]
     },
     "cand-discovery-d70bd5e659f05692a-87ca2a16": {
       "url": "https://military-osa.ncku.edu.tw/var/file/55/1055/img/406/181611679.pdf",
@@ -48290,15 +48096,14 @@
       "candidate_sha256": "5b4e5a899de15ac017cc567970792288cdc96f71969d708b5d177492ab42a3b2"
     },
     "cand-discovery-de48df978ed709330-1b772b21": {
+      "candidate_sha256": "02b5f184995279c7cec9162a28fdc4b55c373d5530dad97edb8d7499a3ca81fb",
       "url": "https://osa.npust.edu.tw/wp-content/uploads/2026/06/%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D-115-1%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D%E9%A0%88%E7%9F%A5.pdf",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-18T16:12:38+00:00",
+      "observed_at": "2026-12-03T09:21:06+00:00",
       "raw_sha256": "beacd54895583ac00bfe4f947aeabad111d2777beed467ebdea527dd5c589c95",
-      "revision_id": "76b2f613c3794a05e1ffddd4c5e22013d00dc31403509e9e807dd9ffbde7c649",
+      "revision_id": "190ea480c3688966c404ede6b545c3d46a6eb99ac2b88dcd4bcfc86f9d52a95d",
       "format": "pdf",
-      "parser_sha256": "0d0077fb860f843ac815a77bf1a327870c2507676569d3ef0fb8257058bf7737",
-      "card_revision_id": "1b772b21bd48af1059e251c0560ece20f297de75a491d40cb3ff146fc6a6a43d",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "rule_text",
@@ -48316,7 +48121,7 @@
             "source_refs": [
               {
                 "source": "discovery-de48df978ed709330",
-                "revision_id": "76b2f613c3794a05e1ffddd4c5e22013d00dc31403509e9e807dd9ffbde7c649",
+                "revision_id": "190ea480c3688966c404ede6b545c3d46a6eb99ac2b88dcd4bcfc86f9d52a95d",
                 "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
                 "evidence_path": "temporal_replay/submission"
               }
@@ -48327,6 +48132,7 @@
           "student_window_not_recorded"
         ]
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
@@ -48719,7 +48525,14 @@
           ]
         }
       ],
-      "candidate_sha256": "1dc26339dd761dd443436834a6f09a5ee897ee86a0dec8280444a36f3928bd0a"
+      "attachment_attempts": [
+        {
+          "parent_url": "https://osa.npust.edu.tw/wp-content/uploads/2026/06/%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D-115-1%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D%E9%A0%88%E7%9F%A5.pdf",
+          "status": "blocked",
+          "parent_reused": true,
+          "reason": "no_direct_announcement_pdf"
+        }
+      ]
     },
     "cand-discovery-issue-87b38e387dec-a288625a": {
       "url": "https://claude.com/programs/team-plan-for-scientists",
@@ -50628,18 +50441,17 @@
       "candidate_sha256": "8994d3d47390f1bc1b5d49ec110f0d42e808cb31f26618a6f1bc098dde3abbea"
     },
     "cand-discovery-df1f24811daa301e2-8d38a356": {
+      "candidate_sha256": "fd1d2caf76960c8147f47b36f10dd809f9b2b68dc8888d6c8f8d89e63162b053",
       "url": "https://www.hgsh.hc.edu.tw/news/%E5%85%AC%E5%91%8A115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80/",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-12-03T03:44:17+00:00",
-      "raw_sha256": "131733481dbbd332bdca14ca52f052d2937d55f5827fdcebb63938118f98f4c2",
-      "revision_id": "2d70c09d40a6b87b1bb97b0b6201c8f2795fc8db7419ed146200514bed508890",
+      "observed_at": "2026-12-03T09:23:05+00:00",
+      "raw_sha256": "56ffbdda14163e1b6e916165047e9e32046b44e89441dce26a40521f69333b06",
+      "revision_id": "5c44ff76c973eef74998e78a737f9fe1b9186cdeaf1dd86134a0202537727bfb",
       "format": "html",
-      "parser_sha256": "727ac29dcd74236857e195136e28cf7a25c19a1183f411ad1240be8e3f57896d",
-      "card_revision_id": "8d38a356520f99a038d2b8d08ee3be63ba0ef48ba266cec3de770f7255252dcb",
       "policy": {
         "version": "time-policy-1",
-        "submission_mode": "rule_text",
+        "submission_mode": "mixed",
         "review_mode": "not_stated",
         "rules": [
           {
@@ -50654,15 +50466,35 @@
             "source_refs": [
               {
                 "source": "discovery-df1f24811daa301e2",
-                "revision_id": "2d70c09d40a6b87b1bb97b0b6201c8f2795fc8db7419ed146200514bed508890",
+                "revision_id": "5c44ff76c973eef74998e78a737f9fe1b9186cdeaf1dd86134a0202537727bfb",
                 "locator": "article / text-block 14",
                 "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          },
+          {
+            "rule_id": "merged/1",
+            "kind": "recurring",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源明示週期性受理；當期具體日期另查",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-df1f24811daa301e2",
+                "revision_id": "2db40dd8407b4827d2dc630f5fe25d713a69f76fd6b668b2ee84c6c513db508e",
+                "locator": "PDF page 6 + PDF page 6 + PDF page 6",
+                "evidence_path": "temporal_replay/submission",
+                "url": "https://www.hgsh.hc.edu.tw/view-doc/10/%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91%E3%80%8D6%E9%A0%85%E7%8D%8E%E5%AD%B8%E9%87%91.pdf"
               }
             ]
           }
         ],
         "gaps": []
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "article / text-block 14",
@@ -50860,7 +50692,270 @@
           ]
         }
       ],
-      "candidate_sha256": "e1a8a0e69a9651d9a2a081a7b51b31616263b06f50562c30fe48e792a6fda8ad"
+      "attachment_attempts": [
+        {
+          "parent_url": "https://www.hgsh.hc.edu.tw/news/%E5%85%AC%E5%91%8A115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80/",
+          "status": "read",
+          "parent_reused": true,
+          "url": "https://www.hgsh.hc.edu.tw/view-doc/10/%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91%E3%80%8D6%E9%A0%85%E7%8D%8E%E5%AD%B8%E9%87%91.pdf",
+          "submission_mode": "mixed"
+        }
+      ],
+      "history": [
+        {
+          "candidate_sha256": "fd1d2caf76960c8147f47b36f10dd809f9b2b68dc8888d6c8f8d89e63162b053",
+          "url": "https://www.hgsh.hc.edu.tw/news/%E5%85%AC%E5%91%8A115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80/",
+          "status": "replayed",
+          "reason": null,
+          "observed_at": "2026-12-03T09:21:06+00:00",
+          "raw_sha256": "56ffbdda14163e1b6e916165047e9e32046b44e89441dce26a40521f69333b06",
+          "revision_id": "5c44ff76c973eef74998e78a737f9fe1b9186cdeaf1dd86134a0202537727bfb",
+          "format": "html",
+          "policy": {
+            "version": "time-policy-1",
+            "submission_mode": "rule_text",
+            "review_mode": "not_stated",
+            "rules": [
+              {
+                "rule_id": "replay/0",
+                "kind": "text_rule",
+                "actor": "student",
+                "stage": "submission",
+                "summary": "來源列示月日：12月4日；年份與起訖角色須查原文",
+                "value": null,
+                "precision": "rule",
+                "anchor_event": null,
+                "source_refs": [
+                  {
+                    "source": "discovery-df1f24811daa301e2",
+                    "revision_id": "5c44ff76c973eef74998e78a737f9fe1b9186cdeaf1dd86134a0202537727bfb",
+                    "locator": "article / text-block 14",
+                    "evidence_path": "temporal_replay/submission"
+                  }
+                ]
+              }
+            ],
+            "gaps": []
+          },
+          "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
+          "diagnostics": [
+            {
+              "locator": "article / text-block 14",
+              "has_deadline": true,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 15",
+              "has_deadline": true,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 16",
+              "has_deadline": true,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 17",
+              "has_deadline": true,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 18",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 19",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 20",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 21",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 22",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 23",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 24",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 25",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 26",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 27",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 28",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            }
+          ],
+          "attachment_attempts": [
+            {
+              "parent_url": "https://www.hgsh.hc.edu.tw/news/%E5%85%AC%E5%91%8A115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80/",
+              "status": "read",
+              "parent_reused": true,
+              "url": "https://www.hgsh.hc.edu.tw/view-doc/10/%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91%E3%80%8D6%E9%A0%85%E7%8D%8E%E5%AD%B8%E9%87%91.pdf",
+              "submission_mode": "mixed"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://www.hgsh.hc.edu.tw/view-doc/10/%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91%E3%80%8D6%E9%A0%85%E7%8D%8E%E5%AD%B8%E9%87%91.pdf",
+          "revision_id": "2db40dd8407b4827d2dc630f5fe25d713a69f76fd6b668b2ee84c6c513db508e",
+          "raw_sha256": "4448bdcb480ae487e64d276a630fb2ae4ccaa09a94f4f04d1ac588f02dff0932",
+          "parent_url": "https://www.hgsh.hc.edu.tw/news/%E5%85%AC%E5%91%8A115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80/",
+          "parent_raw_sha256": "56ffbdda14163e1b6e916165047e9e32046b44e89441dce26a40521f69333b06",
+          "format": "pdf"
+        }
+      ]
     },
     "cand-discovery-dd006890a65479978-4e6d9641": {
       "candidate_sha256": "ea626b716c6f9f0d0f31ddfda67aff3bbe85575c2572113d81371e93f39daedf",
@@ -56166,8 +56261,8 @@
     }
   },
   "baseline": {
-    "sha256": "bf68233d65cc6be3c7d65a663dedb237738029c1969b1cc6e31f17e0c9775b81",
-    "previous_round_http_requests": 6,
+    "sha256": "c2a810f2426c6c36e2eb4b285791ac283b89c516e7671f7afc2666941b81214b",
+    "previous_round_http_requests": 25,
     "note": "Controlled missing-deadline backfill proposal; unchanged records retained."
   }
 }
