@@ -492,7 +492,18 @@ def run_backfill(
         raise ValueError("restricted_source_leak")
 
     merged = deepcopy(aggregate_state)
-    merged["records"] = {**deepcopy(baseline["records"]), **aggregate_state["records"]}
+    merged_records = deepcopy(baseline["records"])
+    for cid, new_rec in aggregate_state["records"].items():
+        old_rec = merged_records.get(cid)
+        if (
+            old_rec
+            and old_rec.get("status") == "replayed"
+            and new_rec.get("status") == "blocked"
+        ):
+            # Never overwrite an existing replayed policy snapshot with transient transport/404 blocks.
+            continue
+        merged_records[cid] = new_rec
+    merged["records"] = merged_records
     merged["baseline"] = {
         "sha256": digest(baseline),
         "previous_round_http_requests": baseline.get("http_requests", 0),

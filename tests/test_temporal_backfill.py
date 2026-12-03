@@ -515,6 +515,68 @@ class TemporalBackfillTests(unittest.TestCase):
         self.assertIn("model_verified_proposal", md)
         self.assertIn("`schedule.student_deadline`=2026-10-15", md)
 
+    def test_run_backfill_retains_prior_replayed_record_when_replay_is_blocked(self):
+        bundle = read(ROOT / "data/candidates/source-review.json")
+        obs = read(ROOT / "data/temporal-observations.json")
+        target_sid = "discovery-issue-85ca26f6d5fb"
+        cand = next(c for c in bundle["candidates"] if c["source_metadata"]["source_id"] == target_sid)
+        prior = obs["records"][cand["candidate_id"]]
+        self.assertEqual(prior["status"], "replayed")
+
+        out_dir = ROOT / "work/test-backfill-blocked-guard"
+        shutil.rmtree(out_dir, ignore_errors=True)
+
+        class FakeAdapter:
+            enabled = True
+            calls = 0
+            max_calls = 48
+            rate_limited_429 = False
+
+            def usage_summary(self):
+                return {"enabled": True, "calls": 0, "calls_by_provider": {}, "hash_only_bytes_sent": 0}
+
+        def fake_blocked_replay(batch_dir, source_ids=None, max_round_requests=20, on_document=None):
+            batch_dir = Path(batch_dir)
+            batch_dir.mkdir(parents=True, exist_ok=True)
+            state = {
+                "version": "temporal-replay-1",
+                "http_requests": 1,
+                "model_calls": 0,
+                "published": False,
+                "batches": [{"http_requests": 1, "attempted_urls": [cand["source_metadata"]["url"]], "observed_at": "2026-12-03T00:00:00Z"}],
+                "records": {
+                    cand["candidate_id"]: {
+                        "candidate_sha256": candidate_fingerprint(cand),
+                        "url": cand["source_metadata"]["url"],
+                        "status": "blocked",
+                        "reason": "transport_timeout",
+                        "observed_at": "2026-12-03T00:00:00Z",
+                    }
+                },
+            }
+            save(batch_dir / "temporal-observations.json", state)
+            return state
+
+        try:
+            report = backfill_missing_deadlines.run_backfill(
+                out_dir,
+                max_sources=1,
+                source_ids=[target_sid],
+                adapter_factory=lambda: (FakeAdapter(), "ready"),
+                replay_fn=fake_blocked_replay,
+            )
+            self.assertEqual(report["replay_statuses"][target_sid]["status"], "blocked")
+            self.assertEqual(report["replay_statuses"][target_sid]["reason"], "transport_timeout")
+
+            proposed = read(out_dir / "temporal-observations.proposed.json")
+            kept = proposed["records"][cand["candidate_id"]]
+            self.assertEqual(kept["status"], "replayed")
+            self.assertEqual(kept["policy"], prior["policy"])
+            issue_text = (out_dir / "issue.md").read_text(encoding="utf-8")
+            self.assertIn("transport_timeout", issue_text)
+        finally:
+            shutil.rmtree(out_dir, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()

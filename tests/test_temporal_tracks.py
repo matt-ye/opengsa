@@ -140,7 +140,8 @@ class TemporalTracksAndDiffTests(unittest.TestCase):
     def test_track_execution_planner_and_incremental_action_skip(self):
         # 只看已有時間紀錄且已判定的候選；新進候選尚未回放、時間仍待補的要回填，本來就該排入執行。
         records = self.observations["records"]
-        observed = [c for c in self.candidates if records.get(c["candidate_id"], {}).get("candidate_sha256") == candidate_fingerprint(c)
+        observed = [c for c in self.candidates if records.get(c["candidate_id"], {}).get("status") == "replayed"
+                    and records[c["candidate_id"]].get("candidate_sha256") == candidate_fingerprint(c)
                     and records[c["candidate_id"]]["policy"]["submission_mode"] != "undetermined"]
         expected = sum(classify_source_track(c) == "enterprise" for c in observed)
         self.assertGreater(expected, 0)

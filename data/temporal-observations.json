@@ -1,50 +1,48 @@
 {
   "version": "temporal-replay-1",
-  "observed_at": "2026-12-03T09:21:05+00:00",
-  "http_requests": 30,
+  "observed_at": "2026-12-03T09:51:36+00:00",
+  "http_requests": 24,
   "model_calls": 0,
   "published": false,
   "batches": [
     {
-      "http_requests": 17,
+      "http_requests": 14,
       "attempted_urls": [
-        "https://edu.google.com/programs/credits/research/",
-        "https://www.nstc.gov.tw/sci/ch/detail/24ad4e4a-bd37-4ba0-9955-5b2e2ffd5ac6",
-        "https://youth.tycg.gov.tw/News_Content.aspx?n=5622&s=1617472",
-        "https://www.wda.gov.tw/News_Content.aspx?n=31&s=19491&sms=10306",
-        "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelUxTDNCMFlWOHpNakExTjE4Mk5UQXdNRGs1WHpJd05UZzVMbkJrWmc9PQ==&fname=WSGG01QKUSPO11HH50POSWXW143025RLRKFGDCICTXZTCC40USNKOPUWEC54OKGHSSCCGGMPA4NOLOYWMOMOQL00",
-        "https://www.vac.gov.tw/cp-2103-4073-1.html",
-        "https://osa.npust.edu.tw/wp-content/uploads/2026/06/%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D-115-1%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D%E9%A0%88%E7%9F%A5.pdf",
-        "https://www.hgsh.hc.edu.tw/news/%E5%85%AC%E5%91%8A115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80/"
+        "https://aws.amazon.com/research-credits/",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students",
+        "https://assistance-osa.ntunhs.edu.tw/p/404-1042-84009.php?Lang=zh-tw",
+        "https://assistance.ncnu.edu.tw/p/405-1079-38773%2Cc694.php?Lang=zh-tw",
+        "https://assistance.ncnu.edu.tw/p/405-1079-38597%2Cc694.php?Lang=zh-tw",
+        "https://assistance.ncnu.edu.tw/p/405-1079-33488%2Cc694.php?Lang=zh-tw",
+        "https://assistance.sa.ntnu.edu.tw/scholarships-1-5/",
+        "https://assistance.sa.ntnu.edu.tw/ministry-edu-3/"
       ],
-      "observed_at": "2026-12-03T09:21:06+00:00"
+      "observed_at": "2026-12-03T09:51:36+00:00"
     },
     {
-      "http_requests": 4,
+      "http_requests": 3,
       "attempted_urls": [
-        "https://www.nstc.gov.tw/nstc/attachments/8b000cff-36d5-4098-9550-3c926c751e9f",
-        "https://www.hgsh.hc.edu.tw/view-doc/10/%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91%E3%80%8D6%E9%A0%85%E7%8D%8E%E5%AD%B8%E9%87%91.pdf"
+        "https://assistance.sa.ntnu.edu.tw/download/58/%E5%8A%A9%E5%AD%B8%E9%87%91/10133/%E6%9A%96%E9%99%BD%E7%B4%93%E5%9B%B0%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%A6%81%E9%BB%9E1140318.pdf",
+        "https://assistance.sa.ntnu.edu.tw/download/95/%E6%80%A5%E9%9B%A3%E6%B3%95%E8%A6%8F/10165/%E6%9C%AC%E6%A0%A1%E5%AD%B8%E7%94%9F%E6%80%A5%E9%9B%A3%E6%85%B0%E5%8A%A9%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E114-3-26.pdf"
       ],
       "kind": "linked_pdf",
-      "observed_at": "2026-12-03T09:23:05+00:00"
+      "observed_at": "2026-12-03T09:52:43+00:00"
     },
     {
       "http_requests": 7,
       "attempted_urls": [
-        "https://admissionu01.usc.edu.tw/p/412-1045-3017.php?Lang=zh-tw",
-        "https://assistance-osa.ncku.edu.tw/p/412-1051-28653.php?Lang=zh-tw",
-        "https://admissionu01.usc.edu.tw/var/file/45/1045/img/508/777240027.pdf",
-        "https://www.wrp.org.tw/OnePage.aspx?mid=39&id=85"
+        "https://ltu1700.video.ltu.edu.tw/p/doc24",
+        "https://military-osa.ncku.edu.tw/var/file/55/1055/img/406/181611679.pdf",
+        "https://life.dsa.fju.edu.tw/DownloadSubLabelFileServlet?menuID=4&labelID=36&subLabelID=1143&fileID=2",
+        "https://laws.gov.taipei/law/LawSearch/LawArticleContent/FL002598"
       ],
-      "observed_at": "2026-12-03T09:23:36+00:00"
+      "observed_at": "2026-12-03T09:53:10+00:00"
     },
     {
-      "http_requests": 2,
-      "attempted_urls": [
-        "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/2502/scholarship16_11108.pdf"
-      ],
+      "http_requests": 0,
+      "attempted_urls": [],
       "kind": "linked_pdf",
-      "observed_at": "2026-12-03T09:24:03+00:00"
+      "observed_at": "2026-12-03T09:54:11+00:00"
     }
   ],
   "records": {
@@ -4121,13 +4119,13 @@
       ]
     },
     "cand-discovery-r044-437c67aa": {
-      "candidate_sha256": "de521deb627bebe0352050264b02aacc7636aa0acd068ad3062dfab2e15e76c7",
+      "candidate_sha256": "b76804ae763746c5402f9ce14c0cd9946c9d732f4099bc0f3441b37cadeb4b9c",
       "url": "https://aws.amazon.com/research-credits/",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-03T15:50:58+00:00",
-      "raw_sha256": "a36dcb2084653cab4c8af15e4bd580b874b16f5a7c33a9f76efc869c27d1b310",
-      "revision_id": "8f181a2eed5da92174224e356a668d0e6d0b3b25fcaf07fbe54422d95e38f027",
+      "observed_at": "2026-12-03T09:51:36+00:00",
+      "raw_sha256": "1d48c85179689392fd2c674ba20886bf0fa7c73835ecc1c0d4873857b08e4f02",
+      "revision_id": "f112520a04f447a83a0b3a15aebeb27aa5b63cb666dda37e75dbb632669723a5",
       "format": "html",
       "policy": {
         "version": "time-policy-1",
@@ -4146,7 +4144,7 @@
             "source_refs": [
               {
                 "source": "discovery-r044",
-                "revision_id": "8f181a2eed5da92174224e356a668d0e6d0b3b25fcaf07fbe54422d95e38f027",
+                "revision_id": "f112520a04f447a83a0b3a15aebeb27aa5b63cb666dda37e75dbb632669723a5",
                 "locator": "main / text-block 20 + main / text-block 21",
                 "evidence_path": "temporal_replay/review"
               }
@@ -4164,7 +4162,7 @@
             "source_refs": [
               {
                 "source": "discovery-r044",
-                "revision_id": "8f181a2eed5da92174224e356a668d0e6d0b3b25fcaf07fbe54422d95e38f027",
+                "revision_id": "f112520a04f447a83a0b3a15aebeb27aa5b63cb666dda37e75dbb632669723a5",
                 "locator": "main / text-block 20 + main / text-block 21",
                 "evidence_path": "temporal_replay/submission"
               }
@@ -4173,7 +4171,7 @@
         ],
         "gaps": []
       },
-      "parser_sha256": "ec844c87cd2b826ebe631e069f5268a4fae1370b1b34bd3ff6ae4c348078c475",
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "main / text-block 12 + main / text-block 13",
@@ -9272,13 +9270,13 @@
       ]
     },
     "cand-discovery-r090-b3a75d98": {
-      "candidate_sha256": "2fc0bd1ab7884f85cecf9ae187d87e9d5765823ca2bdc6c805146e5ef1eb6f76",
+      "candidate_sha256": "542540b80b70c9861c38261b7240c88f215b7c32fb8a1173e27d4557b61a6f0b",
       "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-03T15:51:26+00:00",
-      "raw_sha256": "17f45a52cbf941227cb7181a1156c0b13c09d5328b411d97caf9a54b82e45bb4",
-      "revision_id": "babbc9a83ea7b868254411420cd3d9c8d6ec77aa0b2759a5b90aa30564b41e00",
+      "observed_at": "2026-12-03T09:51:36+00:00",
+      "raw_sha256": "9693201897a8f84e0d8783fefd77857319fbd573e7d5bcc72a81ba3805d7cad0",
+      "revision_id": "0d07dfdb7a4912475bda9570cd6f942d1899c94c095d44d003e7702f34814e85",
       "format": "html",
       "policy": {
         "version": "time-policy-1",
@@ -9297,7 +9295,7 @@
             "source_refs": [
               {
                 "source": "discovery-r090",
-                "revision_id": "babbc9a83ea7b868254411420cd3d9c8d6ec77aa0b2759a5b90aa30564b41e00",
+                "revision_id": "0d07dfdb7a4912475bda9570cd6f942d1899c94c095d44d003e7702f34814e85",
                 "locator": "main / text-block 7 + main / text-block 8 + main / text-block 9",
                 "evidence_path": "temporal_replay/submission"
               }
@@ -9306,7 +9304,7 @@
         ],
         "gaps": []
       },
-      "parser_sha256": "ec844c87cd2b826ebe631e069f5268a4fae1370b1b34bd3ff6ae4c348078c475",
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "main / text-block 3 + main / text-block 4",
@@ -16693,15 +16691,14 @@
       "candidate_sha256": "5b5bf9a4f24b631b2ac1a2a24e9e5d1839300b59c9b5c07208b15c0ac126cca6"
     },
     "cand-discovery-d0313ed46967bc291-d9340739": {
+      "candidate_sha256": "5a21a74a59218aa7037694ee1a84b32a0517683a24ca3888ce4c419b4fb7ba6b",
       "url": "https://assistance-osa.ntunhs.edu.tw/p/404-1042-84009.php?Lang=zh-tw",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-07T21:38:50+00:00",
-      "raw_sha256": "b7f5469ad348a78011761784aa3bc814ff16335ca6673146238ac81759859ef4",
-      "revision_id": "4ac88cd94a06ede2b5909224a61b548830a137d7a4a58ecb19c3621ad1608012",
+      "observed_at": "2026-12-03T09:51:36+00:00",
+      "raw_sha256": "2a7cbbcdf19d506b8cbe25695a5abc9180d3651ee3d712ae803059f55373f5a0",
+      "revision_id": "a6cf035aa5d55aef6117c34d4873577eb61b439cfe009f11a43d7379ac1e8bf9",
       "format": "html",
-      "parser_sha256": "4ebbfb6d4d36a1b423d0466be1276004bc2da196fcaef1a4d8526b691de237ea",
-      "card_revision_id": "d934073975061e83e4a9c789e285cdee6da1018498a13337b396e7e462ff38e7",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "undetermined",
@@ -16711,9 +16708,10 @@
           "time_not_projected"
         ]
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
-          "locator": "main / text-block 3 + main / text-block 4",
+          "locator": ".mcont / text-block 1 + .mcont / text-block 2",
           "has_deadline": true,
           "has_student": true,
           "parsed_range": [
@@ -16726,7 +16724,7 @@
           ]
         },
         {
-          "locator": "main / text-block 4",
+          "locator": ".mcont / text-block 2",
           "has_deadline": true,
           "has_student": false,
           "parsed_range": [
@@ -16739,7 +16737,7 @@
           ]
         },
         {
-          "locator": "main / text-block 5 + main / text-block 6 + main / text-block 7",
+          "locator": ".mcont / text-block 3 + .mcont / text-block 4 + .mcont / text-block 5",
           "has_deadline": false,
           "has_student": true,
           "parsed_range": [
@@ -16752,7 +16750,7 @@
           ]
         },
         {
-          "locator": "main / text-block 6 + main / text-block 7",
+          "locator": ".mcont / text-block 4 + .mcont / text-block 5",
           "has_deadline": false,
           "has_student": true,
           "parsed_range": [
@@ -16765,7 +16763,7 @@
           ]
         },
         {
-          "locator": "main / text-block 24 + main / text-block 25 + main / text-block 26",
+          "locator": ".mcont / text-block 22 + .mcont / text-block 23 + .mcont / text-block 24",
           "has_deadline": false,
           "has_student": true,
           "parsed_range": [
@@ -16778,7 +16776,7 @@
           ]
         },
         {
-          "locator": "main / text-block 27 + main / text-block 28 + main / text-block 29 + main / text-block 30",
+          "locator": ".mcont / text-block 25 + .mcont / text-block 26 + .mcont / text-block 27 + .mcont / text-block 28",
           "has_deadline": true,
           "has_student": false,
           "parsed_range": [
@@ -16791,7 +16789,7 @@
           ]
         },
         {
-          "locator": "main / text-block 28 + main / text-block 29 + main / text-block 30 + main / text-block 31",
+          "locator": ".mcont / text-block 26 + .mcont / text-block 27 + .mcont / text-block 28 + .mcont / text-block 29",
           "has_deadline": true,
           "has_student": false,
           "parsed_range": [
@@ -16804,7 +16802,7 @@
           ]
         },
         {
-          "locator": "main / text-block 29 + main / text-block 30 + main / text-block 31 + main / text-block 32",
+          "locator": ".mcont / text-block 27 + .mcont / text-block 28 + .mcont / text-block 29 + .mcont / text-block 30",
           "has_deadline": false,
           "has_student": false,
           "parsed_range": [
@@ -16817,7 +16815,7 @@
           ]
         },
         {
-          "locator": "main / text-block 43",
+          "locator": ".mcont / text-block 41",
           "has_deadline": false,
           "has_student": false,
           "parsed_range": [
@@ -16830,7 +16828,7 @@
           ]
         },
         {
-          "locator": "main / text-block 46 + main / text-block 47",
+          "locator": ".mcont / text-block 44 + .mcont / text-block 45",
           "has_deadline": false,
           "has_student": false,
           "parsed_range": [
@@ -16843,7 +16841,7 @@
           ]
         },
         {
-          "locator": "main / text-block 47",
+          "locator": ".mcont / text-block 45",
           "has_deadline": false,
           "has_student": false,
           "parsed_range": [
@@ -16857,7 +16855,14 @@
         }
       ],
       "undetermined_subkind": "unparsed_timing_clause",
-      "candidate_sha256": "1b4049c3fc413e0277e345e88970aae01e80eff317bf83b372479eb20bc30959"
+      "attachment_attempts": [
+        {
+          "parent_url": "https://assistance-osa.ntunhs.edu.tw/p/404-1042-84009.php?Lang=zh-tw",
+          "status": "blocked",
+          "parent_reused": true,
+          "reason": "no_direct_announcement_pdf"
+        }
+      ]
     },
     "cand-discovery-dc733b1fd06b60b8d-26049b44": {
       "url": "https://glrs.hl.gov.tw/glrsout/Download.ashx?FileID=2909&id=FL047417&type=LAW",
@@ -35066,15 +35071,14 @@
       ]
     },
     "cand-discovery-d70bd5e659f05692a-87ca2a16": {
+      "candidate_sha256": "e6852d94f6154fdc16ac4660e688871c0e5acf43f576e067b272a6dd4b848278",
       "url": "https://military-osa.ncku.edu.tw/var/file/55/1055/img/406/181611679.pdf",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-08T05:36:35+00:00",
+      "observed_at": "2026-12-03T09:53:10+00:00",
       "raw_sha256": "975e07d607d1c90e631ff06b644d1db833e655445d2562e80b2eed98d005bd2a",
-      "revision_id": "44c7917eb2e14b9c7d36257fa3cfb2dbffd81fe70c73fb6e52f0e3fe2c8e10b5",
+      "revision_id": "95db3d6e763295c22cd5376e0a56e035b432b4980d9980094b8178dad6e037e6",
       "format": "pdf",
-      "parser_sha256": "ff94f0acbfaef5944e61973e5f3501e60ffa07b3509971972dd3dd0364b09f3f",
-      "card_revision_id": "87ca2a160c6301606bb04dbc24be15d55fcbd99fd187b60c4d6843e912bab8d9",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "undetermined",
@@ -35084,6 +35088,7 @@
           "time_not_projected"
         ]
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
@@ -35178,7 +35183,14 @@
         }
       ],
       "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "0afb4068105fdfd755f3e1602a27b3e4408e30be58f1109596492f06ae295e02"
+      "attachment_attempts": [
+        {
+          "parent_url": "https://military-osa.ncku.edu.tw/var/file/55/1055/img/406/181611679.pdf",
+          "status": "blocked",
+          "parent_reused": true,
+          "reason": "no_direct_announcement_pdf"
+        }
+      ]
     },
     "cand-discovery-issue-883814ec5158-0214e241": {
       "url": "https://www.microsoft.com/en-us/research/academic-program/phd-fellowship/",
@@ -35204,15 +35216,14 @@
       "candidate_sha256": "dcc5c92b78888119f0dca8efec0614232505718dc4e351393ad4f7638a96a2dd"
     },
     "cand-discovery-d12c226584b8b78d0-5f07fdda": {
+      "candidate_sha256": "11540798d44e5fa22646cda1a2d6974b968a17f036c1337f5344f743e07b5739",
       "url": "https://life.dsa.fju.edu.tw/DownloadSubLabelFileServlet?menuID=4&labelID=36&subLabelID=1143&fileID=2",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-08T07:24:35+00:00",
+      "observed_at": "2026-12-03T09:53:10+00:00",
       "raw_sha256": "51e63a17d98109ad8ccfd8cbc650b3ab61c4c754cedbda8fa5d4fdb043ed8739",
-      "revision_id": "42f5ce5ca563c6281f8161ca82c15a43b7202b547a0111cf045f4f55c3309ddf",
-      "format": "html",
-      "parser_sha256": "889a24a23141dc88d040c79d6e83b71cf2a86a0dfb34b84c8b27c3bdff7934fe",
-      "card_revision_id": "5f07fdda57985a6990e8d14f98ee3be5d6afa1cafbc81204420f0cacc1d34e6f",
+      "revision_id": "c949eb07d1b63a1b09b6443fae059d8c8061ca4b5857710886aaafc786c0e5cf",
+      "format": "pdf",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "recurring",
@@ -35230,7 +35241,7 @@
             "source_refs": [
               {
                 "source": "discovery-d12c226584b8b78d0",
-                "revision_id": "42f5ce5ca563c6281f8161ca82c15a43b7202b547a0111cf045f4f55c3309ddf",
+                "revision_id": "c949eb07d1b63a1b09b6443fae059d8c8061ca4b5857710886aaafc786c0e5cf",
                 "locator": "PDF page 2",
                 "evidence_path": "schedule.steps/1/deadline"
               }
@@ -35241,6 +35252,7 @@
           "student_window_not_recorded"
         ]
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "PDF page 1 + PDF page 1 + PDF page 1",
@@ -35502,8 +35514,7 @@
             null
           ]
         }
-      ],
-      "candidate_sha256": "13cc2938d993cfb681f3d88f09d5fa13634366176ac0c925ae9a683eea590e53"
+      ]
     },
     "cand-discovery-d20a85b8b4295ab7d-bada8719": {
       "candidate_sha256": "c1a50ce1db181915f8039b97eed84828cef9219fdf406ee9fd045573c4582bea",
@@ -38426,15 +38437,14 @@
       "candidate_sha256": "2a773b79170d89daadcce656d7f373043b70bdd23fbb5d8fa376ea34b1665e5a"
     },
     "cand-discovery-issue-de402a17589a-12e772e9": {
+      "candidate_sha256": "2de3899ff63e58bb7b531a34fb4f5dd219c27653e2685660b6b9be46bab9e2c9",
       "url": "https://laws.gov.taipei/law/LawSearch/LawArticleContent/FL002598",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-08T07:33:33+00:00",
-      "raw_sha256": "93a44c751795ee64d41c13e000001ea7251ea5fc072c9d4ee22b1b7627babb38",
-      "revision_id": "72472d1c74741c5a616c29d77cbbdde3a67d0c79b36a8ca3939ac63e55b5afa5",
+      "observed_at": "2026-12-03T09:53:10+00:00",
+      "raw_sha256": "834b2e3fcd53d69a6e64b7a20507b473b099ff890584586a65b6501656ee3bf5",
+      "revision_id": "6e58ae71c3d08ad18044a55551f7c0d3ebacf5275eed07a14f63999d39b8fb73",
       "format": "html",
-      "parser_sha256": "889a24a23141dc88d040c79d6e83b71cf2a86a0dfb34b84c8b27c3bdff7934fe",
-      "card_revision_id": "12e772e9c92cba23873e4d6f6f04922dbe097aff102468f7d0756f10641e62f1",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "recurring",
@@ -38443,7 +38453,7 @@
           {
             "rule_id": "replay/0",
             "kind": "recurring",
-            "actor": "unit",
+            "actor": "student",
             "stage": "submission",
             "summary": "來源明示週期性受理；當期具體日期另查",
             "value": null,
@@ -38452,17 +38462,16 @@
             "source_refs": [
               {
                 "source": "discovery-issue-de402a17589a",
-                "revision_id": "72472d1c74741c5a616c29d77cbbdde3a67d0c79b36a8ca3939ac63e55b5afa5",
+                "revision_id": "6e58ae71c3d08ad18044a55551f7c0d3ebacf5275eed07a14f63999d39b8fb73",
                 "locator": "article / text-block 11",
                 "evidence_path": "temporal_replay/submission"
               }
             ]
           }
         ],
-        "gaps": [
-          "student_window_not_recorded"
-        ]
+        "gaps": []
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "article / text-block 11",
@@ -38620,8 +38629,7 @@
             null
           ]
         }
-      ],
-      "candidate_sha256": "3edab54ae6e0a588bdeff348741968f60eaf450dd2313e95197d781db25cd951"
+      ]
     },
     "cand-discovery-issue-4f8968cad252-fd6f6062": {
       "url": "https://laws.gov.taipei/law/LawSearch/LawArticleContent/FL002892",
@@ -40291,15 +40299,14 @@
       "candidate_sha256": "cf49d279702013884b0ccb61355c94e1c698c830ea105fbe3e34e537ad64773e"
     },
     "cand-discovery-df9470a30df499d28-4ec15385": {
+      "candidate_sha256": "cde3b98cbd49be26be8dbb16977e9b7977491085fa8090e0dbba2cf1b996d429",
       "url": "https://assistance.sa.ntnu.edu.tw/scholarships-1-5/",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-11-16T08:07:06+00:00",
-      "raw_sha256": "55527653849e52b6f3120d7b49787c1041e5abc774635623310d0109a84276b5",
-      "revision_id": "6c1cf5bc0811e98c6b2e3fc487ff8f538eb0ac0f1634f8eb0499b08f12ceddae",
+      "observed_at": "2026-12-03T09:51:36+00:00",
+      "raw_sha256": "fa357880803a85a6a9995e5d0b062769762996e7bba12b142331ed055ded4850",
+      "revision_id": "e97018ad0cfeff6dcd3f64d827cd68c66b1a4d9e06a5e09b334c23a0a67d67ff",
       "format": "html",
-      "parser_sha256": "148ecd6304b89d622e3b38edcd77b4d6436fa9bb2a2200fe8337ebc67bb2987f",
-      "card_revision_id": "4ec15385c12aa1379de3e96e68cd030e992929374ef0747a04b1e80125c13fde",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "undetermined",
@@ -40309,6 +40316,7 @@
           "time_not_projected"
         ]
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "article / text-block 4 + article / text-block 5",
@@ -40428,8 +40436,26 @@
           ]
         }
       ],
-      "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "d7f1960f832fc59222cc8b0228d1a13472a97526f30768b8b26ba4d808e834b2"
+      "undetermined_subkind": "needs_linked_document",
+      "attachment_attempts": [
+        {
+          "parent_url": "https://assistance.sa.ntnu.edu.tw/scholarships-1-5/",
+          "status": "read",
+          "parent_reused": true,
+          "url": "https://assistance.sa.ntnu.edu.tw/download/58/%E5%8A%A9%E5%AD%B8%E9%87%91/10133/%E6%9A%96%E9%99%BD%E7%B4%93%E5%9B%B0%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%A6%81%E9%BB%9E1140318.pdf",
+          "submission_mode": "undetermined"
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://assistance.sa.ntnu.edu.tw/download/58/%E5%8A%A9%E5%AD%B8%E9%87%91/10133/%E6%9A%96%E9%99%BD%E7%B4%93%E5%9B%B0%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%A6%81%E9%BB%9E1140318.pdf",
+          "revision_id": "ff04562fb78f14c13ba1f7f5097bdd229ac25623b74d514400907e4b50c185c7",
+          "raw_sha256": "de524c4c87e5da0660ea9af00c2cfe3072ab42ef613cb2a62764da38d6634e95",
+          "parent_url": "https://assistance.sa.ntnu.edu.tw/scholarships-1-5/",
+          "parent_raw_sha256": "fa357880803a85a6a9995e5d0b062769762996e7bba12b142331ed055ded4850",
+          "format": "pdf"
+        }
+      ]
     },
     "cand-discovery-df1ecbf9be5d17bd7-4e9f6f60": {
       "url": "https://assistance.sa.ntnu.edu.tw/scholarships-1-6/",
@@ -53580,15 +53606,14 @@
       "candidate_sha256": "5980a32b3a36c18f02ecbf5821214ad991b483c326c59afbce567488188831c6"
     },
     "cand-discovery-issue-3b5c5c4a473a-aefc41d4": {
+      "candidate_sha256": "4ade189cc55074153a089c554908748e2760359cdf8934e9ded078561b16eb52",
       "url": "https://assistance.sa.ntnu.edu.tw/ministry-edu-3/",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-12-03T03:47:58+00:00",
+      "observed_at": "2026-12-03T09:51:36+00:00",
       "raw_sha256": "cff749fb9626974b1b19b7b651d941a85bd926b51fd8bca682b0f223464822ff",
-      "revision_id": "5794c29b1ae95469e5681995ef2439e2ae02c033707cfb9455e481839fa6c299",
+      "revision_id": "8d55062f26fde4045a7f6e65789fcfcd090766b759a0ce33715d10230c993568",
       "format": "html",
-      "parser_sha256": "727ac29dcd74236857e195136e28cf7a25c19a1183f411ad1240be8e3f57896d",
-      "card_revision_id": "aefc41d4c7272e181d1f27a7502234e84006137721593fe10a6c4c910d8d3003",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "undetermined",
@@ -53598,6 +53623,7 @@
           "time_not_projected"
         ]
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "article / text-block 3 + article / text-block 4 + article / text-block 5 + article / text-block 6",
@@ -53951,8 +53977,26 @@
           ]
         }
       ],
-      "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "2cbd973589757251a0ff09626333d76748152736cc1dbdf6f4d18e43d23787b6"
+      "undetermined_subkind": "needs_linked_document",
+      "attachment_attempts": [
+        {
+          "parent_url": "https://assistance.sa.ntnu.edu.tw/ministry-edu-3/",
+          "status": "read",
+          "parent_reused": true,
+          "url": "https://assistance.sa.ntnu.edu.tw/download/95/%E6%80%A5%E9%9B%A3%E6%B3%95%E8%A6%8F/10165/%E6%9C%AC%E6%A0%A1%E5%AD%B8%E7%94%9F%E6%80%A5%E9%9B%A3%E6%85%B0%E5%8A%A9%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E114-3-26.pdf",
+          "submission_mode": "undetermined"
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://assistance.sa.ntnu.edu.tw/download/95/%E6%80%A5%E9%9B%A3%E6%B3%95%E8%A6%8F/10165/%E6%9C%AC%E6%A0%A1%E5%AD%B8%E7%94%9F%E6%80%A5%E9%9B%A3%E6%85%B0%E5%8A%A9%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E114-3-26.pdf",
+          "revision_id": "340132043906f58aadbc5b06f3899af75ea917f79be20880a17e2e5c65c060d6",
+          "raw_sha256": "0e58afc8da732a6e5cf985315f30d112d9bcc5f42eca99f49b1fa3d987e1649e",
+          "parent_url": "https://assistance.sa.ntnu.edu.tw/ministry-edu-3/",
+          "parent_raw_sha256": "cff749fb9626974b1b19b7b651d941a85bd926b51fd8bca682b0f223464822ff",
+          "format": "pdf"
+        }
+      ]
     },
     "cand-discovery-issue-aea36c21d14c-b2b0cf01": {
       "url": "https://sa.nuk.edu.tw/p/412-1009-6046.php?Lang=zh-tw",
@@ -56546,8 +56590,8 @@
     }
   },
   "baseline": {
-    "sha256": "c2a810f2426c6c36e2eb4b285791ac283b89c516e7671f7afc2666941b81214b",
-    "previous_round_http_requests": 25,
+    "sha256": "e5c3ab6a6b760816f6b39d302816038d392c60705d51266c36a0f096c2c5112f",
+    "previous_round_http_requests": 30,
     "note": "Controlled missing-deadline backfill proposal; unchanged records retained."
   }
 }
