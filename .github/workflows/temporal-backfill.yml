@@ -1,0 +1,126 @@
+name: Temporal deadline backfill (free LLM pilot)
+
+# 受控免費 LLM 缺失截止日補抽（僅限手動觸發，不設排程）：
+# 只對明確標為 short_excerpt 的試點公開來源開放，僅使用免費政策已確認的 groq + openrouter，
+# 產出待審報告 Issue 與提案 artifact，不自動改寫 main 或發布網站。
+on:
+  workflow_dispatch:
+    inputs:
+      provider_pool:
+        description: '免費供應商池（僅允許已確認免費之 free_verified / groq / openrouter）'
+        type: choice
+        required: false
+        default: 'free_verified'
+        options:
+          - free_verified
+          - groq
+          - openrouter
+      max_sources:
+        description: '本輪最多補抽來源數（上限 15，預設 12）'
+        type: string
+        required: false
+        default: '12'
+      max_calls:
+        description: '本輪免費 LLM 推論上限（上限 24，預設 24）'
+        type: string
+        required: false
+        default: '24'
+      attachments:
+        description: '是否有限追蹤同公告官方辦法 PDF（預設開啟）'
+        type: boolean
+        required: false
+        default: true
+      dry_run:
+        description: '乾跑（僅盤點試點與擋下數量，0 HTTP／0 推論）'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: temporal-backfill
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    if: github.actor == github.repository_owner && startsWith(github.ref, 'refs/heads/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Install ingestion dependencies
+        run: python -m pip install -r requirements-ingestion.txt
+      - name: Run controlled free-LLM missing-deadline backfill
+        env:
+          OPENGSA_MODEL_MODE: extract
+          OPENGSA_MODEL_API_KEY: ${{ secrets.OPENGSA_MODEL_API_KEY }}
+          OPENGSA_OPENROUTER_API_KEY: ${{ secrets.OPENGSA_OPENROUTER_API_KEY }}
+          PROVIDER_POOL: ${{ inputs.provider_pool || 'free_verified' }}
+          MAX_SOURCES: ${{ inputs.max_sources || '12' }}
+          MAX_CALLS: ${{ inputs.max_calls || '24' }}
+          ATTACHMENTS: ${{ inputs.attachments }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          rm -rf work/temporal-backfill
+          args=(
+            --output work/temporal-backfill
+            --provider-pool "$PROVIDER_POOL"
+            --max-sources "$MAX_SOURCES"
+            --max-calls "$MAX_CALLS"
+          )
+          if [ "$ATTACHMENTS" = "true" ]; then
+            args+=(--attachments)
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python scripts/backfill_missing_deadlines.py "${args[@]}"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: temporal-backfill
+          path: |
+            work/temporal-backfill/report.json
+            work/temporal-backfill/issue.md
+            work/temporal-backfill/temporal-observations.proposed.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  issue:
+    needs: backfill
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: temporal-backfill
+      - name: Create or update missing-deadline backfill review Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry-run mode; skipping GitHub Issue creation."
+            exit 0
+          fi
+          title="缺失截止日免費 LLM 補抽待審報告"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ -z "$number" ]; then
+            gh issue create --title "$title" --body-file issue.md
+          else
+            gh issue comment "$number" --body-file issue.md
+          fi
