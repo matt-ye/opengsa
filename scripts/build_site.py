@@ -276,9 +276,10 @@ def build(output):
     assets = output / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "docs/assets/opengsa-social-preview.jpg", assets / "opengsa-social-preview.jpg")
+    shutil.copy2(ROOT / "docs/assets/BingSiteAuth.xml", output / "BingSiteAuth.xml")
     build_feeds(output, candidates["candidates"], observations)
     (output / ".nojekyll").touch()
-    print(f"Built public site: index.html, {len(groups)} programme pages, {len(hub_paths)} topic hubs, sitemap.xml, robots.txt, feeds, assets, .nojekyll")
+    print(f"Built public site: index.html, {len(groups)} programme pages, {len(hub_paths)} topic hubs, sitemap.xml, robots.txt, BingSiteAuth.xml, feeds, assets, .nojekyll")
 
 
 if __name__ == "__main__":

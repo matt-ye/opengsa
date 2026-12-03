@@ -92,9 +92,10 @@ console.log(items.length+' items: temporal labels, geometry, ambiguous years, in
         hubs = {f"{h['path']}/index.html" for h in TOPIC_HUBS}
         self.assertTrue(all(re.fullmatch(r"p/[a-z0-9][a-z0-9-]*/index\.html", f) for f in pages), pages)
         self.assertTrue(hubs.issubset(files), hubs - files)
-        self.assertEqual(files - pages - hubs, {"index.html", "assets/opengsa-social-preview.jpg", ".nojekyll", "feed.xml",
+        self.assertEqual(files - pages - hubs, {"index.html", "assets/opengsa-social-preview.jpg", "BingSiteAuth.xml", ".nojekyll", "feed.xml",
             "feed-deadlines.xml", "sitemap.xml", "robots.txt", "404.html"})
         self.assertEqual((self.output / "assets/opengsa-social-preview.jpg").read_bytes(), (ROOT / "docs/assets/opengsa-social-preview.jpg").read_bytes())
+        self.assertEqual((self.output / "BingSiteAuth.xml").read_bytes(), (ROOT / "docs/assets/BingSiteAuth.xml").read_bytes())
 
     def test_preview_is_self_contained_and_uses_named_radar_snapshot(self):
         self.assertNotIn('<script src=', self.html)
