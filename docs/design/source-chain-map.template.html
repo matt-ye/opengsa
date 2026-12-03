@@ -7,7 +7,7 @@
 <script id="graph-data" type="application/json">/*GRAPH_DATA*/</script><script>
 const data=JSON.parse(document.getElementById('graph-data').textContent),$=id=>document.getElementById(id);
 const role={policy:'辦法／法源',annual_call:'年度公告',local_intake:'地方收件',local_process:'校內流程',forms_index:'表格入口',application_system:'申辦入口',attachment:'附件／表單',candidate_source:'原候選來源',related_call:'待核關聯'};
-const state={read:'已讀取',snapshot:'既有快照',unread:'只找到連結',blocked:'掃描受阻'},origin={observed_link:'已觀察到的超連結',registry_context:'配置的脈絡關係，非原頁超連結',baseline_relation:'PR31基線關係，本批未逐邊重核'};
+const state={read:'已讀取',snapshot:'既有快照',unread:'只找到連結',blocked:'掃描受阻'},origin={observed_link:'已觀察到的超連結',observed_attachment:'時間重萃時已雜湊驗證的母頁→附件關係',registry_context:'配置的脈絡關係，非原頁超連結',baseline_relation:'PR31基線關係，本批未逐邊重核'};
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
 function link(text,url){const a=el('a','',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function details(title){const d=el('details');d.append(el('summary','',title));return d;}
