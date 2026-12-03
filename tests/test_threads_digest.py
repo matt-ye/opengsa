@@ -2,6 +2,7 @@
 import io
 import json
 from pathlib import Path
+import re
 import sys
 import unittest
 import urllib.error
@@ -193,6 +194,39 @@ class ThreadsDigestTests(unittest.TestCase):
         bad = refresh_threads_token(old_token, transport=err_transport)
         self.assertFalse(bad["ok"])
         self.assertNotIn(old_token, bad["reason"])
+
+    def test_threads_digest_workflow_is_draft_only_sha_pinned_and_gated(self):
+        wf_path = ROOT / ".github/workflows/threads-digest.yml"
+        raw = wf_path.read_text(encoding="utf-8")
+
+        self.assertIn("name: Threads digest draft", raw)
+        self.assertRegex(raw, r"(?m)^permissions:\s*\n\s+contents:\s*read\b")
+        self.assertRegex(raw, r"(?m)^concurrency:\s*\n\s+group:\s*threads-digest\s*\n\s+cancel-in-progress:\s*false\b")
+        self.assertIn("workflow_dispatch:", raw)
+        self.assertIn("47 2 * * 1", raw)
+        self.assertIn("17 3 1 * *", raw)
+        self.assertIn("\n  generate:\n", raw)
+        self.assertIn("\n  issue:\n", raw)
+
+        generate_job, issue_job = raw.split("\n  issue:\n", 1)
+        self.assertRegex(generate_job, r"contents:\s*read\b")
+        self.assertIn("persist-credentials: false", generate_job)
+        self.assertRegex(issue_job, r"needs:\s*generate\b")
+        self.assertRegex(issue_job, r"issues:\s*write\b")
+
+        sha_re = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}$")
+        uses_values = re.findall(r"uses:\s*([^\s#]+)", raw)
+        self.assertGreaterEqual(len(uses_values), 4)
+        for uses in uses_values:
+            self.assertRegex(uses, sha_re)
+
+        for forbidden in ("--publish", "OPENGSA_THREADS_ACCESS_TOKEN", "OPENGSA_THREADS_USER_ID"):
+            self.assertNotIn(forbidden, raw)
+
+        self.assertIn("should_publish", raw)
+        self.assertIn("--output work/threads-digest", raw)
+        self.assertIn("Threads 週報草稿（待貼上發布）", raw)
+        self.assertIn("Threads 月報草稿（待貼上發布）", raw)
 
 
 if __name__ == "__main__":
