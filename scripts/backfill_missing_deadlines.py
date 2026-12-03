@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import sys
 from typing import Callable, Iterable, Mapping
 from urllib.parse import urlsplit
@@ -44,6 +45,8 @@ MICRO_BATCH_SIZE = 8
 MICRO_BATCH_HTTP_LIMIT = 20
 DEFAULT_OUTPUT_DIR = ROOT / "work/temporal-backfill"
 DEFAULT_TOKENIZER_PATH = ROOT / "work/tokenizers/qwen3.8-27b.json"
+_DATED_ANNOUNCEMENT_RE = re.compile(r"11[456]年|11[456]學年|202[567]|截止|受理|報名|deadline|apply", re.I)
+_LAW_TITLE_RE = re.compile(r"辦法|要點|法規|附表")
 
 
 def confirmed_free_providers(providers: Mapping[str, dict] | None = None) -> tuple[str, ...]:
@@ -73,10 +76,15 @@ def _is_missing_explicit_deadline(candidate: dict, observations: dict | None) ->
     return not any(rule.get("value") for rule in (policy.get("rules") or []))
 
 
-def _host_sort_key(candidate: dict) -> tuple[int, str, str]:
+def _host_sort_key(candidate: dict) -> tuple[int, int, str, str]:
+    title = candidate.get("title") or ""
+    is_law = bool(_LAW_TITLE_RE.search(title))
+    has_date_hint = bool(_DATED_ANNOUNCEMENT_RE.search(title))
+    # Prioritize dated-announcement pages ahead of general notices and timeless regulations.
+    title_tier = 0 if (has_date_hint and not is_law) else (1 if not is_law else 2)
     host = (urlsplit((candidate.get("source_metadata") or {}).get("url") or "").hostname or "").lower()
-    tier = 0 if host.endswith(".gov.tw") else (1 if host.endswith(".org.tw") else 2)
-    return (tier, host, (candidate.get("source_metadata") or {}).get("source_id") or "")
+    host_tier = 0 if host.endswith(".gov.tw") else (1 if host.endswith(".org.tw") else 2)
+    return (title_tier, host_tier, host, (candidate.get("source_metadata") or {}).get("source_id") or "")
 
 
 def select_missing_deadline_candidates(
@@ -126,20 +134,24 @@ def select_missing_deadline_candidates(
 def build_free_verified_pool(
     environ: Mapping[str, str] | None = None,
     *,
-    provider_pool: str = "free_verified",
+    provider_pool: str = "auto_pool",
     tokenizer_path: Path | None = None,
     max_calls: int = MAX_CALLS_HARD_CAP,
 ):
-    """Build a bounded adapter/pool strictly restricted to confirmed-free providers."""
+    """Build a bounded adapter/pool from user-confirmed free providers or strict free_verified subset."""
     raw_env = dict(os.environ if environ is None else environ)
     capped_calls = max(1, min(int(max_calls), MAX_CALLS_HARD_CAP))
     allowed_free = confirmed_free_providers()
+    all_verified = tuple(VERIFIED_PROVIDER_CAPABILITIES.keys())
 
-    choice = (provider_pool or "free_verified").strip().lower()
-    if choice == "free_verified":
+    choice = (provider_pool or "auto_pool").strip().lower()
+    if choice == "auto_pool":
+        target_providers = set(all_verified)
+        preferred = "auto_pool"
+    elif choice == "free_verified":
         target_providers = set(allowed_free)
         preferred = "groq" if "groq" in target_providers else next(iter(target_providers), "")
-    elif choice in allowed_free:
+    elif choice in all_verified:
         target_providers = {choice}
         preferred = choice
     else:
@@ -154,6 +166,7 @@ def build_free_verified_pool(
 
     filtered_env["OPENGSA_MODEL_MODE"] = mode
     filtered_env["OPENGSA_MODEL_PROVIDER"] = preferred
+    filtered_env["OPENGSA_SILICONFLOW_REGION"] = raw_env.get("OPENGSA_SILICONFLOW_REGION") or "com"
 
     for pname in target_providers:
         for env_key in PROVIDERS.get(pname, {}).get("key_envs", ()):
@@ -287,7 +300,7 @@ def run_backfill(
     max_sources: int = 12,
     max_requests: int = MAX_REQUESTS_HARD_CAP,
     max_calls: int = MAX_CALLS_HARD_CAP,
-    provider_pool: str = "free_verified",
+    provider_pool: str = "auto_pool",
     attachments: bool = False,
     dry_run: bool = False,
     source_ids: Iterable[str] | None = None,
@@ -475,7 +488,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-sources", type=int, default=12)
     parser.add_argument("--max-requests", type=int, default=MAX_REQUESTS_HARD_CAP)
     parser.add_argument("--max-calls", type=int, default=MAX_CALLS_HARD_CAP)
-    parser.add_argument("--provider-pool", choices=("free_verified", "groq", "openrouter"), default="free_verified")
+    parser.add_argument(
+        "--provider-pool",
+        choices=("auto_pool", "free_verified", *VERIFIED_PROVIDER_CAPABILITIES.keys()),
+        default="auto_pool",
+    )
     parser.add_argument("--source-ids", default="")
     parser.add_argument("--attachments", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
