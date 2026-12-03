@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import subprocess
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -11,7 +12,7 @@ from unittest.mock import patch
 from scripts import backfill_missing_deadlines
 from scripts.extract_candidates import DisabledModelAdapter
 from scripts.review_candidates import candidate_fingerprint
-from scripts.temporal_reextract import read, save
+from scripts.temporal_reextract import read, replay, save
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -238,6 +239,55 @@ class TemporalBackfillTests(unittest.TestCase):
         self.assertIn("needs: backfill", issue_job)
         self.assertIn("issues: write", issue_job)
         self.assertNotIn("SECRET", issue_job)
+
+    def test_replay_marks_single_timeout_blocked_and_continues(self):
+        bundle = read(ROOT / "data/candidates/source-review.json")
+        sid_timeout = "discovery-issue-91df2926e16a"
+        sid_ok = "discovery-dc733b1fd06b60b8d"
+        cand_timeout = next(c for c in bundle["candidates"] if c["source_metadata"]["source_id"] == sid_timeout)
+        cand_ok = next(c for c in bundle["candidates"] if c["source_metadata"]["source_id"] == sid_ok)
+        out_dir = ROOT / "work/test-replay-timeout"
+        shutil.rmtree(out_dir, ignore_errors=True)
+
+        html = (
+            "<html><head><title>獎助學金核發要點</title></head><body>"
+            "<h1>花蓮縣清寒優秀學生獎學金核發要點</h1>"
+            "<p>第一條 本要點為獎助設籍本縣之在學清寒優秀學生順利完成學業，特訂定本要點。</p>"
+            "<p>第二條 申請資格為就讀國內公私立大專校院或高中職之在學學生，前學期學業成績達八十分以上且無懲處紀錄者。</p>"
+            "<p>第三條 本年度申請期間自115年9月1日起至115年9月30日止，請備齊相關申請文件向所屬學校提出申請。</p>"
+            "<p>第四條 經審查通過者，每名核發獎學金新臺幣一萬元整，由本府一次撥付學校轉發。</p>"
+            "</body></html>"
+        ).encode("utf-8")
+
+        def fake_transport(url, headers, limit):
+            if url.endswith("/robots.txt"):
+                return {
+                    "status": 200,
+                    "headers": {"content-type": "text/plain"},
+                    "body": b"User-agent: *\nAllow: /\n",
+                    "url": url,
+                }
+            if url == cand_timeout["source_metadata"]["url"]:
+                raise subprocess.TimeoutExpired("node", 23)
+            return {
+                "status": 200,
+                "headers": {"content-type": "text/html; charset=utf-8"},
+                "body": html,
+                "url": url,
+            }
+
+        try:
+            state = replay(
+                out_dir,
+                transport=fake_transport,
+                source_ids=[sid_timeout, sid_ok],
+                max_round_requests=10,
+            )
+            self.assertEqual(state["records"][cand_timeout["candidate_id"]]["status"], "blocked")
+            self.assertEqual(state["records"][cand_timeout["candidate_id"]]["reason"], "transport_timeout")
+            self.assertEqual(state["records"][cand_ok["candidate_id"]]["status"], "replayed")
+        finally:
+            shutil.rmtree(out_dir, ignore_errors=True)
 
 
 if __name__ == "__main__":

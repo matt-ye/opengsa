@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 from urllib.parse import urlsplit
 
@@ -543,9 +544,10 @@ def replay(output, previous=None, transport=node_get, source_ids=None, retry_unc
                             records[c['candidate_id']]['incremental_decision']=diff_decision['decision']
                             continue
                     on_document(c,blocks,revision,batch['observed_at'])
-        except (ScanError,ValueError) as error:
+        except (ScanError,ValueError,subprocess.TimeoutExpired) as error:
+            reason='transport_timeout' if isinstance(error,subprocess.TimeoutExpired) else str(error)
             for record in records.values():
-                record.update(status='blocked',reason=str(error))
+                record.update(status='blocked',reason=reason)
         state['records'].update(records)
         save(output/'temporal-observations.json',state)
         print(json.dumps({'url':url,'statuses':Counter(r['status'] for r in records.values()),
@@ -629,8 +631,9 @@ def follow_attachments(output, previous, source_ids, transport=node_get, max_rou
                 state['records'][cid]=replacement
             if on_document:
                 on_document(candidate,child_units,revision,batch['observed_at'],doc_url=link['url'],doc_raw_sha256=digest(response['body']))
-        except (ScanError,ValueError) as error:
-            attempt.update(status='blocked',reason=str(error))
+        except (ScanError,ValueError,subprocess.TimeoutExpired) as error:
+            reason='transport_timeout' if isinstance(error,subprocess.TimeoutExpired) else str(error)
+            attempt.update(status='blocked',reason=reason)
         save(output/'temporal-observations.json',state)
         print(json.dumps({'source_id':sid,**attempt},ensure_ascii=False),flush=True)
     return state
