@@ -15,6 +15,7 @@
 - `sitemap.xml`、`robots.txt`：sitemap列首頁與全部方案頁；robots.txt只補`Sitemap:`，線上實際內容由Cloudflare代管規則合併產生。
 - `feed.xml`、`feed-deadlines.xml`：全庫最新動態與截止倒數兩個 RSS（`scripts/build_feed.py`）。
 - `assets/opengsa-social-preview.jpg`：已核可的專案縮圖，供Open Graph分享使用。
+- `BingSiteAuth.xml`：Bing Webmaster Tools 網域所有權驗證檔，複製至網站根目錄供驗證使用。
 - `.nojekyll`：靜態成品標記。
 
 **首頁效能（2026-11-19）**：首頁一次載入全部方案（2026-11 約 240 張卡），為了不卡頓：
