@@ -252,6 +252,15 @@ class SemanticFactsTests(unittest.TestCase):
         self.assertEqual(preschool['eligibility']['degrees'], ['preschool'])
         self.assertEqual(preschool['verification']['errors'], [])
 
+    def test_expanded_degree_terms_cover_graduate_public_university_and_english(self):
+        from scripts.semantic_facts import degree_terms
+        self.assertEqual(degree_terms('公私立大學三年級以上在學學生'), ['undergraduate'])
+        self.assertEqual(degree_terms('本校在學研究生皆可申請'), ['master', 'phd'])
+        self.assertEqual(degree_terms('就讀國內研究所之學生'), ['master', 'phd'])
+        self.assertEqual(degree_terms('Open to high school and undergraduate students'), ['senior_high', 'undergraduate'])
+        # Bare school name must not falsely imply undergraduate.
+        self.assertEqual(degree_terms('國立臺灣大學公告'), [])
+
     def test_multi_window_application_periods_in_one_block_are_all_extracted(self):
         _, cand = extract(units=blocks(
             '申請資格：現正就讀高中職或大專校院之在學學生。',
