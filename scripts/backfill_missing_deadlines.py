@@ -34,7 +34,7 @@ from scripts.temporal_model import (  # noqa: E402
     reconcile_verified_claims_to_policy,
     source_allowed,
 )
-from scripts.temporal_reextract import follow_attachments, read, replay, save  # noqa: E402
+from scripts.temporal_reextract import ROUND_REQUEST_LIMIT, follow_attachments, read, replay, save  # noqa: E402
 from scripts.time_policy import validate_temporal_snapshot  # noqa: E402
 
 FREE_VERIFIED_POLICIES = ("user_reported_free", "zero_price_free_only")
@@ -228,31 +228,51 @@ def render_issue_markdown(report: dict) -> str:
         "| `source_id` | 方案名稱 | 模型狀態 | 核驗建議 | 規則重點 |",
         "|---|---|---|---|---|",
     ]
-    reviews_by_sid = {r.get("source_id"): r for r in (report.get("model_reviews") or [])}
+    reviews_by_sid: dict[str, list[dict]] = {}
+    for rev_row in (report.get("model_reviews") or []):
+        sid_key = rev_row.get("source_id")
+        if sid_key:
+            reviews_by_sid.setdefault(sid_key, []).append(rev_row)
     replay_by_sid = report.get("replay_statuses") or {}
     for row in report.get("selected_summary") or []:
         sid = row["source_id"]
         title = str(row["title"]).replace("|", "｜")[:48]
-        rev = reviews_by_sid.get(sid) or {}
+        revs = reviews_by_sid.get(sid) or []
         rstat = replay_by_sid.get(sid) or {}
         if report.get("dry_run"):
             status_label = "dry_run_queued"
             claims_count = 0
             claims_desc = "（待實測執行）"
         else:
-            if rev.get("status"):
-                status_label = rev["status"]
+            claims = [c for rev in revs for c in (rev.get("claims") or [])]
+            if any(rev.get("claims") for rev in revs):
+                status_label = next(
+                    (rev.get("status") for rev in reversed(revs) if rev.get("claims") and rev.get("status")),
+                    "model_verified_proposal",
+                )
+            elif revs and any(rev.get("status") for rev in revs):
+                status_label = next(rev["status"] for rev in reversed(revs) if rev.get("status"))
             elif rstat.get("status") == "blocked":
                 status_label = f"blocked ({rstat.get('reason') or 'unknown'})"
             elif rstat.get("status") == "replayed":
                 status_label = f"replayed ({rstat.get('submission_mode') or 'unknown'})"
             else:
                 status_label = "rules_only_or_skipped"
-            claims = rev.get("claims") or []
             claims_count = len(claims)
-            claims_desc = "；".join(
-                f"`{c.get('field_path')}`={c.get('value')}" for c in claims[:3]
-            ) or (rstat.get("reason") or "無明確日期提案")
+            extracted_vals = rstat.get("extracted_values") or []
+            if claims:
+                claims_desc = "；".join(
+                    f"`{c.get('field_path')}`={c.get('value')}" for c in claims[:3]
+                )
+            elif extracted_vals:
+                claims_desc = "規則抽取：" + "；".join(str(v) for v in extracted_vals[:3])
+            else:
+                claims_desc = rstat.get("reason") or "無明確日期提案"
+            att_stat = rstat.get("attachment_status")
+            att_reason = rstat.get("attachment_reason")
+            if att_stat:
+                att_note = f"附件:{att_stat}" + (f"({att_reason})" if att_reason else "")
+                claims_desc = f"{claims_desc}｜{att_note}"
         lines.append(f"| `{sid}` | {title} | `{status_label}` | {claims_count} | {claims_desc.replace('|', '｜')} |")
 
     lines.extend(
@@ -278,6 +298,20 @@ def _merge_replayed_claims(
         for r in rows:
             doc_url = r.get("document_url")
             doc_rev = r.get("document_revision_id")
+            doc_raw = r.get("document_raw_sha256")
+            if doc_url and doc_rev and doc_raw and rec.get("url") and rec.get("raw_sha256"):
+                docs = rec.setdefault("documents", [])
+                if not any(d.get("url") == doc_url and d.get("revision_id") == doc_rev for d in docs):
+                    docs.append(
+                        {
+                            "url": doc_url,
+                            "revision_id": doc_rev,
+                            "raw_sha256": doc_raw,
+                            "parent_url": rec["url"],
+                            "parent_raw_sha256": rec["raw_sha256"],
+                            "format": "pdf",
+                        }
+                    )
             for cl in r.get("claims", []):
                 all_claims.append(cl)
                 if doc_url and doc_rev:
@@ -423,17 +457,19 @@ def run_backfill(
         )
         used_http += int(state.get("http_requests", 0))
         if attachments and used_http < capped_requests:
+            prior_http = int(state.get("http_requests", 0))
             att_budget = min(MICRO_BATCH_HTTP_LIMIT, capped_requests - used_http)
+            att_max_round = min(ROUND_REQUEST_LIMIT, prior_http + att_budget)
             if att_budget > 0 and (rules_dir / "temporal-observations.json").exists():
                 att_dir = out_dir / f"batch-{batch_idx // MICRO_BATCH_SIZE}" / "attachments"
                 att_state = follow_attachments_fn(
                     att_dir,
                     rules_dir / "temporal-observations.json",
                     chunk,
-                    max_round_requests=att_budget,
+                    max_round_requests=att_max_round,
                     on_document=on_document,
                 )
-                used_http += max(0, int(att_state.get("http_requests", 0)) - int(state.get("http_requests", 0)))
+                used_http += max(0, int(att_state.get("http_requests", 0)) - prior_http)
                 state = att_state
         combined_records.update(state.get("records") or {})
         combined_batches.extend(state.get("batches") or [])
@@ -469,14 +505,21 @@ def run_backfill(
     report["source_http_requests"] = used_http
     report["model_usage"] = usage
     report["reconciled_candidates"] = reconciled
-    report["replay_statuses"] = {
-        c["source_metadata"]["source_id"]: {
-            "status": (combined_records.get(c["candidate_id"]) or {}).get("status"),
-            "reason": (combined_records.get(c["candidate_id"]) or {}).get("reason"),
-            "submission_mode": ((combined_records.get(c["candidate_id"]) or {}).get("policy") or {}).get("submission_mode"),
+    report["replay_statuses"] = {}
+    for c in selected_cands:
+        rec = combined_records.get(c["candidate_id"]) or {}
+        pol = rec.get("policy") or {}
+        attempts = rec.get("attachment_attempts") or []
+        latest_att = attempts[-1] if attempts else {}
+        report["replay_statuses"][c["source_metadata"]["source_id"]] = {
+            "status": rec.get("status"),
+            "reason": rec.get("reason"),
+            "submission_mode": pol.get("submission_mode"),
+            "extracted_values": [r.get("value") for r in (pol.get("rules") or []) if r.get("value")],
+            "attachment_status": latest_att.get("status"),
+            "attachment_reason": latest_att.get("reason"),
+            "attachment_url": latest_att.get("url"),
         }
-        for c in selected_cands
-    }
     save(out_dir / "report.json", report)
     (out_dir / "issue.md").write_text(render_issue_markdown(report), encoding="utf-8")
     return report

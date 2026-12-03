@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -81,6 +81,64 @@ def _scope_blocks_for_candidate(candidate, blocks, fresh_count):
     return nstc_blocks if pkey == 'ntu-nstc-phd' else moe_blocks
 
 
+NON_PDF_EXT_RE = re.compile(r'\.(?:docx?|odt|xlsx?|csv|zip|rar|7z|png|jpe?g|gif|webp|mp4|pptx?)(?:$|[?#&\s])', re.I)
+FORM_EXCLUDE_RE = re.compile(r'申請表|申請書|推薦表|推薦函|申請資料|名冊|名單|個資|同意書|切結書|領據|收據|請款|自傳|履歷|授權書|檢核表|application[_ -]?form|checklist', re.I)
+STRONG_NOTICE_RE = re.compile(r'公告|辦法|要點|簡章|須知|實施計畫|公文|來文|函')
+DOC_DOWNLOAD_ROUTE_RE = re.compile(r'/(?:view-doc|download|file|attach|attachment|uploads?)/|download\.(?:php|ashx|aspx|jsp)|getfile|dlfile', re.I)
+SEMANTIC_DOC_RE = re.compile(r'公告|辦法|要點|簡章|方案|須知|注意事項|實施計畫|計畫|公文|來文|函|獎學金|助學金|獎助|申請|附件|下載|notice|guideline|brochure|scholarship', re.I)
+
+
+def select_announcement_pdf_links(links, parent_url):
+    """Select and rank same-host announcement/guideline PDF links while excluding forms."""
+    parent_host = urlsplit(parent_url or '').hostname
+    if not parent_host:
+        return []
+    ranked_by_url = {}
+    for lk in (links or []):
+        lk_url = (lk.get('url') or '').strip()
+        if not lk_url:
+            continue
+        split = urlsplit(lk_url)
+        if split.hostname != parent_host:
+            continue
+        path_dec = unquote(split.path or '')
+        query_dec = unquote(split.query or '')
+        path_lower = path_dec.lower()
+        query_lower = query_dec.lower()
+        label = (lk.get('label') or '').strip()
+        label_lower = label.lower()
+        combined_url_text = f'{path_dec} {query_dec}'
+
+        if NON_PDF_EXT_RE.search(path_lower) or NON_PDF_EXT_RE.search(query_lower) or NON_PDF_EXT_RE.search(label_lower):
+            continue
+        if FORM_EXCLUDE_RE.search(label) or FORM_EXCLUDE_RE.search(combined_url_text):
+            continue
+        is_strong_label = bool(STRONG_NOTICE_RE.search(label))
+        if re.search(r'附件\s*[二三四五]', label) and not is_strong_label:
+            continue
+
+        is_explicit_pdf = path_lower.endswith('.pdf') or '.pdf' in query_lower or label_lower.endswith('.pdf')
+        is_download_route = bool(DOC_DOWNLOAD_ROUTE_RE.search(path_lower))
+        if not (is_explicit_pdf or is_download_route):
+            continue
+        if not (SEMANTIC_DOC_RE.search(label) or SEMANTIC_DOC_RE.search(combined_url_text)):
+            continue
+
+        label_priority = (
+            0 if '公告' in label else
+            1 if re.search(r'簡章|辦法|要點', label) else
+            2 if re.search(r'公文|來文|函', label) else
+            3
+        )
+        sort_key = (0 if is_explicit_pdf else 1, 0 if is_strong_label else 1, label_priority)
+        entry = {'url': lk_url, 'label': label}
+        prev = ranked_by_url.get(lk_url)
+        if prev is None or sort_key < prev[0]:
+            ranked_by_url[lk_url] = (sort_key, entry)
+
+    return [item[1] for item in sorted(ranked_by_url.values(), key=lambda pair: (pair[0], pair[1]['url']))]
+
+
 def classify_undetermined_subkind(candidate, blocks=None, diagnostics=None, links=None):
     """Classify why an observation remained undetermined for incremental routing & audit."""
     diags = diagnostics or []
@@ -92,16 +150,8 @@ def classify_undetermined_subkind(candidate, blocks=None, diagnostics=None, link
     ):
         return 'unparsed_timing_clause'
     parent_url = (candidate.get('source_metadata') or {}).get('url') or ''
-    parent_host = urlsplit(parent_url).hostname
-    for lk in (links or []):
-        lk_url = lk.get('url') or ''
-        lk_label = lk.get('label') or ''
-        if (
-            urlsplit(lk_url).hostname == parent_host
-            and (urlsplit(lk_url).path.lower().endswith('.pdf') or lk_label.lower().endswith('.pdf'))
-            and re.search(r'公告|辦法|要點|簡章|方案|須知|注意事項|notice|guideline', lk_label, re.I)
-        ):
-            return 'needs_linked_document'
+    if select_announcement_pdf_links(links, parent_url):
+        return 'needs_linked_document'
     title_and_url = f"{candidate.get('title', '')} {parent_url}"
     if re.search(r'辦法|要點|規定|章程|規約|條文|policy|rule', title_and_url, re.I):
         return 'regulation_without_schedule'
@@ -497,6 +547,7 @@ def replay(output, previous=None, transport=node_get, source_ids=None, retry_unc
         if (not old or retry) and (not source_ids or c['source_metadata']['source_id'] in source_ids):
             urls.setdefault(c['source_metadata']['url'],[]).append(c)
     output.mkdir(parents=True)
+    parent_links_cache={}
     batch={'http_requests':0,'attempted_urls':[], 'observed_at':datetime.now(timezone.utc).isoformat(timespec='seconds')}
     if resolved_track:
         batch['track']=resolved_track
@@ -526,6 +577,8 @@ def replay(output, previous=None, transport=node_get, source_ids=None, retry_unc
             blocks=prepare_document(prepared['blocks'])['units']
             parser_sha256=parser_fingerprint()
             revision=digest([url,raw_hash,VERSION,parser_sha256])
+            raw_links=prepared.get('links', [])
+            candidate_pdf_links=select_announcement_pdf_links(raw_links, url)
             for c in group:
                 profile={**deepcopy(profiles[c['source_metadata']['source_id']]),'url':url,'title':c['title'],
                     'category':c['category'],'resource_kind':c['resource_kind'],'scope':c['scope'],'evidence_mode':'hash_only'}
@@ -533,9 +586,15 @@ def replay(output, previous=None, transport=node_get, source_ids=None, retry_unc
                 records[c['candidate_id']].update(status='replayed',reason=None,raw_sha256=raw_hash,
                     revision_id=revision,format=prepared['kind'],policy=policy,parser_sha256=parser_sha256)
                 records[c['candidate_id']]['diagnostics']=timing_diagnostics(blocks)
+                parent_links_cache[c['candidate_id']]={
+                    'parent_url':url,
+                    'parent_raw_sha256':raw_hash,
+                    'parent_revision_id':revision,
+                    'links':candidate_pdf_links,
+                }
                 if policy.get('submission_mode') == 'undetermined':
                     records[c['candidate_id']]['undetermined_subkind'] = classify_undetermined_subkind(
-                        c, blocks, records[c['candidate_id']]['diagnostics'], prepared.get('links', [])
+                        c, blocks, records[c['candidate_id']]['diagnostics'], raw_links
                     )
                 if on_document:
                     if skip_unchanged_model and baseline_observations:
@@ -550,19 +609,21 @@ def replay(output, previous=None, transport=node_get, source_ids=None, retry_unc
                 record.update(status='blocked',reason=reason)
         state['records'].update(records)
         save(output/'temporal-observations.json',state)
+        save(output/'parent-links.json',parent_links_cache)
         print(json.dumps({'url':url,'statuses':Counter(r['status'] for r in records.values()),
             'modes':[r['policy']['submission_mode'] for r in records.values() if 'policy' in r],
             'reason':next(iter(records.values()))['reason']},ensure_ascii=False),flush=True)
     return state
 
 
-def follow_attachments(output, previous, source_ids, transport=node_get, max_round_requests=ROUND_REQUEST_LIMIT, on_document=None):
-    """Re-read each parent, then at most one directly linked same-host PDF.
+def follow_attachments(output, previous, source_ids, transport=node_get, max_round_requests=ROUND_REQUEST_LIMIT, on_document=None, parent_links=None):
+    """Reuse parent links (or re-read parent), then read at most one directly linked same-host PDF.
 
     Select announcement/policy by link role and label, excluding forms. Do not
     recursively crawl links or concatenate documents across years/branches.
     """
     from scripts.temporal_model import merge_parent_and_child_policies
+    from scripts.temporal_tracks import parser_fingerprint
     output=Path(output).resolve()
     if not output.is_relative_to(ROOT/'work') or output.exists() or not 1<=len(source_ids)<=8:
         raise ValueError('new_work_output_and_one_to_eight_sources_required')
@@ -571,6 +632,8 @@ def follow_attachments(output, previous, source_ids, transport=node_get, max_rou
         raise ValueError('invalid_request_limit')
     if state['version']!=VERSION or state['model_calls'] or state['published'] or state['http_requests']>=max_round_requests:
         raise ValueError('invalid_round_or_exhausted_budget')
+    prev_links_path=Path(previous).resolve().parent/'parent-links.json'
+    cached_links=parent_links if parent_links is not None else (read(prev_links_path) if prev_links_path.exists() else {})
     candidates=read(ROOT/'data/candidates/source-review.json')['candidates']
     profiles={p['id']:p for p in config['sources']}
     output.mkdir(parents=True)
@@ -592,45 +655,70 @@ def follow_attachments(output, previous, source_ids, transport=node_get, max_rou
         parent_url=candidate['source_metadata']['url'];attempt={'parent_url':parent_url,'status':'not_read'}
         old.setdefault('attachment_attempts',[]).append(attempt)
         try:
-            parent=fetcher.get(parent_url,{},10*1024*1024)
-            if parent['status']!=200:raise ScanError('parent_http_'+str(parent['status']))
-            prepared=prepare_public(parent,config['allowed_hosts'])
-            links=[link for link in prepared['links'] if urlsplit(link['url']).hostname==urlsplit(parent_url).hostname
-                and (urlsplit(link['url']).path.lower().endswith('.pdf') or link['label'].lower().endswith('.pdf'))
-                and re.search(r'公告|辦法|要點|簡章|方案|須知|注意事項|notice|guideline',link['label'],re.I)
-                and not re.search(r'申請表|申請書|推薦表|申請資料|名冊|名單|個資|同意書|附件[二三四五]',link['label'])]
+            cached=cached_links.get(cid)
+            reused_parent=(
+                isinstance(cached, dict)
+                and cached.get('parent_url')==parent_url
+                and bool(re.fullmatch(r'[0-9a-f]{64}',str(old.get('raw_sha256') or '')))
+                and bool(re.fullmatch(r'[0-9a-f]{64}',str(old.get('revision_id') or '')))
+                and cached.get('parent_raw_sha256')==old.get('raw_sha256')
+                and cached.get('parent_revision_id')==old.get('revision_id')
+            )
+            if reused_parent:
+                links=select_announcement_pdf_links(cached.get('links') or [], parent_url)
+                parent_raw_sha256=old['raw_sha256']
+                parent_revision=old['revision_id']
+                attempt['parent_reused']=True
+            else:
+                parent=fetcher.get(parent_url,{},10*1024*1024)
+                if parent['status']!=200:raise ScanError('parent_http_'+str(parent['status']))
+                prepared=prepare_public(parent,config['allowed_hosts'])
+                links=select_announcement_pdf_links(prepared['links'], parent_url)
+                parent_raw_sha256=digest(parent['body'])
+                parent_revision=digest([parent_url,parent_raw_sha256,VERSION,parser_fingerprint()])
             if not links:
                 raise ScanError('no_direct_announcement_pdf')
-            link=sorted(links,key=lambda l:0 if '公告' in l['label'] else 1)[0]
+            link=links[0]
             attempt['url']=link['url'];batch['attempted_urls'].append(link['url'])
             response=fetcher.get(link['url'],{},10*1024*1024)
             if response['status']!=200:raise ScanError('attachment_http_'+str(response['status']))
             child=prepare_public(response,config['allowed_hosts'])
             if child['kind']!='pdf':raise ScanError('attachment_not_pdf')
-            revision=digest([link['url'],digest(response['body']),VERSION,digest(Path(__file__).read_bytes())])
+            child_raw_sha256=digest(response['body'])
+            revision=digest([link['url'],child_raw_sha256,VERSION,parser_fingerprint()])
             profile={**profiles[sid],'url':link['url'],'evidence_mode':'hash_only','title':candidate['title']}
             child_candidate=deepcopy(candidate);child_candidate['source_metadata']['url']=link['url']
             child_units=prepare_document(child['blocks'])['units']
             policy=extract_policy(child_candidate,child_units,profile,revision,batch['observed_at'])
             for rule in policy['rules']:
                 for ref in rule['source_refs']:ref['url']=link['url']
-            parent_revision=digest([parent_url,digest(parent['body']),VERSION,digest(Path(__file__).read_bytes())])
-            # Re-bind parent rules to parent_revision before Map-Reduce merge
             parent_policy=deepcopy(old['policy'])
-            for prule in parent_policy.get('rules',[]):
-                for pref in prule.get('source_refs',[]):
-                    if not pref.get('url'):
-                        pref['revision_id']=parent_revision
+            if not reused_parent:
+                # Re-bind parent rules to parent_revision before Map-Reduce merge
+                for prule in parent_policy.get('rules',[]):
+                    for pref in prule.get('source_refs',[]):
+                        if not pref.get('url'):
+                            pref['revision_id']=parent_revision
             merged_policy=merge_parent_and_child_policies(parent_policy,policy) if policy['rules'] else parent_policy
             attempt.update(status='read',submission_mode=merged_policy['submission_mode'])
+            doc_entry={'url':link['url'],'revision_id':revision,'raw_sha256':child_raw_sha256,
+                'parent_url':parent_url,'parent_raw_sha256':parent_raw_sha256,'format':'pdf'}
+            merged_docs=list(old.get('documents') or [])
+            if not any(d.get('url')==doc_entry['url'] and d.get('revision_id')==doc_entry['revision_id'] for d in merged_docs):
+                merged_docs.append(doc_entry)
             if policy['rules']:
-                documents=[{'url':link['url'],'revision_id':revision,'raw_sha256':digest(response['body']),
-                    'parent_url':parent_url,'parent_raw_sha256':digest(parent['body']),'format':'pdf'}]
                 replacement={**old,'history':[deepcopy(old)],'policy':merged_policy,'revision_id':parent_revision,
-                    'raw_sha256':digest(parent['body']),'observed_at':batch['observed_at'],'documents':documents}
+                    'raw_sha256':parent_raw_sha256,'observed_at':batch['observed_at'],'documents':merged_docs}
                 state['records'][cid]=replacement
+            else:
+                if not reused_parent and parent_raw_sha256!=old.get('raw_sha256'):
+                    old['policy']=parent_policy
+                    old['revision_id']=parent_revision
+                    old['raw_sha256']=parent_raw_sha256
+                old['documents']=merged_docs
+                state['records'][cid]=old
             if on_document:
-                on_document(candidate,child_units,revision,batch['observed_at'],doc_url=link['url'],doc_raw_sha256=digest(response['body']))
+                on_document(candidate,child_units,revision,batch['observed_at'],doc_url=link['url'],doc_raw_sha256=child_raw_sha256)
         except (ScanError,ValueError,subprocess.TimeoutExpired) as error:
             reason='transport_timeout' if isinstance(error,subprocess.TimeoutExpired) else str(error)
             attempt.update(status='blocked',reason=reason)

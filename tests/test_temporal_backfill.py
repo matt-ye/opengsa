@@ -312,6 +312,173 @@ class TemporalBackfillTests(unittest.TestCase):
         finally:
             shutil.rmtree(out_dir, ignore_errors=True)
 
+    def test_run_backfill_attachments_passes_cumulative_budget_and_reconciles_pdf(self):
+        bundle = read(ROOT / "data/candidates/source-review.json")
+        target_sid = "discovery-dd1d6aadae79b974f"
+        cand = next(c for c in bundle["candidates"] if c["source_metadata"]["source_id"] == target_sid)
+        out_dir = ROOT / "work/test-backfill-att-budget"
+        shutil.rmtree(out_dir, ignore_errors=True)
+
+        class FakeAdapter:
+            enabled = True
+            calls = 2
+            max_calls = 24
+            rate_limited_429 = False
+            provider_name = "gemini"
+
+            def usage_summary(self):
+                return {
+                    "enabled": True,
+                    "calls": 2,
+                    "calls_by_provider": {"gemini": 2},
+                    "hash_only_bytes_sent": 0,
+                }
+
+        parent_rev = "1" * 64
+        parent_raw = "2" * 64
+        pdf_url = f"{cand['source_metadata']['url'].rstrip('/')}/notice.pdf"
+        # Same host as parent URL for strict temporal_observation validation:
+        from urllib.parse import urlsplit
+        p_split = urlsplit(cand["source_metadata"]["url"])
+        pdf_url = f"{p_split.scheme}://{p_split.netloc}/view-doc/notice-2026"
+        pdf_rev = "3" * 64
+        pdf_raw = "4" * 64
+
+        def fake_replay(batch_dir, source_ids=None, max_round_requests=20, on_document=None):
+            batch_dir = Path(batch_dir)
+            batch_dir.mkdir(parents=True, exist_ok=True)
+            if on_document:
+                on_document(cand, [{"locator": "p[0]", "text": "詳見附件"}], parent_rev, "2026-12-03T00:00:00Z")
+            state = {
+                "version": "temporal-replay-1",
+                "http_requests": 16,
+                "model_calls": 0,
+                "published": False,
+                "batches": [{"http_requests": 16, "attempted_urls": [cand["source_metadata"]["url"]], "observed_at": "2026-12-03T00:00:00Z"}],
+                "records": {
+                    cand["candidate_id"]: {
+                        "status": "replayed",
+                        "candidate_sha256": candidate_fingerprint(cand),
+                        "url": cand["source_metadata"]["url"],
+                        "raw_sha256": parent_raw,
+                        "revision_id": parent_rev,
+                        "observed_at": "2026-12-03T00:00:00Z",
+                        "format": "html",
+                        "policy": {
+                            "version": "time-policy-1",
+                            "submission_mode": "undetermined",
+                            "review_mode": "not_stated",
+                            "rules": [],
+                        },
+                    }
+                },
+            }
+            save(batch_dir / "temporal-observations.json", state)
+            return state
+
+        seen_att_budget = []
+
+        def fake_follow_attachments(att_dir, previous, chunk, max_round_requests=20, on_document=None):
+            seen_att_budget.append(max_round_requests)
+            att_dir = Path(att_dir)
+            att_dir.mkdir(parents=True, exist_ok=True)
+            state = read(previous)
+            if on_document:
+                on_document(
+                    cand,
+                    [{"locator": "PDF/p1/1", "text": "收件截止 2026-10-15"}],
+                    pdf_rev,
+                    "2026-12-03T00:00:00Z",
+                    doc_url=pdf_url,
+                    doc_raw_sha256=pdf_raw,
+                )
+            state["http_requests"] += 2
+            state["batches"].append({"http_requests": 2, "attempted_urls": [pdf_url], "kind": "linked_pdf", "observed_at": "2026-12-03T00:00:00Z"})
+            state["records"][cand["candidate_id"]]["attachment_attempts"] = [{"parent_url": cand["source_metadata"]["url"], "url": pdf_url, "status": "read"}]
+            save(att_dir / "temporal-observations.json", state)
+            return state
+
+        parent_empty = {"candidate_id": cand["candidate_id"], "source_id": target_sid, "status": "model_rules_only_no_verified_claim", "claims": []}
+        pdf_verified = {
+            "candidate_id": cand["candidate_id"],
+            "source_id": target_sid,
+            "status": "model_verified_proposal",
+            "claims": [
+                {
+                    "field_path": "schedule.student_deadline",
+                    "value": "2026-10-15",
+                    "locator": "PDF/p1/1",
+                    "quote": "2026-10-15",
+                    "status": "evidence_checked_pending_review",
+                }
+            ],
+        }
+
+        try:
+            with patch.object(
+                backfill_missing_deadlines.TemporalBatchHarness,
+                "run_source",
+                side_effect=[parent_empty, pdf_verified],
+            ):
+                report = backfill_missing_deadlines.run_backfill(
+                    out_dir,
+                    max_sources=1,
+                    max_requests=40,
+                    attachments=True,
+                    source_ids=[target_sid],
+                    adapter_factory=lambda: (FakeAdapter(), "ready"),
+                    replay_fn=fake_replay,
+                    follow_attachments_fn=fake_follow_attachments,
+                )
+
+            # Must pass cumulative budget (16 + 20 = 36), never starved raw remaining (20) vs 16.
+            self.assertEqual(seen_att_budget, [36])
+            self.assertEqual(report["source_http_requests"], 18)
+            self.assertEqual(report["reconciled_candidates"], 1)
+
+            proposed = read(out_dir / "temporal-observations.proposed.json")
+            rec = proposed["records"][cand["candidate_id"]]
+            self.assertEqual(rec["policy"]["rules"][0]["value"], "2026-10-15")
+            self.assertEqual(rec["documents"][0]["url"], pdf_url)
+            issue_text = (out_dir / "issue.md").read_text(encoding="utf-8")
+            self.assertIn("2026-10-15", issue_text)
+            self.assertIn("附件:read", issue_text)
+        finally:
+            shutil.rmtree(out_dir, ignore_errors=True)
+
+    def test_render_issue_markdown_combines_multiple_reviews_per_source(self):
+        fake_report = {
+            "dry_run": False,
+            "provider_pool": "auto_pool",
+            "total_missing_deadline": 1,
+            "blocked_hash_only_count": 0,
+            "source_ids": ["s1"],
+            "max_sources": 1,
+            "source_http_requests": 2,
+            "max_requests": 40,
+            "max_calls": 24,
+            "reconciled_candidates": 1,
+            "model_usage": {"calls": 2, "calls_by_provider": {"gemini": 2}, "hash_only_bytes_sent": 0},
+            "selected_summary": [{"source_id": "s1", "title": "測試獎學金"}],
+            "replay_statuses": {"s1": {"status": "replayed", "submission_mode": "deadline_only", "attachment_status": "read"}},
+            # PDF claim comes first, later parent review has empty claims -> must NOT overwrite PDF claim!
+            "model_reviews": [
+                {
+                    "source_id": "s1",
+                    "status": "model_verified_proposal",
+                    "claims": [{"field_path": "schedule.student_deadline", "value": "2026-10-15"}],
+                },
+                {
+                    "source_id": "s1",
+                    "status": "model_rules_only_no_verified_claim",
+                    "claims": [],
+                },
+            ],
+        }
+        md = backfill_missing_deadlines.render_issue_markdown(fake_report)
+        self.assertIn("model_verified_proposal", md)
+        self.assertIn("`schedule.student_deadline`=2026-10-15", md)
+
 
 if __name__ == "__main__":
     unittest.main()

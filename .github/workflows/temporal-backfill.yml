@@ -35,6 +35,11 @@ on:
         type: boolean
         required: false
         default: true
+      source_ids:
+        description: '指定測試的試點 source_id（逗號分隔，空白則自動挑選）'
+        type: string
+        required: false
+        default: ''
       dry_run:
         description: '乾跑（僅盤點試點與擋下數量，0 HTTP／0 推論）'
         type: boolean
@@ -80,6 +85,7 @@ jobs:
           MAX_SOURCES: ${{ inputs.max_sources || '12' }}
           MAX_CALLS: ${{ inputs.max_calls || '24' }}
           ATTACHMENTS: ${{ inputs.attachments }}
+          SOURCE_IDS: ${{ inputs.source_ids || '' }}
           DRY_RUN: ${{ inputs.dry_run }}
         shell: bash
         run: |
@@ -92,6 +98,9 @@ jobs:
           )
           if [ "$ATTACHMENTS" = "true" ]; then
             args+=(--attachments)
+          fi
+          if [ -n "$SOURCE_IDS" ]; then
+            args+=(--source-ids "$SOURCE_IDS")
           fi
           if [ "$DRY_RUN" = "true" ]; then
             args+=(--dry-run)
