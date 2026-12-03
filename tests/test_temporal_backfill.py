@@ -33,7 +33,6 @@ EXPECTED_DATED_PILOT_IDS = {
     "discovery-issue-591f42bdb1a0",
     "discovery-dd006890a65479978",
     "discovery-d499794bfaf2679e8",
-    "discovery-d20a85b8b4295ab7d",
     "discovery-d8c821029453648f2",
     "discovery-d11f1efff6e6bd621",
 }
@@ -65,7 +64,7 @@ class TemporalBackfillTests(unittest.TestCase):
             max_sources=15,
         )
 
-        self.assertEqual(selection["eligible_total"], 163)
+        self.assertEqual(selection["eligible_total"], 162)
         self.assertEqual(len(selection["selected_source_ids"]), 15)
         self.assertEqual(selection["blocked_hash_only_count"], 38)
         self.assertGreaterEqual(
@@ -115,13 +114,24 @@ class TemporalBackfillTests(unittest.TestCase):
             environ=fake_env,
             provider_pool="auto_pool",
             tokenizer_path=None,
-            max_calls=24,
+            max_calls=48,
         )
         self.assertEqual(full_status, "ready")
+        self.assertEqual(full_adapter.max_calls, 48)
         self.assertEqual(
             {a.provider_name for a in full_adapter.adapters},
             {"groq", "gemini", "cerebras", "mistral", "sambanova", "openrouter", "siliconflow", "nvidia"},
         )
+
+        self.assertEqual(backfill_missing_deadlines.MAX_CALLS_HARD_CAP, 60)
+        self.assertEqual(backfill_missing_deadlines.DEFAULT_MAX_CALLS, 48)
+        clamped_adapter, _ = backfill_missing_deadlines.build_free_verified_pool(
+            environ=fake_env,
+            provider_pool="auto_pool",
+            tokenizer_path=None,
+            max_calls=999,
+        )
+        self.assertEqual(clamped_adapter.max_calls, 60)
 
         off_adapter, off_status = backfill_missing_deadlines.build_free_verified_pool(
             environ={**fake_env, "OPENGSA_MODEL_MODE": "off"},
@@ -272,6 +282,7 @@ class TemporalBackfillTests(unittest.TestCase):
 
         backfill_job, issue_job = raw.split("\n  issue:\n", 1)
         self.assertIn("default: 'auto_pool'", raw)
+        self.assertIn("default: '48'", raw)
         for secret_env in (
             "OPENGSA_MODEL_API_KEY",
             "OPENGSA_GEMINI_API_KEY",
