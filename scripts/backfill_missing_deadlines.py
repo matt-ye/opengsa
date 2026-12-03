@@ -216,21 +216,30 @@ def render_issue_markdown(report: dict) -> str:
         "|---|---|---|---|---|",
     ]
     reviews_by_sid = {r.get("source_id"): r for r in (report.get("model_reviews") or [])}
+    replay_by_sid = report.get("replay_statuses") or {}
     for row in report.get("selected_summary") or []:
         sid = row["source_id"]
         title = str(row["title"]).replace("|", "｜")[:48]
         rev = reviews_by_sid.get(sid) or {}
+        rstat = replay_by_sid.get(sid) or {}
         if report.get("dry_run"):
             status_label = "dry_run_queued"
             claims_count = 0
             claims_desc = "（待實測執行）"
         else:
-            status_label = rev.get("status") or "rules_only_or_skipped"
+            if rev.get("status"):
+                status_label = rev["status"]
+            elif rstat.get("status") == "blocked":
+                status_label = f"blocked ({rstat.get('reason') or 'unknown'})"
+            elif rstat.get("status") == "replayed":
+                status_label = f"replayed ({rstat.get('submission_mode') or 'unknown'})"
+            else:
+                status_label = "rules_only_or_skipped"
             claims = rev.get("claims") or []
             claims_count = len(claims)
             claims_desc = "；".join(
                 f"`{c.get('field_path')}`={c.get('value')}" for c in claims[:3]
-            ) or "無明確日期提案"
+            ) or (rstat.get("reason") or "無明確日期提案")
         lines.append(f"| `{sid}` | {title} | `{status_label}` | {claims_count} | {claims_desc.replace('|', '｜')} |")
 
     lines.extend(
@@ -276,7 +285,7 @@ def run_backfill(
     output: Path,
     *,
     max_sources: int = 12,
-    max_requests: int = 30,
+    max_requests: int = MAX_REQUESTS_HARD_CAP,
     max_calls: int = MAX_CALLS_HARD_CAP,
     provider_pool: str = "free_verified",
     attachments: bool = False,
@@ -447,6 +456,14 @@ def run_backfill(
     report["source_http_requests"] = used_http
     report["model_usage"] = usage
     report["reconciled_candidates"] = reconciled
+    report["replay_statuses"] = {
+        c["source_metadata"]["source_id"]: {
+            "status": (combined_records.get(c["candidate_id"]) or {}).get("status"),
+            "reason": (combined_records.get(c["candidate_id"]) or {}).get("reason"),
+            "submission_mode": ((combined_records.get(c["candidate_id"]) or {}).get("policy") or {}).get("submission_mode"),
+        }
+        for c in selected_cands
+    }
     save(out_dir / "report.json", report)
     (out_dir / "issue.md").write_text(render_issue_markdown(report), encoding="utf-8")
     return report
@@ -456,7 +473,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--max-sources", type=int, default=12)
-    parser.add_argument("--max-requests", type=int, default=30)
+    parser.add_argument("--max-requests", type=int, default=MAX_REQUESTS_HARD_CAP)
     parser.add_argument("--max-calls", type=int, default=MAX_CALLS_HARD_CAP)
     parser.add_argument("--provider-pool", choices=("free_verified", "groq", "openrouter"), default="free_verified")
     parser.add_argument("--source-ids", default="")
