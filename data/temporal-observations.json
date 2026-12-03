@@ -1,410 +1,26 @@
 {
   "version": "temporal-replay-1",
-  "http_requests": 53,
+  "observed_at": "2026-12-03T07:59:35+00:00",
+  "http_requests": 6,
   "model_calls": 0,
   "published": false,
   "batches": [
     {
-      "http_requests": 6,
+      "http_requests": 3,
       "attempted_urls": [
-        "https://www.aca.ntu.edu.tw/WebUPD/aca/GAADService/1151015_%E6%95%99%E8%82%B2%E9%83%A8%E5%8D%9A%E7%8D%8E%E7%AC%AC%E4%BA%8C%E6%A2%AF%E7%94%B3%E8%AB%8B.pdf",
-        "https://www.aca.ntu.edu.tw/WebUPD/aca/GAADRules/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8%E7%A0%94%E7%A9%B6%E7%94%9F%E6%A0%A1%E9%95%B7%E7%8D%8E%E8%A8%AD%E7%BD%AE%E8%BE%A6%E6%B3%95_23040710344382101.pdf",
-        "https://www.aca.ntu.edu.tw/w/aca/GAADService_21071211271211713",
-        "https://www.aca.ntu.edu.tw/w/aca/GAADService_23060908295960368",
-        "https://www.aca.ntu.edu.tw/WebUPD/aca/GAADRules/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8%E5%8D%9A%E5%A3%AB%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%BE%A6%E6%B3%951140423.pdf"
+        "https://www.zlsh.tp.edu.tw/news/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80-%E5%AD%B8%E7%94%9F/",
+        "https://www.zlsh.tp.edu.tw/news/%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB/"
       ],
-      "observed_at": "2026-11-04T03:03:21+00:00"
+      "observed_at": "2026-12-03T07:59:36+00:00"
     },
     {
-      "http_requests": 9,
+      "http_requests": 3,
       "attempted_urls": [
-        "https://www.aca.ntu.edu.tw/w/aca/GAADNews_23091415525408652",
-        "https://www.aca.ntu.edu.tw/w/aca/GAADNews_24020514350023187",
-        "https://aws.amazon.com/education/awseducate/",
-        "https://education.github.com/pack",
-        "https://www.aca.ntu.edu.tw/w/aca/GAADNews_25011016132563216",
-        "https://www.aca.ntu.edu.tw/w/aca/GAADNews_26020916123732454"
+        "https://www.zlsh.tp.edu.tw/view-doc/136/%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E7%8D%8E%E5%AD%B8%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E.pdf",
+        "https://www.zlsh.tp.edu.tw/view-doc/110/%E9%9B%B2%E6%9E%97%E7%B8%A3%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB.pdf"
       ],
-      "observed_at": "2026-11-04T03:03:39+00:00"
-    },
-    {
-      "http_requests": 12,
-      "attempted_urls": [
-        "https://www.cm.nsysu.edu.tw/p/404-1024-380732.php?Lang=zh-tw",
-        "https://www.foxconnfoundation.org/news/80479d881F20",
-        "https://www.nvidia.com/en-us/research/graduate-fellowships/",
-        "https://www.wda.gov.tw/News_Content.aspx?n=31&s=19491&sms=10306",
-        "https://www.youth.ntpc.gov.tw/youth/ch/app/news/view?id=104&module=headnews&serno=e4415b82-9eca-45ca-aee5-d91edc32610f"
-      ],
-      "observed_at": "2026-11-04T03:04:21+00:00"
-    },
-    {
-      "http_requests": 8,
-      "attempted_urls": [
-        "https://www.aca.ntu.edu.tw/w/aca/GAADNews_24020514350023187",
-        "https://www.aca.ntu.edu.tw/w/aca/GAADNews_25011016132563216",
-        "https://www.aca.ntu.edu.tw/w/aca/GAADNews_26020916123732454",
-        "https://www.youth.ntpc.gov.tw/youth/ch/app/news/view?id=104&module=headnews&serno=e4415b82-9eca-45ca-aee5-d91edc32610f",
-        "https://gice.ntu.edu.tw/shownews.php?ID=7062"
-      ],
-      "observed_at": "2026-11-04T04:14:01+00:00"
-    },
-    {
-      "http_requests": 5,
-      "attempted_urls": [
-        "https://gice.ntu.edu.tw/shownews.php?ID=7278",
-        "https://gice.ntu.edu.tw/shownews.php?ID=7061",
-        "https://gice.ntu.edu.tw/shownews.php?ID=7279",
-        "https://gice.ntu.edu.tw/shownews.php?ID=7282"
-      ],
-      "observed_at": "2026-11-04T04:14:18+00:00"
-    },
-    {
-      "http_requests": 8,
-      "attempted_urls": [
-        "https://www.aca.ntu.edu.tw/w/aca/GAADNews_24020514350023187",
-        "https://www.aca.ntu.edu.tw/w/aca/GAADNews_25011016132563216",
-        "https://www.aca.ntu.edu.tw/w/aca/GAADNews_26020916123732454",
-        "https://www.youth.ntpc.gov.tw/youth/ch/app/news/view?id=104&module=headnews&serno=e4415b82-9eca-45ca-aee5-d91edc32610f",
-        "https://gice.ntu.edu.tw/shownews.php?ID=7062"
-      ],
-      "observed_at": "2026-11-04T05:17:47+00:00"
-    },
-    {
-      "http_requests": 5,
-      "attempted_urls": [
-        "https://gice.ntu.edu.tw/shownews.php?ID=7278",
-        "https://gice.ntu.edu.tw/shownews.php?ID=7061",
-        "https://gice.ntu.edu.tw/shownews.php?ID=7279",
-        "https://gice.ntu.edu.tw/shownews.php?ID=7282"
-      ],
-      "observed_at": "2026-11-04T05:19:03+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://admissionu01.usc.edu.tw/p/412-1045-3017.php?Lang=zh-tw",
-        "https://admissionu01.usc.edu.tw/var/file/45/1045/img/508/777240027.pdf",
-        "https://assistance-osa.ncku.edu.tw/p/412-1051-28653.php?Lang=zh-tw",
-        "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/2502/scholarship16_11108.pdf",
-        "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/2502/scholarship_09_10907.pdf",
-        "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/381/scholarship_05_11305.pdf",
-        "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/381/scholarship_11_1090305.pdf",
-        "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/381/scholarship_12-11304.pdf",
-        "https://assistance-osa.ntunhs.edu.tw/p/404-1042-84009.php?Lang=zh-tw",
-        "https://assistance.ncnu.edu.tw/p/405-1079-33488%2Cc694.php?Lang=zh-tw",
-        "https://assistance.ncnu.edu.tw/p/405-1079-38056%2Cc694.php?Lang=zh-tw",
-        "https://assistance.ncnu.edu.tw/p/405-1079-38597%2Cc694.php?Lang=zh-tw",
-        "https://assistance.ncnu.edu.tw/p/405-1079-38773%2Cc694.php?Lang=zh-tw",
-        "https://asx.yuntech.edu.tw/images/content/asxlaws/asg06%E7%A0%94%E7%A9%B6%E7%94%9F%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E.pdf",
-        "https://aws.amazon.com/education/awseducate/",
-        "https://education.github.com/pack",
-        "https://glrs.hl.gov.tw/glrsout/Download.ashx?FileID=2909&id=FL047417&type=LAW",
-        "https://law.chiayi.gov.tw/LawContent.aspx?id=FL022594&kw=",
-        "https://lf.hk.edu.tw/%E3%80%90%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E3%80%91%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E5%BF%B5%E6%85%88%E6%96%87%E6%95%99%E5%9F%BA%E9%87%91%E6%9C%83%E7%8D%8E%E5%8A%A9%E5%AD%B8/",
-        "https://ltu1700.video.ltu.edu.tw/p/doc24",
-        "https://military.ncu.edu.tw/download/%E5%9C%8B%E7%AB%8B%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8%E4%B8%8A%E8%A9%AE%E5%85%89%E7%BA%96%E8%88%88%E5%AD%B8%E7%8D%8E%E5%AD%B8%E9%87%91%E8%BE%A6%E6%B3%951130715.pdf",
-        "https://military.ncu.edu.tw/download/%E5%9C%8B%E7%AB%8B%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8%E6%96%B9%E9%A0%8C%E4%BB%81%E6%A0%A1%E5%8F%8B%E7%8D%8E%E5%AD%B8%E9%87%91%E8%BE%A6%E6%B3%951121023.pdf",
-        "https://military.ncu.edu.tw/download/%E5%9C%8B%E7%AB%8B%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8%E6%9D%8E%E5%9C%8B%E9%BC%8E%E5%85%88%E7%94%9F%E7%B4%80%E5%BF%B5%E7%8D%8E%E5%AD%B8%E9%87%91%E8%BE%A6%E6%B3%951110815.pdf",
-        "https://military.ncu.edu.tw/download/%E5%9C%8B%E7%AB%8B%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8%E6%9E%97%E9%84%A7%E7%A2%A7%E9%B3%B3%E5%A5%B3%E5%A3%AB%E7%B4%80%E5%BF%B5%E7%8D%8E%E5%AD%B8%E9%87%91%E8%BE%A6%E6%B3%951101018.pdf",
-        "https://military.ncu.edu.tw/download/%E5%9C%8B%E7%AB%8B%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8%E7%BE%85%E5%AE%B6%E5%80%AB%E6%A0%A1%E9%95%B7%E7%B4%80%E5%BF%B5%E7%8D%8E%E5%AD%B8%E9%87%91%E8%BE%A6%E6%B3%951090720.pdf",
-        "https://military.ncu.edu.tw/download/%E5%9C%8B%E7%AB%8B%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8%E9%99%B3%E9%B4%BB%E4%BF%8A%E5%85%88%E7%94%9F%E7%B4%80%E5%BF%B5%E7%8D%8E%E5%AD%B8%E9%87%91%E8%BE%A6%E6%B3%95260114.pdf",
-        "https://niuosa.niu.edu.tw/p/404-1004-62950.php",
-        "https://niuosa.niu.edu.tw/p/406-1004-75181%2Cr1440.php",
-        "https://niuosa.niu.edu.tw/p/406-1004-75392%2Cr1440.php",
-        "https://niuosa.niu.edu.tw/p/406-1004-75986%2Cr1440.php",
-        "https://niuosa.niu.edu.tw/p/406-1004-76041%2Cr1440.php",
-        "https://niuosa.niu.edu.tw/p/406-1004-76078%2Cr1440.php",
-        "https://nkstu.nkut.edu.tw/download.php?dir=news&filename=920cf3b4d367e4e5bbc94f1d51fe8104.odt&title=%E6%95%99%E8%82%B2%E9%83%A8%E8%87%BA%E7%81%A3%E7%8D%8E%E5%AD%B8%E9%87%91%E4%BD%9C%E6%A5%AD%E8%A6%81%E9%BB%9E%E4%BF%AE%E6%AD%A3%E8%A6%8F%E5%AE%9A",
-        "https://nkstu.nkut.edu.tw/front/stu_news_focus/news.php?ID=bmt1dF9zdHUmc3R1X25ld3NfZm9jdXM=&Sn=5064",
-        "https://oosa.cycu.edu.tw/wp-content/uploads/%E4%B8%AD%E5%8E%9F%E5%A4%A7%E5%AD%B8%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E5%8B%B5%E5%AD%B8%E7%8D%8E%E5%AD%B8%E9%87%91%E5%AF%A6%E6%96%BD%E8%BE%A6%E6%B3%95%E8%88%87%E6%84%8F%E9%A1%98%E6%9B%B8.pdf",
-        "https://oosa.cycu.edu.tw/wp-content/uploads/07__%E4%B8%AD%E5%8E%9F%E5%A4%A7%E5%AD%B8%E7%A0%94%E7%A9%B6%E7%94%9F%E5%8F%8A%E5%A4%A7%E5%AD%B8%E9%83%A8%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E8%BE%A6%E6%B3%95111%E5%AD%B8%E5%B9%B4%E5%BA%A6%E8%B5%B7%E9%81%A9%E7%94%A8.pdf",
-        "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-%E7%A5%90%E7%94%9F%E7%A0%94%E7%A9%B6%E5%9F%BA%E9%87%91%E6%9C%832026%E5%B9%B4%E5%BA%A6%E7%A2%A9%E5%A3%AB%E5%AD%B8%E4%BD%8D%E8%AB%96%E6%96%87%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E5%85%AC%E5%91%8A-72173792",
-        "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-%E8%81%AF%E5%90%88%E5%A0%B1%E7%B3%BB%E6%96%87%E5%8C%96%E5%9F%BA%E9%87%91%E6%9C%83115%E5%B9%B4-%E7%8E%8B%E6%83%95%E5%90%BE%E5%85%88%E7%94%9F%E6%96%B0%E8%81%9E%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%8A%89%E6%98%8C%E5%B9%B3%E5%85%88%E7%94%9F%E7%B4%80%E5%BF%B5%E7%8D%8E%E5%AD%B8%E9%87%91-80450293",
-        "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-115%E5%B9%B4%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E8%87%BA%E6%9D%B1%E7%B8%A3%E6%9E%97%E5%9D%A4%E6%B1%A0%E5%9F%BA%E9%87%91%E6%9C%83%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91-95436169",
-        "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MekUyTDNCMFlWOHpORE13T0Y4Mk1qRTVNekUyWHpVeU1qUXpMbkJrWmc9PQ==&fname=1454DGB0LO4411ZXLOLKKPJGTW30WTGG2034MPNPQP35XW40YSYWEGB40054JGEGNO00VXHHA404A4XT1430TSWW34B0NOYSVXVXDCTS34B0FG01SSGCWXFCMKPOCDNLHCA041XWVWPKHCYS1434YWLKCC35UTVWSW3045KL00HGXWQKICCCQPZXED10DCWTQOJG50KKDGJCTWYS21XTB0A5UWB0LLB4WSDCPKROKK04POPO&cg=509",
-        "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelUxTDNCMFlWOHpNakExTjE4Mk5UQXdNRGs1WHpJd05UZzVMbkJrWmc9PQ==&fname=WSGG01QKUSPO11HH50POSWXW143025RLRKFGDCICTXZTCC40USNKOPUWEC54OKGHSSCCGGMPA4NOLOYWMOMOQL00",
-        "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mell4TDNCMFlWOHpNRFV6T0Y4eE5ERTRORFkyWHpZek1qZzJMbkJrWmc9PQ==&fname=WW54RPOKIC44A1MPLOLKTSXTZSB4WT24KLB0SSHCCCJDFG40ZWNKCDB4WS10ROEGSSWWWWXTA404ROJGKOSWTSLOSTICXSLK0035NOA0UWZWCDUWFH10YWFCRKPOSSYXHCA0EGXWVWHC40IC14B0YS10QP35PKA0ROECUSQOWSTSRKB0DGTSPLJHEDXWPK10",
-        "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd5TDNCMFlWOHpOalEyT0Y4Mk5UTTNPVEV6WHpNME16RXdMbkJrWmc9PQ==&fname=WSGG01QKUSPO11HH50POSWXW143025RLRKFGDCICCCJDLK40KPROSTFGEC54OKGHSSCCGGMPA4NOLOYWMOMOQL00",
-        "https://ptlaw.pthg.gov.tw/Download.ashx?FileID=11695&id=FL051936&type=LAW",
-        "https://ptlaw.pthg.gov.tw/LawContent.aspx?id=FL051936",
-        "https://rb003.tcpa.edu.tw/var/file/6/1006/img/233/112930153.pdf",
-        "https://rb003.tcpa.edu.tw/var/file/6/1006/img/233/172077826.pdf",
-        "https://rb003.tcpa.edu.tw/var/file/6/1006/img/233/235764030.pdf",
-        "https://research.google/outreach/phd-fellowship/",
-        "https://staf-life.nptu.edu.tw/p/406-1074-191722%2Cr3893.php?Lang=zh-tw",
-        "https://staf-life.nptu.edu.tw/p/406-1074-194408%2Cr3893.php?Lang=zh-tw",
-        "https://staf-life.nptu.edu.tw/p/406-1074-198453%2Cr3893.php?Lang=zh-tw",
-        "https://staf-life.nptu.edu.tw/p/406-1074-198614%2Cr3893.php?Lang=zh-tw",
-        "https://staf-life.nptu.edu.tw/p/406-1074-200966%2Cr3893.php?Lang=zh-tw",
-        "https://staf-life.nptu.edu.tw/p/406-1074-201182%2Cr3893.php?Lang=zh-tw",
-        "https://stuaffweb.ncue.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mekk1TDNCMFlWOHlNVEV6TlY4eE5UazVORGc0WHpreE1ETXlMbkJrWmc9PQ==&fname=WW54RPOKIC44VXMPGGVWFCMOSTNK35WSWSJCGCGCNP25WSB5A0JCA0B4LOLKA0OKPOCCEH00DG04EGHC34XSTSA1DG24QLMOLPJDOODCYSROPOFGECOKYWFCMK000015TSJCSW14XSHCDGICKL240020ZTGDIGB0LKUS30TWFGA4FCTWROXW21ZXEDB0JCJGFC30ZTRLOP2414WSZTA130B514YWJGA4DGDCWXUSWW40NPYXIGXSNKMOZS30A13520UWYSHC00RLWSB5SSQOLLUWB0OOJGUWPKPOCD3500ZSLKLO14NKICLK34ROWTICTXJDKOB014B0GHKLSSPOUWPKPKLKLL25VSJCA0SXTW30USYS14B024KKUT35A4A5YSDCSWSWDGTSCDQKVWPOUX0520B0MOJCOO30TS34KLMOXSKKQPUXPOB0NK2030OKWSDCVWA0YWWWCDLLHC10ROWWSTNKXWYSUSUW35MPA1UXPOVSA0B01145",
-        "https://stuaffweb.ncue.edu.tw/p/405-1039-34832%2Cc1014.php",
-        "https://stuaffweb.ncue.edu.tw/p/405-1039-34897%2Cc1014.php",
-        "https://stuaffweb.ncue.edu.tw/var/file/39/1039/img/592/170000447.pdf",
-        "https://stuaffweb.ncue.edu.tw/var/file/39/1039/img/706/196463237.pdf",
-        "https://stuaffweb.ncue.edu.tw/var/file/39/1039/img/720/166962933.pdf",
-        "https://stuaffweb.ncue.edu.tw/var/file/39/1039/img/720/920239076.pdf",
-        "https://student.hwai.edu.tw/static/file/14/1014/img/136091254.pdf",
-        "https://student.hwai.edu.tw/static/file/14/1014/img/254843369.pdf",
-        "https://student.hwai.edu.tw/static/file/14/1014/img/868087132.pdf",
-        "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=MUpvTmFnbnZnNERWSVlmejk1cVhmVVVQamVXenRTaW1GWTRIMWxYMWE4ZVhldmgxNk85UHNOV09JajFtektTRGhVTDdpdHNjcUw5MXlseTFlQ1pHM0RMcHdWVnQxbTNyamZBbkNUZHhsMVk9&fname=UCswNzF6VFpJRzFqTVlHS2pJRmk3OTNqQ1UzRGZIa2pGOGZkaE8wOEp4U2VuamhjZlYvQkEwSXRZVGJtTFUxamd2Y0IwWjFqcm1LU25YTmIrbGo4WHkyL3orV3pjQkVQOVJQSnZqV3o3OW1vUkE1ZGZYZ283WHMrcFdYT2lvaTNsdTFzR3loSjVqWUR2V1NUUFRnVHFwLzhXSUU1dStvay9GYlRmZzIzNVBXWE5Hb24wbmVKMWdzbGVXb0lDa2pQeXk3MWJJcjNtZ2xpckt2eFlJdms4MG5xTzgrVzBxMHlyVUZvRzNtdURZK2dhVitIajFLQUxBczVGYkZhT2dqMktWUWY0aE5oY0RwazhuRUFjZlZrR1E9PQ==",
-        "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=Ums4ckNOcG91SHJod0x3dTRZQmQvWFpXYXMxejJmV2o1WmtvZzdkT3c2SE02d0dZNnFsQ0x6eXVNcThCZjdRZkk3Sms2R0dWb3JLMWpUSit0WVkwdENsVUgrSVRZWEE2WlBKeEFISDFaQms9&fname=RE5IZ01Ldkc4S1pUY1hTaVdVbFpWdE94aVRGZGR4M2RXT0lSdEhTWmVCekxMdlZzaXZlYUNXS3NxL0ZnaStUekZmamc1WllqRWZLcnp0WGZQcnVpTHFCcFg0ZVBVb0FzQ3prVnNWbzZDUFlwVkIvaUUyRndPbVR5Y1FCeDlXUVo=",
-        "https://student.tnnua.edu.tw/p/406-1005-58242%2Cr2019.php?Lang=zh-tw",
-        "https://studentlife.ccu.edu.tw/p/406-1034-96541%2Cr2791.php?Lang=zh-tw",
-        "https://studentlife.ccu.edu.tw/p/406-1034-96543%2Cr2789.php?Lang=zh-tw",
-        "https://studentlife.ccu.edu.tw/p/406-1034-97200%2Cr2789.php?Lang=zh-tw",
-        "https://tsweb.ntou.edu.tw/var/file/72/1072/img/117842972.pdf",
-        "https://tsweb.ntou.edu.tw/var/file/72/1072/img/799984673.docx",
-        "https://w3.tnua.edu.tw/115%E5%AD%B8%E5%B9%B4%E5%BA%A6-%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E5%8B%B5%E5%AD%B8%E7%8D%8E%E5%AD%B8%E9%87%91%E9%87%9D%E5%B0%8D114-2%E6%9C%AA%E8%BE%A6%E7%90%86%E5%B0%B1%E5%AD%B8/",
-        "https://www.auden.com.tw/2026scholarship/",
-        "https://www.cgu.edu.tw/academic/Contents?nodeId=10853",
-        "https://www.chtf.org.tw/news/912",
-        "https://www.chtf.org.tw/news/928",
-        "https://www.csroc.org.tw/file/files/001-%E8%B3%87%E8%A8%8A%E4%BA%BA%E7%A4%BE%E6%9C%83%E9%97%9C%E6%87%B7%E7%8D%8E%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%BE%A6%E6%B3%95-20250502.pdf",
-        "https://www.foxconnfoundation.org/news/807445EF6B20",
-        "https://www.foxconnfoundation.org/plan/scholar/university",
-        "https://www.foxconnfoundation.org/plan/technology_award/",
-        "https://www.gfc.org.tw/sites/www.gfc.org.tw/files/2026%E7%AC%AC%E5%8D%81%E5%9B%9B%E5%B1%86%E5%B4%87%E5%8F%8B%E5%AF%A6%E6%A5%AD%E7%8D%8E%E5%AD%B8%E9%87%91%EF%BC%BF%E7%94%B3%E8%AB%8B%E8%BE%A6%E6%B3%95%E5%8F%8A%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C.pdf",
-        "https://www.nncf.org/service/subsidy/l13jh",
-        "https://www.osa.nchu.edu.tw/osa/laa/postgraduate/rule_1071226_2.pdf",
-        "https://www.osa.nchu.edu.tw/osa/laa/scholarship/alumni_1130809.pdf",
-        "https://www.osa.nchu.edu.tw/osa/laa/scholarship/cct_hs_1130126_3.pdf",
-        "https://www.osa.nchu.edu.tw/osa/laa/scholarship/cct_stem_1130126_3.pdf",
-        "https://www.osa.nchu.edu.tw/osa/laa/scholarship/lagoon_1140603.pdf",
-        "https://www.osa.nchu.edu.tw/osa/laa/scholarship/largan_1121011_3.pdf",
-        "https://www.osa.nchu.edu.tw/osa/laa/scholarship/lemidi_1130201_3.pdf",
-        "https://www.osa.nchu.edu.tw/osa/laa/scholarship/research_paper_award_1130515_7.pdf",
-        "https://www.osa.nchu.edu.tw/osa/laa/scholarship/swj_1140904.pdf",
-        "https://www.osa.nchu.edu.tw/osa/laa/sys/uploads/tadnews/file/nsn_2092_1_77H.pdf",
-        "https://www.osa.nchu.edu.tw/osa/laa/sys/uploads/tadnews/file/nsn_2292_3.pdf",
-        "https://www.ta-yung.com.tw/news/5",
-        "https://www.tfrd.org.tw/tfrd/news/content/id/3751",
-        "https://www.vac.gov.tw/cp-2103-4073-1.html",
-        "https://www.yzu.edu.tw/admin/st/index.php/tw/s-news-tw/7161-st-lgs20261028-1400-02",
-        "https://www.yzu.edu.tw/admin/st/index.php/tw/s-news-tw/7162-st-lgs20260126-1430-03",
-        "https://www.yzu.edu.tw/admin/st/index.php/tw/s-news-tw/7165-st-lgs20261030-1530-01",
-        "https://www.yzu.edu.tw/admin/st/index.php/tw/s-news-tw/7173-st-lgs20261106-1430-01"
-      ],
-      "observed_at": "2026-11-07T21:31:52+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://www.ccf.org.tw/unitoutweb/laravel-filemanager/files/39/68833a3f57de5.pdf"
-      ],
-      "observed_at": "2026-11-08T03:40:26+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://azure.microsoft.com/free/students/",
-        "https://edu.law.moe.gov.tw/LawContent.aspx?id=GL000019",
-        "https://m.moa.gov.tw/api/DownloadFile/GetFile/2547773",
-        "https://military-osa.ncku.edu.tw/var/file/55/1055/img/406/181611679.pdf",
-        "https://osa.nycu.edu.tw/osa/ch/app/artwebsite/doc?module=artwebsite&detailNo=1476394271421501440&type=s",
-        "https://sa.site.nthu.edu.tw/app/index.php?Action=downloadfile&file=Mlg4SmhMYmhkTW1lK0FaSEczUi94amk0VStML2FHbU1KL01JdkZ6T0RETmRzT1NBWFhwc3VjcmFhclMyNlpFM1FiZjFQRFJHTXNPS3R1aFZ1R0huQi9Pekc2K3FSOCtGUzBhUXowdUIvUVE9&fname=TUtnWVdqNWVUb2h2dnpOcFR5VEtnS0JRTkJOVW5ON2dkSU9TRjFaTnJOYVgzZzI2dHQwZEJGSHl0V2w2T29WazErcEtkTXNnMkNyQ2dJc094L3pLRkpBaWpoVjRMd1lxa2FDNjdIUnN6eDNzNkFFVkh4ZVc3VWtFNzdnL2I1T3VLVlFmNGhOaGNEcGs4bkVBY2ZWa0dRPT0=&cg=15113",
-        "https://www.adobe.com/tw/creativecloud/buy/students.html",
-        "https://www.apple.com/tw-edu/store",
-        "https://www.figma.com/education/",
-        "https://www.ht.org.tw/religion2666.htm",
-        "https://www.jetbrains.com/community/education/",
-        "https://www.myunidays.com/TW/zh-TW",
-        "https://www.notion.com/product/notion-for-education",
-        "https://www.spotify.com/tw/student/",
-        "https://www.tableau.com/academic/students",
-        "https://www.wrp.org.tw/OnePage.aspx?mid=39&id=85",
-        "https://www.you-care.org.tw/List.aspx?mid=79"
-      ],
-      "observed_at": "2026-11-08T05:28:54+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://edu.law.moe.gov.tw/LawContent.aspx?id=GL000693",
-        "https://ifi.immigration.gov.tw/wSite/ct?xItem=101733&ctNode=37277&mp=1",
-        "https://laws.gov.taipei/law/LawSearch/LawArticleContent/FL002598",
-        "https://laws.gov.taipei/law/LawSearch/LawArticleContent/FL002892",
-        "https://life.dsa.fju.edu.tw/DownloadNewsFileServlet?file=1151",
-        "https://life.dsa.fju.edu.tw/DownloadSubLabelFileServlet?menuID=4&labelID=36&subLabelID=1143&fileID=2",
-        "https://life.dsa.fju.edu.tw/newsDetail.jsp?newsID=2552&newsClassID=12",
-        "https://life.dsa.fju.edu.tw/newsDetail.jsp?newsID=2556&newsClassID=12",
-        "https://military-osa.ncku.edu.tw/var/file/55/1055/img/406/408678570.pdf",
-        "https://osa.nccu.edu.tw/tw/%E7%94%9F%E6%B4%BB%E4%BA%8B%E5%8B%99%E6%9A%A8%E5%83%91%E7%94%9F%E8%BC%94%E5%B0%8E%E7%B5%84/%E5%AD%B8%E7%94%9F%E5%8A%A9%E5%AD%B8%E6%8E%AA%E6%96%BD/%E4%B8%8D%E5%88%A9%E8%99%95%E5%A2%83%E5%AD%B8%E7%94%9F%E5%8A%A9%E5%AD%B8%E9%87%91",
-        "https://osa.nccu.edu.tw/tw/%E7%94%9F%E6%B4%BB%E4%BA%8B%E5%8B%99%E6%9A%A8%E5%83%91%E7%94%9F%E8%BC%94%E5%B0%8E%E7%B5%84/%E5%AD%B8%E7%94%9F%E5%8A%A9%E5%AD%B8%E6%8E%AA%E6%96%BD/%E4%B8%8D%E5%88%A9%E8%99%95%E5%A2%83%E5%AD%B8%E7%94%9F%E5%A4%9A%E5%85%83%E7%94%9F%E7%90%86%E7%94%A8%E5%93%81%E5%B0%88%E9%A0%85%E8%A3%9C%E5%8A%A9",
-        "https://osa.nccu.edu.tw/tw/%E7%94%9F%E6%B4%BB%E4%BA%8B%E5%8B%99%E6%9A%A8%E5%83%91%E7%94%9F%E8%BC%94%E5%B0%8E%E7%B5%84/%E5%AD%B8%E7%94%9F%E5%8A%A9%E5%AD%B8%E6%8E%AA%E6%96%BD/%E5%A4%B1%E6%A5%AD%E5%8B%9E%E5%B7%A5%E5%AD%90%E5%A5%B3%E5%B0%B1%E5%AD%B8%E8%A3%9C%E5%8A%A9",
-        "https://osa.nccu.edu.tw/tw/%E7%94%9F%E6%B4%BB%E4%BA%8B%E5%8B%99%E6%9A%A8%E5%83%91%E7%94%9F%E8%BC%94%E5%B0%8E%E7%B5%84/%E5%AD%B8%E7%94%9F%E5%8A%A9%E5%AD%B8%E6%8E%AA%E6%96%BD/%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D/%E7%B7%9A%E4%B8%8A%E7%94%B3%E8%AB%8B",
-        "https://osa.nccu.edu.tw/tw/%E7%94%9F%E6%B4%BB%E4%BA%8B%E5%8B%99%E6%9A%A8%E5%83%91%E7%94%9F%E8%BC%94%E5%B0%8E%E7%B5%84/%E5%AD%B8%E7%94%9F%E5%8A%A9%E5%AD%B8%E6%8E%AA%E6%96%BD/%E6%80%A5%E9%9B%A3%E6%85%B0%E5%8A%A9/%E6%80%A5%E9%9B%A3%E6%85%B0%E5%8A%A9",
-        "https://sa.site.nthu.edu.tw/app/index.php?Action=downloadfile&file=Mlg4SmhMYmhkTW1lK0FaSEczUi94aFNhcEMvZm9qdlZ5UGNpMnpWblRZRUtUeDU0TFlJQ2NtaC9OVDB3TmVkWUw2MS90R2lkZXNjZnNNMytMRkFacVBPekc2K3FSOCtGUzBhUXowdUIvUVE9&fname=eFpoVUlucDl6Q2tKOTE4OHBmUkVSanBUMFBiM2NNZTVESGR2QWpyeEdmV0krdy9ZbEFTLzUySUZ1dmZMR1c5cmlCcUtteUFScHQ5d3Qwd1Y2elUxRkRwVDBQYjNjTWU1REhkdkFqcnhHZlVxNU9zenYrK3U5VTlnV1VpMll3RGsrbS9VY3BWdU02b3hvQ1dzbURvQjdhci9sNzBxL25oTUg0VkUyZ3lIZ1pReTZjRlZiZFp0NjQzd0p3azNjWmRX&cg=15113",
-        "https://support.google.com/youtube/answer/9169274?hl=zh-Hant",
-        "https://welfare.ntpc.gov.tw/viewService/show/1008038?actionName=list6&fromOpa=1",
-        "https://www.apple.com/tw/apple-music/",
-        "https://www.foxconnfoundation.org/news/7b09cc55fbc5",
-        "https://www.microsoft.com/education/products/office",
-        "https://www.microsoft.com/en-us/research/academic-program/phd-fellowship/"
-      ],
-      "observed_at": "2026-11-08T07:24:23+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://assistance.sa.ntnu.edu.tw/download/31/%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91/11680/%E3%80%8C%E6%8E%A5%E5%8F%97%E6%8D%90%E8%B4%88%E7%8D%8E%E5%AD%B8%E9%87%91%E8%A1%8C%E6%94%BF%E9%81%8B%E4%BD%9C%E5%8F%8A%E7%AE%A1%E7%90%86%E4%BD%9C%E6%A5%AD%E8%A6%81%E9%BB%9E%E3%80%8D115-5.pdf",
-        "https://assistance.sa.ntnu.edu.tw/download/31/%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91/11914/%E6%8E%A5%E5%8F%97%E6%8D%90%E8%B4%88%E7%8D%8E%E5%AD%B8%E9%87%91%E4%BD%9C%E6%A5%AD%E8%A6%8F%E5%AE%9A110-3.pdf",
-        "https://rb005.ndhu.edu.tw/p/403-1005-3743-1.php",
-        "https://rb005.ndhu.edu.tw/p/403-1005-402.php",
-        "https://rb005.ndhu.edu.tw/p/412-1005-7230.php",
-        "https://website.ncyu.edu.tw/life/Subject/Detail/193463?nodeId=59894",
-        "https://website.ncyu.edu.tw/life/Subject/Detail/220156?nodeId=59894",
-        "https://website.ncyu.edu.tw/life/Subject/Detail/237600?nodeId=59894"
-      ],
-      "observed_at": "2026-11-10T04:01:37+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://assistance.sa.ntnu.edu.tw/download/31/%E9%81%B8%E5%96%AE-%E5%8A%A9%E5%AD%B8%E9%87%91/3595/%E6%A0%A1%E5%85%A7%E5%A4%96%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E9%A0%88%E7%9F%A5.pdf",
-        "https://assistance.sa.ntnu.edu.tw/download/58/%E5%8A%A9%E5%AD%B8%E9%87%91%E6%B3%95%E8%A6%8F/7245/%E9%82%84%E9%A1%98%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%A6%81%E9%BB%9E.pdf",
-        "https://assistance.sa.ntnu.edu.tw/download/98/%E8%8B%B1%E6%96%87%E6%B3%95%E8%A6%8F-%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91/11887/fulfilling-dreams-grant-%E5%9C%93%E5%A4%A2%E8%82%B2%E6%89%8D%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A6%81%E9%BB%9E%E4%B8%AD%E8%8B%B1%E6%96%87%E7%89%88.pdf",
-        "https://assistance.sa.ntnu.edu.tw/scholarships-1-4/",
-        "https://assistance.sa.ntnu.edu.tw/scholarships-1-5/",
-        "https://assistance.sa.ntnu.edu.tw/scholarships-1-6/",
-        "https://osa.npust.edu.tw/wp-content/uploads/2026/06/%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D-115-1%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D%E9%A0%88%E7%9F%A5.pdf",
-        "https://rb005.ndhu.edu.tw/p/404-1005-146460.php",
-        "https://rb005.ndhu.edu.tw/p/404-1005-158425.php",
-        "https://rb005.ndhu.edu.tw/p/404-1005-219526.php",
-        "https://rb005.ndhu.edu.tw/var/file/5/1005/attach/87/pta_121591_4009410_76811.pdf",
-        "https://rb005.ndhu.edu.tw/var/file/5/1005/attach/87/pta_156659_2999700_41457.pdf",
-        "https://service.utaipei.edu.tw/p/405-1034-124086%2Cc3994.php?Lang=zh-tw",
-        "https://service.utaipei.edu.tw/p/405-1034-133512%2Cc3994.php?Lang=zh-tw",
-        "https://service.utaipei.edu.tw/p/405-1034-133518%2Cc3994.php?Lang=zh-tw",
-        "https://service.utaipei.edu.tw/p/405-1034-133588%2Cc3994.php?Lang=zh-tw",
-        "https://student.ntust.edu.tw/p/405-1053-82565%2Cc8425.php?Lang=zh-tw",
-        "https://wdsa.nttu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mek14TDNCMFlWOHhPVFV5TkRKZk1UVTVOekV3TTE4MU1ESXpOQzV3WkdZPQ==&fname=0054RPA0RK4441YXHCLKOKMO1430WTRLDGJC40KKCCVX0040UWYWFCLLLO10NKOKSSWWIH35A4045430YWOKTS3434B0NOYSVXVXXWTS34MKB001USSSYWFCNPPOPPKKDGA050TXZSNKDCICDG34YSMPLP35QPSWUSECYSUW34OK01USYWDCTX054410IGYWQOB4542520ROSWWSML2504TS3430JCFGYSGGKLQK00WWPPKKWW04SXMOSTTWJG00OPB0OKGCVXZTDC4014B045SWOOKKTTGH44CCXT15FG04TXXTVWXSOKLKUSFGRLHG&cg=4643",
-        "https://wdsa.nttu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN5TDNCMFlWOHhORGN3TkRsZk5qSTVPRGcxTmw4MU1qWXhOeTV3WkdZPQ==&fname=LOGGROOKWWCGA1YXEDLKSW24143025RLYSFG04XSVXGDFG40OKFC24POWWOOFGOKPOPOGG01A404ROJGKOSWTSLO34B0NOYSVXVXDCTSWSB0VSOKUSKKYWFCNO4051ZXDGA050TXZSNKDCICUSB004NPGGGDQP21POB445KL34OK01USA4XWZX054410NPGDXSOKSWLKWSROCGXSUTXT04B5DCMK30B4GGPOGHQKGC40LLMPEDLK3024FCMOXW25DGJCSS10GGGDXWA0A0MKPPDGOOKKYWGH44POHD15FG04TX14KOOKEGHCUSB0NKWSGGYT44FCWSTSVSVSLOOOUWOK44LKDDYXEDPOSX24MKKOUSWS50FGWSMKJDGDKOA5NKEC455400A4RKFCA4DCYTKK00POKP14IGJGLOWSB4JGA1A1&cg=4660"
-      ],
-      "observed_at": "2026-11-16T08:09:56+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://osa.npust.edu.tw/wp-content/uploads/2026/06/%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D-115-1%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D%E9%A0%88%E7%9F%A5.pdf",
-        "https://osa.ntua.edu.tw/userfiles/files/(%E4%BF%AE%E6%AD%A3)%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E8%97%9D%E8%A1%93%E5%A4%A7%E5%AD%B8%E5%8E%9F%E4%BD%8F%E6%B0%91%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E4%BD%9C%E6%A5%AD%E5%8E%9F%E5%89%870106.pdf",
-        "https://rb005.ndhu.edu.tw/p/404-1005-158425.php",
-        "https://sa1.isu.edu.tw/page/%E5%BC%B1%E5%8B%A2%E5%8A%A9%E5%AD%B8-1MydC5UNtpGy",
-        "https://sa1.isu.edu.tw/storage/files/I3kxa65zhpJcyrHH0Z3UFemlWVbtHgG48s8ODChL.pdf",
-        "https://sa1.isu.edu.tw/storage/files/XqXIjgRwac9Ylb3GgAd7xoPbTKBeWUBZ0QuTT2rW.pdf",
-        "https://sa1.isu.edu.tw/storage/files/boHjS4AlPGtg5irkM9QYhxVrn9SACZWnW0xvPPvz.pdf",
-        "https://scholarship.ntut.edu.tw/p/404-1043-149760.php",
-        "https://scholarship.ntut.edu.tw/p/404-1043-151610.php",
-        "https://scholarship.ntut.edu.tw/p/404-1043-154480.php",
-        "https://scholarship.ntut.edu.tw/p/405-1043-151280%2Cc13136.php",
-        "https://scholarship.ntut.edu.tw/p/406-1043-156350%2Cr1652.php",
-        "https://scholarship.ntut.edu.tw/p/406-1043-156355%2Cr1652.php",
-        "https://scholarship.ntut.edu.tw/p/406-1043-85347%2Cr1652.php",
-        "https://scholarship.ntut.edu.tw/p/412-1043-13159.php",
-        "https://service.utaipei.edu.tw/p/404-1034-136098.php?Lang=zh-tw",
-        "https://service.utaipei.edu.tw/p/405-1034-133518%2Cc3994.php?Lang=zh-tw",
-        "https://service.utaipei.edu.tw/p/405-1034-135891%2Cc63.php?Lang=zh-tw",
-        "https://service.utaipei.edu.tw/p/405-1034-136291%2Cc63.php?Lang=zh-tw",
-        "https://student.fcu.edu.tw/%E6%80%A5%E9%9B%A3%E6%95%91%E5%8A%A9/",
-        "https://student.fcu.edu.tw/%E6%B7%B1%E8%80%95%E5%8A%A9%E5%AD%B8%E9%87%91/",
-        "https://student.fcu.edu.tw/%E7%94%9F%E6%B4%BB%E5%8A%A9%E5%AD%B8%E9%87%91/",
-        "https://student.ntust.edu.tw/p/405-1053-82565%2Cc8425.php?Lang=zh-tw",
-        "https://student.ntust.edu.tw/p/412-1053-11221.php?Lang=zh-tw",
-        "https://student.ntust.edu.tw/p/412-1053-8425.php?Lang=zh-tw",
-        "https://wdsa.nttu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mek14TDNCMFlWOHhPVFV5TkRKZk1UVTVOekV3TTE4MU1ESXpOQzV3WkdZPQ==&fname=0054RPA0RK4441YXHCLKOKMO1430WTRLDGJC40KKCCVX0040UWYWFCLLLO10NKOKSSWWIH35A4045430YWOKTS3434B0NOYSVXVXXWTS34MKB001USSSYWFCNPPOPPKKDGA050TXZSNKDCICDG34YSMPLP35QPSWUSECYSUW34OK01USYWDCTX054410IGYWQOB4542520ROSWWSML2504TS3430JCFGYSGGKLQK00WWPPKKWW04SXMOSTTWJG00OPB0OKGCVXZTDC4014B045SWOOKKTTGH44CCXT15FG04TXXTVWXSOKLKUSFGRLHG&cg=4643",
-        "https://wdsa.nttu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MemN5TDNCMFlWOHhORGN3TkRsZk5qSTVPRGcxTmw4MU1qWXhOeTV3WkdZPQ==&fname=LOGGROOKWWCGA1YXEDLKSW24143025RLYSFG04XSVXGDFG40OKFC24POWWOOFGOKPOPOGG01A404ROJGKOSWTSLO34B0NOYSVXVXDCTSWSB0VSOKUSKKYWFCNO4051ZXDGA050TXZSNKDCICUSB004NPGGGDQP21POB445KL34OK01USA4XWZX054410NPGDXSOKSWLKWSROCGXSUTXT04B5DCMK30B4GGPOGHQKGC40LLMPEDLK3024FCMOXW25DGJCSS10GGGDXWA0A0MKPPDGOOKKYWGH44POHD15FG04TX14KOOKEGHCUSB0NKWSGGYT44FCWSTSVSVSLOOOUWOK44LKDDYXEDPOSX24MKKOUSWS50FGWSMKJDGDKOA5NKEC455400A4RKFCA4DCYTKK00POKP14IGJGLOWSB4JGA1A1&cg=4660",
-        "https://wdsa.nttu.edu.tw/p/404-1009-181313.php?Lang=zh-tw",
-        "https://web-ch.scu.edu.tw/index.php/life/file/7150",
-        "https://web-ch.scu.edu.tw/life/file/2450/2004"
-      ],
-      "observed_at": "2026-11-18T16:00:49+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://claude.com/programs/team-plan-for-scientists"
-      ],
-      "observed_at": "2026-11-19T04:35:18+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://claude.com/programs/team-plan-for-scientists"
-      ],
-      "observed_at": "2026-11-19T05:01:21+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://rd.mc.ntu.edu.tw/bomrd/ntu2/file.asp?filename=2026102895354.pdf"
-      ],
-      "observed_at": "2026-11-19T05:33:20+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://rd.mc.ntu.edu.tw/bomrd/ntu2/file.asp?filename=2026102895354.pdf"
-      ],
-      "observed_at": "2026-11-19T06:32:50+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://rd.mc.ntu.edu.tw/bomrd/ntu2/file.asp?filename=2026102895354.pdf"
-      ],
-      "observed_at": "2026-11-19T07:02:48+00:00"
-    },
-    {
-      "http_requests": 0,
-      "kind": "same_round",
-      "attempted_urls": [
-        "https://assistance.sa.ntnu.edu.tw/download/95/%E6%80%A5%E9%9B%A3%E6%B3%95%E8%A6%8F/10165/%E6%9C%AC%E6%A0%A1%E5%AD%B8%E7%94%9F%E6%80%A5%E9%9B%A3%E6%85%B0%E5%8A%A9%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E114-3-26.pdf",
-        "https://assistance.sa.ntnu.edu.tw/download/95/%E6%80%A5%E9%9B%A3%E6%B3%95%E8%A6%8F/11582/%E6%95%99%E8%82%B2%E9%83%A8_%E5%AD%B8%E7%94%A2%E5%9F%BA%E9%87%91%E8%A8%AD%E7%BD%AE%E6%80%A5%E9%9B%A3%E6%85%B0%E5%95%8F%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E115-7-6.pdf",
-        "https://assistance.sa.ntnu.edu.tw/ministry-edu-3/",
-        "https://indigenous.moe.gov.tw/article/view/154f292c7693",
-        "https://lf.hk.edu.tw/wp-content/plugins/download-attachments/includes/download.php?id=9522",
-        "https://sa.nuk.edu.tw/p/412-1009-6046.php?Lang=zh-tw",
-        "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?ncsn=1",
-        "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=738",
-        "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=745",
-        "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=837",
-        "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=838",
-        "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=842",
-        "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=843",
-        "https://ws.moe.edu.tw/001/Upload/7/relfile/6616/99806/92d4b919-8422-41a9-a952-3394bb0bdf6a.pdf",
-        "https://www.chemistry.tku.edu.tw/chemistry/wp-content/uploads/2026/05/%E7%94%84%E9%81%B8%E7%B0%A1%E7%AB%A0-5.pdf",
-        "https://www.cksh.tp.edu.tw/news/%E3%80%90%E8%BD%89%E7%9F%A5%E3%80%91%E3%80%8C%E9%9D%92%E5%B9%B4%E7%99%BE%E5%84%84%E6%B5%B7%E5%A4%96%E5%9C%93%E5%A4%A2%E5%9F%BA%E9%87%91%E8%A8%88%E7%95%AB%E3%80%8D%E5%85%A8%E9%A1%8D%E8%A3%9C%E5%8A%A9/",
-        "https://www.cksh.tp.edu.tw/news/%EF%B9%9D1142%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%EF%B9%9E%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E5%8F%B0%E5%8C%97%E5%B8%82%E9%97%9C%E6%B8%A1%E5%AE%AE%E3%80%8C115%E5%B9%B4%E5%8A%A9%E5%AD%B8%E9%87%91/",
-        "https://www.cksh.tp.edu.tw/news/%EF%B9%9D1151%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%EF%B9%9E115%E5%B9%B4%E8%87%BA%E5%8C%97%E5%B8%82%E7%AB%8B%E9%AB%98%E4%B8%AD%E8%81%B7%E3%80%81%E5%9C%8B%E4%B8%AD%E5%93%81%E8%A1%8C%E5%84%AA%E8%89%AF/",
-        "https://www.cksh.tp.edu.tw/news/%EF%B9%9D1151%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%EF%B9%9E1151%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80/",
-        "https://www.edu.tw/helpdreams/Grants_Content.aspx?n=2BBF7170197CE7D3&sms=0A01A72AAB9E5CD4&s=367921C6BC7A934E",
-        "https://www.edu.tw/helpdreams/cp.aspx?n=08EB3E263AFD7DE5&s=A67F74D29EC2883C",
-        "https://www.hgsh.hc.edu.tw/news/%E5%85%AC%E5%91%8A115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80/",
-        "https://www.hgsh.hc.edu.tw/news/%E8%BD%89%E7%9F%A5%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E8%82%B2%E7%94%B0%E7%A4%BE%E6%9C%83%E7%A6%8F%E5%88%A9%E6%85%88%E5%96%84%E5%9F%BA%E9%87%91%E6%9C%83%E3%80%8C2026%E7%99%8C%E5%8F%8B%E5%AE%B6/",
-        "https://www.hgsh.hc.edu.tw/news/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8Cstem%E4%BA%BA%E6%89%8D%E5%9F%B9%E8%82%B2%E7%8D%8E%E5%AD%B8%E9%87%91%E3%80%8D%E6%AD%A1%E8%BF%8E%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D9-16%E6%88%AA%E6%AD%A2/",
-        "https://www.hgsh.hc.edu.tw/view-doc/8/%E6%96%B0%E7%AB%B9%E5%B8%82%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E5%8F%8A%E5%AF%A9%E6%9F%A5%E5%8E%9F%E5%89%87.pdf",
-        "https://www.slceas.org.tw/index.php/scholarship/scholarship02",
-        "https://www.zlsh.tp.edu.tw/news/%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB/",
-        "https://www.zlsh.tp.edu.tw/news/%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E5%A2%A8%E4%BB%99%E7%A4%BE%E6%9C%83%E7%A6%8F%E5%88%A9%E6%85%88%E5%96%84%E5%9F%BA%E9%87%91%E6%9C%83%E3%80%8C%E6%80%A5%E9%9B%A3%E6%95%91%E5%8A%A9%E9%87%91%E3%80%8D-4/",
-        "https://www.zlsh.tp.edu.tw/news/%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E7%AB%8B%E8%B3%A2%E6%95%99%E8%82%B2%E5%9F%BA%E9%87%91%E6%9C%83%E2%94%80%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E6%A8%99%E6%BA%96%E5%8F%8A%E8%BE%A6",
-        "https://www.zlsh.tp.edu.tw/news/%E8%BD%89%E7%9F%A5%E8%87%BA%E5%8C%97%E5%B8%82%E5%8D%97%E6%B8%AF%E5%8D%80%E6%B0%91%E4%BF%97%E5%A7%94%E5%93%A1%E6%9C%83114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E5%84%AA%E7%A7%80%E7%8D%8E%E5%8A%A9%E5%AD%B8/",
-        "https://www.zlsh.tp.edu.tw/news/%E8%BD%89%E7%9F%A5%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E5%8F%B0%E5%8C%97%E5%B8%82%E8%89%8B%E8%88%BA%E9%BE%8D%E5%B1%B1%E5%AF%BA115%E5%AD%B8%E5%B9%B4%E7%AC%AC%E4%B8%80%E5%AD%B8%E6%9C%9F%E7%8D%8E/",
-        "https://www.zlsh.tp.edu.tw/news/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80-%E5%AD%B8%E7%94%9F/"
-      ],
-      "observed_at": "2026-12-03T03:41:31+00:00"
+      "kind": "linked_pdf",
+      "observed_at": "2026-12-03T08:00:06+00:00"
     }
   ],
   "records": {
@@ -49590,24 +49206,42 @@
       "candidate_sha256": "d741548291b61a4f7a54bdb944e4f8280d2bc7ec0dd068fa015958423b22f878"
     },
     "cand-discovery-dd1d6aadae79b974f-fd4304cb": {
+      "candidate_sha256": "79ac479bfb299317338df86204536e55c5e20ca4822bfc516cb43160f4cc5103",
       "url": "https://www.zlsh.tp.edu.tw/news/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80-%E5%AD%B8%E7%94%9F/",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-12-03T03:42:09+00:00",
-      "raw_sha256": "a9e6b539c325b1502ccee0e9a834de38e939288e51fab354440e49a9277ac930",
-      "revision_id": "fbce0ec577e96dc1dcbebea43253b691cb1ce5a940d165dc29408e731c1f6b90",
+      "observed_at": "2026-12-03T08:00:06+00:00",
+      "raw_sha256": "7cc3b0b55701781ffeb93fbfc5b98be975fbcef3d146e6417bb34e03082585a9",
+      "revision_id": "819d5895616135fa4b9af227629e323c076e06c6c5a8cdfd5f499984bb52abbc",
       "format": "html",
-      "parser_sha256": "727ac29dcd74236857e195136e28cf7a25c19a1183f411ad1240be8e3f57896d",
-      "card_revision_id": "fd4304cb879019de001d7fba56a91903f777eeca6bbdba03b0c64b8385d59542",
       "policy": {
         "version": "time-policy-1",
-        "submission_mode": "undetermined",
+        "submission_mode": "recurring",
         "review_mode": "not_stated",
-        "rules": [],
-        "gaps": [
-          "time_not_projected"
-        ]
+        "rules": [
+          {
+            "rule_id": "merged/0",
+            "kind": "recurring",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源明示週期性受理；當期具體日期另查",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-dd1d6aadae79b974f",
+                "revision_id": "01e12f8cbef3cc8564ac81590af93e2f4343d7203a7fc82a7571ab92084eea49",
+                "locator": "PDF page 6 + PDF page 6 + PDF page 6",
+                "evidence_path": "temporal_replay/submission",
+                "url": "https://www.zlsh.tp.edu.tw/view-doc/136/%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E7%8D%8E%E5%AD%B8%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E.pdf"
+              }
+            ]
+          }
+        ],
+        "gaps": []
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [
         {
           "locator": "article / text-block 2",
@@ -49988,7 +49622,436 @@
         }
       ],
       "undetermined_subkind": "unparsed_timing_clause",
-      "candidate_sha256": "619cf0a822e2d49fd7d0811f9d58338814379ccf30c1dd8bdfc9ed3cbab0ed82"
+      "attachment_attempts": [
+        {
+          "parent_url": "https://www.zlsh.tp.edu.tw/news/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80-%E5%AD%B8%E7%94%9F/",
+          "status": "read",
+          "parent_reused": true,
+          "url": "https://www.zlsh.tp.edu.tw/view-doc/136/%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E7%8D%8E%E5%AD%B8%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E.pdf",
+          "submission_mode": "recurring"
+        }
+      ],
+      "history": [
+        {
+          "candidate_sha256": "79ac479bfb299317338df86204536e55c5e20ca4822bfc516cb43160f4cc5103",
+          "url": "https://www.zlsh.tp.edu.tw/news/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80-%E5%AD%B8%E7%94%9F/",
+          "status": "replayed",
+          "reason": null,
+          "observed_at": "2026-12-03T07:59:36+00:00",
+          "raw_sha256": "7cc3b0b55701781ffeb93fbfc5b98be975fbcef3d146e6417bb34e03082585a9",
+          "revision_id": "819d5895616135fa4b9af227629e323c076e06c6c5a8cdfd5f499984bb52abbc",
+          "format": "html",
+          "policy": {
+            "version": "time-policy-1",
+            "submission_mode": "undetermined",
+            "review_mode": "not_stated",
+            "rules": [],
+            "gaps": [
+              "time_not_projected"
+            ]
+          },
+          "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
+          "diagnostics": [
+            {
+              "locator": "article / text-block 2",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 3",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 14",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "date",
+                "2026-12-11"
+              ]
+            },
+            {
+              "locator": "article / text-block 15",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "date",
+                "2026-12-11"
+              ]
+            },
+            {
+              "locator": "article / text-block 16",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "date",
+                "2026-12-11"
+              ]
+            },
+            {
+              "locator": "article / text-block 17",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "date",
+                "2026-12-11"
+              ]
+            },
+            {
+              "locator": "article / text-block 18",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "date",
+                "2026-12-11"
+              ]
+            },
+            {
+              "locator": "article / text-block 19",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "date",
+                "2026-12-11"
+              ]
+            },
+            {
+              "locator": "article / text-block 20",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "date",
+                "2026-12-11"
+              ]
+            },
+            {
+              "locator": "article / text-block 21",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "date",
+                "2026-12-11"
+              ]
+            },
+            {
+              "locator": "article / text-block 22",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "date",
+                "2026-12-11"
+              ]
+            },
+            {
+              "locator": "article / text-block 23",
+              "has_deadline": false,
+              "has_student": true,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "date",
+                "2026-12-11"
+              ]
+            },
+            {
+              "locator": "article / text-block 24",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 25",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 26",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 27",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 28",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 29",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 30",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 31",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 32",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 33",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 34",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 35",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 36",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 37",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 38",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 39",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            },
+            {
+              "locator": "article / text-block 40",
+              "has_deadline": false,
+              "has_student": false,
+              "parsed_range": [
+                null,
+                null
+              ],
+              "parsed_date": [
+                "unknown",
+                null
+              ]
+            }
+          ],
+          "undetermined_subkind": "unparsed_timing_clause",
+          "attachment_attempts": [
+            {
+              "parent_url": "https://www.zlsh.tp.edu.tw/news/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80-%E5%AD%B8%E7%94%9F/",
+              "status": "read",
+              "parent_reused": true,
+              "url": "https://www.zlsh.tp.edu.tw/view-doc/136/%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E7%8D%8E%E5%AD%B8%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E.pdf",
+              "submission_mode": "recurring"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://www.zlsh.tp.edu.tw/view-doc/136/%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E7%8D%8E%E5%AD%B8%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E.pdf",
+          "revision_id": "01e12f8cbef3cc8564ac81590af93e2f4343d7203a7fc82a7571ab92084eea49",
+          "raw_sha256": "647d3cdeab2761a8308711fcb32a71d80504be1e01f17943ae0fba0114eca805",
+          "parent_url": "https://www.zlsh.tp.edu.tw/news/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80-%E5%AD%B8%E7%94%9F/",
+          "parent_raw_sha256": "7cc3b0b55701781ffeb93fbfc5b98be975fbcef3d146e6417bb34e03082585a9",
+          "format": "pdf"
+        }
+      ]
     },
     "cand-discovery-d6d35ca8d2f1dbaf2-99b1a6aa": {
       "url": "https://www.zlsh.tp.edu.tw/news/%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E5%A2%A8%E4%BB%99%E7%A4%BE%E6%9C%83%E7%A6%8F%E5%88%A9%E6%85%88%E5%96%84%E5%9F%BA%E9%87%91%E6%9C%83%E3%80%8C%E6%80%A5%E9%9B%A3%E6%95%91%E5%8A%A9%E9%87%91%E3%80%8D-4/",
@@ -50593,27 +50656,115 @@
       "candidate_sha256": "d096a7539eb57caf931ff52883937fcf2348b288a1aff8f94ba8c7e612d4b98d"
     },
     "cand-discovery-dee429838fc77da11-6c2ff983": {
+      "candidate_sha256": "6a0c956cddd47441211efe43f8474b9a832c1b2f51a1dfe57cb74fcb45fc9227",
       "url": "https://www.zlsh.tp.edu.tw/news/%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB/",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-12-03T03:42:43+00:00",
-      "raw_sha256": "ad82a5d3b6cd8601e7cacd56bb03cd1ffc06da36dbb099c6a9302b5e8cdd5d59",
-      "revision_id": "966161448f70aff36088e44aa262872881d46870fad0f02f1e93f46212c88dd1",
+      "observed_at": "2026-12-03T08:00:06+00:00",
+      "raw_sha256": "d0bb51355d697e3e63bb651977c550e5a67a34f8dedcf3dc6485f2dfbb30b17b",
+      "revision_id": "2969580ab41270b076eb19425222ee69ca3faf5a68ed6b14d0b4394d1a0d8de7",
       "format": "html",
-      "parser_sha256": "727ac29dcd74236857e195136e28cf7a25c19a1183f411ad1240be8e3f57896d",
-      "card_revision_id": "6c2ff983a485a3702001a2d7b61e38397b6614df698925b598b2cd376bb84bfa",
       "policy": {
         "version": "time-policy-1",
-        "submission_mode": "undetermined",
+        "submission_mode": "fixed_window",
         "review_mode": "not_stated",
-        "rules": [],
-        "gaps": [
-          "time_not_projected"
-        ]
+        "rules": [
+          {
+            "rule_id": "merged/0",
+            "kind": "absolute",
+            "actor": "student",
+            "stage": "application_start",
+            "summary": "來源明示受理起日",
+            "value": "2026-09-23",
+            "precision": "date",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-dee429838fc77da11",
+                "revision_id": "36f6dd98a678154eec8af978bb6251af5588a8cb96625e647e4040653d600d94",
+                "locator": "PDF page 1",
+                "evidence_path": "temporal_replay/application_start",
+                "url": "https://www.zlsh.tp.edu.tw/view-doc/110/%E9%9B%B2%E6%9E%97%E7%B8%A3%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB.pdf"
+              }
+            ]
+          },
+          {
+            "rule_id": "merged/1",
+            "kind": "absolute",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源明示收件截止",
+            "value": "2027-02-26",
+            "precision": "date",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-dee429838fc77da11",
+                "revision_id": "36f6dd98a678154eec8af978bb6251af5588a8cb96625e647e4040653d600d94",
+                "locator": "PDF page 1",
+                "evidence_path": "temporal_replay/submission",
+                "url": "https://www.zlsh.tp.edu.tw/view-doc/110/%E9%9B%B2%E6%9E%97%E7%B8%A3%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB.pdf"
+              }
+            ]
+          }
+        ],
+        "gaps": []
       },
+      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
       "diagnostics": [],
-      "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "c142ccf2af88803fea90d7e9db701aac4e69bc5072a89a122a5ec6ec5a58d22b"
+      "undetermined_subkind": "needs_linked_document",
+      "attachment_attempts": [
+        {
+          "parent_url": "https://www.zlsh.tp.edu.tw/news/%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB/",
+          "status": "read",
+          "parent_reused": true,
+          "url": "https://www.zlsh.tp.edu.tw/view-doc/110/%E9%9B%B2%E6%9E%97%E7%B8%A3%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB.pdf",
+          "submission_mode": "fixed_window"
+        }
+      ],
+      "history": [
+        {
+          "candidate_sha256": "6a0c956cddd47441211efe43f8474b9a832c1b2f51a1dfe57cb74fcb45fc9227",
+          "url": "https://www.zlsh.tp.edu.tw/news/%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB/",
+          "status": "replayed",
+          "reason": null,
+          "observed_at": "2026-12-03T07:59:36+00:00",
+          "raw_sha256": "d0bb51355d697e3e63bb651977c550e5a67a34f8dedcf3dc6485f2dfbb30b17b",
+          "revision_id": "2969580ab41270b076eb19425222ee69ca3faf5a68ed6b14d0b4394d1a0d8de7",
+          "format": "html",
+          "policy": {
+            "version": "time-policy-1",
+            "submission_mode": "undetermined",
+            "review_mode": "not_stated",
+            "rules": [],
+            "gaps": [
+              "time_not_projected"
+            ]
+          },
+          "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
+          "diagnostics": [],
+          "undetermined_subkind": "needs_linked_document",
+          "attachment_attempts": [
+            {
+              "parent_url": "https://www.zlsh.tp.edu.tw/news/%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB/",
+              "status": "read",
+              "parent_reused": true,
+              "url": "https://www.zlsh.tp.edu.tw/view-doc/110/%E9%9B%B2%E6%9E%97%E7%B8%A3%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB.pdf",
+              "submission_mode": "fixed_window"
+            }
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://www.zlsh.tp.edu.tw/view-doc/110/%E9%9B%B2%E6%9E%97%E7%B8%A3%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB.pdf",
+          "revision_id": "36f6dd98a678154eec8af978bb6251af5588a8cb96625e647e4040653d600d94",
+          "raw_sha256": "928bf1e694ec6c9dacc1e2ad883108519d7ab2e1e00438f3c87707245383dc94",
+          "parent_url": "https://www.zlsh.tp.edu.tw/news/%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB/",
+          "parent_raw_sha256": "d0bb51355d697e3e63bb651977c550e5a67a34f8dedcf3dc6485f2dfbb30b17b",
+          "format": "pdf"
+        }
+      ]
     },
     "cand-discovery-dcb24e4cfb340d361-af4d216a": {
       "url": "https://lf.hk.edu.tw/wp-content/plugins/download-attachments/includes/download.php?id=9522",
@@ -56277,8 +56428,8 @@
     }
   },
   "baseline": {
-    "sha256": "a11a08a79f17b578a391ba6e3378b83be40c0cafec9e97333054f322676ff1ff",
-    "previous_round_http_requests": 66,
-    "note": "Separate manual round; unchanged records retained with their own observed_at and revisions."
+    "sha256": "e26db7aef664283b1478e187f60e1ea96a1a73a025f6eeb159e409582d3fc8c5",
+    "previous_round_http_requests": 53,
+    "note": "Controlled missing-deadline backfill proposal; unchanged records retained."
   }
 }

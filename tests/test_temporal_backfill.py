@@ -23,7 +23,6 @@ EXPECTED_DATED_PILOT_IDS = {
     "discovery-issue-580a5041a60d",
     "discovery-dd1d6aadae79b974f",
     "discovery-d45d7fa20454d61e9",
-    "discovery-dee429838fc77da11",
     "discovery-d5590244274281533",
 }
 
@@ -41,7 +40,7 @@ EXPECTED_PILOT_IDS = EXPECTED_DATED_PILOT_IDS | {
 
 
 class TemporalBackfillTests(unittest.TestCase):
-    def test_pilot_selection_matches_seventeen_short_excerpt_and_prioritizes_dated(self):
+    def test_pilot_selection_matches_remaining_short_excerpt_and_prioritizes_dated(self):
         bundle = read(ROOT / "data/candidates/source-review.json")
         obs = read(ROOT / "data/temporal-observations.json")
         cfg = read(ROOT / "data/scan-sources.json")
@@ -54,10 +53,10 @@ class TemporalBackfillTests(unittest.TestCase):
             max_sources=15,
         )
 
-        self.assertEqual(selection["eligible_total"], 17)
+        self.assertEqual(selection["eligible_total"], 16)
         self.assertTrue(set(selection["selected_source_ids"]).issubset(EXPECTED_PILOT_IDS))
-        # All 8 dated-announcement non-law sources must rank ahead of timeless regulations.
-        self.assertEqual(set(selection["selected_source_ids"][:8]), EXPECTED_DATED_PILOT_IDS)
+        # All 7 remaining dated-announcement non-law sources must rank ahead of timeless regulations.
+        self.assertEqual(set(selection["selected_source_ids"][:7]), EXPECTED_DATED_PILOT_IDS)
         self.assertGreater(selection["blocked_hash_only_count"], 40)
         self.assertGreaterEqual(
             selection["total_missing_deadline"],
