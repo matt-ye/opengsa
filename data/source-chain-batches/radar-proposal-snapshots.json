@@ -1,6 +1,6 @@
 {
   "schema_version": "source-chain-1",
-  "generated_at": "2026-11-19T14:06:15+00:00",
+  "generated_at": "2026-12-03T03:41:31+00:00",
   "model_calls": 0,
   "official_data_modified": false,
   "documents": [
@@ -3544,6 +3544,454 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-discovery-issue-890c93924c8d-2fe7b632"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-98724442dc4e8a0dc703078a",
+      "url": "https://www.zlsh.tp.edu.tw/news/%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E7%AB%8B%E8%B3%A2%E6%95%99%E8%82%B2%E5%9F%BA%E9%87%91%E6%9C%83%E2%94%80%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E6%A8%99%E6%BA%96%E5%8F%8A%E8%BE%A6",
+      "format": "html",
+      "revision_id": "741a465ed3d7139ec5a4edb1282a26c7b06f43428abe3d32d51504741ba18efe",
+      "observed_at": "2026-12-03T03:41:51+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-issue-98724442dc4e-741a465e"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-d1d6aadae79b974fd61ded61",
+      "url": "https://www.zlsh.tp.edu.tw/news/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80-%E5%AD%B8%E7%94%9F/",
+      "format": "html",
+      "revision_id": "fd4304cb879019de001d7fba56a91903f777eeca6bbdba03b0c64b8385d59542",
+      "observed_at": "2026-12-03T03:42:09+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dd1d6aadae79b974f-fd4304cb"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-6d35ca8d2f1dbaf2be266dd3",
+      "url": "https://www.zlsh.tp.edu.tw/news/%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E5%A2%A8%E4%BB%99%E7%A4%BE%E6%9C%83%E7%A6%8F%E5%88%A9%E6%85%88%E5%96%84%E5%9F%BA%E9%87%91%E6%9C%83%E3%80%8C%E6%80%A5%E9%9B%A3%E6%95%91%E5%8A%A9%E9%87%91%E3%80%8D-4/",
+      "format": "html",
+      "revision_id": "99b1a6aa16aed08004bc941799e071e4262dcc90656191a57926f653ddbc6154",
+      "observed_at": "2026-12-03T03:42:21+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d6d35ca8d2f1dbaf2-99b1a6aa"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-45d7fa20454d61e933f43255",
+      "url": "https://www.zlsh.tp.edu.tw/news/%E8%BD%89%E7%9F%A5%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E5%8F%B0%E5%8C%97%E5%B8%82%E8%89%8B%E8%88%BA%E9%BE%8D%E5%B1%B1%E5%AF%BA115%E5%AD%B8%E5%B9%B4%E7%AC%AC%E4%B8%80%E5%AD%B8%E6%9C%9F%E7%8D%8E/",
+      "format": "html",
+      "revision_id": "e109842c12e147ba04363134db1129ac8110d0201555a47934719dd8dc117549",
+      "observed_at": "2026-12-03T03:42:27+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d45d7fa20454d61e9-e109842c"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-1776f51201477a1df9b7c289",
+      "url": "https://www.zlsh.tp.edu.tw/news/%E8%BD%89%E7%9F%A5%E8%87%BA%E5%8C%97%E5%B8%82%E5%8D%97%E6%B8%AF%E5%8D%80%E6%B0%91%E4%BF%97%E5%A7%94%E5%93%A1%E6%9C%83114%E5%AD%B8%E5%B9%B4%E5%BA%A6%E5%84%AA%E7%A7%80%E7%8D%8E%E5%8A%A9%E5%AD%B8/",
+      "format": "html",
+      "revision_id": "6b90ae09d5d065613985353101d68fa9656a347dfcfa1b736b294b8f30b22dcd",
+      "observed_at": "2026-12-03T03:42:30+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d1776f51201477a1d-6b90ae09"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-ee429838fc77da11c5ad2680",
+      "url": "https://www.zlsh.tp.edu.tw/news/%E7%B6%AD%E5%A4%9A%E5%88%A9%E4%BA%9E%E5%AF%A6%E9%A9%97%E9%AB%98%E4%B8%AD116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E5%A4%A2%E6%83%B3%E4%B8%80%E7%99%BE%E3%80%8D%E5%8A%A9%E5%AD%B8%E8%A8%88%E7%95%AB/",
+      "format": "html",
+      "revision_id": "6c2ff983a485a3702001a2d7b61e38397b6614df698925b598b2cd376bb84bfa",
+      "observed_at": "2026-12-03T03:42:43+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dee429838fc77da11-6c2ff983"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-cb24e4cfb340d3617238f8ae",
+      "url": "https://lf.hk.edu.tw/wp-content/plugins/download-attachments/includes/download.php?id=9522",
+      "format": "pdf",
+      "revision_id": "af4d216a85e82890d41be6396bfd43699f50004676688bd411552e2bdc9d198a",
+      "observed_at": "2026-12-03T03:43:17+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dcb24e4cfb340d361-af4d216a"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-f1f24811daa301e28aa5d827",
+      "url": "https://www.hgsh.hc.edu.tw/news/%E5%85%AC%E5%91%8A115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8C%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80/",
+      "format": "html",
+      "revision_id": "8d38a356520f99a038d2b8d08ee3be63ba0ef48ba266cec3de770f7255252dcb",
+      "observed_at": "2026-12-03T03:44:17+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-df1f24811daa301e2-8d38a356"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-d006890a65479978602e8264",
+      "url": "https://www.hgsh.hc.edu.tw/news/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E3%80%8Cstem%E4%BA%BA%E6%89%8D%E5%9F%B9%E8%82%B2%E7%8D%8E%E5%AD%B8%E9%87%91%E3%80%8D%E6%AD%A1%E8%BF%8E%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D9-16%E6%88%AA%E6%AD%A2/",
+      "format": "html",
+      "revision_id": "4e6d9641e458864deb82ec76c5e0cc19168ae68113e89bb2db195b5267343d12",
+      "observed_at": "2026-12-03T03:44:29+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dd006890a65479978-4e6d9641"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-559024427428153377ebc82b",
+      "url": "https://www.hgsh.hc.edu.tw/news/%E8%BD%89%E7%9F%A5%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E8%82%B2%E7%94%B0%E7%A4%BE%E6%9C%83%E7%A6%8F%E5%88%A9%E6%85%88%E5%96%84%E5%9F%BA%E9%87%91%E6%9C%83%E3%80%8C2026%E7%99%8C%E5%8F%8B%E5%AE%B6/",
+      "format": "html",
+      "revision_id": "c9e8660377da838efd6b739a8c74bd7d54ea2d2e8ac104f54fed3d861020661c",
+      "observed_at": "2026-12-03T03:44:38+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d5590244274281533-c9e86603"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-9f96030f55f09d7ebfc617c9",
+      "url": "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?ncsn=1",
+      "format": "html",
+      "revision_id": "d72567db23da407c2aee4ee275cbbdc56d05bdc5276c73b1e7583163a1fd922e",
+      "observed_at": "2026-12-03T03:45:09+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d9f96030f55f09d7e-d72567db"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-ad492c9d6f72eea6a9fca530",
+      "url": "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=843",
+      "format": "html",
+      "revision_id": "2b791ba16aa7f67f7330388e93f34175dee28bffeadf3bd63f04567f2953c6f2",
+      "observed_at": "2026-12-03T03:45:27+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dad492c9d6f72eea6-2b791ba1"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-14f2bec592ebd82d0e5445bd",
+      "url": "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=842",
+      "format": "html",
+      "revision_id": "a5a19428a75009387cdcd8bd26d064b7038525301ce0494ee8a50e7311074408",
+      "observed_at": "2026-12-03T03:45:33+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d14f2bec592ebd82d-a5a19428"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-9eeb99870056f908537ce9e5",
+      "url": "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=838",
+      "format": "html",
+      "revision_id": "6b578839cdaf070371f66702316bd026d8a6605068c8100f25d014fe99ff8e04",
+      "observed_at": "2026-12-03T03:45:39+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d9eeb99870056f908-6b578839"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-2fbb389b360250a77d833ef0",
+      "url": "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=837",
+      "format": "html",
+      "revision_id": "46b7643af01f069f9ba8569bdf99186def82159cf9b6130aba55ffa5fb7d5ffd",
+      "observed_at": "2026-12-03T03:45:42+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d2fbb389b360250a7-46b7643a"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-2d1b94a27db10e1bbde6fb6a",
+      "url": "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=745",
+      "format": "html",
+      "revision_id": "ebba3cc21981a9b48892f3499c9f0129b0a8b252806088cd6a4d89acd37a4f99",
+      "observed_at": "2026-12-03T03:45:57+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d2d1b94a27db10e1b-ebba3cc2"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-456b6d4ec58c8e1ad5abc17d",
+      "url": "https://web.cyvs.tyc.edu.tw/school/scholarship/modules/tadnews/index.php?nsn=738",
+      "format": "html",
+      "revision_id": "e79eef290154ab150dbf096f3eb52146a4967cd1d6e70717817f3e6cd8dca3bd",
+      "observed_at": "2026-12-03T03:46:00+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d456b6d4ec58c8e1a-e79eef29"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-17f4207a378fb044794e1ec7",
+      "url": "https://indigenous.moe.gov.tw/article/view/154f292c7693",
+      "format": "html",
+      "revision_id": "7ef90900e9bccb7175b0b4ee323236d106bd1dee056f6abaead25deeaeca1633",
+      "observed_at": "2026-12-03T03:46:25+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-issue-17f4207a378f-7ef90900"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-e009dcdb1c45a4def4e1ba2e",
+      "url": "https://www.edu.tw/helpdreams/cp.aspx?n=08EB3E263AFD7DE5&s=A67F74D29EC2883C",
+      "format": "html",
+      "revision_id": "6aa0e07b78546eef657c3f9e468ab14d7aa7341d745a94c58b23f2af664ca575",
+      "observed_at": "2026-12-03T03:47:17+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-issue-e009dcdb1c45-6aa0e07b"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-8d92341fa16f6b7295b8c499",
+      "url": "https://www.edu.tw/helpdreams/Grants_Content.aspx?n=2BBF7170197CE7D3&sms=0A01A72AAB9E5CD4&s=367921C6BC7A934E",
+      "format": "html",
+      "revision_id": "9dc7ae3d446dca55cf812289103356f54358b88274f8f8f6fed4d08c407ddb2f",
+      "observed_at": "2026-12-03T03:47:40+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d8d92341fa16f6b72-9dc7ae3d"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-3b5c5c4a473ac60169f93102",
+      "url": "https://assistance.sa.ntnu.edu.tw/ministry-edu-3/",
+      "format": "html",
+      "revision_id": "aefc41d4c7272e181d1f27a7502234e84006137721593fe10a6c4c910d8d3003",
+      "observed_at": "2026-12-03T03:47:58+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-issue-3b5c5c4a473a-aefc41d4"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-aea36c21d14c9b88fc4d964a",
+      "url": "https://sa.nuk.edu.tw/p/412-1009-6046.php?Lang=zh-tw",
+      "format": "html",
+      "revision_id": "b2b0cf011935df67ccd4339e201fdde26e3c7d80c70c68dc6516465a67ddc310",
+      "observed_at": "2026-12-03T03:51:07+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-issue-aea36c21d14c-b2b0cf01"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-21d5e50fa6d78e5c23b901c5",
+      "url": "https://www.slceas.org.tw/index.php/scholarship/scholarship02",
+      "format": "html",
+      "revision_id": "c31486def9359d099878b211b026c14ee711a79f3e158f6856f0675eb2d778a2",
+      "observed_at": "2026-12-03T03:51:14+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-issue-21d5e50fa6d7-c31486de"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-71fbf382c1af6b8d4094355c",
+      "url": "https://www.cksh.tp.edu.tw/news/%E3%80%90%E8%BD%89%E7%9F%A5%E3%80%91%E3%80%8C%E9%9D%92%E5%B9%B4%E7%99%BE%E5%84%84%E6%B5%B7%E5%A4%96%E5%9C%93%E5%A4%A2%E5%9F%BA%E9%87%91%E8%A8%88%E7%95%AB%E3%80%8D%E5%85%A8%E9%A1%8D%E8%A3%9C%E5%8A%A9/",
+      "format": "html",
+      "revision_id": "1b842e7a2a0ea4b41bddc3ec4daa18db931208b7b87b99d76f294ec81318592b",
+      "observed_at": "2026-12-03T03:56:51+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d71fbf382c1af6b8d-1b842e7a"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-37a79b2cbc12449974fd5fd3",
+      "url": "https://www.cksh.tp.edu.tw/news/%EF%B9%9D1151%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%EF%B9%9E1151%E6%A1%83%E5%9C%92%E5%B8%82%E9%AB%98%E7%B4%9A%E4%B8%AD%E7%AD%89%E4%BB%A5%E4%B8%8A%E5%AD%B8%E6%A0%A1%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80/",
+      "format": "html",
+      "revision_id": "c181c560a65ba1f35f0e649a41564c47c78f8bc4f165492fdc46da4044701adc",
+      "observed_at": "2026-12-03T03:56:54+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d37a79b2cbc124499-c181c560"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-1d2f74cd8332962481d2ef48",
+      "url": "https://www.cksh.tp.edu.tw/news/%EF%B9%9D1151%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%EF%B9%9E115%E5%B9%B4%E8%87%BA%E5%8C%97%E5%B8%82%E7%AB%8B%E9%AB%98%E4%B8%AD%E8%81%B7%E3%80%81%E5%9C%8B%E4%B8%AD%E5%93%81%E8%A1%8C%E5%84%AA%E8%89%AF/",
+      "format": "html",
+      "revision_id": "fe55a424fc1d15221a1665d63f5b548dcd8c382d2ce49ce59c1568b9f9a3314f",
+      "observed_at": "2026-12-03T03:57:21+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d1d2f74cd83329624-fe55a424"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-43ed9e45834c7f44e11541b1",
+      "url": "https://www.cksh.tp.edu.tw/news/%EF%B9%9D1142%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%EF%B9%9E%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E5%8F%B0%E5%8C%97%E5%B8%82%E9%97%9C%E6%B8%A1%E5%AE%AE%E3%80%8C115%E5%B9%B4%E5%8A%A9%E5%AD%B8%E9%87%91/",
+      "format": "html",
+      "revision_id": "a639265b8aa9b335e70cd5aa238a2106f9bb36071037b779251652b603825dcb",
+      "observed_at": "2026-12-03T03:57:34+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d43ed9e45834c7f44-a639265b"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-bd7897e46a8b994bd2c95e05",
+      "url": "https://www.hgsh.hc.edu.tw/view-doc/8/%E6%96%B0%E7%AB%B9%E5%B8%82%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E5%8F%8A%E5%AF%A9%E6%9F%A5%E5%8E%9F%E5%89%87.pdf",
+      "format": "pdf",
+      "revision_id": "54ff98c1e1bb1f189c000c04b8b179949b353184c8cfc72b7b5fe33db8311352",
+      "observed_at": "2026-12-03T03:43:59+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dbd7897e46a8b994b-54ff98c1"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-6205304b86f28ffa4bed75a6",
+      "url": "https://assistance.sa.ntnu.edu.tw/download/95/%E6%80%A5%E9%9B%A3%E6%B3%95%E8%A6%8F/10165/%E6%9C%AC%E6%A0%A1%E5%AD%B8%E7%94%9F%E6%80%A5%E9%9B%A3%E6%85%B0%E5%8A%A9%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E114-3-26.pdf",
+      "format": "pdf",
+      "revision_id": "de86143a38be241f30b5bf55f3d8916fad9f13a37521e65308b7f6d215e189e3",
+      "observed_at": "2026-12-03T03:48:09+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d6205304b86f28ffa-de86143a"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-c49df265feb7a570bc599b22",
+      "url": "https://assistance.sa.ntnu.edu.tw/download/95/%E6%80%A5%E9%9B%A3%E6%B3%95%E8%A6%8F/11582/%E6%95%99%E8%82%B2%E9%83%A8_%E5%AD%B8%E7%94%A2%E5%9F%BA%E9%87%91%E8%A8%AD%E7%BD%AE%E6%80%A5%E9%9B%A3%E6%85%B0%E5%95%8F%E9%87%91%E5%AF%A6%E6%96%BD%E8%A6%81%E9%BB%9E115-7-6.pdf",
+      "format": "pdf",
+      "revision_id": "caa67a238daca5cc02945d4f6aebf53e7271ea4789bd5b9ab0c00ef7ffb0bdae",
+      "observed_at": "2026-12-03T03:48:20+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dc49df265feb7a570-caa67a23"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-5f47f5439d90a8f15318d683",
+      "url": "https://ws.moe.edu.tw/001/Upload/7/relfile/6616/99806/92d4b919-8422-41a9-a952-3394bb0bdf6a.pdf",
+      "format": "pdf",
+      "revision_id": "7fd11316a065e6fb02a474481a43aaf3cadb6ee2e76c9303b32a5e2ea1f4466b",
+      "observed_at": "2026-12-03T03:54:28+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-issue-5f47f5439d90-7fd11316"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-8f0eaee8372f4a7217cb8c47",
+      "url": "https://www.chemistry.tku.edu.tw/chemistry/wp-content/uploads/2026/05/%E7%94%84%E9%81%B8%E7%B0%A1%E7%AB%A0-5.pdf",
+      "format": "pdf",
+      "revision_id": "7331ef80fdc2c3d7339e8d82027dae0e90c07821dee16460f15401b64e0cb55e",
+      "observed_at": "2026-12-03T03:55:14+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d8f0eaee8372f4a72-7331ef80"
       ],
       "events": [],
       "links": []

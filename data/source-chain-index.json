@@ -1,8 +1,8 @@
 {
   "schema_version": "source-chain-index-1",
-  "as_of": "2026-11-19",
+  "as_of": "2026-12-03",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "4dbc77a386cfde5766d7e6071c405a6698bf60e298797e2395c0d4e61276227d",
+  "candidate_sha256": "4a9b05f1b443bfbc59b3e07bc2a5d90bf9732169dbb998ac4e8d9faef7c21013",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
@@ -3601,6 +3601,415 @@
       ],
       "rules": [],
       "audited_batch": null
+    },
+    {
+      "key": "discovery-issue-98724442dc4e",
+      "title": "財團法人立賢教育基金會─獎助學金申請標準及辦法 | 臺北市立中崙高級中學",
+      "candidate_ids": [
+        "cand-discovery-issue-98724442dc4e-741a465e"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-dd1d6aadae79b974f",
+      "title": "115學年度「桃園市高級中等以上學校清寒優秀 學生獎學金」等6項獎學金申請案 | 臺北市立中崙高級中學",
+      "candidate_ids": [
+        "cand-discovery-dd1d6aadae79b974f-fd4304cb"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d6d35ca8d2f1dbaf2",
+      "title": "財團法人墨仙社會福利慈善基金會「急難救助金」及「小樹苗成長方案」申請資訊 | 臺北市立中崙高級中學",
+      "candidate_ids": [
+        "cand-discovery-d6d35ca8d2f1dbaf2-99b1a6aa"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d45d7fa20454d61e9",
+      "title": "財團法人台北市艋舺龍山寺115學年第一學期獎學金 | 臺北市立中崙高級中學",
+      "candidate_ids": [
+        "cand-discovery-d45d7fa20454d61e9-e109842c"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d5ba78c1bfd08c0c5",
+      "title": "臺北市南港區民俗委員會114學年度優秀獎助學金申請辦法 | 臺北市立中崙高級中學",
+      "candidate_ids": [
+        "cand-discovery-d1776f51201477a1d-6b90ae09"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-dee429838fc77da11",
+      "title": "維多利亞實驗高中116學年度「夢想一百」助學計畫 | 臺北市立中崙高級中學",
+      "candidate_ids": [
+        "cand-discovery-dee429838fc77da11-6c2ff983"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-issue-8c02749a40de",
+      "title": "教育部學產基金設置低收入戶學生助學金實施要點",
+      "candidate_ids": [
+        "cand-discovery-dcb24e4cfb340d361-af4d216a"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-df1f24811daa301e2",
+      "title": "公告115學年度「桃園市高級中等以上學校清寒優秀學生獎學金」等6項獎學金相關訊息 | 國立新竹女子高級中學",
+      "candidate_ids": [
+        "cand-discovery-df1f24811daa301e2-8d38a356"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-dd006890a65479978",
+      "title": "115學年度「STEM人才培育獎學金」歡迎踴躍報名(9/16截止) | 國立新竹女子高級中學",
+      "candidate_ids": [
+        "cand-discovery-dd006890a65479978-4e6d9641"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d5590244274281533",
+      "title": "財團法人育田社會福利慈善基金會「2026癌友家庭子女─育秧獎學金」申請相關訊息 | 國立新竹女子高級中學",
+      "candidate_ids": [
+        "cand-discovery-d5590244274281533-c9e86603"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d9f96030f55f09d7e",
+      "title": "啟英高中永久平安 8668 優良學生獎助學金實施辦法",
+      "candidate_ids": [
+        "cand-discovery-d9f96030f55f09d7e-d72567db",
+        "cand-discovery-d2d1b94a27db10e1b-ebba3cc2"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-dad492c9d6f72eea6",
+      "title": "獎助學金申請辦法 - 桃園市112年度希望工程獎助學金實施計畫",
+      "candidate_ids": [
+        "cand-discovery-dad492c9d6f72eea6-2b791ba1"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d14f2bec592ebd82d",
+      "title": "獎助學金申請辦法 -  教育部國民及學前教育署補助高級中等以下學校發給優秀原住民學生獎學金",
+      "candidate_ids": [
+        "cand-discovery-d14f2bec592ebd82d-a5a19428"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d9eeb99870056f908",
+      "title": "獎助學金申請辦法 - 新竹市112學年第1學期高中職以上清寒優秀學生獎學金",
+      "candidate_ids": [
+        "cand-discovery-d9eeb99870056f908-6b578839"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d2fbb389b360250a7",
+      "title": "獎助學金申請辦法 - 新北市溫馨助學圓夢基金實施計畫",
+      "candidate_ids": [
+        "cand-discovery-d2fbb389b360250a7-46b7643a"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d456b6d4ec58c8e1a",
+      "title": "獎助學金申請辦法 - 111年度「永久平安8668」優良學生獎助學金",
+      "candidate_ids": [
+        "cand-discovery-d456b6d4ec58c8e1a-e79eef29"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-issue-17f4207a378f",
+      "title": "115學年度第1學期臺北市原住民學生各項教育補助（學業獎助學金）",
+      "candidate_ids": [
+        "cand-discovery-issue-17f4207a378f-7ef90900"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-issue-e009dcdb1c45",
+      "title": "教育部圓夢助學網-急難救助",
+      "candidate_ids": [
+        "cand-discovery-issue-e009dcdb1c45-6aa0e07b"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d8d92341fa16f6b72",
+      "title": "教育部圓夢助學網-民間團體獎助學金",
+      "candidate_ids": [
+        "cand-discovery-d8d92341fa16f6b72-9dc7ae3d"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-issue-3b5c5c4a473a",
+      "title": "急難慰助金",
+      "candidate_ids": [
+        "cand-discovery-issue-3b5c5c4a473a-aefc41d4",
+        "cand-discovery-d6205304b86f28ffa-de86143a",
+        "cand-discovery-dc49df265feb7a570-caa67a23"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-issue-aea36c21d14c",
+      "title": "學生急難救助(含學產基金)",
+      "candidate_ids": [
+        "cand-discovery-issue-aea36c21d14c-b2b0cf01"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-issue-21d5e50fa6d7",
+      "title": "急難救助金實施辦法",
+      "candidate_ids": [
+        "cand-discovery-issue-21d5e50fa6d7-c31486de"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d71fbf382c1af6b8d",
+      "title": "【轉知】「青年百億海外圓夢基金計畫」全額補助我國青年赴美國加州大學柏 克萊分校（UC Berkeley）及相關機構交流見習 | 臺北市立成功高級中學",
+      "candidate_ids": [
+        "cand-discovery-d71fbf382c1af6b8d-1b842e7a"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d37a79b2cbc124499",
+      "title": "﹝1151獎助學金﹞1151桃園市高級中等以上學校清寒優秀獎學金 | 臺北市立成功高級中學",
+      "candidate_ids": [
+        "cand-discovery-d37a79b2cbc124499-c181c560"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d1d2f74cd83329624",
+      "title": "﹝1151獎助學金﹞115年臺北市立高中職、國中品行優良、努力向學學生獎助學金 | 臺北市立成功高級中學",
+      "candidate_ids": [
+        "cand-discovery-d1d2f74cd83329624-fe55a424"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d43ed9e45834c7f44",
+      "title": "﹝1142獎助學金﹞財團法人台北市關渡宮「115年助學金」 | 臺北市立成功高級中學",
+      "candidate_ids": [
+        "cand-discovery-d43ed9e45834c7f44-a639265b"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-dbd7897e46a8b994b",
+      "title": "新竹市清寒優秀學生獎學金申請及審查原則",
+      "candidate_ids": [
+        "cand-discovery-dbd7897e46a8b994b-54ff98c1"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-issue-5f47f5439d90",
+      "title": "114年教育部歐盟獎學金 甄選簡章",
+      "candidate_ids": [
+        "cand-discovery-issue-5f47f5439d90-7fd11316"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d8f0eaee8372f4a72",
+      "title": "115年教育部歐盟獎學金 甄選簡章",
+      "candidate_ids": [
+        "cand-discovery-d8f0eaee8372f4a72-7331ef80"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
     }
   ],
   "included_links": [
@@ -3664,6 +4073,7 @@
     "第一批以13方案／19候選為基線；本次為64份候選文件／58組暫定方案，未完成跨URL語義別名整併。",
     "batch-01僅表示原第一批3方案的資訊鏈規則；全原始URL盤查見original-source-verification.json。",
     "全部規則與候選維持pending，不是人工發布核准。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",

@@ -3126,6 +3126,198 @@
       "program_key": "discovery-issue-890c93924c8d",
       "phase": "all",
       "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-issue-98724442dc4e-741a465e",
+      "program_key": "discovery-issue-98724442dc4e",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-dd1d6aadae79b974f-fd4304cb",
+      "program_key": "discovery-dd1d6aadae79b974f",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d6d35ca8d2f1dbaf2-99b1a6aa",
+      "program_key": "discovery-d6d35ca8d2f1dbaf2",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d45d7fa20454d61e9-e109842c",
+      "program_key": "discovery-d45d7fa20454d61e9",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d1776f51201477a1d-6b90ae09",
+      "program_key": "discovery-d5ba78c1bfd08c0c5",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-dee429838fc77da11-6c2ff983",
+      "program_key": "discovery-dee429838fc77da11",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-dcb24e4cfb340d361-af4d216a",
+      "program_key": "discovery-issue-8c02749a40de",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-df1f24811daa301e2-8d38a356",
+      "program_key": "discovery-df1f24811daa301e2",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-dd006890a65479978-4e6d9641",
+      "program_key": "discovery-dd006890a65479978",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d5590244274281533-c9e86603",
+      "program_key": "discovery-d5590244274281533",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d9f96030f55f09d7e-d72567db",
+      "program_key": "discovery-d9f96030f55f09d7e",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-dad492c9d6f72eea6-2b791ba1",
+      "program_key": "discovery-dad492c9d6f72eea6",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d14f2bec592ebd82d-a5a19428",
+      "program_key": "discovery-d14f2bec592ebd82d",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d9eeb99870056f908-6b578839",
+      "program_key": "discovery-d9eeb99870056f908",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d2fbb389b360250a7-46b7643a",
+      "program_key": "discovery-d2fbb389b360250a7",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d2d1b94a27db10e1b-ebba3cc2",
+      "program_key": "discovery-d9f96030f55f09d7e",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d456b6d4ec58c8e1a-e79eef29",
+      "program_key": "discovery-d456b6d4ec58c8e1a",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-issue-17f4207a378f-7ef90900",
+      "program_key": "discovery-issue-17f4207a378f",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-issue-e009dcdb1c45-6aa0e07b",
+      "program_key": "discovery-issue-e009dcdb1c45",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d8d92341fa16f6b72-9dc7ae3d",
+      "program_key": "discovery-d8d92341fa16f6b72",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-issue-3b5c5c4a473a-aefc41d4",
+      "program_key": "discovery-issue-3b5c5c4a473a",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-issue-aea36c21d14c-b2b0cf01",
+      "program_key": "discovery-issue-aea36c21d14c",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-issue-21d5e50fa6d7-c31486de",
+      "program_key": "discovery-issue-21d5e50fa6d7",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d71fbf382c1af6b8d-1b842e7a",
+      "program_key": "discovery-d71fbf382c1af6b8d",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d37a79b2cbc124499-c181c560",
+      "program_key": "discovery-d37a79b2cbc124499",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d1d2f74cd83329624-fe55a424",
+      "program_key": "discovery-d1d2f74cd83329624",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d43ed9e45834c7f44-a639265b",
+      "program_key": "discovery-d43ed9e45834c7f44",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-dbd7897e46a8b994b-54ff98c1",
+      "program_key": "discovery-dbd7897e46a8b994b",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d6205304b86f28ffa-de86143a",
+      "program_key": "discovery-issue-3b5c5c4a473a",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-dc49df265feb7a570-caa67a23",
+      "program_key": "discovery-issue-3b5c5c4a473a",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-issue-5f47f5439d90-7fd11316",
+      "program_key": "discovery-issue-5f47f5439d90",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d8f0eaee8372f4a72-7331ef80",
+      "program_key": "discovery-d8f0eaee8372f4a72",
+      "phase": "all",
+      "historical_baseline_allowed": true
     }
   ],
   "http_requests": 15,
