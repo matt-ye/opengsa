@@ -16,24 +16,32 @@ from scripts.temporal_reextract import read, replay, save
 
 ROOT = Path(__file__).resolve().parents[1]
 
-EXPECTED_PILOT_IDS = {
+EXPECTED_DATED_PILOT_IDS = {
+    "discovery-d110a7556f8af0ec9",
+    "discovery-d9a614762aa399daf",
+    "discovery-issue-51244b764a0d",
+    "discovery-issue-580a5041a60d",
+    "discovery-dd1d6aadae79b974f",
+    "discovery-d45d7fa20454d61e9",
+    "discovery-dee429838fc77da11",
+    "discovery-d5590244274281533",
+}
+
+EXPECTED_PILOT_IDS = EXPECTED_DATED_PILOT_IDS | {
     "discovery-issue-91df2926e16a",
     "discovery-issue-9667793ba586",
     "discovery-dc733b1fd06b60b8d",
-    "discovery-issue-51244b764a0d",
     "discovery-issue-c5e90b00ffff",
     "discovery-d38c03063a5cb2023",
     "discovery-issue-7da91ea93707",
     "discovery-daf7fac9b00bae084",
-    "discovery-d110a7556f8af0ec9",
-    "discovery-d9a614762aa399daf",
     "discovery-issue-87b38e387dec",
     "discovery-issue-46f3883348e6",
 }
 
 
 class TemporalBackfillTests(unittest.TestCase):
-    def test_pilot_selection_matches_twelve_short_excerpt_sources_and_blocks_hash_only(self):
+    def test_pilot_selection_matches_seventeen_short_excerpt_and_prioritizes_dated(self):
         bundle = read(ROOT / "data/candidates/source-review.json")
         obs = read(ROOT / "data/temporal-observations.json")
         cfg = read(ROOT / "data/scan-sources.json")
@@ -46,15 +54,17 @@ class TemporalBackfillTests(unittest.TestCase):
             max_sources=15,
         )
 
-        self.assertEqual(set(selection["selected_source_ids"]), EXPECTED_PILOT_IDS)
-        self.assertEqual(selection["eligible_total"], 12)
+        self.assertEqual(selection["eligible_total"], 17)
+        self.assertTrue(set(selection["selected_source_ids"]).issubset(EXPECTED_PILOT_IDS))
+        # All 8 dated-announcement non-law sources must rank ahead of timeless regulations.
+        self.assertEqual(set(selection["selected_source_ids"][:8]), EXPECTED_DATED_PILOT_IDS)
         self.assertGreater(selection["blocked_hash_only_count"], 40)
         self.assertGreaterEqual(
             selection["total_missing_deadline"],
             selection["eligible_total"] + selection["blocked_hash_only_count"],
         )
 
-    def test_free_verified_pool_only_uses_confirmed_free_providers(self):
+    def test_free_verified_pool_and_auto_pool_provider_selection(self):
         fake_env = {
             "OPENGSA_MODEL_MODE": "extract",
             "OPENGSA_MODEL_API_KEY": "groq-key",
@@ -75,6 +85,18 @@ class TemporalBackfillTests(unittest.TestCase):
         self.assertEqual(status, "ready")
         names = [a.provider_name for a in adapter.adapters]
         self.assertEqual(set(names), {"groq", "openrouter"})
+
+        full_adapter, full_status = backfill_missing_deadlines.build_free_verified_pool(
+            environ=fake_env,
+            provider_pool="auto_pool",
+            tokenizer_path=None,
+            max_calls=24,
+        )
+        self.assertEqual(full_status, "ready")
+        self.assertEqual(
+            {a.provider_name for a in full_adapter.adapters},
+            {"groq", "gemini", "cerebras", "mistral", "sambanova", "openrouter", "siliconflow", "nvidia"},
+        )
 
         off_adapter, off_status = backfill_missing_deadlines.build_free_verified_pool(
             environ={**fake_env, "OPENGSA_MODEL_MODE": "off"},
@@ -224,17 +246,18 @@ class TemporalBackfillTests(unittest.TestCase):
             self.assertRegex(ref, r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}$")
 
         backfill_job, issue_job = raw.split("\n  issue:\n", 1)
-        self.assertIn("OPENGSA_MODEL_API_KEY", backfill_job)
-        self.assertIn("OPENGSA_OPENROUTER_API_KEY", backfill_job)
-        for unconfirmed in (
+        self.assertIn("default: 'auto_pool'", raw)
+        for secret_env in (
+            "OPENGSA_MODEL_API_KEY",
             "OPENGSA_GEMINI_API_KEY",
             "OPENGSA_CEREBRAS_API_KEY",
             "OPENGSA_MISTRAL_API_KEY",
-            "OPENGSA_NVIDIA_API_KEY",
             "OPENGSA_SAMBANOVA_API_KEY",
+            "OPENGSA_OPENROUTER_API_KEY",
             "OPENGSA_SILICONFLOW_API_KEY",
+            "OPENGSA_NVIDIA_API_KEY",
         ):
-            self.assertNotIn(unconfirmed, raw)
+            self.assertIn(secret_env, backfill_job)
 
         self.assertIn("needs: backfill", issue_job)
         self.assertIn("issues: write", issue_job)

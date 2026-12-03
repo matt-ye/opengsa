@@ -1,20 +1,25 @@
 name: Temporal deadline backfill (free LLM pilot)
 
 # 受控免費 LLM 缺失截止日補抽（僅限手動觸發，不設排程）：
-# 只對明確標為 short_excerpt 的試點公開來源開放，僅使用免費政策已確認的 groq + openrouter，
+# 只對明確標為 short_excerpt 的試點公開來源開放，預設使用使用者確認免費之 8 家供應商故障轉移池（auto_pool），
 # 產出待審報告 Issue 與提案 artifact，不自動改寫 main 或發布網站。
 on:
   workflow_dispatch:
     inputs:
       provider_pool:
-        description: '免費供應商池（僅允許已確認免費之 free_verified / groq / openrouter）'
+        description: '免費供應商池（auto_pool 使用全部 8 家／free_verified 僅用 groq+openrouter）'
         type: choice
         required: false
-        default: 'free_verified'
+        default: 'auto_pool'
         options:
+          - auto_pool
           - free_verified
           - groq
+          - gemini
+          - cerebras
+          - mistral
           - openrouter
+          - siliconflow
       max_sources:
         description: '本輪最多補抽來源數（上限 15，預設 12）'
         type: string
@@ -62,9 +67,16 @@ jobs:
       - name: Run controlled free-LLM missing-deadline backfill
         env:
           OPENGSA_MODEL_MODE: extract
+          OPENGSA_SILICONFLOW_REGION: ${{ vars.OPENGSA_SILICONFLOW_REGION || 'com' }}
           OPENGSA_MODEL_API_KEY: ${{ secrets.OPENGSA_MODEL_API_KEY }}
+          OPENGSA_GEMINI_API_KEY: ${{ secrets.OPENGSA_GEMINI_API_KEY }}
+          OPENGSA_CEREBRAS_API_KEY: ${{ secrets.OPENGSA_CEREBRAS_API_KEY }}
+          OPENGSA_MISTRAL_API_KEY: ${{ secrets.OPENGSA_MISTRAL_API_KEY }}
+          OPENGSA_SAMBANOVA_API_KEY: ${{ secrets.OPENGSA_SAMBANOVA_API_KEY }}
           OPENGSA_OPENROUTER_API_KEY: ${{ secrets.OPENGSA_OPENROUTER_API_KEY }}
-          PROVIDER_POOL: ${{ inputs.provider_pool || 'free_verified' }}
+          OPENGSA_SILICONFLOW_API_KEY: ${{ secrets.OPENGSA_SILICONFLOW_API_KEY }}
+          OPENGSA_NVIDIA_API_KEY: ${{ secrets.OPENGSA_NVIDIA_API_KEY }}
+          PROVIDER_POOL: ${{ inputs.provider_pool || 'auto_pool' }}
           MAX_SOURCES: ${{ inputs.max_sources || '12' }}
           MAX_CALLS: ${{ inputs.max_calls || '24' }}
           ATTACHMENTS: ${{ inputs.attachments }}
