@@ -265,6 +265,14 @@
       "school": "義守大學",
       "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
       "approved_on": "2026-11-18"
+    },
+    {
+      "url": "https://www.tcu.edu.tw/p/412-1033-4849.php",
+      "category": "living",
+      "school_id": "U054",
+      "school": "慈濟大學",
+      "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
+      "approved_on": "2026-12-03"
     }
   ]
 }

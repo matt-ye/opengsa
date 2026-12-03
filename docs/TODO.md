@@ -1,22 +1,24 @@
 # 規劃與待辦
 
-最後更新：2026-12-01。做完的項目移到對應的 PR 或查核紀錄，這裡只留還沒做的。最新全庫健檢與四階段擴展藍圖見 [docs/audits/health-and-expansion-roadmap-2026-12-01.md](audits/health-and-expansion-roadmap-2026-12-01.md)（由 Gemini 盤點建檔）。
+最後更新：2026-12-03。做完的項目移到對應的 PR 或查核紀錄，這裡只留還沒做的。最新全庫健檢與四階段擴展藍圖見 [docs/audits/health-and-expansion-roadmap-2026-12-01.md](audits/health-and-expansion-roadmap-2026-12-01.md)（由 Gemini 盤點建檔）。
 
 ## 階段 B～D：萃取品質、探索版圖、GEO/UI 優化與社群自動分發（規劃）
 
 - **階段 B（萃取與版圖）**：
-  - 全教育階段 7 級 `eligibility.degrees` 規格、萃取器、靜態頁與前端標籤已完成統一（PR #164）；既有 242 筆來源摘要將於後續重掃／重萃時自動補齊學歷欄位。
+  - 全教育階段 7 級 `eligibility.degrees` 規格、萃取器、靜態頁與前端標籤已完成統一（PR #164）；既有來源摘要於後續重掃／重萃時自動補齊學歷欄位。
   - `create_model_adapter_from_env()` 已串接已核對之免費模型能力規格（`model_limits`）與保守 token 估算器，未驗證模型仍預設拒絕呼叫（PR #165）。
-  - Issue `#130` 已勾選 3 校（澎科大 U033、勤益 U034、靜宜 U047）之網域與 6 個入口頁已於 2026-11-18 納管至 `allowed_hosts` 與 `data/entry-pages.json`（剩餘慈濟 U054 待勾選）。
-  - 後續擴展：啟用受控免費 LLM 局部補抽提升明確截止日覆蓋率，並持續擴充 K-12 法定／基金會、AI 學術算力與國外雙邊／頂會獎學金。
+  - 階段 B-3 已擴充 `labelled_date_clause()` 與英文／擴充中文截止日與區間解析、將 `data/discovery-queries.json` 擴充至 32 組四軌查詢（PR #174）。
+  - Issue `#130` 已勾選之澎科大 U033、勤益 U034、靜宜 U047 與慈濟 U054（`www.tcu.edu.tw`）已納入 `allowed_hosts` 與 `data/entry-pages.json`；本輪併入 Issue `#172` 已勾選之 46 筆安全網域來源（排除共用主機 `sites.google.com`），全庫由 242 筆擴增至 274 筆來源摘要。
+  - 後續擴展：啟用受控免費 LLM 局部補抽提升明確截止日覆蓋率，並持續透過 `Web source discovery` 擴充 K-12 法定／基金會、AI 學術算力與國外雙邊／頂會獎學金（Issue `#172` 第 151 筆以內未勾選或後續排程發現項目待續）。
 - **階段 C（SEO/AEO/GEO 與 UI 瘦身）**：
   - 階段 C-1 已於 `build_pages.py`／`build_site.py` 修復全站過長與重複 `<title>`、新增 6 個靜態主題／近期截止專頁，並補齊方案頁 `dateModified`、首段結論與相關方案內部連結（PR #166）。
-  - 階段 C-2 已依 `unslop-ui` 原則清除裝飾性英文大寫眉標、非步驟序號與無限脈動動畫，將燈號說明收進折疊面板並於正式站預設隱藏原型切換列（`feat/ui-ux-unslop-declutter`）。
-  - 後續項目：評估串接 Bing 索引推播與確認 Cloudflare AI 爬蟲分流、預設視圖調優。
+  - 階段 C-2 已依 `unslop-ui` 原則清除裝飾性英文大寫眉標、非步驟序號與無限脈動動畫，將燈號說明收進折疊面板並於正式站預設隱藏原型切換列（PR #169）。
+  - 階段 C-3 已完成部署後 Bing Webmaster URL 自動提交（PR #171、`BING_WEBMASTER_API_KEY`）與網站根目錄 `BingSiteAuth.xml` 所有權驗證部署（PR #175）。
+  - 後續項目：確認 Cloudflare AI 爬蟲分流與觀察 Google/Bing 索引覆蓋成效。
 - **階段 D（陌生探索與 Threads 自動發布）**：
   - 階段 D-1 已完成免費搜尋 API（`OPENGSA_TAVILY_API_KEY`／`OPENGSA_SERPAPI_API_KEY`）四軌探索引擎（PR #167）與 `.github/workflows/web-discovery.yml` 排程／手動工作流（PR #168）。
-  - 階段 D-2a 已完成 `scripts/threads_digest.py` 週／月報串文自動產製、草稿檢視輸出與 Meta Threads API 兩段式發布／60 天 Token 續期客戶端（`feat/threads-digest-publisher`）。
-  - 下一步（階段 D-2b）：可先新增只產製草稿 Issue 的排程 workflow；待 Meta Threads App 憑證（`OPENGSA_THREADS_USER_ID`、`OPENGSA_THREADS_ACCESS_TOKEN`）就緒後再啟用自動發文與 30 天 Token 續期。
+  - 階段 D-2 已完成 `scripts/threads_digest.py` 週／月報串文自動產製／兩段式 API 發布客戶端（PR #170）與純草稿 Issue 版 `.github/workflows/threads-digest.yml` 排程工作流（PR #173）。
+  - 後續項目：待 Meta Developers 帳號完成驗證並備齊憑證（`OPENGSA_THREADS_USER_ID`、`OPENGSA_THREADS_ACCESS_TOKEN`）後，再啟用自動發文與 30 天 Token 續期。
 
 ## 已定案的決定（2026-11-10）
 
