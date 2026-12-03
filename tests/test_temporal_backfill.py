@@ -24,6 +24,18 @@ EXPECTED_DATED_PILOT_IDS = {
     "discovery-dd1d6aadae79b974f",
     "discovery-d45d7fa20454d61e9",
     "discovery-d5590244274281533",
+    "discovery-de353dc9afe64126c",
+    "discovery-db63c3469507f7fb9",
+    "discovery-dd1d73643a940d42a",
+    "discovery-d43fc410a0da128c1",
+    "discovery-dd9aa03af8249f283",
+    "discovery-d39290f7ac0b9e418",
+    "discovery-issue-591f42bdb1a0",
+    "discovery-dd006890a65479978",
+    "discovery-d499794bfaf2679e8",
+    "discovery-d20a85b8b4295ab7d",
+    "discovery-d8c821029453648f2",
+    "discovery-d11f1efff6e6bd621",
 }
 
 EXPECTED_PILOT_IDS = EXPECTED_DATED_PILOT_IDS | {
@@ -53,10 +65,9 @@ class TemporalBackfillTests(unittest.TestCase):
             max_sources=15,
         )
 
-        self.assertEqual(selection["eligible_total"], 16)
-        self.assertTrue(set(selection["selected_source_ids"]).issubset(EXPECTED_PILOT_IDS))
-        # All 7 remaining dated-announcement non-law sources must rank ahead of timeless regulations.
-        self.assertEqual(set(selection["selected_source_ids"][:7]), EXPECTED_DATED_PILOT_IDS)
+        self.assertEqual(selection["eligible_total"], 28)
+        self.assertEqual(len(selection["selected_source_ids"]), 15)
+        self.assertTrue(set(selection["selected_source_ids"]).issubset(EXPECTED_DATED_PILOT_IDS))
         self.assertGreater(selection["blocked_hash_only_count"], 40)
         self.assertGreaterEqual(
             selection["total_missing_deadline"],

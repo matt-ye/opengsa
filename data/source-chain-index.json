@@ -2,7 +2,7 @@
   "schema_version": "source-chain-index-1",
   "as_of": "2026-12-03",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "352824dbbc0b91d26295dc610c8725667f4fc1964195d39f1404c4a121494341",
+  "candidate_sha256": "dd9769f1c56772968d1c4420c63906719dde04dcbdf28d01c105f617179d3fdd",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
