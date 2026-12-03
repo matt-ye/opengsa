@@ -100,6 +100,27 @@ class TemporalActionTests(unittest.TestCase):
         self.assertTrue(any(u['locator']=='SYNTH/deadline' for u in selected))
         self.assertLess(len(selected),total)
 
+    def test_temporal_units_filters_non_temporal_regulation_clauses_and_returns_empty_without_cues(self):
+        reg_blocks = [
+            {'locator': f'SYNTH/clause/{i}', 'kind': 'paragraph', 'text': f'第{i}條 本校在學學生具備清寒優秀資格或符合申請條件者，檢附成績單與相關對象證明。'}
+            for i in range(1, 25)
+        ] + [
+            {'locator': 'SYNTH/heading', 'kind': 'heading', 'text': '獎學金核發標準與應檢附文件'},
+            {'locator': 'SYNTH/exception', 'kind': 'paragraph', 'text': '但已領有其他政府公費補助者不得重複領取。'},
+        ]
+        selected_empty, total_empty = temporal_units(reg_blocks)
+        self.assertEqual(total_empty, 26)
+        self.assertEqual(selected_empty, [])
+
+        mixed_blocks = reg_blocks + [
+            {'locator': 'SYNTH/window', 'kind': 'paragraph', 'text': '學生受理申請期間自115年9月1日起至10月15日截止。'}
+        ]
+        selected_mixed, total_mixed = temporal_units(mixed_blocks)
+        self.assertEqual(total_mixed, 27)
+        self.assertLessEqual(len(selected_mixed), 5)
+        self.assertTrue(any(u['locator'] == 'SYNTH/window' for u in selected_mixed))
+        self.assertTrue(any(u['locator'] == 'SYNTH/exception' for u in selected_mixed))
+
     def test_runtime_request_cap_is_reserved_before_transport(self):
         calls=[]
         def transport(url,headers,limit):

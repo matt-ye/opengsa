@@ -329,6 +329,21 @@ class TemporalReplayTests(unittest.TestCase):
             ],
         )
 
+        # Dated dispatch letters / brochures must outrank timeless regulations.
+        ranked = select_announcement_pdf_links(
+            [
+                {'url': 'https://www.zlsh.tp.edu.tw/view-doc/136/清寒優秀獎學金實施要點.pdf', 'label': '清寒優秀獎學金實施要點.pdf'},
+                {'url': 'https://www.zlsh.tp.edu.tw/view-doc/137/獎學金來文.pdf', 'label': '獎學金來文.pdf'},
+                {'url': 'https://www.zlsh.tp.edu.tw/view-doc/138/申請簡章.pdf', 'label': '申請簡章.pdf'},
+                {'url': 'https://www.zlsh.tp.edu.tw/view-doc/139/115學年度獎學金公文.pdf', 'label': '115學年度獎學金公文.pdf'},
+            ],
+            parent,
+        )
+        self.assertEqual(
+            [item['label'] for item in ranked],
+            ['115學年度獎學金公文.pdf', '獎學金來文.pdf', '申請簡章.pdf', '清寒優秀獎學金實施要點.pdf'],
+        )
+
     def test_follow_attachments_reuses_parent_links_and_binds_documents(self):
         from io import BytesIO
         import shutil

@@ -83,9 +83,9 @@ def _scope_blocks_for_candidate(candidate, blocks, fresh_count):
 
 NON_PDF_EXT_RE = re.compile(r'\.(?:docx?|odt|xlsx?|csv|zip|rar|7z|png|jpe?g|gif|webp|mp4|pptx?)(?:$|[?#&\s])', re.I)
 FORM_EXCLUDE_RE = re.compile(r'申請表|申請書|推薦表|推薦函|申請資料|名冊|名單|個資|同意書|切結書|領據|收據|請款|自傳|履歷|授權書|檢核表|application[_ -]?form|checklist', re.I)
-STRONG_NOTICE_RE = re.compile(r'公告|辦法|要點|簡章|須知|實施計畫|公文|來文|函')
+STRONG_NOTICE_RE = re.compile(r'公告|辦法|要點|簡章|須知|實施計畫|公文|來文|函|時程|期程|一覽表')
 DOC_DOWNLOAD_ROUTE_RE = re.compile(r'/(?:view-doc|download|file|attach|attachment|uploads?)/|download\.(?:php|ashx|aspx|jsp)|getfile|dlfile', re.I)
-SEMANTIC_DOC_RE = re.compile(r'公告|辦法|要點|簡章|方案|須知|注意事項|實施計畫|計畫|公文|來文|函|獎學金|助學金|獎助|申請|附件|下載|notice|guideline|brochure|scholarship', re.I)
+SEMANTIC_DOC_RE = re.compile(r'公告|辦法|要點|簡章|方案|須知|注意事項|實施計畫|計畫|公文|來文|函|時程|期程|一覽表|獎學金|助學金|獎助|申請|附件|下載|notice|guideline|brochure|scholarship', re.I)
 
 
 def select_announcement_pdf_links(links, parent_url):
@@ -124,13 +124,14 @@ def select_announcement_pdf_links(links, parent_url):
         if not (SEMANTIC_DOC_RE.search(label) or SEMANTIC_DOC_RE.search(combined_url_text)):
             continue
 
+        has_year_hint = bool(re.search(r'11[456]學?年|202[567]', f'{label} {combined_url_text}'))
         label_priority = (
             0 if '公告' in label else
-            1 if re.search(r'簡章|辦法|要點', label) else
-            2 if re.search(r'公文|來文|函', label) else
+            1 if re.search(r'簡章|公文|來文|函|須知|時程|期程|一覽表', label) else
+            2 if re.search(r'實施計畫|計畫|方案|辦法|要點', label) else
             3
         )
-        sort_key = (0 if is_explicit_pdf else 1, 0 if is_strong_label else 1, label_priority)
+        sort_key = (0 if is_explicit_pdf else 1, 0 if is_strong_label else 1, 0 if has_year_hint else 1, label_priority)
         entry = {'url': lk_url, 'label': label}
         prev = ranked_by_url.get(lk_url)
         if prev is None or sort_key < prev[0]:
