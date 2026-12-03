@@ -1,0 +1,244 @@
+"""Offline unit tests for scripts/backfill_missing_deadlines.py and temporal-backfill.yml."""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import backfill_missing_deadlines
+from scripts.extract_candidates import DisabledModelAdapter
+from scripts.review_candidates import candidate_fingerprint
+from scripts.temporal_reextract import read, save
+
+ROOT = Path(__file__).resolve().parents[1]
+
+EXPECTED_PILOT_IDS = {
+    "discovery-issue-91df2926e16a",
+    "discovery-issue-9667793ba586",
+    "discovery-dc733b1fd06b60b8d",
+    "discovery-issue-51244b764a0d",
+    "discovery-issue-c5e90b00ffff",
+    "discovery-d38c03063a5cb2023",
+    "discovery-issue-7da91ea93707",
+    "discovery-daf7fac9b00bae084",
+    "discovery-d110a7556f8af0ec9",
+    "discovery-d9a614762aa399daf",
+    "discovery-issue-87b38e387dec",
+    "discovery-issue-46f3883348e6",
+}
+
+
+class TemporalBackfillTests(unittest.TestCase):
+    def test_pilot_selection_matches_twelve_short_excerpt_sources_and_blocks_hash_only(self):
+        bundle = read(ROOT / "data/candidates/source-review.json")
+        obs = read(ROOT / "data/temporal-observations.json")
+        cfg = read(ROOT / "data/scan-sources.json")
+        profiles = {s["id"]: s for s in cfg["sources"]}
+
+        selection = backfill_missing_deadlines.select_missing_deadline_candidates(
+            bundle["candidates"],
+            profiles,
+            obs,
+            max_sources=15,
+        )
+
+        self.assertEqual(set(selection["selected_source_ids"]), EXPECTED_PILOT_IDS)
+        self.assertEqual(selection["eligible_total"], 12)
+        self.assertGreater(selection["blocked_hash_only_count"], 40)
+        self.assertGreaterEqual(
+            selection["total_missing_deadline"],
+            selection["eligible_total"] + selection["blocked_hash_only_count"],
+        )
+
+    def test_free_verified_pool_only_uses_confirmed_free_providers(self):
+        fake_env = {
+            "OPENGSA_MODEL_MODE": "extract",
+            "OPENGSA_MODEL_API_KEY": "groq-key",
+            "OPENGSA_OPENROUTER_API_KEY": "openrouter-key",
+            "OPENGSA_GEMINI_API_KEY": "gemini-key",
+            "OPENGSA_CEREBRAS_API_KEY": "cerebras-key",
+            "OPENGSA_MISTRAL_API_KEY": "mistral-key",
+            "OPENGSA_NVIDIA_API_KEY": "nvidia-key",
+            "OPENGSA_SAMBANOVA_API_KEY": "samba-key",
+            "OPENGSA_SILICONFLOW_API_KEY": "sf-key",
+        }
+        adapter, status = backfill_missing_deadlines.build_free_verified_pool(
+            environ=fake_env,
+            provider_pool="free_verified",
+            tokenizer_path=None,
+            max_calls=24,
+        )
+        self.assertEqual(status, "ready")
+        names = [a.provider_name for a in adapter.adapters]
+        self.assertEqual(set(names), {"groq", "openrouter"})
+
+        off_adapter, off_status = backfill_missing_deadlines.build_free_verified_pool(
+            environ={**fake_env, "OPENGSA_MODEL_MODE": "off"},
+            provider_pool="free_verified",
+            tokenizer_path=None,
+        )
+        self.assertIsInstance(off_adapter, DisabledModelAdapter)
+        self.assertEqual(off_status, "off_mode")
+
+    def test_dry_run_makes_zero_network_or_model_calls(self):
+        out_dir = ROOT / "work/test-backfill-dry"
+        shutil.rmtree(out_dir, ignore_errors=True)
+        try:
+            report = backfill_missing_deadlines.run_backfill(
+                out_dir,
+                max_sources=12,
+                dry_run=True,
+                environ={},
+            )
+            self.assertTrue(report["dry_run"])
+            self.assertEqual(len(report["source_ids"]), 12)
+            self.assertEqual(report["source_http_requests"], 0)
+            self.assertEqual(report["model_usage"]["calls"], 0)
+            self.assertTrue((out_dir / "report.json").is_file())
+            self.assertTrue((out_dir / "issue.md").is_file())
+            issue_text = (out_dir / "issue.md").read_text(encoding="utf-8")
+            self.assertIn("`dry_run`", issue_text)
+        finally:
+            shutil.rmtree(out_dir, ignore_errors=True)
+
+    def test_backfill_reconciles_quote_verified_claims_without_mutating_data(self):
+        bundle = read(ROOT / "data/candidates/source-review.json")
+        target_sid = "discovery-issue-91df2926e16a"
+        cand = next(c for c in bundle["candidates"] if c["source_metadata"]["source_id"] == target_sid)
+        out_dir = ROOT / "work/test-backfill-mock"
+        shutil.rmtree(out_dir, ignore_errors=True)
+
+        class FakeAdapter:
+            enabled = True
+            mode = "extract"
+            provider_name = "groq"
+
+            def usage_summary(self):
+                return {
+                    "enabled": True,
+                    "calls": 1,
+                    "calls_by_provider": {"groq": 1},
+                    "hash_only_bytes_sent": 0,
+                }
+
+        def fake_replay(batch_dir, source_ids=None, max_round_requests=20, on_document=None):
+            batch_dir = Path(batch_dir)
+            batch_dir.mkdir(parents=True, exist_ok=True)
+            rev = "a" * 64
+            blocks = [
+                {"locator": "p[0]", "text": "受理期間自115年9月1日起至115年9月30日止提出申請。"}
+            ]
+            if on_document:
+                on_document(cand, blocks, rev, "2026-12-03T00:00:00Z")
+            rec = {
+                "status": "replayed",
+                "candidate_sha256": candidate_fingerprint(cand),
+                "url": cand["source_metadata"]["url"],
+                "raw_sha256": "b" * 64,
+                "revision_id": rev,
+                "observed_at": "2026-12-03T00:00:00Z",
+                "format": "html",
+                "policy": {
+                    "version": "time-policy-1",
+                    "submission_mode": "undetermined",
+                    "review_mode": "not_stated",
+                    "rules": [],
+                },
+            }
+            state = {
+                "version": "temporal-replay-1",
+                "http_requests": 1,
+                "model_calls": 0,
+                "published": False,
+                "batches": [{"http_requests": 1, "attempted_urls": [cand["source_metadata"]["url"]], "observed_at": "2026-12-03T00:00:00Z"}],
+                "records": {cand["candidate_id"]: rec},
+            }
+            save(batch_dir / "temporal-observations.json", state)
+            return state
+
+        fake_claim = {
+            "field_path": "schedule.student_deadline",
+            "value": "2026-09-30",
+            "locator": "p[0]",
+            "quote": "115年9月30日",
+            "status": "evidence_checked_pending_review",
+        }
+
+        try:
+            with patch.object(
+                backfill_missing_deadlines.TemporalBatchHarness,
+                "run_source",
+                return_value={
+                    "candidate_id": cand["candidate_id"],
+                    "source_id": target_sid,
+                    "status": "model_verified_proposal",
+                    "claims": [fake_claim],
+                },
+            ):
+                report = backfill_missing_deadlines.run_backfill(
+                    out_dir,
+                    max_sources=1,
+                    source_ids=[target_sid],
+                    adapter_factory=lambda: (FakeAdapter(), "ready"),
+                    replay_fn=fake_replay,
+                )
+
+            self.assertFalse(report["published"])
+            self.assertEqual(report["source_ids"], [target_sid])
+            self.assertEqual(report["source_http_requests"], 1)
+            self.assertEqual(report["model_usage"]["hash_only_bytes_sent"], 0)
+            self.assertEqual(report["reconciled_candidates"], 1)
+
+            proposed = json.loads((out_dir / "temporal-observations.proposed.json").read_text(encoding="utf-8"))
+            proposed_pol = proposed["records"][cand["candidate_id"]]["policy"]
+            self.assertEqual(proposed_pol["rules"][0]["value"], "2026-09-30")
+            issue_text = (out_dir / "issue.md").read_text(encoding="utf-8")
+            self.assertIn(target_sid, issue_text)
+            self.assertIn("2026-09-30", issue_text)
+        finally:
+            shutil.rmtree(out_dir, ignore_errors=True)
+
+    def test_temporal_backfill_workflow_security_and_free_only_invariants(self):
+        wf_path = ROOT / ".github/workflows/temporal-backfill.yml"
+        raw = wf_path.read_text(encoding="utf-8")
+
+        self.assertIn("workflow_dispatch:", raw)
+        self.assertNotIn("\nschedule:", raw)
+        self.assertRegex(raw, r"(?m)^permissions:\s*\n\s+contents:\s*read\b")
+        self.assertIn("github.actor == github.repository_owner", raw)
+        self.assertIn("persist-credentials: false", raw)
+        self.assertIn("python scripts/backfill_missing_deadlines.py", raw)
+
+        # Must never interpolate workflow inputs directly inside run blocks.
+        run_blocks = "\n".join(re.findall(r"(?s)run:\s*\|\n(.*?)(?=\n\s*- |\Z)", raw))
+        self.assertNotRegex(run_blocks, r"\$\{\{\s*inputs\.")
+
+        # All action uses must be pinned to 40-char commit SHAs.
+        uses_refs = re.findall(r"uses:\s*([^\s#]+)", raw)
+        self.assertGreaterEqual(len(uses_refs), 4)
+        for ref in uses_refs:
+            self.assertRegex(ref, r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}$")
+
+        backfill_job, issue_job = raw.split("\n  issue:\n", 1)
+        self.assertIn("OPENGSA_MODEL_API_KEY", backfill_job)
+        self.assertIn("OPENGSA_OPENROUTER_API_KEY", backfill_job)
+        for unconfirmed in (
+            "OPENGSA_GEMINI_API_KEY",
+            "OPENGSA_CEREBRAS_API_KEY",
+            "OPENGSA_MISTRAL_API_KEY",
+            "OPENGSA_NVIDIA_API_KEY",
+            "OPENGSA_SAMBANOVA_API_KEY",
+            "OPENGSA_SILICONFLOW_API_KEY",
+        ):
+            self.assertNotIn(unconfirmed, raw)
+
+        self.assertIn("needs: backfill", issue_job)
+        self.assertIn("issues: write", issue_job)
+        self.assertNotIn("SECRET", issue_job)
+
+
+if __name__ == "__main__":
+    unittest.main()
