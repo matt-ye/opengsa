@@ -59,6 +59,36 @@
       "time_range": "year"
     },
     {
+      "id": "Q-TW-06",
+      "track": "tw_scholarships",
+      "category": "living",
+      "query": "縣市政府 優秀學生 OR 清寒學生 獎學金 申請辦法 site:gov.tw",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-TW-07",
+      "track": "tw_scholarships",
+      "category": "scholarship",
+      "query": "醫學會 OR 護理師公會 OR 工程師學會 OR 律師公會 學生獎學金 申請簡章",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-TW-08",
+      "track": "tw_scholarships",
+      "category": "living",
+      "query": "偏鄉 OR 離島 OR 醫療照護 學生 獎助學金 補助 申請 site:gov.tw OR site:org.tw",
+      "locale": "tw",
+      "provider_hint": "serpapi",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
       "id": "Q-K12-01",
       "track": "k12",
       "category": "living",
@@ -105,6 +135,36 @@
       "query": "失業勞工子女 OR 退除役官兵子女 OR 農漁民子女 就學補助 申請",
       "locale": "tw",
       "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-K12-06",
+      "track": "k12",
+      "category": "living",
+      "query": "教育局 OR 教育處 清寒 學生 獎助學金 補助 申請 site:gov.tw",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-K12-07",
+      "track": "k12",
+      "category": "scholarship",
+      "query": "高職 OR 技職 工科 實作 獎助學金 技能競賽 補助 申請",
+      "locale": "tw",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-K12-08",
+      "track": "k12",
+      "category": "living",
+      "query": "身心障礙學生 OR 特殊境遇家庭 子女 就學 教育補助 申請辦法 site:gov.tw",
+      "locale": "tw",
+      "provider_hint": "serpapi",
       "max_results": 8,
       "time_range": "year"
     },
@@ -159,6 +219,36 @@
       "time_range": "year"
     },
     {
+      "id": "Q-AI-06",
+      "track": "ai_academic",
+      "category": "ai",
+      "query": "\"open source\" OR \"research credits\" GPU compute student fellowship university apply",
+      "locale": "global",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-AI-07",
+      "track": "ai_academic",
+      "category": "ai",
+      "query": "\"research API\" OR \"academic API credits\" LLM grant university researchers apply",
+      "locale": "global",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-AI-08",
+      "track": "ai_academic",
+      "category": "ai",
+      "query": "大專校院 AI 實作 競賽 獎勵金 OR 人工智慧 證照 認證 補助 學生 site:edu.tw OR site:gov.tw",
+      "locale": "tw",
+      "provider_hint": "serpapi",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
       "id": "Q-OV-01",
       "track": "overseas",
       "category": "scholarship",
@@ -205,6 +295,36 @@
       "query": "Fulbright OR Chevening OR DAAD OR MEXT scholarship Taiwan apply deadline",
       "locale": "global",
       "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-OV-06",
+      "track": "overseas",
+      "category": "scholarship",
+      "query": "\"Erasmus Mundus\" OR \"Campus France\" OR \"GKS\" OR \"DAAD\" OR \"MEXT\" scholarship Taiwan students apply",
+      "locale": "global",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-OV-07",
+      "track": "overseas",
+      "category": "scholarship",
+      "query": "\"student travel grant\" OR \"student volunteer\" CHI AAAI ICLR ACL NeurIPS 2026 2027 apply",
+      "locale": "global",
+      "provider_hint": "tavily",
+      "max_results": 8,
+      "time_range": "year"
+    },
+    {
+      "id": "Q-OV-08",
+      "track": "overseas",
+      "category": "scholarship",
+      "query": "\"postdoctoral fellowship\" OR \"visiting research internship\" Taiwan international PhD funding deadline",
+      "locale": "global",
+      "provider_hint": "serpapi",
       "max_results": 8,
       "time_range": "year"
     }

@@ -61,7 +61,11 @@ PII_REDACT_RE = re.compile(
     r"([A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}|(?:\(0\d\)|0\d)[\-\s]?\d{3,4}[\-\s]?\d{3,4}(?:\s*(?:轉|分機|ext\.?)\s*\d+)?)"
 )
 # 只有「申請時間：」這類標籤、沒有日期的段落；日期在下一段。
-TIME_LABEL_ONLY = re.compile(r"[一二三四五六七八九十\d、.()（）]{0,4}(?:申請期間|申請時程|申請時間|受理期間|收件期間|申請期限)[：:]?")
+TIME_LABEL_ONLY = re.compile(
+    r"[一二三四五六七八九十\d、.()（）]{0,4}(?:申請期間|申請時程|申請時間|申請日期|受理期間|收件期間|收件日期|報名期間|報名時間|申請期限|收件期限|受理期限|申請截止|報名截止|收件截止|受理截止)[：:]?"
+    r"|(?:(?:application|submission|nomination|registration)?\s*deadline|due\s*date|closing\s*date|submission\s*window)[:：]?",
+    re.I,
+)
 PROMPT_INJECTION_RE = re.compile(
     r"(忽略前述|忽略所有指令|SYSTEM\s*OVERRIDE|ignore\s+previous|ignore\s+all\s+instructions|self_verified\s*=)",
     re.I,
@@ -880,6 +884,87 @@ def limit_evidence_excerpts(cand, remaining):
     return remaining
 
 
+_EN_MONTH_MAP = {
+    "january": 1, "jan": 1,
+    "february": 2, "feb": 2,
+    "march": 3, "mar": 3,
+    "april": 4, "apr": 4,
+    "may": 5,
+    "june": 6, "jun": 6,
+    "july": 7, "jul": 7,
+    "august": 8, "aug": 8,
+    "september": 9, "sept": 9, "sep": 9,
+    "october": 10, "oct": 10,
+    "november": 11, "nov": 11,
+    "december": 12, "dec": 12,
+}
+_EN_MONTH_PAT = (
+    r"(?:january|jan|february|feb|march|mar|april|apr|may|june|jun|"
+    r"july|jul|august|aug|september|sept|sep|october|oct|november|nov|december|dec)\.?"
+)
+_EN_DAY_PAT = r"\d{1,2}(?:st|nd|rd|th)?"
+_EN_CONN_PAT = r"\s*(?:to|through|until|[-~–—])\s*"
+_EN_MDY_RE = re.compile(rf"({_EN_MONTH_PAT})\s*({_EN_DAY_PAT})\s*,?\s*(20\d{{2}})(?!\d)", re.I)
+_EN_DMY_RE = re.compile(rf"(?<!\d)({_EN_DAY_PAT})\s*({_EN_MONTH_PAT})\s*,?\s*(20\d{{2}})(?!\d)", re.I)
+_EN_RANGE_MD_MD_RE = re.compile(
+    rf"({_EN_MONTH_PAT})\s*({_EN_DAY_PAT})(?:\s*,?\s*(20\d{{2}}))?{_EN_CONN_PAT}({_EN_MONTH_PAT})\s*({_EN_DAY_PAT})\s*,?\s*(20\d{{2}})(?!\d)",
+    re.I,
+)
+_EN_RANGE_M_DD_RE = re.compile(
+    rf"({_EN_MONTH_PAT})\s*({_EN_DAY_PAT}){_EN_CONN_PAT}({_EN_DAY_PAT})\s*,?\s*(20\d{{2}})(?!\d)",
+    re.I,
+)
+_EN_RANGE_DM_DM_RE = re.compile(
+    rf"(?<!\d)({_EN_DAY_PAT})\s*({_EN_MONTH_PAT})(?:\s*,?\s*(20\d{{2}}))?{_EN_CONN_PAT}({_EN_DAY_PAT})\s*({_EN_MONTH_PAT})\s*,?\s*(20\d{{2}})(?!\d)",
+    re.I,
+)
+_EN_RANGE_DD_M_RE = re.compile(
+    rf"(?<!\d)({_EN_DAY_PAT}){_EN_CONN_PAT}({_EN_DAY_PAT})\s*({_EN_MONTH_PAT})\s*,?\s*(20\d{{2}})(?!\d)",
+    re.I,
+)
+_EN_RANGE_ISO_RE = re.compile(
+    rf"(?<!\d)(20\d{{2}})[/-](\d{{1,2}})[/-](\d{{1,2}}){_EN_CONN_PAT}(20\d{{2}})[/-](\d{{1,2}})[/-](\d{{1,2}})(?!\d)",
+    re.I,
+)
+
+
+def _en_month_boundary_ok(text, start_idx, month_str):
+    if start_idx == 0 or not text[start_idx - 1].isalpha() or month_str[0].isupper():
+        return True
+    return text[:start_idx].lower().endswith(
+        ("on", "by", "is", "for", "from", "until", "through", "before", "to", "at", "in", "of", "deadline", "due", "close")
+    )
+
+
+def _en_day_int(day_str):
+    return int(re.sub(r"(?:st|nd|rd|th)$", "", day_str, flags=re.I))
+
+
+def _en_month_int(month_str):
+    return _EN_MONTH_MAP[month_str.rstrip(".").lower()]
+
+
+def _parse_english_date_from_text(clean):
+    """Parse explicit 4-digit-year English dates (MDY or DMY, spaced or compact)."""
+    candidates = []
+    for m in _EN_MDY_RE.finditer(clean):
+        month_str, day_str, year_str = m.groups()
+        if not _en_month_boundary_ok(clean, m.start(), month_str):
+            continue
+        iso_d = f"{int(year_str):04d}-{_en_month_int(month_str):02d}-{_en_day_int(day_str):02d}"
+        if parse_iso_date(iso_d) is not None:
+            candidates.append((m.start(), ("date", iso_d)))
+    for m in _EN_DMY_RE.finditer(clean):
+        day_str, month_str, year_str = m.groups()
+        iso_d = f"{int(year_str):04d}-{_en_month_int(month_str):02d}-{_en_day_int(day_str):02d}"
+        if parse_iso_date(iso_d) is not None:
+            candidates.append((m.start(), ("date", iso_d)))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda item: item[0])
+    return candidates[0][1]
+
+
 def parse_roc_or_iso_date_from_text(text, default_roc_year=None):
     """從單段文字擷取明確的日期或日時。
     僅有年月日 -> ('date', 'YYYY-MM-DD')
@@ -943,6 +1028,11 @@ def parse_roc_or_iso_date_from_text(text, default_roc_year=None):
         iso_d = f"{year:04d}-{month:02d}-{day:02d}"
         if parse_iso_date(iso_d) is not None:
             return "date", iso_d
+
+    # 4.5 檢查英文明確年份日期 (例如: March 15, 2027, March15,2027, 15Mar2027)
+    en_date = _parse_english_date_from_text(clean)
+    if en_date is not None:
+        return en_date
 
     # 5. 若提供明確章節年份 (default_roc_year)，支援「M月D日」
     if default_roc_year is not None:
@@ -1093,6 +1183,57 @@ def _format_benefit_summary(item):
     return f"新臺幣{amin:,}元。" if unit == "unknown" else f"新臺幣{amin:,}元 ({unit})。"
 
 
+def _parse_english_date_range(clean):
+    """Parse explicit-year English date ranges (shared end year or per-endpoint years)."""
+    matches = []
+    for m in _EN_RANGE_MD_MD_RE.finditer(clean):
+        m1_s, d1_s, y1_s, m2_s, d2_s, y2_s = m.groups()
+        if not _en_month_boundary_ok(clean, m.start(), m1_s):
+            continue
+        y2 = int(y2_s)
+        y1 = int(y1_s) if y1_s else y2
+        s = f"{y1:04d}-{_en_month_int(m1_s):02d}-{_en_day_int(d1_s):02d}"
+        e = f"{y2:04d}-{_en_month_int(m2_s):02d}-{_en_day_int(d2_s):02d}"
+        if parse_iso_date(s) and parse_iso_date(e) and s <= e:
+            matches.append((m.start(), s, e))
+    for m in _EN_RANGE_M_DD_RE.finditer(clean):
+        m1_s, d1_s, d2_s, y_s = m.groups()
+        if not _en_month_boundary_ok(clean, m.start(), m1_s):
+            continue
+        mo = _en_month_int(m1_s)
+        y = int(y_s)
+        s = f"{y:04d}-{mo:02d}-{_en_day_int(d1_s):02d}"
+        e = f"{y:04d}-{mo:02d}-{_en_day_int(d2_s):02d}"
+        if parse_iso_date(s) and parse_iso_date(e) and s <= e:
+            matches.append((m.start(), s, e))
+    for m in _EN_RANGE_DM_DM_RE.finditer(clean):
+        d1_s, m1_s, y1_s, d2_s, m2_s, y2_s = m.groups()
+        y2 = int(y2_s)
+        y1 = int(y1_s) if y1_s else y2
+        s = f"{y1:04d}-{_en_month_int(m1_s):02d}-{_en_day_int(d1_s):02d}"
+        e = f"{y2:04d}-{_en_month_int(m2_s):02d}-{_en_day_int(d2_s):02d}"
+        if parse_iso_date(s) and parse_iso_date(e) and s <= e:
+            matches.append((m.start(), s, e))
+    for m in _EN_RANGE_DD_M_RE.finditer(clean):
+        d1_s, d2_s, m_s, y_s = m.groups()
+        mo = _en_month_int(m_s)
+        y = int(y_s)
+        s = f"{y:04d}-{mo:02d}-{_en_day_int(d1_s):02d}"
+        e = f"{y:04d}-{mo:02d}-{_en_day_int(d2_s):02d}"
+        if parse_iso_date(s) and parse_iso_date(e) and s <= e:
+            matches.append((m.start(), s, e))
+    for m in _EN_RANGE_ISO_RE.finditer(clean):
+        y1_s, m1_s, d1_s, y2_s, m2_s, d2_s = m.groups()
+        s = f"{int(y1_s):04d}-{int(m1_s):02d}-{int(d1_s):02d}"
+        e = f"{int(y2_s):04d}-{int(m2_s):02d}-{int(d2_s):02d}"
+        if parse_iso_date(s) and parse_iso_date(e) and s <= e:
+            matches.append((m.start(), s, e))
+    if not matches:
+        return None, None
+    matches.sort(key=lambda item: item[0])
+    return matches[0][1], matches[0][2]
+
+
 def parse_date_range_from_text(text):
     """擷取期間起訖（如 '2026-07-08至2026-08-25' 或 '115/8/5至8/13'），回傳 (start_iso, end_iso) 或 (None, None)。"""
     clean = _normalize_chinese_roc_years(normalized(text))
@@ -1129,7 +1270,7 @@ def parse_date_range_from_text(text):
         if parse_iso_date(s) and parse_iso_date(e) and s<=e:
             return s, e
 
-    return None, None
+    return _parse_english_date_range(clean)
 
 
 def _find_identity_block(blocks, default_block=None):
@@ -2261,7 +2402,14 @@ def _enrich_semantic_facts(cand,blocks,source,revision_id,evidence_mode):
     _time_facts(cand,blocks,sid,revision_id,evidence_mode)
 
 
-TIME_LABEL = re.compile(r'申請期間|申請時程|申請時間|受理期間|收件期間|申請期限|申請截止|截止')
+TIME_LABEL = re.compile(
+    r'申請期間|申請時程|申請時間|申請日期|受理期間|收件期間|收件日期|報名期間|報名時間|'
+    r'申請期限|收件期限|受理期限|申請截止|報名截止|收件截止|受理截止|截止|'
+    r'(?:application|submission|nomination|registration)?\s*deadline|'
+    r'applications?\s*(?:close|due)|apply\s*by|due\s*date|closing\s*date|'
+    r'submission\s*window|open\s*(?:from|until|through)',
+    re.I,
+)
 # 「即日起至○年○月○日止受理申請／收件」。報名只有在同一子句沒有活動字樣時才算（說明會、研習營的報名不是方案的收件）；
 # 查詢、申覆、繳費不是申請。
 # 「即日起至」和「止」之間只能是日期、星期與時刻；動詞要收在子句結尾（「申請表下載」「申請帳號註冊」不算）。
@@ -2316,39 +2464,47 @@ def _time_facts(cand,blocks,sid,revision_id,evidence_mode,step_note=None):
             rule=recurring_time(text)
             if rule:
                 rules=[rule]
-            # 「即日起至115年11月26日(四)下午5時止受理申請」：公告常這樣寫收件期限，沒有「申請期間」標籤。
-            elif not TIME_LABEL.search(text) and '即日起至' in text:
-                rule=_since_today_window(text,student_document,step_note)
-                if rule:rules=[rule]
-            elif (TIME_LABEL.search(text)
-                    and not re.search(r'每年|修正|生效|購買|支出|出國期間|公布結果|出生|年齡',text)):
-                labelled=labelled_date_clause(text) or ''
-                actor=time_actor(text)
-                # 和時間軌相同的判斷：對象是學生的文件，沒寫主詞的期間算學生的。
-                if actor=='unit' and student_document and not re.search(r'學校|學院|系所|彙送|推薦名單|備函',text):actor='student'
-                parts=[p for p in re.split(r'[、；;]',labelled) if p]
-                ranges=[(p,*parse_date_range_from_text(p)) for p in parts]
-                ranges=[(p,s,e) for p,s,e in ranges if s and e]
-                if len(ranges)<2:
-                    start,end=parse_date_range_from_text(labelled)
-                    ranges=[(labelled,start,end)] if end else []
-                starts=[]
-                if ranges:
-                    for part,start,end in ranges:
-                        tail=re.split(r'至|到|[~～]',part)[-1]
-                        end_kind,end_value=parse_roc_or_iso_date_from_text(tail,int(end[:4])-1911)
-                        kind,value=(end_kind,end_value) if (end_value and end_value[:10]==end) else ('date',end)
-                        rules.append({'actor':actor,'action':'依來源明示期間辦理（'+start+'至'+end+'）',
-                            'deadline':{'kind':kind,'value':value,'timezone':'Asia/Taipei','note':step_note or '角色依本段辨識；未載學生期限時不以其他層級回填'}})
-                        if start:starts.append(start)
-                else:
-                    kind,value=parse_roc_or_iso_date_from_text(labelled)
-                    if value:
-                        rules=[{'actor':actor,'action':'依來源明示期間辦理',
-                            'deadline':{'kind':kind,'value':value,'timezone':'Asia/Taipei','note':step_note or '角色依本段辨識；未載學生期限時不以其他層級回填'}}]
-                if starts and actor=='student' and not cand['schedule']['application_start'].get('value'):
-                    cand['schedule']['application_start']={'kind':'date','value':min(starts),'timezone':'Asia/Taipei','certainty':'confirmed','note':'學生受理期間明示起日'}
-                    evidence('schedule.application_start',[block])
+            else:
+                # 排除含活動字樣（說明會／研習／工作坊等）且為報名子句的段落，避免誤判為獎助學金截止日。
+                effective_text='；'.join(
+                    c for c in re.split(r'[；;。]',text)
+                    if c and not ('報名' in c and EVENT_NOUN.search(c))
+                )
+                # 「即日起至115年11月26日(四)下午5時止受理申請」：公告常這樣寫收件期限，沒有「申請期間」標籤。
+                if not TIME_LABEL.search(effective_text) and '即日起至' in effective_text:
+                    rule=_since_today_window(effective_text,student_document,step_note)
+                    if rule:rules=[rule]
+                elif (TIME_LABEL.search(effective_text)
+                        and not re.search(r'每年|修正|生效|購買|支出|出國期間|公布結果|出生|年齡',effective_text)):
+                    labelled=labelled_date_clause(effective_text) or ''
+                    actor=time_actor(text)
+                    # 和時間軌相同的判斷：對象是學生的文件，沒寫主詞的期間算學生的。
+                    if actor=='unit' and not re.search(r'學校|學院|系所|彙送|推薦名單|備函|universit(?:y|ies)\s*nomination|institutional\s*nomination',text,re.I):
+                        if student_document or re.search(r'students?|applicants?|fellows?|candidates?',text,re.I):
+                            actor='student'
+                    parts=[p for p in re.split(r'[、；;]',labelled) if p]
+                    ranges=[(p,*parse_date_range_from_text(p)) for p in parts]
+                    ranges=[(p,s,e) for p,s,e in ranges if s and e]
+                    if len(ranges)<2:
+                        start,end=parse_date_range_from_text(labelled)
+                        ranges=[(labelled,start,end)] if end else []
+                    starts=[]
+                    if ranges:
+                        for part,start,end in ranges:
+                            tail=re.split(r'至|到|[~～]',part)[-1]
+                            end_kind,end_value=parse_roc_or_iso_date_from_text(tail,int(end[:4])-1911)
+                            kind,value=(end_kind,end_value) if (end_value and end_value[:10]==end) else ('date',end)
+                            rules.append({'actor':actor,'action':'依來源明示期間辦理（'+start+'至'+end+'）',
+                                'deadline':{'kind':kind,'value':value,'timezone':'Asia/Taipei','note':step_note or '角色依本段辨識；未載學生期限時不以其他層級回填'}})
+                            if start:starts.append(start)
+                    else:
+                        kind,value=parse_roc_or_iso_date_from_text(labelled)
+                        if value:
+                            rules=[{'actor':actor,'action':'依來源明示期間辦理',
+                                'deadline':{'kind':kind,'value':value,'timezone':'Asia/Taipei','note':step_note or '角色依本段辨識；未載學生期限時不以其他層級回填'}}]
+                    if starts and actor=='student' and not cand['schedule']['application_start'].get('value'):
+                        cand['schedule']['application_start']={'kind':'date','value':min(starts),'timezone':'Asia/Taipei','certainty':'confirmed','note':'學生受理期間明示起日'}
+                        evidence('schedule.application_start',[block])
             if not rules:continue
             steps=cand['schedule']['steps']
             if any(s['deadline']['kind']!='unknown' and any(r['locator']==block['locator'] for r in s['refs']) for s in steps):continue
