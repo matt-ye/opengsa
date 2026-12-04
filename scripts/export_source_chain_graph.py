@@ -50,6 +50,10 @@ def load_graph(index=None,reader=None):
             docs[document['id']]=deepcopy(document)
     for relation in bundles[0]['relations']:
         edge(relation['program_key'],docs[relation['from']]['url'],relation['url'],relation['role'],'baseline_relation')
+    for bundle in bundles[1:]:
+        for relation in bundle['relations']:
+            if relation['role']=='attachment':
+                edge(relation['program_key'],docs[relation['from']]['url'],relation['url'],relation['role'],'observed_attachment')
     for config_path in index['batch_configs']:
         config=read_file(config_path)
         for source in config['sources']:
@@ -114,7 +118,7 @@ def canvas(graph):
     for relation in graph['edges']:
         if relation['source'] not in positions or relation['target'] not in positions:continue
         edges.append(dict(id=node_id(json.dumps(relation,sort_keys=True)),fromNode=node_id(relation['source']),toNode=node_id(relation['target']),fromSide='bottom',toSide='top',toEnd='arrow',label=ROLE.get(relation['role'],relation['role'])+'／'+relation['origin']))
-    nodes.append(dict(id=node_id('legend'),type='text',x=0,y=-260,width=850,height=200,text='# OpenGSA 來源資訊鏈\n\n綠：已讀取；黃：既有快照；橙：連結未讀；紅：受阻。來源可讀不等於規則完整或已核准。共用文件只有一個節點，會跨方案連線。\n\nregistry_context＝配置的脈絡關係，不表示原頁有該超連結。observed_link＝實際觀察到的連結。規則與缺口請看同資料生成的HTML樹狀圖。'))
+    nodes.append(dict(id=node_id('legend'),type='text',x=0,y=-260,width=850,height=200,text='# OpenGSA 來源資訊鏈\n\n綠：已讀取；黃：既有快照；橙：連結未讀；紅：受阻。來源可讀不等於規則完整或已核准。共用文件只有一個節點，會跨方案連線。\n\nregistry_context＝配置的脈絡關係，不表示原頁有該超連結。observed_link＝實際觀察到的連結。observed_attachment＝時間重萃時已雜湊驗證的母頁→附件關係。規則與缺口請看同資料生成的HTML樹狀圖。'))
     ids=[n['id'] for n in nodes];eids=[e['id'] for e in edges]
     if len(ids)!=len(set(ids)) or len(eids)!=len(set(eids)) or any(e['fromNode'] not in ids or e['toNode'] not in ids for e in edges):
         raise ValueError('canvas_reference_or_identity_error')

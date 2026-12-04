@@ -7,7 +7,8 @@
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
     "data/source-chain-batches/radar-proposal-snapshots.json",
-    "data/source-chain-batches/radar-reference-windows.json"
+    "data/source-chain-batches/radar-reference-windows.json",
+    "data/source-chain-batches/batch-observed-attachments.json"
   ],
   "batch_configs": [
     "data/source-chain-batches/batch-01.config.json"
