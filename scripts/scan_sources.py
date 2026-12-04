@@ -4,6 +4,7 @@ import base64
 from copy import deepcopy
 import hashlib
 import html
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,8 @@ import subprocess
 import sys
 import time
 import unicodedata
+import xml.etree.ElementTree as ET
+import zipfile
 from datetime import datetime, timezone, timedelta
 from urllib.parse import quote, unquote, urljoin, urlsplit, urlunsplit
 
@@ -331,6 +334,69 @@ def pdf_document(data):
             for page in pages for line in page["text"].splitlines() if normalized(line)]
 
 
+def office_document(raw, kind):
+    """Bounded in-memory OOXML/ODF text extraction; rejects zip bombs and XML entities."""
+    try:
+        with zipfile.ZipFile(BytesIO(raw)) as archive:
+            entries = archive.infolist()
+            if len(entries) > 2048 or sum(e.file_size for e in entries) > 32_000_000:
+                raise ScanError("office_archive_too_large")
+            name = "word/document.xml" if kind == "docx" else "content.xml"
+            info = archive.getinfo(name)
+            if info.file_size > 8_000_000:
+                raise ScanError("office_xml_too_large")
+            xml = archive.read(name)
+    except (zipfile.BadZipFile, KeyError):
+        raise ScanError("office_requires_manual_review")
+    if b"<!DOCTYPE" in xml.upper() or b"<!ENTITY" in xml.upper():
+        raise ScanError("office_xml_entities_rejected")
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError:
+        raise ScanError("office_requires_manual_review")
+    blocks = []
+    ns = (
+        "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+        if kind == "docx"
+        else "urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+    )
+    for node in root.iter():
+        if node.tag not in ("{" + ns + "}p", "{" + ns + "}h"):
+            continue
+        text = "".join(n.text or "" for n in node.iter("{" + ns + "}t")) if kind == "docx" else "".join(node.itertext())
+        text = normalized(unicodedata.normalize("NFKC", text))
+        if text:
+            blocks.append({
+                "locator": f"{kind.upper()} paragraph {len(blocks) + 1}",
+                "text": text,
+                "kind": "paragraph",
+                "structure_status": "office_layout_unverified",
+            })
+    return blocks
+
+
+def _detect_document_kind(body, content_type):
+    ct = (content_type or "").lower()
+    head = (body or b"").lstrip(b"\xef\xbb\xbf \t\r\n")[:16]
+    if "application/pdf" in ct or head.startswith(b"%PDF-"):
+        return "pdf"
+    if "wordprocessingml.document" in ct:
+        return "docx"
+    if "oasis.opendocument.text" in ct:
+        return "odt"
+    if head.startswith(b"PK\x03\x04"):
+        try:
+            with zipfile.ZipFile(BytesIO(body)) as archive:
+                names = set(archive.namelist())
+                if "word/document.xml" in names:
+                    return "docx"
+                if "content.xml" in names:
+                    return "odt"
+        except zipfile.BadZipFile:
+            return None
+    return None
+
+
 def evidence_mentions(blocks, mode="short_excerpt"):
     facts, remaining, seen = [], 120, set()
     for kind, pattern in KINDS.items():
@@ -359,8 +425,13 @@ def semantic_digest(blocks, attachments):
 def _initial_kind(source):
     if source.get("format"):
         return source["format"]
-    if urlsplit(source["url"]).path.lower().endswith(".pdf"):
+    path = urlsplit(source["url"]).path.lower()
+    if path.endswith(".pdf"):
         return "pdf"
+    if path.endswith(".docx"):
+        return "docx"
+    if path.endswith(".odt"):
+        return "odt"
     return "html"
 
 
@@ -391,7 +462,7 @@ def scan(config, previous=None, fetcher=None, resolved=None):
             if failure and failure["skips_left"] > 0:
                 failure["skips_left"] -= 1
                 raise ScanError("failure_cooldown")
-            response = fetcher.get(original_url, fetch_previous, 10 * 1024 * 1024 if kind == "pdf" else 2 * 1024 * 1024)
+            response = fetcher.get(original_url, fetch_previous, 10 * 1024 * 1024 if kind in ("pdf", "docx", "odt") else 2 * 1024 * 1024)
             status = response["status"]
             if status == 304:
                 if not fetch_previous.get("semantic_sha256"):
@@ -401,15 +472,15 @@ def scan(config, previous=None, fetcher=None, resolved=None):
             elif status == 200:
                 content_type = response["headers"].get("content-type", "").lower()
                 if kind == "html" and "text/html" not in content_type:
-                    if source.get("format") is None and (
-                        "application/pdf" in content_type or response["body"].lstrip()[:5] == b"%PDF-"
-                    ):
-                        kind = "pdf"
-                        report["kind"] = "pdf"
+                    detected = _detect_document_kind(response["body"], content_type)
+                    if source.get("format") is None and detected in ("pdf", "docx", "odt"):
+                        kind = detected
+                        report["kind"] = detected
                     else:
                         raise ScanError("unexpected_content_type")
-                if kind == "pdf":
-                    blocks, attachments = pdf_document(response["body"]), []
+                if kind in ("pdf", "docx", "odt"):
+                    blocks = pdf_document(response["body"]) if kind == "pdf" else office_document(response["body"], kind)
+                    attachments = []
                     if not is_attachment and source.get("required_markers"):
                         text=re.sub(r"\s+",""," ".join(b["text"] for b in blocks))
                         if any(re.sub(r"\s+","",term) not in text for term in source["required_markers"]):
@@ -508,7 +579,7 @@ def validate_config(config):
             raise ValueError(f"Invalid attachment budget: {source['id']}")
         if source["evidence_mode"] not in ("hash_only", "short_excerpt"):
             raise ValueError(f"Invalid evidence policy: {source['id']}")
-        if source.get("format","html") not in ("html","pdf"):raise ValueError("Unsupported source format")
+        if source.get("format","html") not in ("html","pdf","docx","odt"):raise ValueError("Unsupported source format")
         known=source.get("known_attachment_urls",[])
         if not isinstance(known,list) or any(not isinstance(url,str) for url in known):raise ValueError("Invalid known attachment list")
         for url in known:

@@ -1066,7 +1066,11 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate",
+          "master",
+          "phd"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -1523,6 +1527,17 @@
           "excerpt": null,
           "excerpt_sha256": "4b6be584711886a63cc881819753583ce12de8584a2f1d618aeb1815496dc4ad",
           "source_block_sha256": "4b6be584711886a63cc881819753583ce12de8584a2f1d618aeb1815496dc4ad",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "taipei-ai-tools",
+          "revision_id": "4618de5c5a7bb85331c38461bece52c9e7bdbedddb9e0b4f7884ef06318ebc43",
+          "locator": ".wysiwyg .content / text-block 3",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "d6be82a9593806b59ee468e452eba847eb4749409909fde4eb514a08ef4bf96b",
+          "source_block_sha256": "d6be82a9593806b59ee468e452eba847eb4749409909fde4eb514a08ef4bf96b",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -5589,7 +5604,9 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate"
+        ],
         "institution": "domestic_eligible_institution",
         "nationality": "roc_only",
         "employment_status": "unknown",
@@ -5806,6 +5823,17 @@
           "excerpt": null,
           "excerpt_sha256": "7312985328050df2ec04f6517abe0e14326dac557fc8817aca43174b3746b6d5",
           "source_block_sha256": "7312985328050df2ec04f6517abe0e14326dac557fc8817aca43174b3746b6d5",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "faos-student-conference",
+          "revision_id": "ffb0ac6cd0c1972bdf8fc5c6e586f4006bb81b424390faa3e972ee326e5a94b0",
+          "locator": "body / text-block 9",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "62301b69f565772d40b739d106b3a0167c48b7924b6bb0eed786b5690903edaa",
+          "source_block_sha256": "62301b69f565772d40b739d106b3a0167c48b7924b6bb0eed786b5690903edaa",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -14975,7 +15003,9 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate"
+        ],
         "institution": "unknown",
         "nationality": "roc_only",
         "employment_status": "unknown",
@@ -15222,6 +15252,39 @@
           "excerpt": null,
           "excerpt_sha256": "0298070370bf3b5fbbe9506c01fb9790d2ffe049b022bf989783317516373355",
           "source_block_sha256": "0298070370bf3b5fbbe9506c01fb9790d2ffe049b022bf989783317516373355",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-r456",
+          "revision_id": "9722f37ddf76adcee99030246ad4687056a00a98865ce8d632a3f35deca8575d",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "(一)具中華民國國籍,且在臺灣地區設有戶籍,並於薦送學校同一教育階段就讀一學期以",
+          "excerpt_sha256": "e02f751a474f8677c5a00b5c594807b4e8176a3d8d08d12bd9daa290b6b8ae86",
+          "source_block_sha256": "e02f751a474f8677c5a00b5c594807b4e8176a3d8d08d12bd9daa290b6b8ae86",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-r456",
+          "revision_id": "9722f37ddf76adcee99030246ad4687056a00a98865ce8d632a3f35deca8575d",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "上之在學學生(五年制專科學校應為修讀四年級或五年級學生),不包括國內及境外",
+          "excerpt_sha256": "ce82dfbcff1c594e3bcf551b60ca9d9c4740eb8be112e97d998ee3662c2b3758",
+          "source_block_sha256": "ce82dfbcff1c594e3bcf551b60ca9d9c4740eb8be112e97d998ee3662c2b3758",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-r456",
+          "revision_id": "9722f37ddf76adcee99030246ad4687056a00a98865ce8d632a3f35deca8575d",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "在職專班生。",
+          "excerpt_sha256": "351b83c1dda6d6277b26644ff9e6064eadeb711d90fadff5cb343f5da16ab697",
+          "source_block_sha256": "351b83c1dda6d6277b26644ff9e6064eadeb711d90fadff5cb343f5da16ab697",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -18744,7 +18807,9 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -18947,6 +19012,39 @@
           "excerpt": null,
           "excerpt_sha256": "11b5e72caf6ac4750f29491f2e30a720859af43e6b09953d5d03533209f56037",
           "source_block_sha256": "11b5e72caf6ac4750f29491f2e30a720859af43e6b09953d5d03533209f56037",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d68dbf24967e5108a",
+          "revision_id": "66d496de374c6f9b4436fa76b149428b24b48db518986a9eb0bc899c5cb8d6c8",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "申請對象:臺藝大在學學生",
+          "excerpt_sha256": "a491b4f1f7930ef0be004d5ff7227e12dced845583676a85484515e074a9fd66",
+          "source_block_sha256": "a491b4f1f7930ef0be004d5ff7227e12dced845583676a85484515e074a9fd66",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d68dbf24967e5108a",
+          "revision_id": "66d496de374c6f9b4436fa76b149428b24b48db518986a9eb0bc899c5cb8d6c8",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "急難救助",
+          "excerpt_sha256": "be03a886735dd4b7a285798939a3b77d1127a71c628a75c16a151761e6532772",
+          "source_block_sha256": "be03a886735dd4b7a285798939a3b77d1127a71c628a75c16a151761e6532772",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d68dbf24967e5108a",
+          "revision_id": "66d496de374c6f9b4436fa76b149428b24b48db518986a9eb0bc899c5cb8d6c8",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "申請對象:各大專院校在學學生",
+          "excerpt_sha256": "71d8efde7f4ee330e71251902597687062ab7977ec1015f06cdfe611b7724792",
+          "source_block_sha256": "71d8efde7f4ee330e71251902597687062ab7977ec1015f06cdfe611b7724792",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -26258,7 +26356,9 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -26455,6 +26555,39 @@
           "excerpt": null,
           "excerpt_sha256": "4a5b9100ac232db88b1e27377f18c13b5c69670ef71708604c5d93086381ef6c",
           "source_block_sha256": "4a5b9100ac232db88b1e27377f18c13b5c69670ef71708604c5d93086381ef6c",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d376138e497a55cd5",
+          "revision_id": "1d73398e57514fe220e06a06abffaaf0b032890adb46bcc6334e08b7eef2ed5c",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "(二)急難救助:申請對象為各大專院校在學學生;為經濟狀況困難的學生",
+          "excerpt_sha256": "3c215efd5838b518e516798ca6e16f4aa5a39b9510259a09cedee493f77777e1",
+          "source_block_sha256": "3c215efd5838b518e516798ca6e16f4aa5a39b9510259a09cedee493f77777e1",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d376138e497a55cd5",
+          "revision_id": "1d73398e57514fe220e06a06abffaaf0b032890adb46bcc6334e08b7eef2ed5c",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "提供資助,減輕其學費及生活費壓力,需提交經濟狀況說",
+          "excerpt_sha256": "cbae19d716d0005b626ba8a2717ae6b18adcb736ba87effcc39d89d62eb3a1ed",
+          "source_block_sha256": "cbae19d716d0005b626ba8a2717ae6b18adcb736ba87effcc39d89d62eb3a1ed",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d376138e497a55cd5",
+          "revision_id": "1d73398e57514fe220e06a06abffaaf0b032890adb46bcc6334e08b7eef2ed5c",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "明或相關證明。",
+          "excerpt_sha256": "bec1f3076ea0b8d6f0cc288ad7ba48b26b5da104e3ba074d8573d5e191455351",
+          "source_block_sha256": "bec1f3076ea0b8d6f0cc288ad7ba48b26b5da104e3ba074d8573d5e191455351",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -29292,7 +29425,11 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate",
+          "master",
+          "phd"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -29312,11 +29449,12 @@
         "prior_funding_rule": "unknown",
         "negated_conditions": [],
         "identity": {
-          "text": "身分條件請至來源定位核對",
+          "text": "大學部／大專、碩士班、博士班學生；另有排除條件；其餘資格、排除與文件要求請核對來源",
+          "claim_kind": "eligibility_clause",
           "refs": [
             {
               "source": "discovery-issue-580a5041a60d",
-              "locator": "main / text-block 9"
+              "locator": "body / text-block 10"
             }
           ]
         },
@@ -29430,17 +29568,6 @@
           "extraction_method": "deterministic_rule"
         },
         {
-          "field_path": "eligibility.identity",
-          "source": "discovery-issue-580a5041a60d",
-          "revision_id": "4250bda9e8d89fbea1b2bfa4e386f1f54af6fdf442fe2744a2c8453f74544189",
-          "locator": "main / text-block 9",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "db7f614b1e343121c519be716a3fbfd2f1513b08440a18225bb1a901efe99a21",
-          "source_block_sha256": "db7f614b1e343121c519be716a3fbfd2f1513b08440a18225bb1a901efe99a21",
-          "extraction_method": "deterministic_rule"
-        },
-        {
           "field_path": "application_method/20",
           "source": "discovery-issue-580a5041a60d",
           "revision_id": "4250bda9e8d89fbea1b2bfa4e386f1f54af6fdf442fe2744a2c8453f74544189",
@@ -29449,6 +29576,28 @@
           "excerpt": null,
           "excerpt_sha256": "39267faa17197f2e24621b8490f1483be2a2d22966b5a614ada9f381df0937af",
           "source_block_sha256": "39267faa17197f2e24621b8490f1483be2a2d22966b5a614ada9f381df0937af",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.identity",
+          "source": "discovery-issue-580a5041a60d",
+          "revision_id": "4250bda9e8d89fbea1b2bfa4e386f1f54af6fdf442fe2744a2c8453f74544189",
+          "locator": "body / text-block 10",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "二、就讀國內已立案大專院校資(通)訊、生醫工程及環境永續相關系所之修業年限學士班、碩士班及博士班在學學生，不含學士班一年級新生、休學生、延畢生、學分班及空中大學",
+          "excerpt_sha256": "da0a2e9b75d7e4fa5b545bda5ceebf15e2a6d846cd04516b78b5ce76959765d8",
+          "source_block_sha256": "db7f614b1e343121c519be716a3fbfd2f1513b08440a18225bb1a901efe99a21",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-issue-580a5041a60d",
+          "revision_id": "4250bda9e8d89fbea1b2bfa4e386f1f54af6fdf442fe2744a2c8453f74544189",
+          "locator": "body / text-block 10",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "db7f614b1e343121c519be716a3fbfd2f1513b08440a18225bb1a901efe99a21",
+          "source_block_sha256": "db7f614b1e343121c519be716a3fbfd2f1513b08440a18225bb1a901efe99a21",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -30087,7 +30236,11 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate",
+          "master",
+          "phd"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -30107,11 +30260,12 @@
         "prior_funding_rule": "unknown",
         "negated_conditions": [],
         "identity": {
-          "text": "身分條件請至來源定位核對",
+          "text": "大學部／大專、碩士班、博士班學生；其餘資格、排除與文件要求請核對來源",
+          "claim_kind": "eligibility_clause",
           "refs": [
             {
               "source": "discovery-dc25ec292544242b4",
-              "locator": "main / text-block 19"
+              "locator": "body / text-block 30"
             }
           ]
         },
@@ -30225,17 +30379,6 @@
           "extraction_method": "deterministic_rule"
         },
         {
-          "field_path": "eligibility.identity",
-          "source": "discovery-dc25ec292544242b4",
-          "revision_id": "985c156bc81c0c741664356bd96e67765eb3254ef8c38242a319b899cd6171db",
-          "locator": "main / text-block 19",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "cf8fb50703e16a2017e6b08507fc5476e214fb3be320f899eec3ac81d38961b3",
-          "source_block_sha256": "cf8fb50703e16a2017e6b08507fc5476e214fb3be320f899eec3ac81d38961b3",
-          "extraction_method": "deterministic_rule"
-        },
-        {
           "field_path": "application_method/35",
           "source": "discovery-dc25ec292544242b4",
           "revision_id": "985c156bc81c0c741664356bd96e67765eb3254ef8c38242a319b899cd6171db",
@@ -30255,6 +30398,28 @@
           "excerpt": null,
           "excerpt_sha256": "2456bc0c7bf97763cc99879a4071711e43c2951d6f1ca4def8750b01a0548057",
           "source_block_sha256": "2456bc0c7bf97763cc99879a4071711e43c2951d6f1ca4def8750b01a0548057",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.identity",
+          "source": "discovery-dc25ec292544242b4",
+          "revision_id": "985c156bc81c0c741664356bd96e67765eb3254ef8c38242a319b899cd6171db",
+          "locator": "body / text-block 30",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "並為就讀國內外大專校院碩士班、博士班與民國115年之碩博班應屆畢業生。",
+          "excerpt_sha256": "cf8fb50703e16a2017e6b08507fc5476e214fb3be320f899eec3ac81d38961b3",
+          "source_block_sha256": "cf8fb50703e16a2017e6b08507fc5476e214fb3be320f899eec3ac81d38961b3",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-dc25ec292544242b4",
+          "revision_id": "985c156bc81c0c741664356bd96e67765eb3254ef8c38242a319b899cd6171db",
+          "locator": "body / text-block 30",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "並為就讀國內外大專校院碩士班、博士班與民國115年之碩博班應屆畢業生。",
+          "excerpt_sha256": "cf8fb50703e16a2017e6b08507fc5476e214fb3be320f899eec3ac81d38961b3",
+          "source_block_sha256": "cf8fb50703e16a2017e6b08507fc5476e214fb3be320f899eec3ac81d38961b3",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -36755,7 +36920,11 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate",
+          "master",
+          "phd"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -36775,7 +36944,8 @@
         "prior_funding_rule": "unknown",
         "negated_conditions": [],
         "identity": {
-          "text": "身分條件請至來源定位核對",
+          "text": "大學部／大專、碩士班、博士班學生；其餘資格、排除與文件要求請核對來源",
+          "claim_kind": "eligibility_clause",
           "refs": [
             {
               "source": "discovery-d39290f7ac0b9e418",
@@ -36938,39 +37108,6 @@
           "extraction_method": "deterministic_rule"
         },
         {
-          "field_path": "eligibility.identity",
-          "source": "discovery-d39290f7ac0b9e418",
-          "revision_id": "ffdb28c4a92675365df29c689cc7c0582f0603d67903aab7a23961b523119160",
-          "locator": "PDF page 2",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
-          "source_block_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
-          "extraction_method": "deterministic_rule"
-        },
-        {
-          "field_path": "eligibility.identity",
-          "source": "discovery-d39290f7ac0b9e418",
-          "revision_id": "ffdb28c4a92675365df29c689cc7c0582f0603d67903aab7a23961b523119160",
-          "locator": "PDF page 2",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
-          "source_block_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
-          "extraction_method": "deterministic_rule"
-        },
-        {
-          "field_path": "eligibility.identity",
-          "source": "discovery-d39290f7ac0b9e418",
-          "revision_id": "ffdb28c4a92675365df29c689cc7c0582f0603d67903aab7a23961b523119160",
-          "locator": "PDF page 2",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
-          "source_block_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
-          "extraction_method": "deterministic_rule"
-        },
-        {
           "field_path": "organizations.receiver",
           "source": "discovery-d39290f7ac0b9e418",
           "revision_id": "ffdb28c4a92675365df29c689cc7c0582f0603d67903aab7a23961b523119160",
@@ -37023,6 +37160,72 @@
           "excerpt": null,
           "excerpt_sha256": "979731610382a91684810d0ef7df9bef7194d117601a4d46cd86061f86c7a84e",
           "source_block_sha256": "979731610382a91684810d0ef7df9bef7194d117601a4d46cd86061f86c7a84e",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.identity",
+          "source": "discovery-d39290f7ac0b9e418",
+          "revision_id": "ffdb28c4a92675365df29c689cc7c0582f0603d67903aab7a23961b523119160",
+          "locator": "PDF page 2",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "第四條、申請資格:文、管理、及法政學院大學部二年級以上(含)、碩士班、博士班學生。",
+          "excerpt_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
+          "source_block_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.identity",
+          "source": "discovery-d39290f7ac0b9e418",
+          "revision_id": "ffdb28c4a92675365df29c689cc7c0582f0603d67903aab7a23961b523119160",
+          "locator": "PDF page 2",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
+          "source_block_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.identity",
+          "source": "discovery-d39290f7ac0b9e418",
+          "revision_id": "ffdb28c4a92675365df29c689cc7c0582f0603d67903aab7a23961b523119160",
+          "locator": "PDF page 2",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "level or above, including master's and doctoral students.",
+          "excerpt_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
+          "source_block_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d39290f7ac0b9e418",
+          "revision_id": "ffdb28c4a92675365df29c689cc7c0582f0603d67903aab7a23961b523119160",
+          "locator": "PDF page 2",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
+          "source_block_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d39290f7ac0b9e418",
+          "revision_id": "ffdb28c4a92675365df29c689cc7c0582f0603d67903aab7a23961b523119160",
+          "locator": "PDF page 2",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
+          "source_block_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d39290f7ac0b9e418",
+          "revision_id": "ffdb28c4a92675365df29c689cc7c0582f0603d67903aab7a23961b523119160",
+          "locator": "PDF page 2",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
+          "source_block_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -37125,7 +37328,11 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate",
+          "master",
+          "phd"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -37145,16 +37352,9 @@
         "prior_funding_rule": "unknown",
         "negated_conditions": [],
         "identity": {
-          "text": "身分條件請至來源定位核對",
+          "text": "大學部／大專、碩士班、博士班學生；其餘資格、排除與文件要求請核對來源",
+          "claim_kind": "eligibility_clause",
           "refs": [
-            {
-              "source": "discovery-dac2549c752cd21c6",
-              "locator": "PDF page 1"
-            },
-            {
-              "source": "discovery-dac2549c752cd21c6",
-              "locator": "PDF page 1"
-            },
             {
               "source": "discovery-dac2549c752cd21c6",
               "locator": "PDF page 1"
@@ -37273,32 +37473,21 @@
           "source": "discovery-dac2549c752cd21c6",
           "revision_id": "f2c45c11d0ccce031a0e0c10698a51e6add7ff0ee95cb46e50c3422f0b92dba3",
           "locator": "PDF page 1",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "b86b4d6540134241cbe811d51e8e0b9cbbaa9aa349f05a13de3558db0868f220",
-          "source_block_sha256": "b86b4d6540134241cbe811d51e8e0b9cbbaa9aa349f05a13de3558db0868f220",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "中原大學研究生及大學部優秀學生獎助學金辦法",
+          "excerpt_sha256": "e961ec4eb3a4be95875afe21787c706f062236eaf69e7f043033127f50d31fe8",
+          "source_block_sha256": "e961ec4eb3a4be95875afe21787c706f062236eaf69e7f043033127f50d31fe8",
           "extraction_method": "deterministic_rule"
         },
         {
-          "field_path": "eligibility.identity",
+          "field_path": "eligibility.degrees",
           "source": "discovery-dac2549c752cd21c6",
           "revision_id": "f2c45c11d0ccce031a0e0c10698a51e6add7ff0ee95cb46e50c3422f0b92dba3",
           "locator": "PDF page 1",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "9a7e8a2e7da77fca886417724ac9a2a8cb3d65d036b77974e2895c61ae7b9d6d",
-          "source_block_sha256": "9a7e8a2e7da77fca886417724ac9a2a8cb3d65d036b77974e2895c61ae7b9d6d",
-          "extraction_method": "deterministic_rule"
-        },
-        {
-          "field_path": "eligibility.identity",
-          "source": "discovery-dac2549c752cd21c6",
-          "revision_id": "f2c45c11d0ccce031a0e0c10698a51e6add7ff0ee95cb46e50c3422f0b92dba3",
-          "locator": "PDF page 1",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "3b08b33c6bedc4265c292930427bee21cc9bc87c84dbe4a9e4aaa5ac7d3cba2d",
-          "source_block_sha256": "3b08b33c6bedc4265c292930427bee21cc9bc87c84dbe4a9e4aaa5ac7d3cba2d",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "中原大學研究生及大學部優秀學生獎助學金辦法",
+          "excerpt_sha256": "e961ec4eb3a4be95875afe21787c706f062236eaf69e7f043033127f50d31fe8",
+          "source_block_sha256": "e961ec4eb3a4be95875afe21787c706f062236eaf69e7f043033127f50d31fe8",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -40008,7 +40197,11 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate",
+          "master",
+          "phd"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -40201,6 +40394,39 @@
           "excerpt": null,
           "excerpt_sha256": "2f93e43fb4962b1a82fb69e86fa84519a5c328f76e90d26b417c92211f29bc1b",
           "source_block_sha256": "2f93e43fb4962b1a82fb69e86fa84519a5c328f76e90d26b417c92211f29bc1b",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d2b69504aaf71f1f2",
+          "revision_id": "74c26293a0c8cb70fa818c10b5c619f66e68cf26bb2ddd639d9957581a19379c",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "第二條 本獎學金頒發對象為本校各學系學士班在學學生,每學年獎助 6 名,",
+          "excerpt_sha256": "2723708ee075071abb87c711a588ca1b89b74a10fb8f7437e8423dc51e48f07b",
+          "source_block_sha256": "2723708ee075071abb87c711a588ca1b89b74a10fb8f7437e8423dc51e48f07b",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d2b69504aaf71f1f2",
+          "revision_id": "74c26293a0c8cb70fa818c10b5c619f66e68cf26bb2ddd639d9957581a19379c",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "每名獎學金新台幣一萬元整。",
+          "excerpt_sha256": "2f93e43fb4962b1a82fb69e86fa84519a5c328f76e90d26b417c92211f29bc1b",
+          "source_block_sha256": "2f93e43fb4962b1a82fb69e86fa84519a5c328f76e90d26b417c92211f29bc1b",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d2b69504aaf71f1f2",
+          "revision_id": "74c26293a0c8cb70fa818c10b5c619f66e68cf26bb2ddd639d9957581a19379c",
+          "locator": "PDF page 1",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "19ca185f5da4ac77a76d5c86e98f59af67d039376f347b7ec0ffd8d945883005",
+          "source_block_sha256": "19ca185f5da4ac77a76d5c86e98f59af67d039376f347b7ec0ffd8d945883005",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -40698,7 +40924,11 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate",
+          "master",
+          "phd"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -40718,7 +40948,8 @@
         "prior_funding_rule": "unknown",
         "negated_conditions": [],
         "identity": {
-          "text": "身分條件請至來源定位核對",
+          "text": "大學部／大專、碩士班、博士班學生；其餘資格、排除與文件要求請核對來源",
+          "claim_kind": "eligibility_clause",
           "refs": [
             {
               "source": "discovery-d782b7f17286650de",
@@ -40881,39 +41112,6 @@
           "extraction_method": "deterministic_rule"
         },
         {
-          "field_path": "eligibility.identity",
-          "source": "discovery-d782b7f17286650de",
-          "revision_id": "f4d8b54e500648121c732b1024c33fc6bd5760cfde4adc5157a885d364aae84a",
-          "locator": "PDF page 2",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
-          "source_block_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
-          "extraction_method": "deterministic_rule"
-        },
-        {
-          "field_path": "eligibility.identity",
-          "source": "discovery-d782b7f17286650de",
-          "revision_id": "f4d8b54e500648121c732b1024c33fc6bd5760cfde4adc5157a885d364aae84a",
-          "locator": "PDF page 2",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
-          "source_block_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
-          "extraction_method": "deterministic_rule"
-        },
-        {
-          "field_path": "eligibility.identity",
-          "source": "discovery-d782b7f17286650de",
-          "revision_id": "f4d8b54e500648121c732b1024c33fc6bd5760cfde4adc5157a885d364aae84a",
-          "locator": "PDF page 2",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
-          "source_block_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
-          "extraction_method": "deterministic_rule"
-        },
-        {
           "field_path": "organizations.receiver",
           "source": "discovery-d782b7f17286650de",
           "revision_id": "f4d8b54e500648121c732b1024c33fc6bd5760cfde4adc5157a885d364aae84a",
@@ -40966,6 +41164,72 @@
           "excerpt": null,
           "excerpt_sha256": "979731610382a91684810d0ef7df9bef7194d117601a4d46cd86061f86c7a84e",
           "source_block_sha256": "979731610382a91684810d0ef7df9bef7194d117601a4d46cd86061f86c7a84e",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.identity",
+          "source": "discovery-d782b7f17286650de",
+          "revision_id": "f4d8b54e500648121c732b1024c33fc6bd5760cfde4adc5157a885d364aae84a",
+          "locator": "PDF page 2",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "第四條、申請資格:文、管理、及法政學院大學部二年級以上(含)、碩士班、博士班學生。",
+          "excerpt_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
+          "source_block_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.identity",
+          "source": "discovery-d782b7f17286650de",
+          "revision_id": "f4d8b54e500648121c732b1024c33fc6bd5760cfde4adc5157a885d364aae84a",
+          "locator": "PDF page 2",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
+          "source_block_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.identity",
+          "source": "discovery-d782b7f17286650de",
+          "revision_id": "f4d8b54e500648121c732b1024c33fc6bd5760cfde4adc5157a885d364aae84a",
+          "locator": "PDF page 2",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "level or above, including master's and doctoral students.",
+          "excerpt_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
+          "source_block_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d782b7f17286650de",
+          "revision_id": "f4d8b54e500648121c732b1024c33fc6bd5760cfde4adc5157a885d364aae84a",
+          "locator": "PDF page 2",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
+          "source_block_sha256": "a0ad0b8b1ecd3c2aeb08247fbb582ddc7c2c5577d321a0f6071d69cfe965d345",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d782b7f17286650de",
+          "revision_id": "f4d8b54e500648121c732b1024c33fc6bd5760cfde4adc5157a885d364aae84a",
+          "locator": "PDF page 2",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
+          "source_block_sha256": "8f8fe20a74b08a63283bd4fc756e71f1213427e74283f4f049cfbb71bb76b853",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d782b7f17286650de",
+          "revision_id": "f4d8b54e500648121c732b1024c33fc6bd5760cfde4adc5157a885d364aae84a",
+          "locator": "PDF page 2",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
+          "source_block_sha256": "3a01ce801764505c301e19a319e94ab00bcb89d89e7263af89f5064006673be7",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -42533,7 +42797,11 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate",
+          "master",
+          "phd"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -42676,6 +42944,17 @@
           "locator": "PDF page 1",
           "evidence_mode": "hash_only",
           "excerpt": null,
+          "excerpt_sha256": "947a0cb477e48aa906db4af5a2d492f669bf838650746596e7e81b5b007e7bcf",
+          "source_block_sha256": "947a0cb477e48aa906db4af5a2d492f669bf838650746596e7e81b5b007e7bcf",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d20aa4cb953feed5a",
+          "revision_id": "1b0a996e1560a6c312ed2ce0719af07196474492e361dc2afbbb3b707103307a",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "第二條 本辦法獎勵對象,以本系在學之大學部及研究所學生為限。",
           "excerpt_sha256": "947a0cb477e48aa906db4af5a2d492f669bf838650746596e7e81b5b007e7bcf",
           "source_block_sha256": "947a0cb477e48aa906db4af5a2d492f669bf838650746596e7e81b5b007e7bcf",
           "extraction_method": "deterministic_rule"
@@ -43335,7 +43614,9 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "senior_high"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -43480,6 +43761,39 @@
           "excerpt": null,
           "excerpt_sha256": "d366a4ef9af12d81831e5fcbd20578c1a15e08b397e9187670af20fb3439483d",
           "source_block_sha256": "d366a4ef9af12d81831e5fcbd20578c1a15e08b397e9187670af20fb3439483d",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d14f6cf95d036b358",
+          "revision_id": "04ed3807cc4616f9443c77d06e8367cc5d4cb95aae63f700810c106c6003c204",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "一、設置宗旨:為協助本校高職部以下清寒優秀學生紓解家庭經濟壓力、專 心",
+          "excerpt_sha256": "313d575b91ee701afcef4eeabb23646f28cb8f0e44576036c1708b13d65993d1",
+          "source_block_sha256": "313d575b91ee701afcef4eeabb23646f28cb8f0e44576036c1708b13d65993d1",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d14f6cf95d036b358",
+          "revision_id": "04ed3807cc4616f9443c77d06e8367cc5d4cb95aae63f700810c106c6003c204",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "求學,力求上進,由本校學生師長、家長、熱心人士或校友 捐贈設立本項",
+          "excerpt_sha256": "9580fb344db41940e06ba7cdfee59a5b457639932b547066ebab2df196cd1d52",
+          "source_block_sha256": "9580fb344db41940e06ba7cdfee59a5b457639932b547066ebab2df196cd1d52",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d14f6cf95d036b358",
+          "revision_id": "04ed3807cc4616f9443c77d06e8367cc5d4cb95aae63f700810c106c6003c204",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "助學金。",
+          "excerpt_sha256": "ca8ddfe5ca82b2d183ee3cbbae7419d9637fe6f94730d031c75e3227d02c5217",
+          "source_block_sha256": "ca8ddfe5ca82b2d183ee3cbbae7419d9637fe6f94730d031c75e3227d02c5217",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -45253,7 +45567,9 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate"
+        ],
         "institution": "unknown",
         "nationality": "roc_only",
         "employment_status": "unknown",
@@ -45422,6 +45738,28 @@
           "locator": "PDF page 1",
           "evidence_mode": "hash_only",
           "excerpt": null,
+          "excerpt_sha256": "a8621e653086b0b955989449b40a20a89958dfa26097f006e9829817f04e2ce4",
+          "source_block_sha256": "a8621e653086b0b955989449b40a20a89958dfa26097f006e9829817f04e2ce4",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d43006e7fa6a88893",
+          "revision_id": "c88f29af007ad74ac8472b8e791a4662eee1533c91e753c7de56605dd0986a23",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "(二)具有本校正式學籍,且就讀本校電機資訊學院大學部2至3年級之在學學生(不包含大一新",
+          "excerpt_sha256": "a33d78e6a7b84e014968ea11ef6f22020c9ce8fe35043f0b6544279b2fc5df68",
+          "source_block_sha256": "a33d78e6a7b84e014968ea11ef6f22020c9ce8fe35043f0b6544279b2fc5df68",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d43006e7fa6a88893",
+          "revision_id": "c88f29af007ad74ac8472b8e791a4662eee1533c91e753c7de56605dd0986a23",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "生、轉學生、休學生或延畢生)。",
           "excerpt_sha256": "a8621e653086b0b955989449b40a20a89958dfa26097f006e9829817f04e2ce4",
           "source_block_sha256": "a8621e653086b0b955989449b40a20a89958dfa26097f006e9829817f04e2ce4",
           "extraction_method": "deterministic_rule"
@@ -46099,7 +46437,10 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "senior_high",
+          "master"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -46119,7 +46460,8 @@
         "prior_funding_rule": "unknown",
         "negated_conditions": [],
         "identity": {
-          "text": "身分條件請至來源定位核對",
+          "text": "高中職／五專、碩士班學生；另有排除條件；其餘資格、排除與文件要求請核對來源",
+          "claim_kind": "eligibility_clause",
           "refs": [
             {
               "source": "discovery-d499794bfaf2679e8",
@@ -46239,28 +46581,6 @@
           "extraction_method": "deterministic_rule"
         },
         {
-          "field_path": "eligibility.identity",
-          "source": "discovery-d499794bfaf2679e8",
-          "revision_id": "5bc8612225c09798e67a85ae522bf2934be519cadea5e4f62e32f562527a34ae",
-          "locator": "PDF page 1",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "4d5eabca6607be360184b53cf8579dc5035e942ac131e58b4c86a7802b68d6ba",
-          "source_block_sha256": "4d5eabca6607be360184b53cf8579dc5035e942ac131e58b4c86a7802b68d6ba",
-          "extraction_method": "deterministic_rule"
-        },
-        {
-          "field_path": "eligibility.identity",
-          "source": "discovery-d499794bfaf2679e8",
-          "revision_id": "5bc8612225c09798e67a85ae522bf2934be519cadea5e4f62e32f562527a34ae",
-          "locator": "PDF page 1",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "88dbafd50f5820403edc8b8da5b7fc909b5af6029024d6c5c7b51fee098f132d",
-          "source_block_sha256": "88dbafd50f5820403edc8b8da5b7fc909b5af6029024d6c5c7b51fee098f132d",
-          "extraction_method": "deterministic_rule"
-        },
-        {
           "field_path": "organizations.receiver",
           "source": "discovery-d499794bfaf2679e8",
           "revision_id": "5bc8612225c09798e67a85ae522bf2934be519cadea5e4f62e32f562527a34ae",
@@ -46357,6 +46677,50 @@
           "excerpt": null,
           "excerpt_sha256": "84cbef2cd9f236135858ce4f6c3f3c3aec77908dfc4a016924842934f94133c9",
           "source_block_sha256": "84cbef2cd9f236135858ce4f6c3f3c3aec77908dfc4a016924842934f94133c9",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.identity",
+          "source": "discovery-d499794bfaf2679e8",
+          "revision_id": "5bc8612225c09798e67a85ae522bf2934be519cadea5e4f62e32f562527a34ae",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "(二)學歷:就讀經教育部認可之公私立高中職、五專、大學、碩士之學生,不含軍警校、大",
+          "excerpt_sha256": "4d5eabca6607be360184b53cf8579dc5035e942ac131e58b4c86a7802b68d6ba",
+          "source_block_sha256": "4d5eabca6607be360184b53cf8579dc5035e942ac131e58b4c86a7802b68d6ba",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.identity",
+          "source": "discovery-d499794bfaf2679e8",
+          "revision_id": "5bc8612225c09798e67a85ae522bf2934be519cadea5e4f62e32f562527a34ae",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "學、空中大學及研究所在職專班、公費生。",
+          "excerpt_sha256": "88dbafd50f5820403edc8b8da5b7fc909b5af6029024d6c5c7b51fee098f132d",
+          "source_block_sha256": "88dbafd50f5820403edc8b8da5b7fc909b5af6029024d6c5c7b51fee098f132d",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d499794bfaf2679e8",
+          "revision_id": "5bc8612225c09798e67a85ae522bf2934be519cadea5e4f62e32f562527a34ae",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "(二)學歷:就讀經教育部認可之公私立高中職、五專、大學、碩士之學生,不含軍警校、大",
+          "excerpt_sha256": "4d5eabca6607be360184b53cf8579dc5035e942ac131e58b4c86a7802b68d6ba",
+          "source_block_sha256": "4d5eabca6607be360184b53cf8579dc5035e942ac131e58b4c86a7802b68d6ba",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d499794bfaf2679e8",
+          "revision_id": "5bc8612225c09798e67a85ae522bf2934be519cadea5e4f62e32f562527a34ae",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "學、空中大學及研究所在職專班、公費生。",
+          "excerpt_sha256": "88dbafd50f5820403edc8b8da5b7fc909b5af6029024d6c5c7b51fee098f132d",
+          "source_block_sha256": "88dbafd50f5820403edc8b8da5b7fc909b5af6029024d6c5c7b51fee098f132d",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -48534,7 +48898,9 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate"
+        ],
         "institution": "unknown",
         "nationality": "roc_only",
         "employment_status": "unknown",
@@ -48746,6 +49112,28 @@
           "excerpt": null,
           "excerpt_sha256": "c22f67d90d1f8911c219d187e3b5c71ae96a15a43c895d4d564ae52cef251cec",
           "source_block_sha256": "c22f67d90d1f8911c219d187e3b5c71ae96a15a43c895d4d564ae52cef251cec",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d2a53da2cfc4acb3d",
+          "revision_id": "4e7a4c061adc7b9543f334a73e0d336e4ef99216172b2862300b99330d9e7e0e",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "(二) B 類:具大專校院不利處境學生助學計畫之助學金補助資格者、家庭",
+          "excerpt_sha256": "a926304067a3b429c4298cd3ad57fa75a9d5699ea7977de515f5fa2fa0927197",
+          "source_block_sha256": "a926304067a3b429c4298cd3ad57fa75a9d5699ea7977de515f5fa2fa0927197",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d2a53da2cfc4acb3d",
+          "revision_id": "4e7a4c061adc7b9543f334a73e0d336e4ef99216172b2862300b99330d9e7e0e",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "突遭變故經學校審核通過者,及其他經由本校認定為經濟不利學生 。",
+          "excerpt_sha256": "7f25d65721be8157ed3d7e06231608cf5383670349494a5a190cb10f4ef0edd5",
+          "source_block_sha256": "7f25d65721be8157ed3d7e06231608cf5383670349494a5a190cb10f4ef0edd5",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -54755,7 +55143,11 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate",
+          "master",
+          "phd"
+        ],
         "institution": "unknown",
         "nationality": "roc_only",
         "employment_status": "non_in_service_only",
@@ -55017,6 +55409,28 @@
           "excerpt_sha256": "04dad463e235bf50c2b5ef7e886a0b516e47329687af8d402af5b966f6f05237",
           "source_block_sha256": "04dad463e235bf50c2b5ef7e886a0b516e47329687af8d402af5b966f6f05237",
           "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d35a493edc43716de",
+          "revision_id": "32459893b185ab37cd1e25ef3944264e2d1f9547a195c3d366fdef4db9a8d82d",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "二、前一學期學業成績平均,大學部學生達60 分以上、研究所學生",
+          "excerpt_sha256": "03e6d7069b9125dce4145c0a1ee8e43b4caeb7b45025f143d73c7fd75800b169",
+          "source_block_sha256": "03e6d7069b9125dce4145c0a1ee8e43b4caeb7b45025f143d73c7fd75800b169",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d35a493edc43716de",
+          "revision_id": "32459893b185ab37cd1e25ef3944264e2d1f9547a195c3d366fdef4db9a8d82d",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "達 70 分以上者。",
+          "excerpt_sha256": "25b4f8a493b9d5fdbc208de9df21f9c7464be52452abde78c29259201f4dfa92",
+          "source_block_sha256": "25b4f8a493b9d5fdbc208de9df21f9c7464be52452abde78c29259201f4dfa92",
+          "extraction_method": "deterministic_rule"
         }
       ],
       "gaps_and_conflicts": {
@@ -55116,7 +55530,11 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "elementary",
+          "junior_high",
+          "senior_high"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -55261,6 +55679,17 @@
           "excerpt": null,
           "excerpt_sha256": "ee785ce03f55e909ed88f8cf3fbe67fa487cc18ca2251c22bd09d51955bf7c8b",
           "source_block_sha256": "ee785ce03f55e909ed88f8cf3fbe67fa487cc18ca2251c22bd09d51955bf7c8b",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-issue-591f42bdb1a0",
+          "revision_id": "60c128c755af0eb0ecb31be9d827b07c5d63dbf58b0afe2ea5ff77572c751eb2",
+          "locator": "body / text-block 22",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "0d317dd4a70469304edc6e596067bbe5972ec8c9ff23a531839b6c801c7a5e97",
+          "source_block_sha256": "0d317dd4a70469304edc6e596067bbe5972ec8c9ff23a531839b6c801c7a5e97",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -73289,7 +73718,9 @@
         }
       },
       "eligibility": {
-        "degrees": [],
+        "degrees": [
+          "undergraduate"
+        ],
         "institution": "unknown",
         "nationality": "unknown",
         "employment_status": "unknown",
@@ -73447,6 +73878,28 @@
           "locator": "PDF page 1",
           "evidence_mode": "hash_only",
           "excerpt": null,
+          "excerpt_sha256": "fdb1e5d4d4b74aae186924f8af5a71fe761cbf08b5eba42c3a4549957dcdfce5",
+          "source_block_sha256": "fdb1e5d4d4b74aae186924f8af5a71fe761cbf08b5eba42c3a4549957dcdfce5",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d8088b3787face797",
+          "revision_id": "3e67590b4769b610b206e13e18b8f2ae475e87c5c3fd75046ab09c5f871042de",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "一、申請資格:具本校正式學籍之在學學士班學生志願工",
+          "excerpt_sha256": "71a8529f16133214d7d74bcc2a686e66ae79a8abeda6261800160858dfd7a30d",
+          "source_block_sha256": "71a8529f16133214d7d74bcc2a686e66ae79a8abeda6261800160858dfd7a30d",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "eligibility.degrees",
+          "source": "discovery-d8088b3787face797",
+          "revision_id": "3e67590b4769b610b206e13e18b8f2ae475e87c5c3fd75046ab09c5f871042de",
+          "locator": "PDF page 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "讀者,但不包含大陸地區學生;外國學生及僑生工讀",
           "excerpt_sha256": "fdb1e5d4d4b74aae186924f8af5a71fe761cbf08b5eba42c3a4549957dcdfce5",
           "source_block_sha256": "fdb1e5d4d4b74aae186924f8af5a71fe761cbf08b5eba42c3a4549957dcdfce5",
           "extraction_method": "deterministic_rule"
