@@ -1,8 +1,8 @@
 {
   "schema_version": "source-chain-index-1",
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "8c39a9abadbd74aff1156ac7d31ee4d692441632df644952e900263010cc350d",
+  "candidate_sha256": "ee400efa4d22178df7828bd75316c02658b7eaf732955f381b1d6af909b9c2bf",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
@@ -4011,6 +4011,146 @@
       ],
       "rules": [],
       "audited_batch": null
+    },
+    {
+      "key": "discovery-de637f31afb1171f4",
+      "title": "國立臺南大學學生助學金實施要點",
+      "candidate_ids": [
+        "cand-discovery-de637f31afb1171f4-dd863cb4"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d0b5dfc8d1ccfba53",
+      "title": "教育部學產基金設置低收入戶學生助學金實施要點",
+      "candidate_ids": [
+        "cand-discovery-d0b5dfc8d1ccfba53-4a5852e1"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-dc556f1516a99a8e1",
+      "title": "最新獎助學金總表",
+      "candidate_ids": [
+        "cand-discovery-dc556f1516a99a8e1-a07e5b72"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d2ceb6bbcbb192f8b",
+      "title": "115學年度第1學期弱勢學生助學金申請重要通知(日間學制)",
+      "candidate_ids": [
+        "cand-discovery-d2ceb6bbcbb192f8b-c2c89dfd"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-dbf2a3d520f86208b",
+      "title": "115年第1學期(日間學制)學雜費減免 博士班、碩士、四技、二技新生申請須知",
+      "candidate_ids": [
+        "cand-discovery-dbf2a3d520f86208b-6faaed2a"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d925f50945936aa2b",
+      "title": "115年第1學期(日間學制)學雜費減免 五專及二專新生申請日為115年8月3日起至115年8月10日止",
+      "candidate_ids": [
+        "cand-discovery-d925f50945936aa2b-2ad38334"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d88bf701920c8c9dd",
+      "title": "114年第1學期(日間學制)學雜費減免 四技、二技新生申請須知",
+      "candidate_ids": [
+        "cand-discovery-d88bf701920c8c9dd-db74de36"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-issue-0080e8b4d265",
+      "title": "教育部學雜費減免",
+      "candidate_ids": [
+        "cand-discovery-issue-0080e8b4d265-ecd2ba48"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-issue-0dd0ae8b7380",
+      "title": "急難慰問金",
+      "candidate_ids": [
+        "cand-discovery-issue-0dd0ae8b7380-bc863ed4"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-issue-a4fce8e1ee5c",
+      "title": "關懷緬甸僑生急難救助金實施要點",
+      "candidate_ids": [
+        "cand-discovery-d5a19e9a943e07a71-65a412ae"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
     }
   ],
   "included_links": [
@@ -4074,6 +4214,7 @@
     "第一批以13方案／19候選為基線；本次為64份候選文件／58組暫定方案，未完成跨URL語義別名整併。",
     "batch-01僅表示原第一批3方案的資訊鏈規則；全原始URL盤查見original-source-verification.json。",
     "全部規則與候選維持pending，不是人工發布核准。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",

@@ -1,6 +1,6 @@
 {
   "schema_version": "source-chain-1",
-  "generated_at": "2026-12-03T03:41:31+00:00",
+  "generated_at": "2026-12-04T01:46:50+00:00",
   "model_calls": 0,
   "official_data_modified": false,
   "documents": [
@@ -250,7 +250,7 @@
       "revision_id": "f2d1a51086de1482fa781fc2207e2853dea296c9d596f3361f1e2e9cc360611a",
       "observed_at": "2026-11-01T14:56:03+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-r112-f2d1a510"
       ],
@@ -348,7 +348,7 @@
       "revision_id": "437c67aab6d66d8d99ac594e8b6260a59fe16e25d8199edc4593ec9433942e35",
       "observed_at": "2026-11-01T15:54:07+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-r044-437c67aa"
       ],
@@ -390,7 +390,7 @@
       "revision_id": "3abe41158adeae2edce8b437112314e5cbba15d5ca11d8aeb18b8bc428f33906",
       "observed_at": "2026-11-01T15:55:28+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-r110-3abe4115"
       ],
@@ -404,7 +404,7 @@
       "revision_id": "288ad7b88ed8c932906a5197e78299c748fcfd643280a46a3ddaf467b8a44e27",
       "observed_at": "2026-11-01T15:57:04+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-r182-288ad7b8"
       ],
@@ -601,7 +601,7 @@
       "revision_id": "68009666fd3922cd3dfb046e525d7b9b6fce1d2d9c2bb51c850b367df61c4b79",
       "observed_at": "2026-11-01T16:02:43+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-r425-68009666"
       ],
@@ -643,7 +643,7 @@
       "revision_id": "4a12438c278c8360b6564edf2273d7aecec60b2f054b6a3c7c7c2ddec7fdedf8",
       "observed_at": "2026-11-01T16:03:25+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-r448-4a12438c"
       ],
@@ -657,7 +657,7 @@
       "revision_id": "9722f37ddf76adcee99030246ad4687056a00a98865ce8d632a3f35deca8575d",
       "observed_at": "2026-11-01T16:03:35+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-r456-9722f37d"
       ],
@@ -671,7 +671,7 @@
       "revision_id": "c6e0ca4a1024ffded1e85053cef5bf680520f5ea67120d83695a9a0391a16372",
       "observed_at": "2026-11-01T16:04:04+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-r482-c6e0ca4a"
       ],
@@ -685,7 +685,7 @@
       "revision_id": "b3a75d98720fb059d855df5d5d1c27c6d3150c71aabbfbf6d619073b900f7105",
       "observed_at": "2026-11-01T16:10:13+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-r090-b3a75d98"
       ],
@@ -699,7 +699,7 @@
       "revision_id": "d40341750bffe7d366b9f758675ddaedc612ee747bdbc97bc8c9ff31a732ea6d",
       "observed_at": "2026-11-01T16:10:31+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-r468-d4034175"
       ],
@@ -839,7 +839,7 @@
       "revision_id": "e470f9882694f9267e5c3a19ed2dfe80277b702b6a0b7656a356573c84872f9e",
       "observed_at": "2026-11-07T21:31:36+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d5e071c47d65fc06b-e470f988"
       ],
@@ -853,7 +853,7 @@
       "revision_id": "66d496de374c6f9b4436fa76b149428b24b48db518986a9eb0bc899c5cb8d6c8",
       "observed_at": "2026-11-07T21:31:46+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d68dbf24967e5108a-66d496de"
       ],
@@ -867,7 +867,7 @@
       "revision_id": "33bed18229f8587524d31bfef95fe3af411645c398e187a3c1bc583a71007186",
       "observed_at": "2026-11-07T21:32:35+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-de19a3358a3348201-33bed182"
       ],
@@ -895,7 +895,7 @@
       "revision_id": "853bc26fda5d7f5f68759e68f48f1480417e54f1ba4bce13dc58be2591f0f5cb",
       "observed_at": "2026-11-07T21:46:56+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-da21797d782e64e6c-853bc26f"
       ],
@@ -909,7 +909,7 @@
       "revision_id": "d31689ed158e60b20d5c9346326a81a441ffcca9326d2d7d8f522ca726110b07",
       "observed_at": "2026-11-07T22:10:07+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d4acb394f3cca0650-d31689ed"
       ],
@@ -1007,7 +1007,7 @@
       "revision_id": "36d011b30c806ea40cbc893db83c1ca787b9ab1c1551862c50ce19b8252268a5",
       "observed_at": "2026-11-07T21:38:23+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dfb54c7b4a476ef83-36d011b3"
       ],
@@ -1021,7 +1021,7 @@
       "revision_id": "d934073975061e83e4a9c789e285cdee6da1018498a13337b396e7e462ff38e7",
       "observed_at": "2026-11-07T21:38:50+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d0313ed46967bc291-d9340739"
       ],
@@ -1035,7 +1035,7 @@
       "revision_id": "26049b44cf305aa2f5f261470ac879d6537698ecf25f20284cc9ec41da350423",
       "observed_at": "2026-11-07T21:41:27+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dc733b1fd06b60b8d-26049b44"
       ],
@@ -1049,7 +1049,7 @@
       "revision_id": "4a49ac0e5cd9d7b193997bc603087889f0a6f05229d779fa3a246a0072a883db",
       "observed_at": "2026-11-07T21:41:42+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dc57280be4668c55a-4a49ac0e"
       ],
@@ -1063,7 +1063,7 @@
       "revision_id": "883f1c62b20799050ddc4c00d499adcf0766582a672af0695e57a6e634a1e96f",
       "observed_at": "2026-11-07T21:41:48+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-df32ed6412744e8f6-883f1c62"
       ],
@@ -1077,7 +1077,7 @@
       "revision_id": "6552313b6c7e26a5a3424a53493ae181823e102f953692d197c18b72dda0fa44",
       "observed_at": "2026-11-07T21:41:57+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d110a7556f8af0ec9-6552313b"
       ],
@@ -1091,7 +1091,7 @@
       "revision_id": "ded7c8cd044fcf0a3341a2ab27b52e5d82b63d78dbc9a48448b0c593b04854e2",
       "observed_at": "2026-11-07T21:42:36+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d8f9537ccf3b6e18b-ded7c8cd"
       ],
@@ -1105,7 +1105,7 @@
       "revision_id": "892264ea1b161cdec59e31ca716ae4b173824b0aeb35da3f4a6d87c94ea34732",
       "observed_at": "2026-11-07T21:42:48+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-374f1e978f0b-892264ea"
       ],
@@ -1147,7 +1147,7 @@
       "revision_id": "1036dd15051c0c5bd9f9cb4b9cba13dded19d36aac3530d801a68ab6555d8b87",
       "observed_at": "2026-11-07T21:45:52+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d11f1efff6e6bd621-1036dd15"
       ],
@@ -1161,7 +1161,7 @@
       "revision_id": "76b535bad9cf9dea3f628d7a840dc50751dfce5bf07298e2e3583e8cd0b20e2c",
       "observed_at": "2026-11-07T21:45:55+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d9a614762aa399daf-76b535ba"
       ],
@@ -1175,7 +1175,7 @@
       "revision_id": "8958f14f64512d658e8215e6f550994cb562dfcb1970c6b53892d23ae68a87d2",
       "observed_at": "2026-11-07T21:46:04+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d8c821029453648f2-8958f14f"
       ],
@@ -1189,7 +1189,7 @@
       "revision_id": "186a4596b87e7c242e39a094dbbeee9ce9fa7627dd21d2cd1778e7c797bb9387",
       "observed_at": "2026-11-07T21:47:53+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dd7bfefdcdf675a66-186a4596"
       ],
@@ -1203,7 +1203,7 @@
       "revision_id": "c269900660dc0ce4d9b8d60640578a5b89eb3c96c2bf01418cfa59f66a9a562b",
       "observed_at": "2026-11-07T21:49:29+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d993e01f8c0dadaef-c2699006"
       ],
@@ -1217,7 +1217,7 @@
       "revision_id": "12a295ab06938dacef8358ee27534a69cbb424eb906f00e5523c93c38c3c6150",
       "observed_at": "2026-11-07T21:50:00+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-de3e9681cf72fa051-12a295ab"
       ],
@@ -1231,7 +1231,7 @@
       "revision_id": "1d73398e57514fe220e06a06abffaaf0b032890adb46bcc6334e08b7eef2ed5c",
       "observed_at": "2026-11-07T21:50:06+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d376138e497a55cd5-1d73398e"
       ],
@@ -1245,7 +1245,7 @@
       "revision_id": "7f946974edc984af2118b8797f49046f721c56de7a43933b193555486f8a22b5",
       "observed_at": "2026-11-07T21:50:40+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dd1d73643a940d42a-7f946974"
       ],
@@ -1371,7 +1371,7 @@
       "revision_id": "4250bda9e8d89fbea1b2bfa4e386f1f54af6fdf442fe2744a2c8453f74544189",
       "observed_at": "2026-11-07T21:55:08+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-580a5041a60d-4250bda9"
       ],
@@ -1413,7 +1413,7 @@
       "revision_id": "985c156bc81c0c741664356bd96e67765eb3254ef8c38242a319b899cd6171db",
       "observed_at": "2026-11-07T21:59:10+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dc25ec292544242b4-985c156b"
       ],
@@ -1455,7 +1455,7 @@
       "revision_id": "96eb14be6282a9ee0778a49d464a0753c244d1cfb4e9bc03d3fa7299ac837be2",
       "observed_at": "2026-11-07T22:07:22+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-85ca26f6d5fb-96eb14be"
       ],
@@ -1469,7 +1469,7 @@
       "revision_id": "b91da53f1fcfa9919fe4a9ccb6dfb0139918752be3bb763b9ac9c8ee5b7e5f51",
       "observed_at": "2026-11-07T22:11:13+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d43fc410a0da128c1-b91da53f"
       ],
@@ -1483,7 +1483,7 @@
       "revision_id": "5404555b400f3c6e22f080ff8e5f4c211babca90bc69d9df63992f18d47f92cd",
       "observed_at": "2026-11-07T22:12:22+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-910968778d3b-5404555b"
       ],
@@ -1497,7 +1497,7 @@
       "revision_id": "104d2afc01937b36d0bdbe5cad2454f67542151bcabae850e7d63dc6889ef991",
       "observed_at": "2026-11-07T22:14:44+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d8b23657805cf93ff-104d2afc"
       ],
@@ -1511,7 +1511,7 @@
       "revision_id": "e3c37511a95cde832ab1ded287a32db918fedce80c13ad9a794fd5501bdf0cac",
       "observed_at": "2026-11-07T22:21:36+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d840444cb494b2856-e3c37511"
       ],
@@ -1539,7 +1539,7 @@
       "revision_id": "45a0bc57c4f8e58709530a725b2a833742500c84a1b139c973aee0f42e767325",
       "observed_at": "2026-11-07T22:27:23+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-e29ee1b421e4-45a0bc57"
       ],
@@ -1567,7 +1567,7 @@
       "revision_id": "41032a03a07ef3e252ff0109b5220555c7ea34452ff5058c53887063b464eb2d",
       "observed_at": "2026-11-07T22:27:54+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d2f599e0ddd70c76a-41032a03"
       ],
@@ -1581,7 +1581,7 @@
       "revision_id": "4c99a866808e549d95078596f5ebd60ecc44443a98099fb685bec56c4c84085c",
       "observed_at": "2026-11-07T22:28:03+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dbec71225ccef1e5e-4c99a866"
       ],
@@ -1595,7 +1595,7 @@
       "revision_id": "9b9fc8a311e19af4ec026f6906eef1bc57c48ce9e093301bdb37c11b5efe4963",
       "observed_at": "2026-11-07T22:28:06+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d4b944a18f802c295-9b9fc8a3"
       ],
@@ -1609,7 +1609,7 @@
       "revision_id": "293ad6554447fd6f8cfbdc324a20d539caaf1008c150844baedf512351a04c0b",
       "observed_at": "2026-11-07T22:29:53+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-e57f805bfa2d-293ad655"
       ],
@@ -1651,7 +1651,7 @@
       "revision_id": "5d88e54d278d90b3ba3d8fdc028c0320a39bfb4b211d2507c6e6f65cbc42bff6",
       "observed_at": "2026-11-07T22:31:17+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-eb7f85c3edbe-5d88e54d"
       ],
@@ -1665,7 +1665,7 @@
       "revision_id": "4cf0faea512e82e74c2360d695363a689b78cda36f06943bc79841c1334466ac",
       "observed_at": "2026-11-07T22:31:21+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d19ce2601983a8c9f-4cf0faea"
       ],
@@ -1679,7 +1679,7 @@
       "revision_id": "f56966fa34351bd8336e48d94014f30cab5cf7498d2a2b5917e547aaf85cc70c",
       "observed_at": "2026-11-07T22:31:43+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-db6ce7313f9a3c97f-f56966fa"
       ],
@@ -1707,7 +1707,7 @@
       "revision_id": "5dfa64ea3ea74bef9cc1fb6471a79cf95218f49ab6307ecd600b062f2091aa79",
       "observed_at": "2026-11-07T21:34:15+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d9b21414e41a33c84-5dfa64ea"
       ],
@@ -1721,7 +1721,7 @@
       "revision_id": "a93f73f43724b0510eeaa143ceea3aa594f9a2737866669cf9284c0d7af567bc",
       "observed_at": "2026-11-07T21:44:18+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dd9aa03af8249f283-a93f73f4"
       ],
@@ -1735,7 +1735,7 @@
       "revision_id": "ffdb28c4a92675365df29c689cc7c0582f0603d67903aab7a23961b523119160",
       "observed_at": "2026-11-07T21:45:16+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d39290f7ac0b9e418-ffdb28c4"
       ],
@@ -1749,7 +1749,7 @@
       "revision_id": "f2c45c11d0ccce031a0e0c10698a51e6add7ff0ee95cb46e50c3422f0b92dba3",
       "observed_at": "2026-11-07T22:34:44+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dac2549c752cd21c6-f2c45c11"
       ],
@@ -1763,7 +1763,7 @@
       "revision_id": "63bce62a32c87a6d088300b064d9a1031a9d4ff0a4ca2234cc43e14703c0ed94",
       "observed_at": "2026-11-07T21:55:42+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-de87d72b167c9e5f9-63bce62a"
       ],
@@ -1777,7 +1777,7 @@
       "revision_id": "66aff236e1d4fd6950936604067546ee6f1f37d327d2dea0e50c5148915a61b4",
       "observed_at": "2026-11-07T21:55:49+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d8ccaeb0eb01e2291-66aff236"
       ],
@@ -1791,7 +1791,7 @@
       "revision_id": "c21f7d6c05a794fb0e28563d60c3d6a0c920e08220c9b23975b8e6f410caa2fe",
       "observed_at": "2026-11-07T21:55:55+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d2be18ab5aae99321-c21f7d6c"
       ],
@@ -1805,7 +1805,7 @@
       "revision_id": "0b409be8b7299b48e804c284ac1f7c91a09d6d2f6a6a6c53f994ed6c56bde97d",
       "observed_at": "2026-11-07T21:56:01+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d91f548e16a930748-0b409be8"
       ],
@@ -1819,7 +1819,7 @@
       "revision_id": "f2f540eea4f90c63c45029c066bac9d3c1e1459ed9654af313c3a7bd93d1741a",
       "observed_at": "2026-11-07T21:56:04+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d7b51095478c91c4c-f2f540ee"
       ],
@@ -1833,7 +1833,7 @@
       "revision_id": "005c5fc2d6c7b883fbde5fc60a9c6bec3757ca93e5ae73da2947115e75c91bb3",
       "observed_at": "2026-11-07T21:56:07+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-df3f52c1d57bd2662-005c5fc2"
       ],
@@ -1847,7 +1847,7 @@
       "revision_id": "35bf21df22a7d351104b470242ae0c38dbcf2dbd25938aeebdbe26497bf5f0c9",
       "observed_at": "2026-11-07T21:56:43+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-de9900f197759567a-35bf21df"
       ],
@@ -1861,7 +1861,7 @@
       "revision_id": "5a9618a829fb83fb3e5e67329388148d1da777b977c4bc664391f4ec731e1256",
       "observed_at": "2026-11-07T21:56:55+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d1d265b53107eaba9-5a9618a8"
       ],
@@ -1875,7 +1875,7 @@
       "revision_id": "74c26293a0c8cb70fa818c10b5c619f66e68cf26bb2ddd639d9957581a19379c",
       "observed_at": "2026-11-07T21:56:58+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d2b69504aaf71f1f2-74c26293"
       ],
@@ -1889,7 +1889,7 @@
       "revision_id": "9a194951d0c99b59e9b81b73be021fa6725673606fdfc73323e39f8e05a9a29c",
       "observed_at": "2026-11-07T21:57:04+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dd5866e6984764aa2-9a194951"
       ],
@@ -1903,7 +1903,7 @@
       "revision_id": "f4d8b54e500648121c732b1024c33fc6bd5760cfde4adc5157a885d364aae84a",
       "observed_at": "2026-11-07T21:57:07+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d782b7f17286650de-f4d8b54e"
       ],
@@ -1917,7 +1917,7 @@
       "revision_id": "42eaa9f11563fedbbebe4d998649bae78c72c7ee600a636fbd0694cd28ff4679",
       "observed_at": "2026-11-07T21:57:25+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-da849eeb39a974954-42eaa9f1"
       ],
@@ -1931,7 +1931,7 @@
       "revision_id": "95cba3f4e1a80014f7b2b9b6a7802fb93482cfac500e1b67684120ac8429b2c3",
       "observed_at": "2026-11-07T21:57:28+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dbfe4dc951ff15b8c-95cba3f4"
       ],
@@ -1945,7 +1945,7 @@
       "revision_id": "fab23005cf9e2caaa0d2a11c602e3e28ceb058d538b6e115b6d92a730d56cda9",
       "observed_at": "2026-11-07T21:57:40+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d69d82e9a50a8496d-fab23005"
       ],
@@ -1959,7 +1959,7 @@
       "revision_id": "d51d4ba8ff8229fb139f64f47023d4f3f816694930e8ac699ccd4673e4f78828",
       "observed_at": "2026-11-07T21:58:48+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d38c03063a5cb2023-d51d4ba8"
       ],
@@ -1973,7 +1973,7 @@
       "revision_id": "e6d737d343e9daaa280eb529866fc0e760c1f4e7b133baaf700e24484a520b83",
       "observed_at": "2026-11-07T22:00:13+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d566085552861f9ee-e6d737d3"
       ],
@@ -1987,7 +1987,7 @@
       "revision_id": "1b0a996e1560a6c312ed2ce0719af07196474492e361dc2afbbb3b707103307a",
       "observed_at": "2026-11-07T22:00:21+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d20aa4cb953feed5a-1b0a996e"
       ],
@@ -2001,7 +2001,7 @@
       "revision_id": "e69f7ced5c1a23bd033cd2e95e51ec627b364a194f83a688e9f8d6005bbde525",
       "observed_at": "2026-11-07T22:16:42+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d70002660ff6cdd9b-e69f7ced"
       ],
@@ -2015,7 +2015,7 @@
       "revision_id": "38a11ceeccca4dec609da55655d68542066e23ff8a4f5f9e5a54facbc33e83a4",
       "observed_at": "2026-11-07T22:16:56+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d13a5de507dff5e53-38a11cee"
       ],
@@ -2029,7 +2029,7 @@
       "revision_id": "04ed3807cc4616f9443c77d06e8367cc5d4cb95aae63f700810c106c6003c204",
       "observed_at": "2026-11-07T22:17:08+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d14f6cf95d036b358-04ed3807"
       ],
@@ -2057,7 +2057,7 @@
       "revision_id": "48581e5cdc6d30d1ffe87835d6db63fe8ca672353d85676a70d7a8cdcb746dcf",
       "observed_at": "2026-11-07T22:10:13+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d345d657a58c2bb1d-48581e5c"
       ],
@@ -2071,7 +2071,7 @@
       "revision_id": "aea7095424fda4108bd64517182d122963887371522342840900711a485e4187",
       "observed_at": "2026-11-07T22:10:28+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d921519d76b7ee73e-aea70954"
       ],
@@ -2085,7 +2085,7 @@
       "revision_id": "c222c1a339e59ba3ecbb3ebc55a0a5e00f659c19a00b99b749e8409316f17b29",
       "observed_at": "2026-11-07T22:10:40+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d4271890a2df7a262-c222c1a3"
       ],
@@ -2099,7 +2099,7 @@
       "revision_id": "c21f57a85b150d497152b67716ab9cefa401e36c7f61c00f68985a532898add8",
       "observed_at": "2026-11-07T22:10:46+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dc99ef4ccf647a528-c21f57a8"
       ],
@@ -2113,7 +2113,7 @@
       "revision_id": "c88f29af007ad74ac8472b8e791a4662eee1533c91e753c7de56605dd0986a23",
       "observed_at": "2026-11-07T22:10:52+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d43006e7fa6a88893-c88f29af"
       ],
@@ -2127,7 +2127,7 @@
       "revision_id": "648803fb3615fa5df331f87a227fb63361c654dd829480755d66e9923d3e324b",
       "observed_at": "2026-11-07T22:12:34+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dcd027a0bc88ff540-648803fb"
       ],
@@ -2141,7 +2141,7 @@
       "revision_id": "466aa3f59ebf4304a4843b8beb4d6989ca65070b7db03692b440f4605b339936",
       "observed_at": "2026-11-07T22:25:38+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d4b5ab638aeda7e4a-466aa3f5"
       ],
@@ -2155,7 +2155,7 @@
       "revision_id": "5bc8612225c09798e67a85ae522bf2934be519cadea5e4f62e32f562527a34ae",
       "observed_at": "2026-11-07T22:22:45+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d499794bfaf2679e8-5bc86122"
       ],
@@ -2169,7 +2169,7 @@
       "revision_id": "73da20a912b1c459a03c9b721b61404886e90cca1e69416ec396aa3605cd67e5",
       "observed_at": "2026-11-07T22:23:00+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d8aa1f20e78a2846c-73da20a9"
       ],
@@ -2183,7 +2183,7 @@
       "revision_id": "47ed4ba9d9f44ffd94d0d54f1c631b5936f137252621b438b6b6d99a1d9adba2",
       "observed_at": "2026-11-07T22:23:03+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d4264ce4025b43845-47ed4ba9"
       ],
@@ -2197,7 +2197,7 @@
       "revision_id": "0e56b044fe3d7ad1dbdc5f026c73ae06e1fbc18feda8057d688499bdec93847d",
       "observed_at": "2026-11-07T22:33:31+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-db318e45a4ac90b08-0e56b044"
       ],
@@ -2211,7 +2211,7 @@
       "revision_id": "5e3d9677986830ce124cae2712d21b6b8e5c2c550f67a21fe561f47f1042bbd9",
       "observed_at": "2026-11-07T22:33:49+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dfa58ac9d952ef2c7-5e3d9677"
       ],
@@ -2225,7 +2225,7 @@
       "revision_id": "4960771500f16ca2610e1c67a3e1c788d271468c4a79cdb88c6959199b26ed43",
       "observed_at": "2026-11-07T22:33:53+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-da945e75d7c7dd6aa-49607715"
       ],
@@ -2239,7 +2239,7 @@
       "revision_id": "3d7fbe882fb4cd680a45bd679b60ee2c0acc36db6534054058d60d67d2f622c3",
       "observed_at": "2026-11-07T22:33:56+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dfa55110cebba29a8-3d7fbe88"
       ],
@@ -2253,7 +2253,7 @@
       "revision_id": "4e7a4c061adc7b9543f334a73e0d336e4ef99216172b2862300b99330d9e7e0e",
       "observed_at": "2026-11-07T22:35:14+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d2a53da2cfc4acb3d-4e7a4c06"
       ],
@@ -2267,7 +2267,7 @@
       "revision_id": "4b73b6cce5b8746f9de8dfccae7257cb0fdb790fea7aff748fca3f5f50ae0cd6",
       "observed_at": "2026-11-08T03:40:20+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dd4c25ed2dab836dc-4b73b6cc"
       ],
@@ -2281,7 +2281,7 @@
       "revision_id": "58be8b97195418950093d1b1a6dd36e49dc88568e4e35f1a02c6ac0eca5700a1",
       "observed_at": "2026-11-08T05:29:58+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-7da91ea93707-58be8b97"
       ],
@@ -2309,7 +2309,7 @@
       "revision_id": "8241c29f41dbccf2c26db1ba7bb113b7b02c851b75ee3a5d8d2a144e41ad1832",
       "observed_at": "2026-11-08T05:31:54+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-91df2926e16a-8241c29f"
       ],
@@ -2323,7 +2323,7 @@
       "revision_id": "c30141329c13a020a436384e326d322d2cdda851351b9f7b8e3ebd209eb255be",
       "observed_at": "2026-11-08T05:32:43+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-daf7fac9b00bae084-c3014132"
       ],
@@ -2337,7 +2337,7 @@
       "revision_id": "acb9974af07801f7c350b7737802348753445d0d67bb1af7a47259a7bf592b05",
       "observed_at": "2026-11-08T05:38:02+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dc0df4a8da338a2c2-acb9974a"
       ],
@@ -2351,7 +2351,7 @@
       "revision_id": "938a78b6189219ffac2cac2494f5d26fbb7b072aeb41034cb7e43aa7c60fa33c",
       "observed_at": "2026-11-08T05:39:36+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d0742a240ba2d6459-938a78b6"
       ],
@@ -2365,7 +2365,7 @@
       "revision_id": "2f96397dc182b4adeb9f46b9eda1f5e56ac3f3b4a2c881634006efaa8268efbb",
       "observed_at": "2026-11-08T05:39:54+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-11c6f814ba09-2f96397d"
       ],
@@ -2379,7 +2379,7 @@
       "revision_id": "44c0c3fba7b7d6a374157b115fcc900c0e4f74c13f7ea96cd8070e52f6528701",
       "observed_at": "2026-11-08T05:40:08+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-400972f9583a-44c0c3fb"
       ],
@@ -2393,7 +2393,7 @@
       "revision_id": "d06d23aab6d5dd114c439586e33b8a37b2876c15245d735dc37fd220fedd5698",
       "observed_at": "2026-11-08T05:40:32+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-46f3883348e6-d06d23aa"
       ],
@@ -2407,7 +2407,7 @@
       "revision_id": "32d3d9e2e1f8af50f143f5c227c580c44625e72d7fd369f7ce5d38cc2d4b25d1",
       "observed_at": "2026-11-08T05:41:01+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-7ea638b0b734-32d3d9e2"
       ],
@@ -2421,7 +2421,7 @@
       "revision_id": "a5dcc9e3dc94a388b5fc5b50fa265ce797501aa4379e3ada5140035893d78752",
       "observed_at": "2026-11-08T05:41:14+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-f97761d80af1-a5dcc9e3"
       ],
@@ -2449,7 +2449,7 @@
       "revision_id": "3f2f59e83766e5e618235ea53c7dd6a77ac259b307e31c5ff4bba7d10c30fc32",
       "observed_at": "2026-11-08T05:41:57+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-54288490a082-3f2f59e8"
       ],
@@ -2477,7 +2477,7 @@
       "revision_id": "c8cdc59fa05c1323c91e8a1c1a411ccce58aa30d7cd513a49d51d21aed0af35c",
       "observed_at": "2026-11-08T05:42:25+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-a29a5792a265-c8cdc59f"
       ],
@@ -2491,7 +2491,7 @@
       "revision_id": "b807397c4752afd8741d89472490615baf047b054aa791ac83b2cc7a8000e1ce",
       "observed_at": "2026-11-08T05:43:12+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-ce8ed040d42f-b807397c"
       ],
@@ -2505,7 +2505,7 @@
       "revision_id": "87ca2a160c6301606bb04dbc24be15d55fcbd99fd187b60c4d6843e912bab8d9",
       "observed_at": "2026-11-08T05:36:35+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d70bd5e659f05692a-87ca2a16"
       ],
@@ -2533,7 +2533,7 @@
       "revision_id": "5f07fdda57985a6990e8d14f98ee3be5d6afa1cafbc81204420f0cacc1d34e6f",
       "observed_at": "2026-11-08T07:24:35+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d12c226584b8b78d0-5f07fdda"
       ],
@@ -2547,7 +2547,7 @@
       "revision_id": "bada8719f177e06f9d2404e5d0f87eb88905e7de8fd1fdf59716a51fbf8194e1",
       "observed_at": "2026-11-08T07:24:47+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d20a85b8b4295ab7d-bada8719"
       ],
@@ -2575,7 +2575,7 @@
       "revision_id": "32459893b185ab37cd1e25ef3944264e2d1f9547a195c3d366fdef4db9a8d82d",
       "observed_at": "2026-11-08T07:25:08+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d35a493edc43716de-32459893"
       ],
@@ -2589,7 +2589,7 @@
       "revision_id": "60c128c755af0eb0ecb31be9d827b07c5d63dbf58b0afe2ea5ff77572c751eb2",
       "observed_at": "2026-11-08T07:25:44+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-591f42bdb1a0-60c128c7"
       ],
@@ -2603,7 +2603,7 @@
       "revision_id": "ad87d67cce63e3ea78680deabede1584b773fc6b37cd140f39bd8f42246d033a",
       "observed_at": "2026-11-08T07:25:55+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-9667793ba586-ad87d67c"
       ],
@@ -2617,7 +2617,7 @@
       "revision_id": "725eafed25128fea4df3b18a8ec070c91fab54a238810b80f0a55419cebfa34a",
       "observed_at": "2026-11-08T07:26:12+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-51244b764a0d-725eafed"
       ],
@@ -2631,7 +2631,7 @@
       "revision_id": "7aa4f3d97529bccef30aeb18b4ca9e9be1c4eef7d2e669a210ff720ae7184707",
       "observed_at": "2026-11-08T07:26:39+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-7a66858f3258-7aa4f3d9"
       ],
@@ -2645,7 +2645,7 @@
       "revision_id": "fa095f214dc45170dd76ce5f5e49af61a445442d84bffda5305775e72215e672",
       "observed_at": "2026-11-08T07:28:59+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-db79e45c60a7e2cde-fa095f21"
       ],
@@ -2659,7 +2659,7 @@
       "revision_id": "bc08296e98d1b83cf47a1efc7f8703664444906d426a764337f96ff13869ff14",
       "observed_at": "2026-11-08T07:29:09+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d6cc4df60f5986427-bc08296e"
       ],
@@ -2673,7 +2673,7 @@
       "revision_id": "ca458b2eca53f6a08e1f84212716ec0b2b9b12fb96ce41f7e89fce697e21c7fe",
       "observed_at": "2026-11-08T07:29:19+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dfa156b14905cf94d-ca458b2e"
       ],
@@ -2687,7 +2687,7 @@
       "revision_id": "1418be7f538b7f95e53a485658558bd0e28422c87e5c9c1fac3a3905f042c8c6",
       "observed_at": "2026-11-08T07:29:39+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d8e2ea61cffbec927-1418be7f"
       ],
@@ -2701,7 +2701,7 @@
       "revision_id": "f87057b6747d8bb9c7f08be674a79eb9e950965e0c23c18d3743884403570e2c",
       "observed_at": "2026-11-08T07:31:12+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-de2ae2c9d9c01d9f3-f87057b6"
       ],
@@ -2715,7 +2715,7 @@
       "revision_id": "262335249c6156d0f73b6f8a277a67da364c3556e83a97dccda1b5cbf42a86cc",
       "observed_at": "2026-11-08T07:34:52+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-c5e90b00ffff-26233524"
       ],
@@ -2743,7 +2743,7 @@
       "revision_id": "2d25fba247297a9e52d2c3cbfc07e51d3d61ee6409851caf2f10ddcf81f19710",
       "observed_at": "2026-11-08T07:33:05+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-3777f6859f57-2d25fba2"
       ],
@@ -2757,7 +2757,7 @@
       "revision_id": "01cd90f52732e084ab01669ae5d45940c33a225313cd3f75b29bce651df487f4",
       "observed_at": "2026-11-08T07:33:20+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-4730933aa822-01cd90f5"
       ],
@@ -2771,7 +2771,7 @@
       "revision_id": "12e772e9c92cba23873e4d6f6f04922dbe097aff102468f7d0756f10641e62f1",
       "observed_at": "2026-11-08T07:33:33+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-de402a17589a-12e772e9"
       ],
@@ -2785,7 +2785,7 @@
       "revision_id": "fd6f60627315891f3897f21b199e2b0f1e2ef819c01349b701f475447fb3b605",
       "observed_at": "2026-11-08T07:33:45+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-4f8968cad252-fd6f6062"
       ],
@@ -2799,7 +2799,7 @@
       "revision_id": "d9284afdf34759e89980290dc75b9fc52cd2dd9868438b987513e343ed2ca457",
       "observed_at": "2026-11-08T07:30:09+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dd5a32d7ef14a91fb-d9284afd"
       ],
@@ -2869,7 +2869,7 @@
       "revision_id": "3d338c162caacb96275833511dcc7829c1c15f2290d256505483b02ba98bd8ae",
       "observed_at": "2026-11-10T04:05:58+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d6a6f4a3535de74bb-3d338c16"
       ],
@@ -2939,7 +2939,7 @@
       "revision_id": "4ec15385c12aa1379de3e96e68cd030e992929374ef0747a04b1e80125c13fde",
       "observed_at": "2026-11-16T08:07:06+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-df9470a30df499d28-4ec15385"
       ],
@@ -3037,7 +3037,7 @@
       "revision_id": "07a570d14ab367338afb0187bec3305f2ca4f7773a91ab502ee8fdbaf8968bcb",
       "observed_at": "2026-11-16T08:08:11+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d992b595bb9247b32-07a570d1"
       ],
@@ -3149,7 +3149,7 @@
       "revision_id": "b7e3b18561766c663f7693fa669ec1cde9b7d71c5025ca9817a20586da88d3b3",
       "observed_at": "2026-11-18T16:01:23+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d8936e607c4f5f987-b7e3b185"
       ],
@@ -3163,7 +3163,7 @@
       "revision_id": "cdbe8dd0f05a759e7ef12b0a2253666316f093cd5dcb7c1bade88aeef03328a0",
       "observed_at": "2026-11-18T16:01:57+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d1bef3d385a088762-cdbe8dd0"
       ],
@@ -3177,7 +3177,7 @@
       "revision_id": "329457c9f2938732f13018f1116082c532193d9f62d641ae3415a650d7ac856f",
       "observed_at": "2026-11-18T16:02:12+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-de353dc9afe64126c-329457c9"
       ],
@@ -3191,7 +3191,7 @@
       "revision_id": "dc5fbe8ec69500ca16aaaf25f90cec8e8277bd93cc5dccfa64d9378e57fbdf4c",
       "observed_at": "2026-11-18T16:02:15+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-db63c3469507f7fb9-dc5fbe8e"
       ],
@@ -3205,7 +3205,7 @@
       "revision_id": "c12b1fdb122834d085d9742a46aea5b8a265c52ee12ae9b3ec468f935a1899bc",
       "observed_at": "2026-11-18T16:02:18+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d4b71b6e132ab2fd0-c12b1fdb"
       ],
@@ -3219,7 +3219,7 @@
       "revision_id": "039445cb5af98aaea0bd8cbe3dc586e58844e2ffa9b4702373a93750dc9f6103",
       "observed_at": "2026-11-18T16:02:21+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d66bb73d71d3fbd20-039445cb"
       ],
@@ -3261,7 +3261,7 @@
       "revision_id": "d94d50c730b632ec6e7d36b3e59efc10c700829b32db47cc9cd6d64c55acf6ee",
       "observed_at": "2026-11-18T16:02:33+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dd398f8bcdfceac73-d94d50c7"
       ],
@@ -3289,7 +3289,7 @@
       "revision_id": "087704f9e6e312c55cabeca05a47a6ef45bb0936d4c257e0d114bdc08143aee0",
       "observed_at": "2026-11-18T16:08:47+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-f2bade0e2faf-087704f9"
       ],
@@ -3303,7 +3303,7 @@
       "revision_id": "2c97b8bf28cbe385227a7f39fc657c24c01996417f16deeee7c2f2c5d8559298",
       "observed_at": "2026-11-18T16:09:06+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-0c8df93e145e-2c97b8bf"
       ],
@@ -3331,7 +3331,7 @@
       "revision_id": "8a99ed6ea2baed5455c9b4cc57478a44949c8afaf7d54d167f9a0d40225e77f2",
       "observed_at": "2026-11-18T16:09:21+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-8bc962a884ea-8a99ed6e"
       ],
@@ -3359,7 +3359,7 @@
       "revision_id": "d7f756d045b05e0dfbaa3f18b1db6825dc049724a9d0a25410c4a50e86a2e4d7",
       "observed_at": "2026-11-18T16:10:52+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dddb311bc25c98392-d7f756d0"
       ],
@@ -3373,7 +3373,7 @@
       "revision_id": "a1e9f422504146d7dec15236f69d235e2becba706ae7febc212c5d5106244c07",
       "observed_at": "2026-11-18T16:10:59+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dcb99cc8ea465eae8-a1e9f422"
       ],
@@ -3387,7 +3387,7 @@
       "revision_id": "70f6d3ee044df786e3922200f95182f349452b6dbf1e22b261413e7680eae8e5",
       "observed_at": "2026-11-18T16:11:07+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-de5f54b0fff73ca9d-70f6d3ee"
       ],
@@ -3401,7 +3401,7 @@
       "revision_id": "0dc19491831f71bce6f3413d6ab1114f3d3bc33c0de6c0fc31ca733f85607c5f",
       "observed_at": "2026-11-18T16:11:14+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d8f2f4b1fce118ff4-0dc19491"
       ],
@@ -3443,7 +3443,7 @@
       "revision_id": "df9d12f5bea5cd4e6592b03dcc32c28cfe530d9d62c08937381389433cbfb352",
       "observed_at": "2026-11-18T16:12:03+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dc185db0965d59959-df9d12f5"
       ],
@@ -3471,7 +3471,7 @@
       "revision_id": "3e67590b4769b610b206e13e18b8f2ae475e87c5c3fd75046ab09c5f871042de",
       "observed_at": "2026-11-18T16:09:55+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d8088b3787face797-3e67590b"
       ],
@@ -3485,7 +3485,7 @@
       "revision_id": "b9b6a2ffc0e77bd8cc8d803d47ec3447dd604f7d141e6cdab07de6a50dde37b9",
       "observed_at": "2026-11-18T16:10:14+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d1520701ad6cbbbe3-b9b6a2ff"
       ],
@@ -3499,7 +3499,7 @@
       "revision_id": "780af74cf15d57598693b3d86d74d6050fc484770cc08ab1c28660f94ccb63ca",
       "observed_at": "2026-11-18T16:10:20+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d68f245db5c9f2aa5-780af74c"
       ],
@@ -3513,7 +3513,7 @@
       "revision_id": "1b772b21bd48af1059e251c0560ece20f297de75a491d40cb3ff146fc6a6a43d",
       "observed_at": "2026-11-18T16:12:38+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-de48df978ed709330-1b772b21"
       ],
@@ -3527,7 +3527,7 @@
       "revision_id": "a288625a53c9c7ac93ddbc0104865ffbcac9db16bc781db7d143489a3e1dc734",
       "observed_at": "2026-11-19T05:01:16+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-87b38e387dec-a288625a"
       ],
@@ -3555,7 +3555,7 @@
       "revision_id": "741a465ed3d7139ec5a4edb1282a26c7b06f43428abe3d32d51504741ba18efe",
       "observed_at": "2026-12-03T03:41:51+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-98724442dc4e-741a465e"
       ],
@@ -3569,7 +3569,7 @@
       "revision_id": "fd4304cb879019de001d7fba56a91903f777eeca6bbdba03b0c64b8385d59542",
       "observed_at": "2026-12-03T03:42:09+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dd1d6aadae79b974f-fd4304cb"
       ],
@@ -3583,7 +3583,7 @@
       "revision_id": "99b1a6aa16aed08004bc941799e071e4262dcc90656191a57926f653ddbc6154",
       "observed_at": "2026-12-03T03:42:21+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d6d35ca8d2f1dbaf2-99b1a6aa"
       ],
@@ -3597,7 +3597,7 @@
       "revision_id": "e109842c12e147ba04363134db1129ac8110d0201555a47934719dd8dc117549",
       "observed_at": "2026-12-03T03:42:27+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d45d7fa20454d61e9-e109842c"
       ],
@@ -3625,7 +3625,7 @@
       "revision_id": "6c2ff983a485a3702001a2d7b61e38397b6614df698925b598b2cd376bb84bfa",
       "observed_at": "2026-12-03T03:42:43+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dee429838fc77da11-6c2ff983"
       ],
@@ -3639,7 +3639,7 @@
       "revision_id": "af4d216a85e82890d41be6396bfd43699f50004676688bd411552e2bdc9d198a",
       "observed_at": "2026-12-03T03:43:17+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dcb24e4cfb340d361-af4d216a"
       ],
@@ -3653,7 +3653,7 @@
       "revision_id": "8d38a356520f99a038d2b8d08ee3be63ba0ef48ba266cec3de770f7255252dcb",
       "observed_at": "2026-12-03T03:44:17+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-df1f24811daa301e2-8d38a356"
       ],
@@ -3667,7 +3667,7 @@
       "revision_id": "4e6d9641e458864deb82ec76c5e0cc19168ae68113e89bb2db195b5267343d12",
       "observed_at": "2026-12-03T03:44:29+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dd006890a65479978-4e6d9641"
       ],
@@ -3681,7 +3681,7 @@
       "revision_id": "c9e8660377da838efd6b739a8c74bd7d54ea2d2e8ac104f54fed3d861020661c",
       "observed_at": "2026-12-03T03:44:38+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d5590244274281533-c9e86603"
       ],
@@ -3695,7 +3695,7 @@
       "revision_id": "d72567db23da407c2aee4ee275cbbdc56d05bdc5276c73b1e7583163a1fd922e",
       "observed_at": "2026-12-03T03:45:09+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d9f96030f55f09d7e-d72567db"
       ],
@@ -3709,7 +3709,7 @@
       "revision_id": "2b791ba16aa7f67f7330388e93f34175dee28bffeadf3bd63f04567f2953c6f2",
       "observed_at": "2026-12-03T03:45:27+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dad492c9d6f72eea6-2b791ba1"
       ],
@@ -3723,7 +3723,7 @@
       "revision_id": "a5a19428a75009387cdcd8bd26d064b7038525301ce0494ee8a50e7311074408",
       "observed_at": "2026-12-03T03:45:33+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d14f2bec592ebd82d-a5a19428"
       ],
@@ -3737,7 +3737,7 @@
       "revision_id": "6b578839cdaf070371f66702316bd026d8a6605068c8100f25d014fe99ff8e04",
       "observed_at": "2026-12-03T03:45:39+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d9eeb99870056f908-6b578839"
       ],
@@ -3751,7 +3751,7 @@
       "revision_id": "46b7643af01f069f9ba8569bdf99186def82159cf9b6130aba55ffa5fb7d5ffd",
       "observed_at": "2026-12-03T03:45:42+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d2fbb389b360250a7-46b7643a"
       ],
@@ -3765,7 +3765,7 @@
       "revision_id": "ebba3cc21981a9b48892f3499c9f0129b0a8b252806088cd6a4d89acd37a4f99",
       "observed_at": "2026-12-03T03:45:57+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d2d1b94a27db10e1b-ebba3cc2"
       ],
@@ -3779,7 +3779,7 @@
       "revision_id": "e79eef290154ab150dbf096f3eb52146a4967cd1d6e70717817f3e6cd8dca3bd",
       "observed_at": "2026-12-03T03:46:00+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d456b6d4ec58c8e1a-e79eef29"
       ],
@@ -3807,7 +3807,7 @@
       "revision_id": "6aa0e07b78546eef657c3f9e468ab14d7aa7341d745a94c58b23f2af664ca575",
       "observed_at": "2026-12-03T03:47:17+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-e009dcdb1c45-6aa0e07b"
       ],
@@ -3835,7 +3835,7 @@
       "revision_id": "aefc41d4c7272e181d1f27a7502234e84006137721593fe10a6c4c910d8d3003",
       "observed_at": "2026-12-03T03:47:58+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-3b5c5c4a473a-aefc41d4"
       ],
@@ -3863,7 +3863,7 @@
       "revision_id": "c31486def9359d099878b211b026c14ee711a79f3e158f6856f0675eb2d778a2",
       "observed_at": "2026-12-03T03:51:14+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-issue-21d5e50fa6d7-c31486de"
       ],
@@ -3877,7 +3877,7 @@
       "revision_id": "1b842e7a2a0ea4b41bddc3ec4daa18db931208b7b87b99d76f294ec81318592b",
       "observed_at": "2026-12-03T03:56:51+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d71fbf382c1af6b8d-1b842e7a"
       ],
@@ -3933,7 +3933,7 @@
       "revision_id": "54ff98c1e1bb1f189c000c04b8b179949b353184c8cfc72b7b5fe33db8311352",
       "observed_at": "2026-12-03T03:43:59+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dbd7897e46a8b994b-54ff98c1"
       ],
@@ -3947,7 +3947,7 @@
       "revision_id": "de86143a38be241f30b5bf55f3d8916fad9f13a37521e65308b7f6d215e189e3",
       "observed_at": "2026-12-03T03:48:09+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d6205304b86f28ffa-de86143a"
       ],
@@ -3961,7 +3961,7 @@
       "revision_id": "caa67a238daca5cc02945d4f6aebf53e7271ea4789bd5b9ab0c00ef7ffb0bdae",
       "observed_at": "2026-12-03T03:48:20+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-dc49df265feb7a570-caa67a23"
       ],
@@ -3992,6 +3992,146 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-discovery-d8f0eaee8372f4a72-7331ef80"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-e637f31afb1171f46e737ecd",
+      "url": "https://osa.nutn.edu.tw/index.php?group=sa2&option=module&lang=cht&task=dfile&id=612&i=1",
+      "format": "pdf",
+      "revision_id": "dd863cb4e8f7f9748c372397327e84d1a27a7e195187381b6c4dbc38e538f92a",
+      "observed_at": "2026-12-04T01:49:07+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-de637f31afb1171f4-dd863cb4"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-0b5dfc8d1ccfba53f177140d",
+      "url": "https://osa.nutn.edu.tw/index.php?group=sa2&option=module&lang=cht&task=dfile&id=644&i=1",
+      "format": "pdf",
+      "revision_id": "4a5852e11b7be5686f71ee9993cca6b077000f7d9a8a399d1490b805e71d7f69",
+      "observed_at": "2026-12-04T01:49:24+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d0b5dfc8d1ccfba53-4a5852e1"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-c556f1516a99a8e1eb42d07c",
+      "url": "https://dsanew.ntue.edu.tw/p/405-1042-16721%2Cc3098.php?Lang=zh-tw",
+      "format": "html",
+      "revision_id": "a07e5b725ba75ea4aa4901603c62d9b1d993c7294a0aec69ae719c4400e002f6",
+      "observed_at": "2026-12-04T01:52:16+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dc556f1516a99a8e1-a07e5b72"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-2ceb6bbcbb192f8b21ce800a",
+      "url": "https://stud.ntub.edu.tw/p/406-1007-119688%2Cr934.php?Lang=zh-tw",
+      "format": "html",
+      "revision_id": "c2c89dfdb43adc69b7063d999a7017ec3cb36b252fb862f1a5660917ae61510c",
+      "observed_at": "2026-12-04T01:52:47+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d2ceb6bbcbb192f8b-c2c89dfd"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-bf2a3d520f86208b1a07b190",
+      "url": "https://stud.ntub.edu.tw/p/406-1007-119192%2Cr934.php?Lang=zh-tw",
+      "format": "html",
+      "revision_id": "6faaed2a9f80caea5ab47f72501b458a10399dd3c365d98eeaffe891cf4119ac",
+      "observed_at": "2026-12-04T01:52:53+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dbf2a3d520f86208b-6faaed2a"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-925f50945936aa2b8998a024",
+      "url": "https://stud.ntub.edu.tw/p/406-1007-118868%2Cr934.php?Lang=zh-tw",
+      "format": "html",
+      "revision_id": "2ad3833490227f928ab33dd5e55bd2397bb957a125d818956059af84ec189d2d",
+      "observed_at": "2026-12-04T01:52:56+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d925f50945936aa2b-2ad38334"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-88bf701920c8c9dd91860280",
+      "url": "https://stud.ntub.edu.tw/p/406-1007-112523%2Cr934.php?Lang=zh-tw",
+      "format": "html",
+      "revision_id": "db74de36c0939db1ced31db380ffe1ae69ca671f03da44ff77e12643882b3603",
+      "observed_at": "2026-12-04T01:53:11+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d88bf701920c8c9dd-db74de36"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-0080e8b4d26539f5f7a7cd37",
+      "url": "https://osa.web.shu.edu.tw/%E7%94%9F%E8%BC%94%E7%B5%84%E9%A6%96%E9%A0%81/%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D/",
+      "format": "html",
+      "revision_id": "ecd2ba48c8c8a7195956f7dbb90f9acb2a03c5d9c4638ed77c54a846df750ace",
+      "observed_at": "2026-12-04T01:53:44+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-issue-0080e8b4d265-ecd2ba48"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-0dd0ae8b73805cc498fe3dc2",
+      "url": "https://osa.web.shu.edu.tw/%E7%94%9F%E8%BC%94%E7%B5%84%E9%A6%96%E9%A0%81/%E6%80%A5%E9%9B%A3%E6%85%B0%E5%95%8F%E9%87%91/",
+      "format": "html",
+      "revision_id": "bc863ed4e54a7ba2030b0029af0547e0646cc9bc842aba971ea2f86e0a1b3979",
+      "observed_at": "2026-12-04T01:53:51+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-issue-0dd0ae8b7380-bc863ed4"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-5a19e9a943e07a716320efd8",
+      "url": "https://dsanew.ntue.edu.tw/var/file/42/1042/img/602/111060600066_A49000000B_1110002872A_doc3_Attach2.pdf",
+      "format": "pdf",
+      "revision_id": "65a412ae22a97b67a3fb319924f4ae34a24c358f2fa523079ddb52cc6bb0d857",
+      "observed_at": "2026-12-04T01:51:43+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d5a19e9a943e07a71-65a412ae"
       ],
       "events": [],
       "links": []
