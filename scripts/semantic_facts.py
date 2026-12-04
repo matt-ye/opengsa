@@ -69,10 +69,19 @@ DEGREE_PATTERNS = {
     'preschool': re.compile(r'幼兒|學齡前|教保服務'),
     'elementary': re.compile(r'國小|國民小學|小學|高級中等以下學校|高中職?以下'),
     'junior_high': re.compile(r'國中|國民中學|高級中等以下學校|高中職?以下'),
-    'senior_high': re.compile(r'高中|高職|高級中等|五專'),
-    'undergraduate': re.compile(r'學士|大學部|大學生|大專|二技|四技|專科'),
-    'master': re.compile(r'碩士|碩[、及或與]?博'),
-    'phd': re.compile(r'博士|碩[、及或與]?博|ph\.?d|doctoral', re.I),
+    'senior_high': re.compile(r'高中|高職|高級中等|五專|high\s*school', re.I),
+    'undergraduate': re.compile(
+        r'學士|大學部|大學生|大專|二技|四技|專科|公私立大學(?:校院|院校)?|大學[一二三四]年級|大學院校|undergraduate|bachelor|college\s*students?',
+        re.I,
+    ),
+    'master': re.compile(
+        r'碩士|碩[、及或與]?博|博[、及或與]?碩|研究生|研究所|(?<!under)(?<!post)graduate\s*students?|master',
+        re.I,
+    ),
+    'phd': re.compile(
+        r'博士|碩[、及或與]?博|博[、及或與]?碩|研究生|研究所|(?<!under)(?<!post)graduate\s*students?|ph\.?d|doctoral',
+        re.I,
+    ),
 }
 
 
@@ -187,11 +196,12 @@ def discover_identity(blocks,category=None):
         if units[0].get('kind')=='heading':continue
         # A student's transcript or a salary table is not an enrollment criterion.
         if re.search(r'成績單|學位證書|每月|每年.{0,8}元|支給|薪資|給付|上限|下限',text):continue
-        student=bool(re.search(r'(?:PhD|doctoral|graduate)students?|students?.{0,40}(?:enrolled|pursuing)|eligible.{0,12}students?|'
+        student=bool(re.search(r'(?:PhD|doctoral|graduate|undergraduate|college)s?tudents?|undergraduates?|students?.{0,40}(?:enrolled|pursuing)|eligible.{0,12}students?|'
             r'(?:學士班|大學部|醫學系).{0,8}學生|醫學生|'
+            r'(?:公私立)?大學[一二三四]年級|(?:公私立)?大學(?:校院|院校).{0,10}學生|'
             r'(?:高中|高職|高級中等|國中|國小|大專校院).{0,10}(?:學生|在學)|'
-            r'在學.{0,16}(?:學生|研究生)|(?:現正|現)?就讀.{0,36}(?:博士|碩士|大專|大學|高中|高職|五專|國中|國小|小學|幼兒園)|'
-            r'(?:博士班|碩士班|碩[、及或與]?博(?:士)?班).{0,10}(?:學生|研究生)|研究生[：:].{0,30}(?:博士|碩士)',text))
+            r'在學.{0,16}(?:學生|研究生)|(?:本[校院系所]|國內).{0,12}研究生|(?:現正|現)?就讀.{0,36}(?:博士|碩士|研究所|大專|大學|高中|高職|五專|國中|國小|小學|幼兒園)|'
+            r'(?:博士班|碩士班|碩[、及或與]?博(?:士)?班|博[、及或與]?碩(?:士)?班).{0,10}(?:學生|研究生)|研究生[：:].{0,30}(?:博士|碩士)',text,re.I))
         if not student:continue
         if re.search(r'鼓勵|吸引|發揮潛能|目的',text) and not re.search(r'申請資格|凡|應具|須具|現正就讀',text):continue
         positive=[part for part in re.split(r'[，,；;。]',text)

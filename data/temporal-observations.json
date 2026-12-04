@@ -575,7 +575,7 @@
       }
     },
     "cand-taipei-ai-tools-4618de5c": {
-      "candidate_sha256": "6bc471b1b175cbcf4d1888defbfd3efbfcceff76b5273632782f130c0ab92202",
+      "candidate_sha256": "045ee6720addeb360a172484317f9e38efd78e4c8b7ff8e533153157d07b61c2",
       "url": "https://youth.gov.taipei/services/05eb79e5-46b5-41e5-b1fd-0519d782b04a/0ecc1836-dd0d-4085-a34f-003609f00796",
       "status": "replayed",
       "reason": null,
@@ -3033,7 +3033,7 @@
       }
     },
     "cand-faos-student-conference-ffb0ac6c": {
-      "candidate_sha256": "fb7d383eb5f365fabbaa18c5bbd2bd1af34360865e102a849315199b6b0766e7",
+      "candidate_sha256": "112bd5c670a2f6b005679728ac75e5b2ba4c32e5ade028c70cbe729930a8edb7",
       "url": "https://www.faos.org.tw/Application/ApplicatStud.html",
       "status": "replayed",
       "reason": null,
@@ -9424,7 +9424,7 @@
       ]
     },
     "cand-discovery-r456-9722f37d": {
-      "candidate_sha256": "41639d3d08b220470fb35708d3de9df5ba41a227ab626de4198f45aa9950a494",
+      "candidate_sha256": "37d97b3b37f337cf4319d3e6e2adf712416ed4fee0d25752979605100d036ddb",
       "url": "https://www.studyabroad.moe.gov.tw/ckfinder_upload/files/20211214073031.pdf",
       "status": "replayed",
       "reason": null,
@@ -15274,7 +15274,7 @@
       ]
     },
     "cand-discovery-d68dbf24967e5108a-66d496de": {
-      "candidate_sha256": "d4d5f36f1153eb17faa0d82bdf7bff3255ee04023bd159da9316f4d7fb5b054a",
+      "candidate_sha256": "391f1a4dd0629f7cab0a08432ea75970edce5f384141e50be07fc400f61bd61b",
       "url": "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelUxTDNCMFlWOHpNakExTjE4Mk5UQXdNRGs1WHpJd05UZzVMbkJrWmc9PQ==&fname=WSGG01QKUSPO11HH50POSWXW143025RLRKFGDCICTXZTCC40USNKOPUWEC54OKGHSSCCGGMPA4NOLOYWMOMOQL00",
       "status": "replayed",
       "reason": null,
@@ -20034,7 +20034,7 @@
       ]
     },
     "cand-discovery-d376138e497a55cd5-1d73398e": {
-      "candidate_sha256": "ccda8ec5689a05bf93292ad975264cd53e38b3e23b2ea61093d8b5f67673580a",
+      "candidate_sha256": "99d228160816c9aad77f0ea5f756446d647e67e1aace8b98b193c3bc2023a622",
       "url": "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=Ums4ckNOcG91SHJod0x3dTRZQmQvWFpXYXMxejJmV2o1WmtvZzdkT3c2SE02d0dZNnFsQ0x6eXVNcThCZjdRZkk3Sms2R0dWb3JLMWpUSit0WVkwdENsVUgrSVRZWEE2WlBKeEFISDFaQms9&fname=RE5IZ01Ldkc4S1pUY1hTaVdVbFpWdE94aVRGZGR4M2RXT0lSdEhTWmVCekxMdlZzaXZlYUNXS3NxL0ZnaStUekZmamc1WllqRWZLcnp0WGZQcnVpTHFCcFg0ZVBVb0FzQ3prVnNWbzZDUFlwVkIvaUUyRndPbVR5Y1FCeDlXUVo=",
       "status": "replayed",
       "reason": null,
@@ -22403,7 +22403,7 @@
         }
       ],
       "undetermined_subkind": "unparsed_timing_clause",
-      "candidate_sha256": "25de9932f7b420339bd404ab345a3f548c411aa8746d18dd1e85de9070bb135f"
+      "candidate_sha256": "4f4caea8be9129a8c371d9a0501fd89ac1d4d99cd4b54bda6892b8a0e0479e92"
     },
     "cand-discovery-r270-d8ad5103": {
       "url": "https://research.google/outreach/phd-fellowship/",
@@ -22916,7 +22916,7 @@
       "candidate_sha256": "52203137b288681ee7f61bff264b9cc99366b4fa82323d4fc6f71a77b74d71bb"
     },
     "cand-discovery-dc25ec292544242b4-985c156b": {
-      "candidate_sha256": "29748be0d99c327c446530a28d1507ffa1b446f94bc19cebc845c83c8c82378f",
+      "candidate_sha256": "0379805c87c3dd57cf5678f6ed2c096913645d98c52fed853844e23d1a8f79b8",
       "url": "https://www.foxconnfoundation.org/plan/technology_award/",
       "status": "replayed",
       "reason": null,
@@ -27472,7 +27472,7 @@
       ]
     },
     "cand-discovery-d39290f7ac0b9e418-ffdb28c4": {
-      "candidate_sha256": "85e9599322b25acb5ca8ace0e90786e1c90a77919fc99eba3db608269e479e4f",
+      "candidate_sha256": "9fa472b1d466eff667eee88e3a2f2800f99997774526c3062f571b3ee078dcd8",
       "url": "https://www.osa.nchu.edu.tw/osa/laa/sys/uploads/tadnews/file/nsn_2292_3.pdf",
       "status": "replayed",
       "reason": null,
@@ -27760,7 +27760,7 @@
       ]
     },
     "cand-discovery-dac2549c752cd21c6-f2c45c11": {
-      "candidate_sha256": "4994768faedc49f65167b75a0999f9e2ed9fd3b4486a14056b7b2e7be69e564b",
+      "candidate_sha256": "64ff4c0ee1c5cc2bc96c92f3e8c470392365ba0c57a9cf997814ab6a3d065a8f",
       "url": "https://oosa.cycu.edu.tw/wp-content/uploads/07__%E4%B8%AD%E5%8E%9F%E5%A4%A7%E5%AD%B8%E7%A0%94%E7%A9%B6%E7%94%9F%E5%8F%8A%E5%A4%A7%E5%AD%B8%E9%83%A8%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E8%BE%A6%E6%B3%95111%E5%AD%B8%E5%B9%B4%E5%BA%A6%E8%B5%B7%E9%81%A9%E7%94%A8.pdf",
       "status": "replayed",
       "reason": null,
@@ -29032,7 +29032,7 @@
       ]
     },
     "cand-discovery-d2b69504aaf71f1f2-74c26293": {
-      "candidate_sha256": "8680511891b6042370687351637f4d51af82d93c6578de62f0033c9d9fe73314",
+      "candidate_sha256": "30bb2cc324f471a8c10d0cfb2ef784399c3dba8dd70da4f662b0ca842256e80b",
       "url": "https://www.osa.nchu.edu.tw/osa/laa/scholarship/lemidi_1130201_3.pdf",
       "status": "replayed",
       "reason": null,
@@ -29418,7 +29418,7 @@
       ]
     },
     "cand-discovery-d782b7f17286650de-f4d8b54e": {
-      "candidate_sha256": "2edef835a914c5771159695012f7132d08323f573fde4d7ed7c4c8a6efd268cc",
+      "candidate_sha256": "1e6f711580e0db5ed992731e795f014d85e38d582bf3784e0539c3c9889b8624",
       "url": "https://www.osa.nchu.edu.tw/osa/laa/scholarship/cct_hs_1130126_3.pdf",
       "status": "replayed",
       "reason": null,
@@ -30701,7 +30701,7 @@
       ]
     },
     "cand-discovery-d20aa4cb953feed5a-1b0a996e": {
-      "candidate_sha256": "67c20183515ef0304856b5eff0200cfa22a79ec5358802d54dae186f74d1876c",
+      "candidate_sha256": "2d44a3383f91344eca2eb2e913b0d8ecb1073eb0243bed73afc6107a0cc0bf09",
       "url": "https://tsweb.ntou.edu.tw/var/file/72/1072/img/117842972.pdf",
       "status": "replayed",
       "reason": null,
@@ -31225,7 +31225,7 @@
       ]
     },
     "cand-discovery-d14f6cf95d036b358-04ed3807": {
-      "candidate_sha256": "466d3f075e74aa8a9f8542331b065cd1d5126675540eaa94e91fb68266f25ad6",
+      "candidate_sha256": "97ce060eeb321b039e7dea20fbeac7387f82993131ff062e70e269d9c4e2561c",
       "url": "https://rb003.tcpa.edu.tw/var/file/6/1006/img/233/112930153.pdf",
       "status": "replayed",
       "reason": null,
@@ -32297,7 +32297,7 @@
       ]
     },
     "cand-discovery-d43006e7fa6a88893-c88f29af": {
-      "candidate_sha256": "3398a2e8332426cd76a126cff797e42dac7356f6e124feaf02ac5fe54ce737a6",
+      "candidate_sha256": "409561c6d81ce7c3069c4695db2d6dccfcbac0c8b2c74a9be5aca6cf9b754465",
       "url": "https://assistance-osa.ncku.edu.tw/var/file/51/1051/img/381/scholarship_12-11304.pdf",
       "status": "replayed",
       "reason": null,
@@ -32519,7 +32519,7 @@
       ]
     },
     "cand-discovery-d499794bfaf2679e8-5bc86122": {
-      "candidate_sha256": "790ad7b429cf971eb81a2ce7f7ad0531110bdd29fd692480d15e19438963f7b3",
+      "candidate_sha256": "0c2cec24be9228ec1e66f56139893fc334db1b61fda5318b30ca8058ce1718b0",
       "url": "https://student.hwai.edu.tw/static/file/14/1014/img/868087132.pdf",
       "status": "replayed",
       "reason": null,
@@ -33763,7 +33763,7 @@
       ]
     },
     "cand-discovery-d2a53da2cfc4acb3d-4e7a4c06": {
-      "candidate_sha256": "bc6591b469c6b2b9caf9ae36f54b61a04657001812267e887d7f1591864e10ca",
+      "candidate_sha256": "13773c19cf4163a664b0b0690e15bc14b4df6fb7af188624b48868962fe2a097",
       "url": "https://oosa.cycu.edu.tw/wp-content/uploads/%E4%B8%AD%E5%8E%9F%E5%A4%A7%E5%AD%B8%E6%B8%85%E5%AF%92%E5%84%AA%E7%A7%80%E5%AD%B8%E7%94%9F%E5%8B%B5%E5%AD%B8%E7%8D%8E%E5%AD%B8%E9%87%91%E5%AF%A6%E6%96%BD%E8%BE%A6%E6%B3%95%E8%88%87%E6%84%8F%E9%A1%98%E6%9B%B8.pdf",
       "status": "replayed",
       "reason": null,
@@ -36957,7 +36957,7 @@
       "candidate_sha256": "2f5188af3f6b1d0e4b614403a13b5be27dbdfc64729c1d364d05614c5201b014"
     },
     "cand-discovery-d35a493edc43716de-32459893": {
-      "candidate_sha256": "9791cbcd516ddeff4db32a040ce3819f2921d79426954ecf28156f6188ffddc4",
+      "candidate_sha256": "12c5f26ed2d7f284252a563f7807f1c9f526b8cd6658541281bee9128fe8a331",
       "url": "https://life.dsa.fju.edu.tw/DownloadNewsFileServlet?file=1151",
       "status": "replayed",
       "reason": null,
@@ -37165,7 +37165,7 @@
       ]
     },
     "cand-discovery-issue-591f42bdb1a0-60c128c7": {
-      "candidate_sha256": "fb8d0169fd692b05f85b453ac53642b2dde156a1235efa9d3cdd8af650f38008",
+      "candidate_sha256": "76b204390f5f51662802de5cfe24c84d33d94ea5bb8e6d1edae06b0fb7d9436b",
       "url": "https://www.foxconnfoundation.org/news/7b09cc55fbc5",
       "status": "replayed",
       "reason": null,
@@ -48093,7 +48093,7 @@
       "candidate_sha256": "7df4a5063fdc83ef968a83e0aa55a5003be03b9956b62a596d35dfa4a0c99f62"
     },
     "cand-discovery-d8088b3787face797-3e67590b": {
-      "candidate_sha256": "7d853788f567dc198c0ca67bdb8bb1a63415acbdb101605428c13a6201ab2603",
+      "candidate_sha256": "7427596dd562d58297e6bf549680ad9dcc8a37c38007f438ab00c6399628b981",
       "url": "https://sa1.isu.edu.tw/storage/files/XqXIjgRwac9Ylb3GgAd7xoPbTKBeWUBZ0QuTT2rW.pdf",
       "status": "replayed",
       "reason": null,
