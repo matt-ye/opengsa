@@ -34,13 +34,16 @@ from scripts.run_source_intake import safe_text
 from scripts.scan_sources import AGENT, Fetcher, ScanError, digest, node_get
 
 ROSTER = ROOT / "docs/audits/university-roster-verification-2026-11-07.json"
+FREE_POLICIES = ("user_reported_free", "zero_price_free_only")
 KEYWORDS = re.compile(r"獎學金|獎助|助學|急難|弱勢|學雜費減免|工讀|scholarship|financial\s*aid", re.I)
 EXCLUDE = re.compile(r"名單|榜單|得獎|獲獎|成果|新聞稿|花絮|頒獎|表格下載|申請表")
 # 單篇公告的標題：旁邊列了相關文章時，內文區的獎助連結也會超過門檻，要另外排除。
 NOTICE = re.compile(r"^【|學年度|學期|\d{4}\s*[-－–]\s*\d{4}\s*年度|申請事宜|辦理|轉知|[（(]自送[)）]")
 # 臺灣很多大學用同一套網站系統（rpage）：/p/404-… 是單篇文章，/p/403-…、/p/412-… 才是列表頁。
 SINGLE_POST = re.compile(r"/p/404-\d+-\d+\.php")
-OFFICE = re.compile(r"學務處|學生事務|生活輔導|生輔|student\s*affairs", re.I)
+OFFICE = re.compile(r"學務處|學生事務|生活輔導|生輔|課外活動|課指|學生活動|獎助|行政單位|行政組織|student\s*affairs|osa", re.I)
+OFFICE_URL = re.compile(r"(?:^|[./_-])(osa|sa|staf|stu|life|affairs|scholarship|assistance)(?:[./_-]|$)", re.I)
+PRIMARY_OFFICE = re.compile(r"學務|學生事務|生活輔導|生輔|student\s*affairs|osa|life", re.I)
 # 來源類別（intake_source.CATEGORIES 的值），不是卡片類別。學校獎助頁大多是學雜費、生活與急難類；
 # 用 living 才會套上這類頁面放寬的標題與申請對象規則（expand_sources.CATEGORY_RESOURCE、semantic_facts.audience_clause）。
 CATEGORY = "living"
@@ -143,46 +146,89 @@ def verify(browser, url, base):
     return (reason is None), ("可直接成卡" if reason is None else f"不是入口頁（{reason}，{count} 個獎助連結）")
 
 
+def _office_links(page, visited):
+    """找出學務／生輔／行政處室與其常用子網域連結，優先度高的排前面。"""
+    candidates = [
+        l for l in page["links"]
+        if l["url"] not in visited
+        and (OFFICE.search(l["label"]) or OFFICE_URL.search(urlsplit(l["url"]).netloc + urlsplit(l["url"]).path))
+        and not EXCLUDE.search(l["label"])
+    ]
+    return sorted(
+        candidates,
+        key=lambda l: (not PRIMARY_OFFICE.search(l["label"] + " " + l["url"]), l.get("menu", False), len(l["url"])),
+    )
+
+
 def rule_find(browser, home, base):
-    """規則版本：首頁的獎助連結，加上學務處頁面上的獎助連結。"""
+    """規則版本（最多兩跳）：首頁 -> 行政／學務處室（hop-1，最多 3 站）-> 生輔／獎助子單位（hop-2，每站最多 2 站）。"""
     page = browser.open(home, base)
     found = keyword_links(page)
-    for office in [l for l in page["links"] if OFFICE.search(l["label"])][:2]:
+    visited = {home, page["url"]}
+    explored = 0
+    for office in _office_links(page, visited)[:3]:
+        if explored >= 5 or browser.used >= browser.fetcher.config["max_requests"]:
+            break
+        visited.add(office["url"])
+        explored += 1
         try:
-            found += keyword_links(browser.open(office["url"], base))
+            sub1 = browser.open(office["url"], base)
         except ScanError:
             continue
+        found += keyword_links(sub1)
+        for sub_office in _office_links(sub1, visited)[:2]:
+            if explored >= 5 or browser.used >= browser.fetcher.config["max_requests"]:
+                break
+            visited.add(sub_office["url"])
+            explored += 1
+            try:
+                sub2 = browser.open(sub_office["url"], base)
+                found += keyword_links(sub2)
+            except ScanError:
+                continue
     ranked, seen = [], set()
     for link in sorted(found, key=lambda l: (not KEYWORDS.search(l["label"]), len(l["url"]))):
         if link["url"] not in seen:
             seen.add(link["url"])
             ranked.append(link)
-    return ranked[:5]
+    return ranked[:6]
+
+
+def confirmed_free_list(env=None):
+    """依 data/model-providers.json 選出目前環境已有金鑰且確認免費的供應商清單。"""
+    environ = env if env is not None else os.environ
+    return [
+        name for name, cfg in PROVIDERS.items()
+        if cfg.get("inference_policy") in FREE_POLICIES
+        and any(environ.get(k, "").strip() for k in cfg.get("key_envs", []))
+    ]
 
 
 def ask_model(provider, messages, cache):
     base, model, key_env = provider_settings(provider, os.environ)
     key = digest([model, messages])[:24]
-    path = cache / f"{key}.json"
-    if path.exists():
+    path = (cache / f"{key}.json") if cache is not None else None
+    if path is not None and path.exists():
         return read(path), True
     payload = {"model": model, "temperature": 0, "max_tokens": 60, "messages": messages}
-    if provider == "groq":
-        payload["reasoning_effort"] = "none"
     request = urllib.request.Request(base + "/chat/completions", data=json.dumps(payload).encode(), headers={
         "Authorization": "Bearer " + os.environ[key_env], "Content-Type": "application/json", "User-Agent": AGENT})
     with urllib.request.urlopen(request, timeout=60) as response:
         text = json.loads(response.read())["choices"][0]["message"]["content"].strip()
     match = re.search(r"\{.*\}", text, re.S)
     result = {"model": model, "raw": text[:200], "action": json.loads(match.group(0)) if match else None}
-    cache.mkdir(parents=True, exist_ok=True)
-    save(path, result)
+    if path is not None:
+        cache.mkdir(parents=True, exist_ok=True)
+        save(path, result)
     return result, False
 
 
 def listing(page):
     """給模型看的連結：獎助與學務處連結排前面，最多 MAX_LINKS 個。只有連結文字與網址。"""
-    links = sorted(page["links"], key=lambda l: (not KEYWORDS.search(l["label"]), not OFFICE.search(l["label"])))[:MAX_LINKS]
+    links = sorted(
+        page["links"],
+        key=lambda l: (not KEYWORDS.search(l["label"]), not (OFFICE.search(l["label"]) or OFFICE_URL.search(l["url"]))),
+    )[:MAX_LINKS]
     return links, f"頁面標題：{page['title']}\n" + "\n".join(f"{i}. {l['label']} | {l['url']}" for i, l in enumerate(links, 1))
 
 
@@ -224,6 +270,16 @@ def model_find(browser, home, base, school, provider, cache, budget):
     return [], steps
 
 
+def _resolve_providers(provider):
+    if not provider:
+        return []
+    if provider == "auto_pool":
+        return confirmed_free_list()
+    if isinstance(provider, (list, tuple)):
+        return list(provider)
+    return [provider]
+
+
 def discover(school, browser, provider, cache, budget):
     home = school.get("url")
     base = base_domain(urlsplit(home).hostname)
@@ -232,17 +288,42 @@ def discover(school, browser, provider, cache, budget):
         browser.open(home, base)
     except ScanError as error:
         return {**case, "status": f"home_unreachable:{error}", "entries": []}
+    candidates = _resolve_providers(provider)
+    paused = budget.setdefault("paused_providers", set())
     model_links, steps = ([], [{"stop": "model_disabled"}])
-    if provider:
-        try:
-            model_links, steps = model_find(browser, home, base, school["name"], provider, cache, budget)
-        except urllib.error.HTTPError as error:
-            # 記下狀態碼與錯誤訊息（不含金鑰）才查得出原因。429 是限速：這一輪後面的學校都不再叫模型，不重試。
-            steps = [{"stop": f"model_error:http_{error.code}", "message": error.read()[:300].decode("utf-8", "replace")}]
-            if error.code == 429:
+    if candidates:
+        active = [p for p in candidates if p not in paused]
+        if not active:
+            steps = [{"stop": budget.get("paused", "model_paused_after_429")}]
+        elif len(candidates) == 1:
+            p = active[0]
+            try:
+                model_links, steps = model_find(browser, home, base, school["name"], p, cache, budget)
+            except urllib.error.HTTPError as error:
+                # 記下狀態碼與錯誤訊息（不含金鑰）才查得出原因。429 是限速：這一輪後面的學校都不再叫模型，不重試。
+                steps = [{"stop": f"model_error:http_{error.code}", "message": error.read()[:300].decode("utf-8", "replace")}]
+                if error.code == 429:
+                    paused.add(p)
+                    budget["paused"] = "model_paused_after_429"
+            except Exception as error:  # 其他模型錯誤也改用規則，原因記下來。
+                steps = [{"stop": "model_error:" + type(error).__name__}]
+        else:
+            attempt_steps = []
+            for p in active:
+                try:
+                    model_links, p_steps = model_find(browser, home, base, school["name"], p, cache, budget)
+                    attempt_steps.extend({**s, "provider": p} for s in p_steps)
+                    break
+                except urllib.error.HTTPError as error:
+                    attempt_steps.append({"provider": p, "stop": f"model_error:http_{error.code}",
+                                          "message": error.read()[:300].decode("utf-8", "replace")})
+                    if error.code in (401, 402, 403, 429):
+                        paused.add(p)
+                except Exception as error:
+                    attempt_steps.append({"provider": p, "stop": "model_error:" + type(error).__name__})
+            steps = attempt_steps
+            if all(p in paused for p in candidates):
                 budget["paused"] = "model_paused_after_429"
-        except Exception as error:  # 其他模型錯誤也改用規則，原因記下來。
-            steps = [{"stop": "model_error:" + type(error).__name__}]
     rule_links = rule_find(browser, home, base)
     checked = {}
     for link in model_links + rule_links:
@@ -284,8 +365,9 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "work/discovery")
     parser.add_argument("--max-requests", type=int, default=100)
     parser.add_argument("--max-model-calls", type=int, default=150)
-    parser.add_argument("--provider", default="groq", help="模型供應商；空字串只跑規則")
+    parser.add_argument("--provider", default="groq", help="模型供應商；可用 auto_pool 依免費額度故障轉移，空字串只跑規則")
     parser.add_argument("--limit", type=int, help="本輪最多處理幾校")
+    parser.add_argument("--retry-not-found", action="store_true", help="重跑前次狀態為 not_found 的學校")
     parser.add_argument("--approved", type=Path, help="Issue 內文檔：只把勾選的學校寫成 approved-targets.json，不抓取")
     args = parser.parse_args()
     if args.approved:
@@ -294,15 +376,26 @@ def main():
         print(json.dumps({"approved_entries": len(targets)}, ensure_ascii=False))
         return
     provider = args.provider or None
-    if provider and PROVIDERS[provider]["inference_policy"] not in ("user_reported_free", "zero_price_free_only"):
-        sys.exit("只用確認免費的模型")
-    if provider and not any(os.environ.get(k, "").strip() for k in PROVIDERS[provider]["key_envs"]):
-        provider = None  # 沒有金鑰就只跑規則
+    if provider == "auto_pool":
+        if not confirmed_free_list():
+            provider = None
+    elif provider:
+        if PROVIDERS[provider]["inference_policy"] not in FREE_POLICIES:
+            sys.exit("只用確認免費的模型")
+        if not any(os.environ.get(k, "").strip() for k in PROVIDERS[provider]["key_envs"]):
+            provider = None  # 沒有金鑰就只跑規則
     state_path = args.output / "state.json"
     state = read(state_path) if state_path.exists() else {"done": {}}
     browser = Browser(args.max_requests)
     budget = {"model_calls": args.max_model_calls}
-    todo = [s for s in schools_without_cards() if s["id"] not in state["done"]][: args.limit]
+
+    def is_due(school_id):
+        prev = state["done"].get(school_id)
+        if prev is None:
+            return True
+        return bool(args.retry_not_found and prev.get("status") == "not_found")
+
+    todo = [s for s in schools_without_cards() if is_due(s["id"])][: args.limit]
     for school in todo:
         if browser.used >= args.max_requests - 6:
             break

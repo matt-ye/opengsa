@@ -6,9 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: 'ReAct D 用的模型供應商；留空只跑規則'
+        description: 'ReAct D 用的模型供應商（auto_pool 自動故障轉移）；留空只跑規則'
         required: false
-        default: 'groq'
+        default: 'auto_pool'
+      retry_not_found:
+        description: '是否重跑前次 not_found 的學校'
+        type: boolean
+        required: false
+        default: false
   schedule:
     # 每週六 10:37（臺北），避開每天 09:17 的掃描與週日的型號清單。
     - cron: '37 2 * * 6'
@@ -47,8 +52,9 @@ jobs:
         env:
           OPENGSA_MODEL_API_KEY: ${{ secrets.OPENGSA_MODEL_API_KEY }}
           OPENGSA_OPENROUTER_API_KEY: ${{ secrets.OPENGSA_OPENROUTER_API_KEY }}
-          PROVIDER: ${{ github.event_name == 'schedule' && 'groq' || inputs.provider }}
-        run: python scripts/discover_universities.py --provider "$PROVIDER" --max-requests 100
+          PROVIDER: ${{ github.event_name == 'schedule' && 'auto_pool' || inputs.provider }}
+          RETRY_FLAG: ${{ inputs.retry_not_found == true && '--retry-not-found' || '' }}
+        run: python scripts/discover_universities.py --provider "$PROVIDER" --max-requests 100 $RETRY_FLAG
       - name: Save discovery progress
         if: always() && hashFiles('work/discovery/state.json') != ''
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
