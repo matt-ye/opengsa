@@ -397,17 +397,18 @@ def render_programme(cards, slug, sources, unverified_ids, site_url, head_extra,
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
-:root{{--bg:#faf8f3;--fg:#1f2a24;--muted:#5d6b63;--line:#d9d3c4;--accent:#1f5c45;--warn:#8a4b00}}
-@media (prefers-color-scheme:dark){{:root{{--bg:#141a17;--fg:#e8eee9;--muted:#a6b3ab;--line:#33403a;--accent:#7fc4a6;--warn:#f0b35a}}}}
-body{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}}
-main,header,footer{{max-width:760px;margin:0 auto;padding:0 16px}}
+:root{{--bg:#F8FAFC;--card:#FFFFFF;--fg:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#1D4ED8;--warn:#92400E}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#0F172A;--card:#1E293B;--fg:#F8FAFC;--muted:#94A3B8;--line:#334155;--accent:#60A5FA;--warn:#FBBF24}}}}
+body{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}}
+main,header,footer{{max-width:780px;margin:0 auto;padding:0 16px}}
 header{{padding-top:20px}} a{{color:var(--accent)}}
-h1{{font-size:1.6rem;line-height:1.35;margin:.4em 0}}
-dl{{display:grid;grid-template-columns:7em 1fr;gap:6px 12px;margin:0}} dt{{color:var(--muted)}} dd{{margin:0}}
-section{{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}}
+main{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin-top:16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}}
+h1{{font-size:1.6rem;line-height:1.35;margin:.2em 0 .6em}}
+dl{{display:grid;grid-template-columns:7em 1fr;gap:6px 12px;margin:0}} dt{{color:var(--muted);font-weight:600}} dd{{margin:0}}
+section{{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}}
 .warn{{color:var(--warn);font-weight:600}} small{{color:var(--muted)}}
 footer{{color:var(--muted);font-size:.85rem;padding-bottom:32px;margin-top:28px}}
-@media (max-width:520px){{dl{{grid-template-columns:1fr}}dt{{margin-top:8px}}}}
+@media (max-width:520px){{main{{padding:18px 16px}}dl{{grid-template-columns:1fr}}dt{{margin-top:8px}}}}
 </style>
 {head_extra}
 </head>
@@ -560,19 +561,21 @@ def render_topic_hub(hub, entries, site_url, head_extra, footer_html, as_of, tot
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
-:root{{--bg:#faf8f3;--fg:#1f2a24;--muted:#5d6b63;--line:#d9d3c4;--accent:#1f5c45;--card:#ffffff}}
-@media (prefers-color-scheme:dark){{:root{{--bg:#141a17;--fg:#e8eee9;--muted:#a6b3ab;--line:#33403a;--accent:#7fc4a6;--card:#1b221e}}}}
-body{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,"Noto Sans TC",sans-serif}}
-main,header,footer{{max-width:1040px;margin:0 auto;padding:0 16px}}
+:root{{--bg:#F8FAFC;--fg:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#1D4ED8;--card:#FFFFFF}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#0F172A;--fg:#F8FAFC;--muted:#94A3B8;--line:#334155;--accent:#60A5FA;--card:#1E293B}}}}
+body{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}}
+main,header,footer{{max-width:1100px;margin:0 auto;padding:0 16px}}
 header{{padding-top:20px}} a{{color:var(--accent)}}
 .topic-nav{{margin-top:8px;font-size:.92rem;color:var(--muted)}}
 h1{{font-size:1.6rem;line-height:1.35;margin:.5em 0}}
 .hub-summary{{font-weight:500}}
-.table-wrap{{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}}
-.hub-table{{width:100%;border-collapse:collapse;font-size:.92rem}}
-.hub-table caption{{text-align:left;padding:10px 12px;color:var(--muted);font-size:.85rem}}
-.hub-table th,.hub-table td{{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}}
-.hub-table thead th{{border-top:0;background:rgba(31,92,69,.08);white-space:nowrap}}
+.table-wrap{{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 1px 2px rgba(15,23,42,.04)}}
+.hub-table{{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}}
+.hub-table caption{{text-align:left;padding:12px 14px;color:var(--muted);font-size:.85rem}}
+.hub-table th,.hub-table td{{padding:10px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}}
+.hub-table td:last-child a{{white-space:nowrap}}
+.hub-table thead th{{border-top:0;background:#F8FAFC;color:var(--muted);font-weight:700;white-space:nowrap}}
+@media (prefers-color-scheme:dark){{.hub-table thead th{{background:#0F172A}}}}
 small{{color:var(--muted)}}
 footer{{color:var(--muted);font-size:.85rem;padding-bottom:32px;margin-top:28px}}
 </style>
@@ -664,8 +667,8 @@ def not_found_html(site_url):
 <meta property="og:title" content="找不到這個頁面｜OpenGSA">
 <meta property="og:description" content="這個方案可能已下架或換了網址，請回 OpenGSA 首頁搜尋。">
 <meta property="og:image" content="{site_url}assets/opengsa-social-preview.jpg">
-<style>body{{margin:0;padding:40px 16px;font:16px/1.7 system-ui,"Noto Sans TC",sans-serif;background:#faf8f3;color:#1f2a24}}
-@media (prefers-color-scheme:dark){{body{{background:#141a17;color:#e8eee9}}a{{color:#7fc4a6}}}}main{{max-width:640px;margin:0 auto}}</style>
+<style>body{{margin:0;padding:40px 16px;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;background:#F8FAFC;color:#0F172A}}a{{color:#1D4ED8}}
+@media (prefers-color-scheme:dark){{body{{background:#0F172A;color:#F8FAFC}}a{{color:#60A5FA}}}}main{{max-width:640px;margin:0 auto}}</style>
 </head>
 <body><main>
 <h1>找不到這個頁面</h1>
