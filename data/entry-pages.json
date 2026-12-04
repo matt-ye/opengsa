@@ -273,6 +273,78 @@
       "school": "慈濟大學",
       "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
       "approved_on": "2026-12-03"
+    },
+    {
+      "url": "https://osa.nutn.edu.tw/index.php?group=sa2&option=module&lang=cht&task=showlist&id=466&index=3",
+      "category": "living",
+      "school_id": "U022",
+      "school": "國立臺南大學",
+      "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
+      "approved_on": "2026-12-04"
+    },
+    {
+      "url": "https://osa.nutn.edu.tw/index.php?group=sa2&option=module&lang=cht&task=showlist&id=467&index=4",
+      "category": "living",
+      "school_id": "U022",
+      "school": "國立臺南大學",
+      "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
+      "approved_on": "2026-12-04"
+    },
+    {
+      "url": "https://osa.nutn.edu.tw/index.php?group=sa2&option=module&lang=cht&task=showlist&id=471&index=7",
+      "category": "living",
+      "school_id": "U022",
+      "school": "國立臺南大學",
+      "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
+      "approved_on": "2026-12-04"
+    },
+    {
+      "url": "https://dsanew.ntue.edu.tw/p/403-1042-458.php?Lang=zh-tw",
+      "category": "living",
+      "school_id": "U023",
+      "school": "國立臺北教育大學",
+      "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
+      "approved_on": "2026-12-04"
+    },
+    {
+      "url": "https://dsanew.ntue.edu.tw/p/406-1042-16724%2Cr374.php?Lang=zh-tw",
+      "category": "living",
+      "school_id": "U023",
+      "school": "國立臺北教育大學",
+      "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
+      "approved_on": "2026-12-04"
+    },
+    {
+      "url": "https://dsanew.ntue.edu.tw/p/405-1042-16719%2Cc3098.php?Lang=zh-tw",
+      "category": "living",
+      "school_id": "U023",
+      "school": "國立臺北教育大學",
+      "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
+      "approved_on": "2026-12-04"
+    },
+    {
+      "url": "https://stud.ntub.edu.tw/p/403-1007-934-1.php?Lang=zh-tw",
+      "category": "living",
+      "school_id": "U038",
+      "school": "國立臺北商業大學",
+      "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
+      "approved_on": "2026-12-04"
+    },
+    {
+      "url": "https://osa.web.shu.edu.tw/%E7%94%9F%E8%BC%94%E7%B5%84%E9%A6%96%E9%A0%81/%E5%AD%B8%E9%9B%9C%E8%B2%BB%E6%B8%9B%E5%85%8D/",
+      "category": "living",
+      "school_id": "U056",
+      "school": "世新大學",
+      "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
+      "approved_on": "2026-12-04"
+    },
+    {
+      "url": "https://osa.web.shu.edu.tw/%E7%94%9F%E8%BC%94%E7%B5%84%E9%A6%96%E9%A0%81/%E6%80%A5%E9%9B%A3%E6%85%B0%E5%95%8F%E9%87%91/",
+      "category": "living",
+      "school_id": "U056",
+      "school": "世新大學",
+      "approved_in": "https://github.com/matt-ye/opengsa/issues/130",
+      "approved_on": "2026-12-04"
     }
   ]
 }

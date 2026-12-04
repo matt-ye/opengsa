@@ -3318,6 +3318,66 @@
       "program_key": "discovery-d8f0eaee8372f4a72",
       "phase": "all",
       "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-de637f31afb1171f4-dd863cb4",
+      "program_key": "discovery-de637f31afb1171f4",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d0b5dfc8d1ccfba53-4a5852e1",
+      "program_key": "discovery-d0b5dfc8d1ccfba53",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-dc556f1516a99a8e1-a07e5b72",
+      "program_key": "discovery-dc556f1516a99a8e1",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d2ceb6bbcbb192f8b-c2c89dfd",
+      "program_key": "discovery-d2ceb6bbcbb192f8b",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-dbf2a3d520f86208b-6faaed2a",
+      "program_key": "discovery-dbf2a3d520f86208b",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d925f50945936aa2b-2ad38334",
+      "program_key": "discovery-d925f50945936aa2b",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d88bf701920c8c9dd-db74de36",
+      "program_key": "discovery-d88bf701920c8c9dd",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-issue-0080e8b4d265-ecd2ba48",
+      "program_key": "discovery-issue-0080e8b4d265",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-issue-0dd0ae8b7380-bc863ed4",
+      "program_key": "discovery-issue-0dd0ae8b7380",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d5a19e9a943e07a71-65a412ae",
+      "program_key": "discovery-issue-a4fce8e1ee5c",
+      "phase": "all",
+      "historical_baseline_allowed": true
     }
   ],
   "http_requests": 15,
