@@ -20,6 +20,7 @@ from scripts.threads_digest import (
     draft_issue_markdown,
     publish_thread,
     refresh_threads_token,
+    verify_threads_auth,
 )
 
 
@@ -195,33 +196,78 @@ class ThreadsDigestTests(unittest.TestCase):
         self.assertFalse(bad["ok"])
         self.assertNotIn(old_token, bad["reason"])
 
-    def test_threads_digest_workflow_is_draft_only_sha_pinned_and_gated(self):
+    def test_verify_threads_auth_validates_id_and_redacts_errors(self):
+        token = "THQW-VERIFY-TOKEN-777"
+        self.assertEqual(verify_threads_auth("", token)["reason"], "missing_threads_credentials")
+        self.assertEqual(verify_threads_auth("123", "")["reason"], "missing_threads_credentials")
+
+        def match_transport(req, timeout=25):
+            self.assertIn("fields=id%2Cusername", req.full_url)
+            return FakeHTTPResponse({"id": "123456789", "username": "opengsa.tw"})
+
+        ok = verify_threads_auth("123456789", token, transport=match_transport)
+        self.assertTrue(ok["ok"])
+        self.assertEqual(ok["username"], "opengsa.tw")
+        self.assertEqual(ok["user_id"], "123456789")
+
+        ok_me = verify_threads_auth("me", token, transport=match_transport)
+        self.assertTrue(ok_me["ok"])
+
+        mismatch = verify_threads_auth("999999999", token, transport=match_transport)
+        self.assertFalse(mismatch["ok"])
+        self.assertEqual(mismatch["reason"], "user_id_mismatch")
+
+        def err_transport(req, timeout=25):
+            raise urllib.error.HTTPError(
+                req.full_url,
+                401,
+                "Unauthorized",
+                {},
+                io.BytesIO(f"bad token {token}".encode("utf-8")),
+            )
+
+        bad = verify_threads_auth("123456789", token, transport=err_transport)
+        self.assertFalse(bad["ok"])
+        self.assertNotIn(token, bad["reason"])
+        self.assertIn("[REDACTED]", bad["reason"])
+
+    def test_threads_digest_workflow_is_sha_pinned_isolated_and_gated(self):
         wf_path = ROOT / ".github/workflows/threads-digest.yml"
         raw = wf_path.read_text(encoding="utf-8")
 
-        self.assertIn("name: Threads digest draft", raw)
+        self.assertIn("name: Threads digest and publish", raw)
         self.assertRegex(raw, r"(?m)^permissions:\s*\n\s+contents:\s*read\b")
         self.assertRegex(raw, r"(?m)^concurrency:\s*\n\s+group:\s*threads-digest\s*\n\s+cancel-in-progress:\s*false\b")
         self.assertIn("workflow_dispatch:", raw)
+        self.assertIn("verify_auth", raw)
+        self.assertIn("refresh_token", raw)
         self.assertIn("47 2 * * 1", raw)
         self.assertIn("17 3 1 * *", raw)
+        self.assertIn("23 3 1,15 * *", raw)
+        self.assertIn("\n  verify_auth:\n", raw)
+        self.assertIn("\n  refresh_token:\n", raw)
         self.assertIn("\n  generate:\n", raw)
         self.assertIn("\n  issue:\n", raw)
 
-        generate_job, issue_job = raw.split("\n  issue:\n", 1)
+        before_issue, issue_job = raw.split("\n  issue:\n", 1)
+        generate_job = before_issue.split("\n  generate:\n", 1)[1]
+        self.assertIn("--verify-auth", raw)
+        self.assertIn("--refresh-token", raw)
+        self.assertIn("--publish", generate_job)
         self.assertRegex(generate_job, r"contents:\s*read\b")
+        self.assertNotIn("OPENGSA_SECRET_ROTATE_TOKEN", generate_job)
+        self.assertNotIn("OPENGSA_SECRET_ROTATE_TOKEN", issue_job)
+        self.assertNotIn("OPENGSA_THREADS_ACCESS_TOKEN", issue_job)
+        self.assertNotIn("OPENGSA_THREADS_USER_ID", issue_job)
         self.assertIn("persist-credentials: false", generate_job)
         self.assertRegex(issue_job, r"needs:\s*generate\b")
         self.assertRegex(issue_job, r"issues:\s*write\b")
 
         sha_re = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}$")
         uses_values = re.findall(r"uses:\s*([^\s#]+)", raw)
-        self.assertGreaterEqual(len(uses_values), 4)
+        self.assertGreaterEqual(len(uses_values), 6)
         for uses in uses_values:
             self.assertRegex(uses, sha_re)
-
-        for forbidden in ("--publish", "OPENGSA_THREADS_ACCESS_TOKEN", "OPENGSA_THREADS_USER_ID"):
-            self.assertNotIn(forbidden, raw)
 
         self.assertIn("should_publish", raw)
         self.assertIn("--output work/threads-digest", raw)

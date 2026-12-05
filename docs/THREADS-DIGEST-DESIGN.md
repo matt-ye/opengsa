@@ -43,9 +43,11 @@
 
 ---
 
-## 4. 兩階段上線建議
+## 4. 階段 D-2c 自動化發布與定期續期（`.github/workflows/threads-digest.yml`）
 
-- **第一階段（立即可啟用，`.github/workflows/threads-digest.yml`）**：
-  - 已透過 `.github/workflows/threads-digest.yml` 建立純草稿 Issue 版排程與手動 workflow：每週一 `10:47` 臺北時間（`47 2 * * 1`）產出週報草稿、每月 1 日 `11:17` 臺北時間（`17 3 1 * *`）產出月報草稿，並支援手動 `workflow_dispatch`（`period`、`as_of`、`dry_run`）。
-  - 預設僅執行 `python scripts/threads_digest.py --period ... --output work/threads-digest` 產出 `draft.json` 與 `issue.md` artifact，並於 `should_publish == true` 且非 `dry_run` 時自動建立或更新「`Threads 週報草稿（待貼上發布）`」／「`Threads 月報草稿（待貼上發布）`」Issue 供維護者複製貼上，完全不需任何 Meta 憑證。
-- **第二階段（憑證備齊後）**：加入帶 `--publish` 的排程與每月 1 次 `--refresh-token` 輪換 workflow，即完成全自動週／月報發文閉環。
+- **第一階段（草稿與手動演練）**：
+  - 手動觸發 `workflow_dispatch` 時預設 `action=draft`（亦可使用 `dry_run=true` 只產生 artifact 而不發文也不建 Issue），確保排程或憑證尚未確認前不對外送出貼文。
+- **第二階段（已接通憑證與自動輪換，階段 D-2c）**：
+  - **`verify_auth`**：手動 `action=verify_auth` 僅透過 `python scripts/threads_digest.py --verify-auth` 檢查 `OPENGSA_THREADS_USER_ID` 與 `OPENGSA_THREADS_ACCESS_TOKEN` 是否對應成功，並檢驗 `OPENGSA_SECRET_ROTATE_TOKEN` 對本 repo Secrets 的存取權限，**完全不發出任何貼文**。
+  - **定期發布**：每週一 `10:47`（`47 2 * * 1`）與每月 1 日 `11:17`（`17 3 1 * *`）具備兩組 Threads Secrets 時自動以 `--publish` 發送；若尚未齊備或手動改用 `draft`，則自動退回開啟／更新草稿 Issue。
+  - **雙週權杖自動續期**：每月 1 日及 15 日 `11:23`（`23 3 1,15 * *`，亦可手動 `action=refresh_token`）執行 `--refresh-token` 並以 `OPENGSA_SECRET_ROTATE_TOKEN` 回寫更新 `OPENGSA_THREADS_ACCESS_TOKEN`，維持 60 天長效權杖不中斷；各 job 權限最小化隔離，`OPENGSA_SECRET_ROTATE_TOKEN` 僅限 `verify_auth` 與 `refresh_token` 取用。

@@ -454,15 +454,64 @@ def refresh_threads_token(access_token, transport=_default_urlopen):
     }
 
 
+def verify_threads_auth(user_id, access_token, transport=_default_urlopen):
+    """Verify OPENGSA_THREADS_USER_ID and OPENGSA_THREADS_ACCESS_TOKEN via GET /me or /{id} without posting."""
+    uid = str(user_id or "").strip()
+    token = str(access_token or "").strip()
+    if not uid or not token:
+        return {"ok": False, "reason": "missing_threads_credentials"}
+    user_segment = urllib.parse.quote(uid, safe="")
+    url = (
+        f"{THREADS_GRAPH_BASE}/{user_segment}?"
+        + urllib.parse.urlencode({"fields": "id,username", "access_token": token})
+    )
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "OpenGSA-Threads/0.1 (+https://github.com/matt-ye/opengsa)"},
+        method="GET",
+    )
+    try:
+        with transport(req, timeout=DEFAULT_TIMEOUT_SECONDS) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        try:
+            body = err.read(512).decode("utf-8", "replace")
+            err.close()
+        except Exception:
+            body = ""
+        return {"ok": False, "reason": _redact_secret(f"http_{err.code}:{body}", token)}
+    except Exception as err:
+        return {"ok": False, "reason": _redact_secret(str(err), token)}
+
+    resolved_id = str(data.get("id") or "")
+    if not resolved_id:
+        return {"ok": False, "reason": "missing_user_id_in_response"}
+    id_matches = uid == "me" or resolved_id == uid
+    return {
+        "ok": bool(id_matches),
+        "reason": "ok" if id_matches else "user_id_mismatch",
+        "user_id": resolved_id,
+        "username": str(data.get("username") or ""),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--period", choices=tuple(PERIOD_CONFIG), default="weekly")
     parser.add_argument("--as-of", default=None, help="基準日 YYYY-MM-DD（預設臺北今日）")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_DIR)
+    parser.add_argument("--verify-auth", action="store_true", help="只驗證 OPENGSA_THREADS_USER_ID 與 OPENGSA_THREADS_ACCESS_TOKEN 是否有效（不發文）")
     parser.add_argument("--publish", action="store_true", help="使用環境變數憑證發布至 Meta Threads")
     parser.add_argument("--refresh-token", action="store_true", help="刷新 60 天 Threads 長效權杖")
     parser.add_argument("--token-output-file", type=Path, default=None, help="僅供自動化輪換 Secret 時寫入新權杖")
     args = parser.parse_args()
+
+    if args.verify_auth:
+        user_id = os.environ.get("OPENGSA_THREADS_USER_ID", "").strip()
+        token = os.environ.get("OPENGSA_THREADS_ACCESS_TOKEN", "").strip()
+        checked = verify_threads_auth(user_id, token)
+        print(json.dumps(checked, ensure_ascii=False))
+        sys.exit(0 if checked.get("ok") else 1)
 
     if args.refresh_token:
         token = os.environ.get("OPENGSA_THREADS_ACCESS_TOKEN", "").strip()

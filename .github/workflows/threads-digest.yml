@@ -1,10 +1,19 @@
-name: Threads digest draft
+name: Threads digest and publish
 
-# Stage D-2b：純草稿 Issue 版 Threads 週／月報（docs/THREADS-DIGEST-DESIGN.md）。
-# 在 Meta API 憑證尚未開通前，透過排程或手動產出可複製貼上的 Threads 串文草稿並開／更新單一草稿 Issue。
+# Stage D-2c：自動週／月報產製、Meta Threads 發布、憑證唯讀檢核與 60 天權杖自動續期（docs/THREADS-DIGEST-DESIGN.md）。
 on:
   workflow_dispatch:
     inputs:
+      action:
+        description: '執行動作（draft 僅草稿 / verify_auth 驗證憑證 / publish 發文 / refresh_token 刷新權杖）'
+        type: choice
+        required: false
+        default: 'draft'
+        options:
+          - draft
+          - verify_auth
+          - publish
+          - refresh_token
       period:
         description: '週期（weekly / monthly）'
         type: choice
@@ -19,15 +28,17 @@ on:
         required: false
         default: ''
       dry_run:
-        description: '乾跑（產出草稿與 artifact，但不建立或留言 Issue）'
+        description: '乾跑（產出草稿與 artifact，但不發文也不建 Issue）'
         type: boolean
         required: false
         default: false
   schedule:
-    # 每週一 10:47（臺北時間 02:47 UTC）產出週報草稿。
+    # 每週一 10:47（臺北時間 02:47 UTC）週報自動發布／產稿。
     - cron: '47 2 * * 1'
-    # 每月 1 日 11:17（臺北時間 03:17 UTC）產出月報草稿。
+    # 每月 1 日 11:17（臺北時間 03:17 UTC）月報自動發布／產稿。
     - cron: '17 3 1 * *'
+    # 每月 1 日、15 日 11:23（臺北時間 03:23 UTC）自動刷新 60 天長效權杖並回寫 Secret。
+    - cron: '23 3 1,15 * *'
 
 permissions:
   contents: read
@@ -37,7 +48,77 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify_auth:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'verify_auth'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Verify Meta Threads credentials without posting
+        env:
+          OPENGSA_THREADS_USER_ID: ${{ secrets.OPENGSA_THREADS_USER_ID }}
+          OPENGSA_THREADS_ACCESS_TOKEN: ${{ secrets.OPENGSA_THREADS_ACCESS_TOKEN }}
+        run: python scripts/threads_digest.py --verify-auth
+      - name: Verify OPENGSA_SECRET_ROTATE_TOKEN access to repo secrets
+        env:
+          GH_TOKEN: ${{ secrets.OPENGSA_SECRET_ROTATE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "OPENGSA_SECRET_ROTATE_TOKEN is not set" >&2
+            exit 1
+          fi
+          gh api "repos/$GH_REPO/actions/secrets/public-key" --jq '{key_id}'
+          gh api "repos/$GH_REPO/actions/secrets/OPENGSA_THREADS_ACCESS_TOKEN" --jq '{name, updated_at}'
+
+  refresh_token:
+    if: (github.event_name == 'schedule' && github.event.schedule == '23 3 1,15 * *') || (github.event_name == 'workflow_dispatch' && inputs.action == 'refresh_token')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Refresh 60-day Threads long-lived access token
+        env:
+          OPENGSA_THREADS_ACCESS_TOKEN: ${{ secrets.OPENGSA_THREADS_ACCESS_TOKEN }}
+        shell: bash
+        run: python scripts/threads_digest.py --refresh-token --token-output-file "$RUNNER_TEMP/threads_new_token.txt"
+      - name: Write refreshed token back to OPENGSA_THREADS_ACCESS_TOKEN secret
+        env:
+          GH_TOKEN: ${{ secrets.OPENGSA_SECRET_ROTATE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "OPENGSA_SECRET_ROTATE_TOKEN is not set" >&2
+            exit 1
+          fi
+          if [ ! -s "$RUNNER_TEMP/threads_new_token.txt" ]; then
+            echo "Refreshed token file is empty" >&2
+            exit 1
+          fi
+          gh secret set OPENGSA_THREADS_ACCESS_TOKEN --repo "$GH_REPO" < "$RUNNER_TEMP/threads_new_token.txt"
+      - name: Clean temporary token file
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/threads_new_token.txt"
+
   generate:
+    if: (github.event_name == 'schedule' && github.event.schedule != '23 3 1,15 * *') || (github.event_name == 'workflow_dispatch' && (inputs.action == 'draft' || inputs.action == 'publish'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -51,12 +132,16 @@ jobs:
           python-version: '3.13'
       - name: Install dependencies
         run: python -m pip install -r requirements-dev.txt
-      - name: Generate Threads digest draft
+      - name: Generate and optionally publish Threads digest
         env:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_ACTION: ${{ inputs.action }}
           INPUT_PERIOD: ${{ inputs.period }}
           AS_OF: ${{ github.event_name == 'schedule' && '' || inputs.as_of }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          OPENGSA_THREADS_USER_ID: ${{ secrets.OPENGSA_THREADS_USER_ID }}
+          OPENGSA_THREADS_ACCESS_TOKEN: ${{ secrets.OPENGSA_THREADS_ACCESS_TOKEN }}
         shell: bash
         run: |
           if [ "$EVENT_NAME" = "schedule" ]; then
@@ -68,10 +153,14 @@ jobs:
           else
             PERIOD="${INPUT_PERIOD:-weekly}"
           fi
+          PUBLISH_FLAG=""
+          if { [ "$EVENT_NAME" = "schedule" ] || [ "$INPUT_ACTION" = "publish" ]; } && [ "$DRY_RUN" != "true" ] && [ -n "$OPENGSA_THREADS_USER_ID" ] && [ -n "$OPENGSA_THREADS_ACCESS_TOKEN" ]; then
+            PUBLISH_FLAG="--publish"
+          fi
           if [ -n "$AS_OF" ]; then
-            python scripts/threads_digest.py --period "$PERIOD" --output work/threads-digest --as-of "$AS_OF"
+            python scripts/threads_digest.py --period "$PERIOD" --output work/threads-digest --as-of "$AS_OF" $PUBLISH_FLAG
           else
-            python scripts/threads_digest.py --period "$PERIOD" --output work/threads-digest
+            python scripts/threads_digest.py --period "$PERIOD" --output work/threads-digest $PUBLISH_FLAG
           fi
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -83,6 +172,7 @@ jobs:
 
   issue:
     needs: generate
+    if: always() && needs.generate.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -91,7 +181,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: threads-digest
-      - name: Create or update Threads digest draft Issue
+      - name: Create or update Threads digest draft Issue when not already published
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -99,6 +189,7 @@ jobs:
         shell: bash
         run: |
           should_publish=$(python3 -c "import json; d=json.load(open('draft.json', encoding='utf-8')); print('true' if d.get('should_publish') else 'false')")
+          already_published=$(python3 -c "import json; d=json.load(open('draft.json', encoding='utf-8')); print('true' if (d.get('publish_result') or {}).get('published') else 'false')")
           period=$(python3 -c "import json; d=json.load(open('draft.json', encoding='utf-8')); print((d.get('digest') or {}).get('period', 'weekly'))")
           if [ "$DRY_RUN" = "true" ]; then
             echo "Dry run enabled (should_publish=$should_publish, period=$period); skipping issue creation or comment."
@@ -106,6 +197,10 @@ jobs:
           fi
           if [ "$should_publish" != "true" ]; then
             echo "should_publish is false for period=$period; skipping issue creation or comment."
+            exit 0
+          fi
+          if [ "$already_published" = "true" ]; then
+            echo "Already published to Meta Threads for period=$period; skipping draft issue."
             exit 0
           fi
           if [ "$period" = "monthly" ]; then
