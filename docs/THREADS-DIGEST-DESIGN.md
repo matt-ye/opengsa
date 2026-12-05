@@ -1,51 +1,41 @@
-# Threads 週／月報自動產製與發布設計（階段 D-2）
+# Threads 主題分眾自動排程與 HITL 審核發布設計（階段 D-2d）
 
-本文件說明 `scripts/threads_digest.py` 的內容品質閘門、串文分則規則，以及 Meta Threads API 免費串接與 30 天權杖自動續期方式。
-
----
-
-## 1. 資料品質與防洗版閘門
-
-1. **只發通過查證的來源**：`collect_digest_items()` 會排除 `known-hand-authored-candidates.json` 中的手寫卡、待補萃取卡以及 `verification.status == "failed_automated_checks"` 的項目，只整理具備公開官方來源與站內方案頁 `/p/<slug>/` 的正式方案。
-2. **依方案去重**：同一 `opportunity_id` 有多份文件（例如辦法與公告）時合併為一筆，優先保留最近的有效截止日。
-3. **週／月報雙週期時間窗**：
-   - `weekly`（週報）：列出過去 **7 天**新觀測／更新方案，以及未來 **14 天**內截止之方案。
-   - `monthly`（月報）：列出過去 **30 天**新觀測／更新方案，以及未來 **45 天**內截止之方案。
-4. **空期靜默**：若當期沒有新方案且沒有即將截止項目，`should_publish` 為 `false`、產出 0 則貼文，不洗版。
-5. **500 字與串文上限防線**：每則貼文軟上限 `460` 字元、硬驗證 `<= 500` 字元；單次最多 `8` 則串文（超出部分自動於末項補「…其餘 N 項見網站專頁」）。
+本文件說明 `scripts/threads_digest.py` 的主題分眾、雙語氣排版規則、GitHub Issue Human-in-the-Loop（HITL）審核發布流程，以及 Meta Threads API 免費串接與 60 天權杖自動續期方式。
 
 ---
 
-## 2. Meta Threads API 免費串接規格
+## 1. 主題分眾與資料品質閘門
 
-- **價格**：Meta 官方 Threads API 目前對個人／創作者開發者帳號提供免費發文額度（每 24 小時最多 250 篇主貼文／1,000 則回覆；實作上每次執行最多僅發 1 串 ≤ 8 則）。
-- **兩段式發布流程**（`https://graph.threads.net/v1.0`）：
-  1. `POST /{user_id}/threads`（`media_type=TEXT`、`text`；第 2 則起帶 `reply_to_id`）取得 `creation_id`。
-  2. 短暫等候後 `POST /{user_id}/threads_publish`（`creation_id`）正式送出，取得貼文 ID 作為下一則的 `reply_to_id`。
-- **長效 Token 自動續期**：
-  - 長效 User Access Token 有效期為 60 天（建立滿 24 小時且未過期即可刷新重設 60 天）。
-  - 呼叫 `GET https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=...`（CLI 參數 `--refresh-token`）。
-
----
-
-## 3. 開通自動發布尚須準備的憑證清單（全部免費）
-
-目前系統預設為「僅產生草稿（`work/threads-digest/issue.md` 與 `draft.json`）」，不送出外部貼文。未來要打開自動發布，僅需至 Meta Developers（免費）與 GitHub Settings → Secrets 新增：
-
-1. **Meta App 必備 Scope（3 項）**：
-   - `threads_basic`
-   - `threads_content_publish`
-   - `threads_manage_replies`（串接第 2 則以後回覆必填）
-2. **Repository Secrets**：
-   - `OPENGSA_THREADS_USER_ID`：Threads 帳號的數字 User ID（或支援 `me`）。
-   - `OPENGSA_THREADS_ACCESS_TOKEN`：60 天長效 User Access Token。
-   - 若要搭配每 30 天 GitHub Actions 自動刷新並回寫 Secret：另建一把僅授權本 repo `Secrets: Read and write` 的 Fine-Grained GitHub PAT（例如 `OPENGSA_SECRET_ROTATE_TOKEN`）。
+1. **只採計通過查證的來源**：`collect_digest_items()` 排除 `known-hand-authored-candidates.json` 中的手寫卡、待補萃取卡以及 `verification.status == "failed_automated_checks"` 的項目。
+2. **雜訊排除與去重**：過濾總表／入口型標題（例如「最新獎助學金總表」、「教育商店」），清除題首編號前綴，並依 `opportunity_id` 與主題詞幹去重（避免同校多筆學雜費減免重複占滿篇幅）。
+3. **五類資料主題＋一類公告主題（互不混雜）**：
+   - `deadlines`（近期截止提醒）：僅抓未來 **30 天**內有明確截止日之方案；若 0 筆到期則靜默不發，不拿常青項目填版面。
+   - `grad`（碩博研究與出國補助）：博士研究、成果獎、國際會議、出國研究與碩博學籍方案，排除純 K-12 與軟體優惠。
+   - `undergrad`（大學部獎助與急難支持）：一般大學／大專獎助與急難支持，排除純 K-12、純碩博與軟體優惠。
+   - `k12`（國高中職與五專獎助）：獨立分組，不混入大學或研究所清單。
+   - `tools`（學生軟體優惠與 AI 算力）：獨立分組，並依 ISO 週次輪播常青精選方案。
+   - `announcement`（站台服務與改版公告）：僅供大改版或新服務上線使用。
+4. **雙語氣切換與版面紀律**：
+   - **日常資料主題預設 `casual`（學長姐口語提醒）**：嚴格維持 **2～4 則**串文、每則 `≤ 500` 字元；**第 1 則純文字不放任何連結**，中間則條列 `4～5` 筆精選，最後一則統一附對應主題頁連結、合規提醒與話題標籤。
+   - **大改版／新服務支援 `formal`（正式資訊快報）**：透過 `--topic announcement` 或 `--tone formal` 啟用結構化更新公告格式。
 
 ---
 
-## 4. 兩階段上線建議
+## 2. 自動排程與 GitHub Issue HITL 審核流程（`.github/workflows/threads-digest.yml`）
 
-- **第一階段（立即可啟用，`.github/workflows/threads-digest.yml`）**：
-  - 已透過 `.github/workflows/threads-digest.yml` 建立純草稿 Issue 版排程與手動 workflow：每週一 `10:47` 臺北時間（`47 2 * * 1`）產出週報草稿、每月 1 日 `11:17` 臺北時間（`17 3 1 * *`）產出月報草稿，並支援手動 `workflow_dispatch`（`period`、`as_of`、`dry_run`）。
-  - 預設僅執行 `python scripts/threads_digest.py --period ... --output work/threads-digest` 產出 `draft.json` 與 `issue.md` artifact，並於 `should_publish == true` 且非 `dry_run` 時自動建立或更新「`Threads 週報草稿（待貼上發布）`」／「`Threads 月報草稿（待貼上發布）`」Issue 供維護者複製貼上，完全不需任何 Meta 憑證。
-- **第二階段（憑證備齊後）**：加入帶 `--publish` 的排程與每月 1 次 `--refresh-token` 輪換 workflow，即完成全自動週／月報發文閉環。
+- **排程設計（臺北時間 UTC+8）**：
+  - 每週一 `09:47`（`47 1 * * 1`）：執行 `deadlines`（近期截止提醒）。
+  - 每週四 `09:47`（`47 1 * * 4`）：依 ISO 週次自動輪播（`grad` → `undergrad` → `tools` → `k12`）。
+  - 每月 1 日、15 日 `11:23`（`23 3 1,15 * *`）：執行 `--refresh-token` 並透過 `OPENGSA_SECRET_ROTATE_TOKEN` 回寫 `OPENGSA_THREADS_ACCESS_TOKEN`。
+- **預設 HITL 人工把關門檻**：
+  1. 排程預設只建立／更新帶有 `threads-draft` 標籤的 GitHub Issue，不直接對外發帖（若未來確認要改為全自動直發，於 GitHub Repository Variables 設定 `OPENGSA_THREADS_AUTO_PUBLISH=true` 即可）。
+  2. 維護者（限 `github.repository_owner`）可在該 Issue 內直接修改 `` ```text ... ``` `` 區塊內容，確認無誤後加上 **`threads-approved`** 標籤。
+  3. `publish_approved_issue` job 會檢查 sender 為 repo owner 且 Issue 同時具備 `threads-draft`、尚未有 `threads-published`，接著呼叫 `--publish-from-issue-file` 發布至 Meta Threads，完成後留言附上貼文 ID、將標籤切換為 `threads-published` 並關閉 Issue；若本期決定不發，直接關閉 Issue 即可。
+
+---
+
+## 3. Meta Threads API 免費串接與憑證清冊
+
+- **Meta App 必備 Scope**：`threads_basic`、`threads_content_publish`、`threads_manage_replies`。
+- **Repository Secrets**：`OPENGSA_THREADS_USER_ID`、`OPENGSA_THREADS_ACCESS_TOKEN`、`OPENGSA_SECRET_ROTATE_TOKEN`。
+- **唯讀檢核**：手動執行 `workflow_dispatch` 選 `action=verify_auth` 可同時驗證 Threads 憑證與 `OPENGSA_SECRET_ROTATE_TOKEN` 對 Secrets API 的存取權，全程不發任何公開貼文。

@@ -1,10 +1,11 @@
-"""第 4 階段：Threads 週／月報串文產製、草稿預覽與 Meta Threads API 發布／續期工具。
+"""第 4 階段：Threads 主題分眾串文產製、口語提醒／正式公告雙語氣、Issue 審核後發布及權杖續期工具。
 
 設計重點（docs/THREADS-DIGEST-DESIGN.md）：
-- 僅採計通過來源驗證之正式候選卡片（排除手寫／待補萃取卡片），並以 opportunity_id 去重。
-- 預設僅產出草稿（work/threads-digest/draft.json 與 issue.md），發送 0 次外部 HTTP。
-- 僅於顯式傳入 --publish 且具備 OPENGSA_THREADS_USER_ID / OPENGSA_THREADS_ACCESS_TOKEN 時執行兩段式發文。
-- 每則嚴格 ≤ 500 字元（軟目標 480 字元），空窗期自動跳過不發文。
+- 僅採計通過來源驗證之正式候選卡片（排除手寫／待補萃取卡片），並以 opportunity_id 與主題詞幹去重。
+- 依主題分眾產稿（deadlines／grad／undergrad／k12／tools／announcement），軟體優惠與 K-12 各自獨立，不與大專碩博互混。
+- 預設為「學長姐口語提醒」2～4 則短串文（首則純文字無網址、中間條列精選、末則統一導流與合規提醒）；大改版或新服務支援 `--tone formal` / `--topic announcement`。
+- 僅於顯式傳入 `--publish` 或 `--publish-from-issue-file` 且具備憑證時執行兩段式發文。
+- 每則嚴格 ≤ 500 字元（軟目標 460 字元），無有效內容時靜默不發文。
 """
 import argparse
 from datetime import date, datetime, timedelta, timezone
@@ -23,10 +24,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.audit_providers import NoRedirect
-from scripts.build_pages import CATEGORY_LABELS, programme_slugs, seo_title_core
-from scripts.build_site import SITE_URL, load_full_library
-from scripts.expand_sources import save
-from scripts.radar_metadata import known_hand_authored, pending_extractor
+from scripts.build_pages import (
+    CATEGORY_LABELS,
+    K12_DEGREES,
+    K12_KEYWORDS_RE,
+    programme_slugs,
+    seo_title_core,
+)
+
+SITE_URL = "https://opengsa.mattye.dev/"
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
 DEFAULT_OUTPUT_DIR = ROOT / "work/threads-digest"
@@ -34,12 +40,99 @@ THREADS_GRAPH_BASE = "https://graph.threads.net/v1.0"
 THREADS_REFRESH_URL = "https://graph.threads.net/refresh_access_token"
 THREADS_HARD_CHAR_LIMIT = 500
 THREADS_SOFT_CHAR_LIMIT = 460
-MAX_POSTS_PER_RUN = 8
+MAX_POSTS_PER_RUN = 4
 DEFAULT_TIMEOUT_SECONDS = 25
 
 PERIOD_CONFIG = {
     "weekly": {"label": "本週", "new_days": 7, "deadline_days": 14},
     "monthly": {"label": "本月", "new_days": 30, "deadline_days": 45},
+}
+
+ROTATION_TOPICS = ("grad", "undergrad", "tools", "k12")
+
+TOPIC_CONFIG = {
+    "deadlines": {
+        "label": "近期截止提醒",
+        "deadline_days": 30,
+        "new_days": 14,
+        "evergreen": False,
+        "default_tone": "casual",
+        "cta_url": f"{SITE_URL}deadlines/upcoming/",
+        "hashtags": "#獎學金 #截止倒數 #OpenGSA",
+    },
+    "grad": {
+        "label": "碩博研究與出國補助",
+        "deadline_days": 45,
+        "new_days": 30,
+        "evergreen": True,
+        "default_tone": "casual",
+        "cta_url": f"{SITE_URL}topics/phd/",
+        "secondary_url": f"{SITE_URL}topics/overseas-grants/",
+        "hashtags": "#研究所 #碩博生 #OpenGSA",
+    },
+    "undergrad": {
+        "label": "大學部獎助與急難支持",
+        "deadline_days": 45,
+        "new_days": 30,
+        "evergreen": True,
+        "default_tone": "casual",
+        "cta_url": SITE_URL,
+        "secondary_url": f"{SITE_URL}topics/emergency-aid/",
+        "hashtags": "#獎學金 #大學生 #OpenGSA",
+    },
+    "k12": {
+        "label": "國高中職與五專獎助",
+        "deadline_days": 45,
+        "new_days": 30,
+        "evergreen": True,
+        "default_tone": "casual",
+        "cta_url": f"{SITE_URL}topics/k12/",
+        "hashtags": "#獎學金 #高中職 #OpenGSA",
+    },
+    "tools": {
+        "label": "學生軟體優惠與 AI 算力",
+        "deadline_days": 45,
+        "new_days": 30,
+        "evergreen": True,
+        "default_tone": "casual",
+        "cta_url": f"{SITE_URL}topics/ai-student-tools/",
+        "hashtags": "#學生優惠 #AI工具 #OpenGSA",
+    },
+    "announcement": {
+        "label": "站台服務與改版公告",
+        "deadline_days": 0,
+        "new_days": 0,
+        "evergreen": False,
+        "default_tone": "formal",
+        "cta_url": SITE_URL,
+        "hashtags": "#OpenGSA #服務更新",
+    },
+}
+
+DATA_TOPICS = ("deadlines", "grad", "undergrad", "k12", "tools")
+
+GRAD_CATEGORIES = {
+    "phd_research",
+    "outcome_award",
+    "international_conference",
+    "overseas_research",
+    "indirect_support",
+}
+GRAD_TITLE_RE = re.compile(r"博士|碩士|研究生|研究所|博士候選人|千里馬|教學助理|論文獎|博班|碩班")
+UNDERGRAD_ONLY_TITLE_RE = re.compile(r"大專|大學部|四技|二技|專科")
+TOOL_TITLE_RE = re.compile(r"Adobe|GitHub|AWS|Google Cloud|Google AI|AI工具|青年數位工具|數位力", re.I)
+NOISE_TITLE_RE = re.compile(r"最新獎助學金總表|獎助學金總表$|一覽表$|彙整表$|^教育商店$|最新消息專區$")
+LEADING_INDEX_RE = re.compile(r"^\s*(?:\d{1,3}[\.．、]\s*|﹝[^﹞]{1,20}﹞\s*|【(?:課程|公告|轉知|最新消息|徵件|轉發)】\s*)")
+TRAILING_SOURCE_RE = re.compile(r"\s+(?:[-｜|·]\s*(?:國立[^｜|]+|臺北市立[^｜|]+|Adobe[^｜|]*|臺北市政府青年局))$")
+SHORT_CATEGORY_LABELS = {
+    "living_tuition": "生活助學",
+    "living_emergency": "急難支持",
+    "phd_research": "博士研究",
+    "outcome_award": "論文成果獎",
+    "international_conference": "國際會議",
+    "overseas_research": "出國研究",
+    "indirect_support": "聘任獎勵",
+    "research_tools": "工具算力",
 }
 
 
@@ -95,12 +188,84 @@ def _candidate_deadlines(cand, rec):
 def _unverified_set(root=ROOT):
     root = Path(root)
     if root.resolve() == ROOT.resolve():
+        from scripts.radar_metadata import known_hand_authored, pending_extractor
+
         return known_hand_authored() | pending_extractor()
     kh_path = root / "data/known-hand-authored-candidates.json"
     if not kh_path.exists():
         return set()
     data = json.loads(kh_path.read_text(encoding="utf-8"))
     return set(data.get("candidate_ids", [])) | set(data.get("pending_extractor", []))
+
+
+def resolve_topic(topic="auto", as_of=None, event_schedule=None):
+    """Resolve 'auto' or scheduled cron trigger into one concrete topic."""
+    if event_schedule == "47 1 * * 1":
+        return "deadlines"
+    if event_schedule == "47 1 * * 4" or topic == "auto":
+        as_of_str = as_of or taipei_today_str()
+        iso_week = date.fromisoformat(as_of_str).isocalendar()[1]
+        return ROTATION_TOPICS[(iso_week - 1) % len(ROTATION_TOPICS)]
+    if topic not in (*TOPIC_CONFIG, "all"):
+        raise ValueError(f"Unsupported topic: {topic}")
+    return topic
+
+
+def _clean_display_title(raw_title):
+    title = seo_title_core(raw_title or "")
+    for _ in range(3):
+        stripped = LEADING_INDEX_RE.sub("", title).strip()
+        if stripped == title:
+            break
+        title = stripped
+    title = TRAILING_SOURCE_RE.sub("", title).strip()
+    title = re.sub(r"[，,\s]*收件期間[：:].*$", "", title).strip()
+    title = re.sub(r"[（(]\s*截止日.*$", "", title).strip()
+    title = re.sub(r"，申請時間自\d+年.*$", "", title).strip()
+    title = re.sub(r"\s*申請事宜[。.]?$", "", title).strip()
+    return title.rstrip("。.")
+
+
+def _title_stem(title):
+    s = re.sub(r"（[^）]*）|\([^)]*\)", "", title)
+    s = re.sub(r"^(?:財團法人|社團法人|中華民國|教育部)", "", s.strip())
+    s = re.sub(r"\d+|第[一二三四五六七八九十]+學?[年學期梯次屆]*|日?間?學制", "", s)
+    s = re.sub(r"[\s\-－—·｜|、,，:：/]+", "", s)
+    return s[:12].lower()
+
+
+def _classify_card_topics(cand, clean_title):
+    cat = cand.get("category") or "other"
+    rk = cand.get("resource_kind") or ""
+    degrees = set((cand.get("eligibility") or {}).get("degrees") or [])
+
+    # 軟體優惠／AI 工具與算力獨立成組，不混入獎助學金主題。
+    if cat == "research_tools" or rk == "tool_subscription" or TOOL_TITLE_RE.search(clean_title):
+        return {"tools"}
+
+    topics = set()
+    has_k12 = bool(degrees & K12_DEGREES) or bool(K12_KEYWORDS_RE.search(clean_title))
+    has_higher = bool(degrees & {"undergraduate", "master", "phd"})
+    has_grad = (
+        cat in GRAD_CATEGORIES
+        or bool(degrees & {"phd", "master"})
+        or bool(GRAD_TITLE_RE.search(clean_title))
+    )
+
+    if has_k12:
+        topics.add("k12")
+    if has_grad and (not has_k12 or bool(degrees & {"phd", "master"})):
+        topics.add("grad")
+    if cat in {"living_tuition", "living_emergency"}:
+        grad_only_degrees = bool(degrees) and degrees.issubset({"phd", "master"})
+        grad_only_title = bool(GRAD_TITLE_RE.search(clean_title)) and not UNDERGRAD_ONLY_TITLE_RE.search(clean_title)
+        if not has_k12 and not grad_only_degrees and not grad_only_title:
+            topics.add("undergrad")
+        elif has_k12 and has_higher and "undergraduate" in degrees:
+            topics.add("undergrad")
+    elif not topics:
+        topics.add("undergrad")
+    return topics
 
 
 def collect_digest_items(
@@ -110,17 +275,28 @@ def collect_digest_items(
     candidates_bundle=None,
     observations=None,
     unverified_ids=None,
+    topic="all",
+    max_items=5,
 ):
-    """Collect verified upcoming-deadline and newly observed programmes for a weekly/monthly digest."""
+    """Collect verified programmes filtered and deduplicated by topic and period."""
     if period not in PERIOD_CONFIG:
         raise ValueError(f"Unsupported period: {period}")
+    resolved_topic = resolve_topic(topic, as_of=as_of) if topic == "auto" else topic
+    if resolved_topic not in (*DATA_TOPICS, "all"):
+        raise ValueError(f"Unsupported data topic: {resolved_topic}")
+
     cfg = PERIOD_CONFIG[period]
+    tcfg = TOPIC_CONFIG.get(resolved_topic, {})
     as_of_str = as_of or taipei_today_str()
     as_of_date = date.fromisoformat(as_of_str)
-    new_since = as_of_date - timedelta(days=cfg["new_days"])
-    deadline_until = as_of_date + timedelta(days=cfg["deadline_days"])
+    dl_days = tcfg.get("deadline_days", cfg["deadline_days"]) if resolved_topic != "all" else cfg["deadline_days"]
+    new_days = tcfg.get("new_days", cfg["new_days"]) if resolved_topic != "all" else cfg["new_days"]
+    new_since = as_of_date - timedelta(days=new_days)
+    deadline_until = as_of_date + timedelta(days=dl_days)
 
     if candidates_bundle is None or observations is None:
+        from scripts.build_site import load_full_library
+
         candidates_bundle, observations = load_full_library(root)
     cands = candidates_bundle.get("candidates") or []
     records = (observations or {}).get("records") or {}
@@ -139,6 +315,14 @@ def collect_digest_items(
             continue
         if (cand.get("verification") or {}).get("status") == "failed_automated_checks":
             continue
+        raw_title = cand.get("title") or slug_map[cid]
+        clean_title = _clean_display_title(raw_title)
+        if NOISE_TITLE_RE.search(clean_title) or NOISE_TITLE_RE.search(raw_title):
+            continue
+        card_topics = _classify_card_topics(cand, clean_title)
+        if resolved_topic not in ("all", "deadlines") and resolved_topic not in card_topics:
+            continue
+
         slug = slug_map[cid]
         rec = records.get(cid, {})
         obs_str = rec.get("observed_at") or (cand.get("source_metadata") or {}).get("observed_at")
@@ -151,18 +335,26 @@ def collect_digest_items(
             slug,
             {
                 "slug": slug,
-                "title": seo_title_core(cand.get("title") or slug),
+                "title": clean_title,
+                "stem": _title_stem(clean_title),
                 "category": cand.get("category") or "other",
                 "category_label": CATEGORY_LABELS.get(cand.get("category"), "獎助"),
+                "short_label": SHORT_CATEGORY_LABELS.get(cand.get("category"), "獎助"),
+                "scope": cand.get("scope") or "nationwide",
+                "topics": set(card_topics),
                 "url": f"{SITE_URL}p/{slug}/",
                 "deadlines": set(),
                 "latest_observed": None,
             },
         )
         slot["deadlines"].update(deadlines)
+        slot["topics"].update(card_topics)
+        if len(clean_title) > len(slot["title"]) and len(clean_title) <= 36:
+            slot["title"] = clean_title
         if obs_date and (slot["latest_observed"] is None or obs_date > slot["latest_observed"]):
             slot["latest_observed"] = obs_date
 
+    pool = []
     expiring = []
     new_items = []
     for slot in grouped.values():
@@ -171,40 +363,102 @@ def collect_digest_items(
         item = {
             "slug": slot["slug"],
             "title": slot["title"],
+            "stem": slot["stem"],
             "category": slot["category"],
             "category_label": slot["category_label"],
+            "short_label": slot["short_label"],
+            "scope": slot["scope"],
+            "topics": sorted(slot["topics"]),
             "url": slot["url"],
             "deadline": earliest_dl,
             "observed_date": slot["latest_observed"].isoformat() if slot["latest_observed"] else None,
             "is_new": is_new,
         }
+        pool.append(item)
         if earliest_dl:
             expiring.append(item)
         if is_new:
             new_items.append(item)
 
-    expiring.sort(key=lambda x: (x["deadline"], x["title"], x["slug"]))
-    new_items.sort(key=lambda x: (x["observed_date"], x["title"], x["slug"]))
+    expiring.sort(key=lambda x: (x["deadline"], x["scope"] != "nationwide", x["title"], x["slug"]))
+    new_items.sort(key=lambda x: (x["observed_date"], x["scope"] == "nationwide", x["title"], x["slug"]))
     new_items.reverse()
     new_only = [item for item in new_items if not item["deadline"]]
 
+    # 挑選精選項目：期限迫近優先 -> 全國性優先於單校 -> 近期更新 -> 依週次輪播常青項目。
+    evergreen = bool(tcfg.get("evergreen"))
+    candidates_pool = list(expiring) if resolved_topic == "deadlines" else list(pool)
+    candidates_pool.sort(
+        key=lambda x: (
+            0 if x["deadline"] else 1,
+            x["deadline"] or "9999-99-99",
+            0 if (resolved_topic == "grad" and x["category"] in GRAD_CATEGORIES) else 1,
+            0 if x["scope"] == "nationwide" else 1,
+            0 if x["is_new"] else 1,
+            -(date.fromisoformat(x["observed_date"]).toordinal() if x["observed_date"] else 0),
+            x["slug"],
+        )
+    )
+    deduped = []
+    seen_stems = set()
+    for item in candidates_pool:
+        stem = item["stem"] or item["slug"]
+        if stem in seen_stems:
+            continue
+        seen_stems.add(stem)
+        deduped.append(item)
+
+    if evergreen and len(deduped) > max_items:
+        # 保留有近期截止日的項目，其餘依 ISO 週次輪替精選，讓常青主題（如軟體優惠）每期不重複。
+        urgent = [x for x in deduped if x["deadline"]][:max_items]
+        rest = [x for x in deduped if x not in urgent]
+        need = max_items - len(urgent)
+        if rest and need > 0:
+            iso_week = as_of_date.isocalendar()[1]
+            offset = ((iso_week - 1) * need) % len(rest)
+            rotated = rest[offset:] + rest[:offset]
+            featured = urgent + rotated[:need]
+        else:
+            featured = urgent[:max_items]
+    else:
+        featured = deduped[:max_items]
+
     return {
-        "schema_version": "threads-digest-1",
+        "schema_version": "threads-digest-2",
+        "topic": resolved_topic,
+        "topic_label": tcfg.get("label", "獎助動態"),
+        "tone": tcfg.get("default_tone", "casual"),
         "period": period,
         "period_label": cfg["label"],
         "as_of": as_of_str,
-        "new_window_days": cfg["new_days"],
-        "deadline_window_days": cfg["deadline_days"],
+        "new_window_days": new_days,
+        "deadline_window_days": dl_days,
         "total_verified_programmes": len(grouped),
+        "total_topic_programmes": len(grouped),
         "expiring_count": len(expiring),
         "new_count": len(new_items),
         "expiring": expiring,
         "new_items": new_only,
+        "featured": featured,
     }
 
 
-def _format_item_line(item, kind, max_line_len=140):
-    tag = f"{item['deadline']} 截止" if kind == "expiring" else f"{item['observed_date']} 新增"
+def _format_casual_item_line(item, max_title_len=52):
+    if item.get("deadline"):
+        mm_dd = item["deadline"][5:].replace("-", "/")
+        tag = f"{mm_dd} 截止"
+    elif item.get("scope") in ("ntu", "local"):
+        tag = "校內／地方" if item.get("scope") == "local" else "校內方案"
+    else:
+        tag = item.get("short_label") or "獎助"
+    title = item["title"]
+    if len(title) > max_title_len:
+        title = title[: max_title_len - 1].rstrip(" 　·｜-") + "…"
+    return f"• {tag}｜{title}"
+
+
+def _format_formal_item_line(item, max_line_len=140):
+    tag = f"{item['deadline']} 截止" if item.get("deadline") else (item.get("short_label") or "獎助")
     prefix = f"• {tag}｜"
     suffix = f"\n{item['url']}"
     avail = max(12, max_line_len - len(prefix) - len(suffix))
@@ -214,7 +468,7 @@ def _format_item_line(item, kind, max_line_len=140):
     return f"{prefix}{title}{suffix}"
 
 
-def _pack_section_posts(header, lines, more_url, max_chars=THREADS_SOFT_CHAR_LIMIT, max_posts=3):
+def _pack_lines_into_posts(header, lines, max_chars, max_posts):
     if not lines:
         return []
     posts = []
@@ -223,91 +477,180 @@ def _pack_section_posts(header, lines, more_url, max_chars=THREADS_SOFT_CHAR_LIM
         part_header = header if not posts else f"{header}（續）"
         current = part_header
         while idx < len(lines):
-            candidate = f"{current}\n{lines[idx]}"
-            reserve = 32 if (len(posts) == max_posts - 1 and idx + 1 < len(lines)) else 0
-            if len(candidate) + reserve <= max_chars:
+            candidate = f"{current}\n{lines[idx]}" if current else lines[idx]
+            if len(candidate) <= max_chars:
                 current = candidate
                 idx += 1
             else:
                 break
         if current == part_header:
-            # 單行過長時的保底裁切，避免無限迴圈與超過字數上限。
             trimmed = lines[idx][: max(20, max_chars - len(part_header) - 2)]
-            current = f"{part_header}\n{trimmed}"
+            current = f"{part_header}\n{trimmed}" if part_header else trimmed
             idx += 1
         posts.append(current)
-    remaining = len(lines) - idx
-    if remaining > 0 and posts:
-        note = f"\n…其餘 {remaining} 項見：{more_url}"
-        if len(posts[-1]) + len(note) <= THREADS_HARD_CHAR_LIMIT:
-            posts[-1] += note
     return posts
 
 
-def build_thread_posts(digest, max_chars=THREADS_SOFT_CHAR_LIMIT):
-    """Build a multi-post Threads thread cleanly bounded under 500 chars per post."""
-    max_chars = min(int(max_chars), THREADS_HARD_CHAR_LIMIT - 20)
-    if not digest["expiring"] and not digest["new_items"]:
+def _casual_intro(digest, shown_count):
+    topic = digest.get("topic") or "all"
+    total = digest.get("total_topic_programmes", 0)
+    if topic == "deadlines":
+        return (
+            f"提醒一下，接下來 {digest['deadline_window_days']} 天內有 {digest['expiring_count']} 個獎助學金／補助準備截止。\n\n"
+            f"幫大家挑了最近比較常被漏掉的 {shown_count} 筆放在下面，還沒送件的可以趁這幾天對一下資格。👇"
+        )
+    if topic == "grad":
+        return (
+            f"碩博班同學看過來，這週從資料庫挑了 {shown_count} 個值得先存起來的研究獎助跟出國補助。\n\n"
+            "不用自己一個個翻簡章，重點先幫大家整理在下面 👇"
+        )
+    if topic == "undergrad":
+        return (
+            "這陣子有不少大學部能申請的獎助學金跟生活／急難支持更新，從政府助學到民間基金會都有。\n\n"
+            f"先挑 {shown_count} 個比較常用的整理在下面 👇"
+        )
+    if topic == "tools":
+        return (
+            "有 .edu 學生信箱其實可以省下不少軟體跟算力費。\n\n"
+            f"從專業軟體、AI 工具到雲端研究額度（全庫共收錄 {total} 項），這次先點名 {shown_count} 個實用的方案 👇"
+        )
+    if topic == "k12":
+        return (
+            "家裡有國中小、高中職或五專的弟弟妹妹，這幾個獎助學金跟補助方案可以幫忙留意一下。\n\n"
+            f"先挑了 {shown_count} 個整理在下面 👇"
+        )
+    return (
+        f"幫大家整理了 {shown_count} 個近期值得留意的獎助與資源動態。\n\n"
+        "重點項目放在下面 👇"
+    )
+
+
+def _casual_outro(digest, tcfg):
+    topic = digest.get("topic") or "all"
+    total = digest.get("total_topic_programmes", 0)
+    primary_url = tcfg.get("cta_url", SITE_URL)
+    secondary_url = tcfg.get("secondary_url")
+    hashtags = tcfg.get("hashtags", "#獎學金 #OpenGSA")
+    if topic == "deadlines":
+        link_block = f"完整倒數清單跟原文連結都在這：\n{primary_url}"
+    else:
+        link_block = f"這個分類站上目前共收錄 {total} 筆，申請條件與原文連結都在這裡：\n{primary_url}"
+        if secondary_url and len(link_block) + len(secondary_url) + 120 <= THREADS_SOFT_CHAR_LIMIT:
+            link_block += f"\n相關專區：{secondary_url}"
+    return (
+        f"{link_block}\n\n"
+        "實際資格跟截止時間還是以主辦單位最新公告為準，送件前記得點進原文再確認一次。\n\n"
+        f"{hashtags}"
+    )
+
+
+def build_announcement_posts(announcement, max_chars=THREADS_SOFT_CHAR_LIMIT):
+    """Build a formal service/release announcement thread (2-3 posts, <= 500 chars each)."""
+    title = str((announcement or {}).get("title") or "").strip()
+    summary = str((announcement or {}).get("summary") or "").strip()
+    highlights = [str(h).strip() for h in ((announcement or {}).get("highlights") or []) if str(h).strip()]
+    cta_url = str((announcement or {}).get("cta_url") or SITE_URL).strip()
+    as_of = str((announcement or {}).get("as_of") or taipei_today_str()).strip()
+    if not title and not summary and not highlights:
         return []
 
-    label = digest["period_label"]
-    intro = (
-        f"【OpenGSA {label}獎助快報｜{digest['as_of']}】\n"
-        f"整理通過公開來源查證的獎助資源動態：\n"
-        f"• 未來 {digest['deadline_window_days']} 天內截止：{digest['expiring_count']} 項\n"
-        f"• 過去 {digest['new_window_days']} 天新收錄／更新：{digest['new_count']} 項\n\n"
-        f"完整清單與篩選：{SITE_URL}deadlines/upcoming/\n（往下展開逐項明細 👇）"
-    )
+    max_chars = min(int(max_chars), THREADS_HARD_CHAR_LIMIT - 20)
+    intro_parts = [f"【OpenGSA 服務更新公告｜{as_of}】"]
+    if title:
+        intro_parts.append(title)
+    if summary:
+        intro_parts.extend(["", summary])
+    intro = "\n".join(intro_parts)
     if len(intro) > THREADS_HARD_CHAR_LIMIT:
         intro = intro[: THREADS_HARD_CHAR_LIMIT - 1] + "…"
 
-    expiring_lines = [_format_item_line(item, "expiring") for item in digest["expiring"]]
-    new_lines = [_format_item_line(item, "new") for item in digest["new_items"]]
-
-    max_body_posts = MAX_POSTS_PER_RUN - 2
-    exp_budget = max(1, max_body_posts - (1 if new_lines else 0))
-    exp_posts = _pack_section_posts(
-        f"⏰ 近期即將截止（未來 {digest['deadline_window_days']} 天）",
-        expiring_lines,
-        f"{SITE_URL}deadlines/upcoming/",
-        max_chars=max_chars,
-        max_posts=exp_budget,
-    )
-    rem_budget = max_body_posts - len(exp_posts)
-    new_posts = (
-        _pack_section_posts(
-            f"🆕 {label}新收錄／更新方案",
-            new_lines,
-            f"{SITE_URL}",
-            max_chars=max_chars,
-            max_posts=max(1, rem_budget),
-        )
-        if rem_budget > 0
-        else []
-    )
+    body_posts = []
+    if highlights:
+        lines = [f"• {h}" for h in highlights]
+        body_posts = _pack_lines_into_posts("本次更新重點：", lines, max_chars=max_chars, max_posts=MAX_POSTS_PER_RUN - 2)
 
     outro = (
-        "📌 提醒：以上皆整理自公開簡章與公告，申請資格與實際截止日仍請以主辦單位最新原文為準。\n\n"
-        f"全庫互動篩選與時間軸：{SITE_URL}\n"
-        f"截止倒數 RSS：{SITE_URL}feed-deadlines.xml\n"
-        "#獎學金 #研究生補助 #OpenGSA"
+        f"正式入口與完整說明：{cta_url}\n"
+        "若發現資料疏漏或有新獎助來源想補充，歡迎於頁面「提供回饋／提供獎助來源」告知。\n\n"
+        "#OpenGSA #服務更新"
     )
     if len(outro) > THREADS_HARD_CHAR_LIMIT:
         outro = outro[: THREADS_HARD_CHAR_LIMIT - 1] + "…"
+    return [intro, *body_posts, outro][:MAX_POSTS_PER_RUN]
 
-    posts = [intro, *exp_posts, *new_posts, outro][:MAX_POSTS_PER_RUN]
+
+def build_thread_posts(digest, max_chars=THREADS_SOFT_CHAR_LIMIT, tone=None, announcement=None):
+    """Build a 2-4 post Threads thread (casual senior-student tone by default, or formal bulletin)."""
+    topic = (digest or {}).get("topic") or "all"
+    effective_tone = tone or (digest or {}).get("tone") or TOPIC_CONFIG.get(topic, {}).get("default_tone", "casual")
+    if topic == "announcement" or announcement is not None:
+        return build_announcement_posts(announcement, max_chars=max_chars)
+
+    max_chars = min(int(max_chars), THREADS_HARD_CHAR_LIMIT - 20)
+    featured = list((digest or {}).get("featured") or [])
+    if not featured:
+        featured = (list((digest or {}).get("expiring") or []) + list((digest or {}).get("new_items") or []))[:5]
+    if not featured:
+        return []
+
+    tcfg = TOPIC_CONFIG.get(topic, TOPIC_CONFIG["undergrad"])
+    if effective_tone == "formal":
+        label = digest.get("topic_label") or tcfg["label"]
+        intro = (
+            f"【OpenGSA {label}資訊整理｜{digest['as_of']}】\n"
+            f"整理通過公開來源查證的重點方案（精選 {len(featured)}/{digest.get('total_topic_programmes', len(featured))} 筆）：\n"
+            f"主題清單：{tcfg['cta_url']}"
+        )
+        lines = [_format_formal_item_line(item) for item in featured]
+        body_posts = _pack_lines_into_posts("📋 精選方案與站內專頁", lines, max_chars=max_chars, max_posts=MAX_POSTS_PER_RUN - 2)
+        outro = (
+            "📌 提醒：以上皆整理自公開簡章與公告，申請資格與實際截止日請以主辦單位最新原文為準。\n\n"
+            f"全庫互動篩選：{SITE_URL}\n"
+            f"{tcfg['hashtags']}"
+        )
+    else:
+        intro = _casual_intro(digest, len(featured))
+        lines = [_format_casual_item_line(item) for item in featured]
+        body_posts = _pack_lines_into_posts("", lines, max_chars=max_chars, max_posts=MAX_POSTS_PER_RUN - 2)
+        outro = _casual_outro(digest, tcfg)
+
+    if len(intro) > THREADS_HARD_CHAR_LIMIT:
+        intro = intro[: THREADS_HARD_CHAR_LIMIT - 1] + "…"
+    if len(outro) > THREADS_HARD_CHAR_LIMIT:
+        outro = outro[: THREADS_HARD_CHAR_LIMIT - 1] + "…"
+
+    posts = [intro, *body_posts, outro][:MAX_POSTS_PER_RUN]
     for idx, text in enumerate(posts):
         if len(text) > THREADS_HARD_CHAR_LIMIT:
             raise ValueError(f"Post {idx + 1} exceeds Threads {THREADS_HARD_CHAR_LIMIT} char limit: {len(text)}")
     return posts
 
 
+def extract_posts_from_issue_markdown(markdown_text):
+    """Extract edited ```text ... ``` post blocks from a HITL review GitHub Issue body."""
+    blocks = re.findall(r"```text\r?\n(.*?)\r?\n```", str(markdown_text or ""), flags=re.DOTALL)
+    posts = [b.strip() for b in blocks if b.strip()]
+    if not posts:
+        raise ValueError("Issue body contains no ```text ... ``` blocks")
+    if len(posts) > MAX_POSTS_PER_RUN + 1:
+        raise ValueError(f"Issue contains too many posts ({len(posts)} > {MAX_POSTS_PER_RUN + 1})")
+    for idx, text in enumerate(posts, 1):
+        if len(text) > THREADS_HARD_CHAR_LIMIT:
+            raise ValueError(f"Post {idx} exceeds Threads {THREADS_HARD_CHAR_LIMIT} char limit ({len(text)})")
+    return posts
+
+
 def draft_issue_markdown(digest, posts, publish_result=None):
+    topic = digest.get("topic", "all")
+    topic_label = digest.get("topic_label") or TOPIC_CONFIG.get(topic, {}).get("label", digest.get("period_label", ""))
+    tone = digest.get("tone", "casual")
     lines = [
-        f"# Threads {digest['period_label']}獎助快報草稿（{digest['as_of']}）",
+        f"# Threads 草稿審核｜{topic_label}（{digest['as_of']}）",
         "",
-        f"- 篩選基準日：`{digest['as_of']}` · 近期截止窗：未來 `{digest['deadline_window_days']}` 天（{digest['expiring_count']} 項）· 新增窗：過去 `{digest['new_window_days']}` 天（{digest['new_count']} 項）",
-        f"- 狀態：{'可發布（共 ' + str(len(posts)) + ' 則）' if posts else '本期無新增與近期截止項目，略過不發'}",
+        f"- 主題：`{topic}`（{topic_label}）· 語氣：`{tone}` · 基準日：`{digest['as_of']}`",
+        f"- 篩選摘要：主題總收錄 `{digest.get('total_topic_programmes', 0)}` 項 · 近期截止 `{digest.get('expiring_count', 0)}` 項 · 新增／更新 `{digest.get('new_count', 0)}` 項",
+        f"- 狀態：{'待審核發布（共 ' + str(len(posts)) + ' 則）' if posts else '本期無符合項目，略過不發'}",
+        "- 審核操作：可直接編輯下方 ` ```text ` 區塊文字；確認無誤後加上 **`threads-approved`** 標籤即自動送發至 Threads，若不發則直接關閉 Issue。",
     ]
     if publish_result:
         if publish_result.get("published"):
@@ -454,15 +797,80 @@ def refresh_threads_token(access_token, transport=_default_urlopen):
     }
 
 
+def verify_threads_auth(user_id, access_token, transport=_default_urlopen):
+    """Verify OPENGSA_THREADS_USER_ID and OPENGSA_THREADS_ACCESS_TOKEN via GET /me or /{id} without posting."""
+    uid = str(user_id or "").strip()
+    token = str(access_token or "").strip()
+    diag = {
+        "token_len": len(token),
+        "starts_with_TH": token.startswith("TH"),
+        "has_inner_whitespace": any(ch.isspace() for ch in token),
+        "user_id_is_digits": uid.isdigit() or uid == "me",
+    }
+    if not uid or not token:
+        return {"ok": False, "reason": "missing_threads_credentials", "diagnostics": diag}
+    user_segment = urllib.parse.quote(uid, safe="")
+    url = (
+        f"{THREADS_GRAPH_BASE}/{user_segment}?"
+        + urllib.parse.urlencode({"fields": "id,username", "access_token": token})
+    )
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "OpenGSA-Threads/0.1 (+https://github.com/matt-ye/opengsa)"},
+        method="GET",
+    )
+    try:
+        with transport(req, timeout=DEFAULT_TIMEOUT_SECONDS) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        try:
+            body = err.read(512).decode("utf-8", "replace")
+            err.close()
+        except Exception:
+            body = ""
+        return {"ok": False, "reason": _redact_secret(f"http_{err.code}:{body}", token), "diagnostics": diag}
+    except Exception as err:
+        return {"ok": False, "reason": _redact_secret(str(err), token), "diagnostics": diag}
+
+    resolved_id = str(data.get("id") or "")
+    if not resolved_id:
+        return {"ok": False, "reason": "missing_user_id_in_response", "diagnostics": diag}
+    id_matches = uid == "me" or resolved_id == uid
+    result = {
+        "ok": bool(id_matches),
+        "reason": "ok" if id_matches else "user_id_mismatch",
+        "user_id": resolved_id,
+        "username": str(data.get("username") or ""),
+    }
+    if not id_matches:
+        result["diagnostics"] = diag
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--period", choices=tuple(PERIOD_CONFIG), default="weekly")
+    parser.add_argument("--topic", choices=("auto", *TOPIC_CONFIG, "all"), default="deadlines")
+    parser.add_argument("--tone", choices=("casual", "formal"), default=None)
     parser.add_argument("--as-of", default=None, help="基準日 YYYY-MM-DD（預設臺北今日）")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_DIR)
+    parser.add_argument("--verify-auth", action="store_true", help="只驗證 OPENGSA_THREADS_USER_ID 與 OPENGSA_THREADS_ACCESS_TOKEN 是否有效（不發文）")
     parser.add_argument("--publish", action="store_true", help="使用環境變數憑證發布至 Meta Threads")
+    parser.add_argument("--publish-from-issue-file", type=Path, default=None, help="從 HITL 審核通過的 Issue Markdown 檔擷取 ```text 區塊並發布")
     parser.add_argument("--refresh-token", action="store_true", help="刷新 60 天 Threads 長效權杖")
     parser.add_argument("--token-output-file", type=Path, default=None, help="僅供自動化輪換 Secret 時寫入新權杖")
+    parser.add_argument("--announcement-title", default="", help="announcement 主題標題")
+    parser.add_argument("--announcement-summary", default="", help="announcement 主題摘要")
+    parser.add_argument("--announcement-highlight", action="append", default=[], help="announcement 更新重點（可重複傳入）")
+    parser.add_argument("--announcement-url", default=SITE_URL, help="announcement 導流網址")
     args = parser.parse_args()
+
+    if args.verify_auth:
+        user_id = os.environ.get("OPENGSA_THREADS_USER_ID", "").strip()
+        token = os.environ.get("OPENGSA_THREADS_ACCESS_TOKEN", "").strip()
+        checked = verify_threads_auth(user_id, token)
+        print(json.dumps(checked, ensure_ascii=False))
+        sys.exit(0 if checked.get("ok") else 1)
 
     if args.refresh_token:
         token = os.environ.get("OPENGSA_THREADS_ACCESS_TOKEN", "").strip()
@@ -474,8 +882,51 @@ def main():
         print(json.dumps(safe_out, ensure_ascii=False))
         sys.exit(0 if refreshed.get("ok") else 1)
 
-    digest = collect_digest_items(period=args.period, as_of=args.as_of, root=ROOT)
-    posts = build_thread_posts(digest)
+    if args.publish_from_issue_file:
+        body = Path(args.publish_from_issue_file).read_text(encoding="utf-8")
+        posts = extract_posts_from_issue_markdown(body)
+        user_id = os.environ.get("OPENGSA_THREADS_USER_ID", "").strip()
+        token = os.environ.get("OPENGSA_THREADS_ACCESS_TOKEN", "").strip()
+        publish_result = publish_thread(posts, user_id, token)
+        print(json.dumps({"posts": len(posts), **publish_result}, ensure_ascii=False))
+        sys.exit(0 if publish_result.get("published") else 1)
+
+    as_of_str = args.as_of or taipei_today_str()
+    resolved_topic = resolve_topic(args.topic, as_of=as_of_str) if args.topic == "auto" else args.topic
+    if resolved_topic == "announcement":
+        highlights = [h.strip() for h in args.announcement_highlight if str(h).strip()]
+        ann = {
+            "title": args.announcement_title.strip(),
+            "summary": args.announcement_summary.strip(),
+            "highlights": highlights,
+            "cta_url": args.announcement_url.strip() or SITE_URL,
+            "as_of": as_of_str,
+        }
+        digest = {
+            "schema_version": "threads-digest-2",
+            "topic": "announcement",
+            "topic_label": TOPIC_CONFIG["announcement"]["label"],
+            "tone": args.tone or "formal",
+            "period": args.period,
+            "period_label": PERIOD_CONFIG[args.period]["label"],
+            "as_of": as_of_str,
+            "new_window_days": 0,
+            "deadline_window_days": 0,
+            "total_verified_programmes": 0,
+            "total_topic_programmes": 0,
+            "expiring_count": 0,
+            "new_count": 0,
+            "expiring": [],
+            "new_items": [],
+            "featured": [],
+        }
+        posts = build_thread_posts(digest, tone=digest["tone"], announcement=ann)
+    else:
+        digest = collect_digest_items(period=args.period, as_of=as_of_str, root=ROOT, topic=resolved_topic)
+        if args.tone:
+            digest["tone"] = args.tone
+        posts = build_thread_posts(digest, tone=digest["tone"])
+
     publish_result = {"published": False, "reason": "draft_only", "post_ids": []}
     if args.publish:
         user_id = os.environ.get("OPENGSA_THREADS_USER_ID", "").strip()
@@ -490,15 +941,20 @@ def main():
         "posts": posts,
         "publish_result": publish_result,
     }
+    from scripts.expand_sources import save
+
     save(out_dir / "draft.json", draft_payload)
     (out_dir / "issue.md").write_text(draft_issue_markdown(digest, posts, publish_result), encoding="utf-8")
     print(
         json.dumps(
             {
+                "topic": digest["topic"],
+                "tone": digest["tone"],
                 "period": digest["period"],
                 "as_of": digest["as_of"],
                 "expiring": digest["expiring_count"],
                 "new": digest["new_count"],
+                "featured": len(digest.get("featured") or []),
                 "posts": len(posts),
                 "published": publish_result["published"],
                 "reason": publish_result["reason"],
