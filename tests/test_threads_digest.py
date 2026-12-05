@@ -1,4 +1,4 @@
-"""離線測試 Threads 週／月報產製、500 字與則數上限、API 兩段式發布及 Token 續期（不連外）。"""
+"""離線測試 Threads 主題分眾產製、語氣切換、Issue HITL 擷取、500 字與則數上限、API 兩段式發布及 Token 續期（不連外）。"""
 import io
 import json
 from pathlib import Path
@@ -14,12 +14,16 @@ if str(ROOT) not in sys.path:
 
 from scripts.threads_digest import (
     MAX_POSTS_PER_RUN,
+    ROTATION_TOPICS,
     THREADS_HARD_CHAR_LIMIT,
+    build_announcement_posts,
     build_thread_posts,
     collect_digest_items,
     draft_issue_markdown,
+    extract_posts_from_issue_markdown,
     publish_thread,
     refresh_threads_token,
+    resolve_topic,
     verify_threads_auth,
 )
 
@@ -38,7 +42,18 @@ class FakeHTTPResponse:
         return False
 
 
-def _make_cand(cid, opp_id, title, observed_at, deadline=None, status="passed"):
+def _make_cand(
+    cid,
+    opp_id,
+    title,
+    observed_at,
+    deadline=None,
+    status="passed",
+    category="phd_research",
+    resource_kind="scholarship",
+    degrees=None,
+    scope="nationwide",
+):
     steps = []
     if deadline:
         steps.append(
@@ -53,7 +68,10 @@ def _make_cand(cid, opp_id, title, observed_at, deadline=None, status="passed"):
         "candidate_id": cid,
         "opportunity_id": opp_id,
         "title": title,
-        "category": "phd_research",
+        "category": category,
+        "resource_kind": resource_kind,
+        "scope": scope,
+        "eligibility": {"degrees": degrees or []},
         "schedule": {"steps": steps},
         "source_metadata": {"observed_at": observed_at},
         "verification": {"status": status, "errors": []},
@@ -95,38 +113,90 @@ class ThreadsDigestTests(unittest.TestCase):
         )
         self.assertEqual([x["slug"] for x in monthly["expiring"]], ["same-opp", "mid-opp"])
 
-        empty = collect_digest_items(
+        empty_dl = collect_digest_items(
             period="weekly",
             as_of="2027-06-01",
             candidates_bundle=bundle,
             observations=obs,
             unverified_ids={"cand-hand-1"},
+            topic="deadlines",
         )
-        self.assertEqual(build_thread_posts(empty), [])
+        self.assertEqual(build_thread_posts(empty_dl), [])
 
-    def test_build_thread_posts_respects_char_and_post_caps_for_large_lists(self):
+    def test_topic_separation_filters_noise_and_keeps_tools_and_k12_isolated(self):
+        bundle = {
+            "candidates": [
+                _make_cand("c-noise", "opp-noise", "最新獎助學金總表", "2026-12-01T09:00:00+08:00", None, category="living_tuition"),
+                _make_cand("c-tool", "opp-tool", "GitHub Student Developer Pack", "2026-12-01T09:00:00+08:00", None, category="research_tools", resource_kind="tool_subscription"),
+                _make_cand("c-k12", "opp-k12", "臺北市高中職清寒優秀獎學金", "2026-12-01T09:00:00+08:00", None, category="living_tuition", degrees=["senior_high"]),
+                _make_cand("c-grad", "opp-grad", "國科會博士生研究獎學金", "2026-12-01T09:00:00+08:00", "2026-12-20", category="phd_research", degrees=["phd"]),
+                _make_cand("c-ug", "opp-ug", "12.某大學清寒助學金", "2026-12-01T09:00:00+08:00", None, category="living_tuition", degrees=["undergraduate"]),
+            ]
+        }
+        obs = {"records": {}}
+
+        tools_d = collect_digest_items(as_of="2026-12-05", candidates_bundle=bundle, observations=obs, unverified_ids=set(), topic="tools")
+        self.assertEqual([x["slug"] for x in tools_d["featured"]], ["opp-tool"])
+
+        k12_d = collect_digest_items(as_of="2026-12-05", candidates_bundle=bundle, observations=obs, unverified_ids=set(), topic="k12")
+        self.assertEqual([x["slug"] for x in k12_d["featured"]], ["opp-k12"])
+
+        grad_d = collect_digest_items(as_of="2026-12-05", candidates_bundle=bundle, observations=obs, unverified_ids=set(), topic="grad")
+        self.assertEqual([x["slug"] for x in grad_d["featured"]], ["opp-grad"])
+
+        ug_d = collect_digest_items(as_of="2026-12-05", candidates_bundle=bundle, observations=obs, unverified_ids=set(), topic="undergrad")
+        self.assertEqual([x["slug"] for x in ug_d["featured"]], ["opp-ug"])
+        self.assertEqual(ug_d["featured"][0]["title"], "某大學清寒助學金")
+
+        seen_rotations = {resolve_topic("auto", as_of=f"2026-12-{day:02d}") for day in (3, 10, 17, 24)}
+        self.assertEqual(seen_rotations, set(ROTATION_TOPICS))
+        self.assertEqual(resolve_topic("auto", event_schedule="47 1 * * 1"), "deadlines")
+
+    def test_casual_and_formal_posts_respect_char_limits_and_url_placement(self):
         cands = [
-            _make_cand(f"cand-{i:02d}", f"opp-{i:02d}", f"合成獎學金方案測試名稱第{i:02d}號獎助辦法與規定", "2026-11-30T09:00:00+08:00", f"2026-12-{(i % 14) + 2:02d}")
-            for i in range(1, 26)
-        ] + [
-            _make_cand(f"cand-new-{i:02d}", f"new-{i:02d}", f"合成新收錄 AI 算力資源 {i:02d}", "2026-11-29T09:00:00+08:00", None)
-            for i in range(1, 10)
+            _make_cand(f"cand-{i:02d}", f"opp-{i:02d}", f"合成獎學金方案測試名稱第{i:02d}號", "2026-11-30T09:00:00+08:00", f"2026-12-{(i % 14) + 2:02d}")
+            for i in range(1, 12)
         ]
         digest = collect_digest_items(
-            period="monthly",
             as_of="2026-12-01",
             candidates_bundle={"candidates": cands},
             observations={"records": {}},
             unverified_ids=set(),
+            topic="deadlines",
         )
-        posts = build_thread_posts(digest)
-        self.assertGreaterEqual(len(posts), 3)
-        self.assertLessEqual(len(posts), MAX_POSTS_PER_RUN)
-        for p in posts:
+        casual_posts = build_thread_posts(digest, tone="casual")
+        self.assertGreaterEqual(len(casual_posts), 2)
+        self.assertLessEqual(len(casual_posts), MAX_POSTS_PER_RUN)
+        for p in casual_posts:
             self.assertLessEqual(len(p), THREADS_HARD_CHAR_LIMIT)
-        md = draft_issue_markdown(digest, posts, {"published": False, "reason": "draft_only"})
-        self.assertIn(f"第 1/{len(posts)} 則", md)
-        self.assertIn("https://opengsa.mattye.dev/p/opp-01/", "\n".join(posts))
+        self.assertNotIn("http", casual_posts[0])
+        self.assertIn("https://opengsa.mattye.dev/deadlines/upcoming/", casual_posts[-1])
+
+        formal_ann = build_announcement_posts(
+            {
+                "title": "新主題專區上線",
+                "summary": "新增博士、AI 工具與近期截止獨立頁。",
+                "highlights": ["支援條件篩選與甘特時間軸", "提供截止倒數 RSS 訂閱"],
+                "cta_url": "https://opengsa.mattye.dev/",
+                "as_of": "2026-12-05",
+            }
+        )
+        self.assertEqual(len(formal_ann), 3)
+        self.assertIn("【OpenGSA 服務更新公告｜2026-12-05】", formal_ann[0])
+        for p in formal_ann:
+            self.assertLessEqual(len(p), THREADS_HARD_CHAR_LIMIT)
+
+        md = draft_issue_markdown(digest, casual_posts, {"published": False, "reason": "draft_only"})
+        self.assertIn("threads-approved", md)
+        extracted = extract_posts_from_issue_markdown(md)
+        self.assertEqual(extracted, casual_posts)
+
+    def test_extract_posts_from_issue_markdown_rejects_empty_or_oversized_blocks(self):
+        with self.assertRaises(ValueError):
+            extract_posts_from_issue_markdown("# No fenced text here")
+        oversized = "## 第 1/1 則\n\n```text\n" + ("字" * 501) + "\n```"
+        with self.assertRaises(ValueError):
+            extract_posts_from_issue_markdown(oversized)
 
     def test_publish_thread_creates_reply_chain_and_redacts_secrets_on_error(self):
         posts = ["首則摘要", "第二則明細", "第三則結語"]
@@ -260,38 +330,47 @@ class ThreadsDigestTests(unittest.TestCase):
         self.assertIn("workflow_dispatch:", raw)
         self.assertIn("verify_auth", raw)
         self.assertIn("refresh_token", raw)
-        self.assertIn("47 2 * * 1", raw)
-        self.assertIn("17 3 1 * *", raw)
+        self.assertIn("47 1 * * 1", raw)
+        self.assertIn("47 1 * * 4", raw)
         self.assertIn("23 3 1,15 * *", raw)
         self.assertIn("\n  verify_auth:\n", raw)
         self.assertIn("\n  refresh_token:\n", raw)
         self.assertIn("\n  generate:\n", raw)
         self.assertIn("\n  issue:\n", raw)
+        self.assertIn("\n  publish_approved_issue:\n", raw)
 
-        before_issue, issue_job = raw.split("\n  issue:\n", 1)
+        before_issue, after_issue = raw.split("\n  issue:\n", 1)
+        issue_job, hitl_job = after_issue.split("\n  publish_approved_issue:\n", 1)
         generate_job = before_issue.split("\n  generate:\n", 1)[1]
+
         self.assertIn("--verify-auth", raw)
         self.assertIn("--refresh-token", raw)
-        self.assertIn("--publish", generate_job)
+        self.assertIn("--publish-from-issue-file", hitl_job)
+        self.assertIn("OPENGSA_THREADS_AUTO_PUBLISH", generate_job)
         self.assertRegex(generate_job, r"contents:\s*read\b")
         self.assertNotIn("OPENGSA_SECRET_ROTATE_TOKEN", generate_job)
         self.assertNotIn("OPENGSA_SECRET_ROTATE_TOKEN", issue_job)
+        self.assertNotIn("OPENGSA_SECRET_ROTATE_TOKEN", hitl_job)
         self.assertNotIn("OPENGSA_THREADS_ACCESS_TOKEN", issue_job)
         self.assertNotIn("OPENGSA_THREADS_USER_ID", issue_job)
         self.assertIn("persist-credentials: false", generate_job)
+        self.assertIn("github.event.label.name == 'threads-approved'", hitl_job)
+        self.assertIn("github.event.sender.login == github.repository_owner", hitl_job)
         self.assertRegex(issue_job, r"needs:\s*generate\b")
         self.assertRegex(issue_job, r"issues:\s*write\b")
+        self.assertRegex(hitl_job, r"issues:\s*write\b")
 
         sha_re = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}$")
         uses_values = re.findall(r"uses:\s*([^\s#]+)", raw)
-        self.assertGreaterEqual(len(uses_values), 6)
+        self.assertGreaterEqual(len(uses_values), 7)
         for uses in uses_values:
             self.assertRegex(uses, sha_re)
 
         self.assertIn("should_publish", raw)
-        self.assertIn("--output work/threads-digest", raw)
-        self.assertIn("Threads 週報草稿（待貼上發布）", raw)
-        self.assertIn("Threads 月報草稿（待貼上發布）", raw)
+        self.assertIn('"--output", "work/threads-digest"', raw)
+        self.assertIn("threads-draft", raw)
+        self.assertIn("threads-approved", raw)
+        self.assertIn("threads-published", raw)
 
 
 if __name__ == "__main__":
