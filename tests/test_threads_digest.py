@@ -216,6 +216,15 @@ class ThreadsDigestTests(unittest.TestCase):
         mismatch = verify_threads_auth("999999999", token, transport=match_transport)
         self.assertFalse(mismatch["ok"])
         self.assertEqual(mismatch["reason"], "user_id_mismatch")
+        self.assertEqual(
+            mismatch["diagnostics"],
+            {
+                "token_len": len(token),
+                "starts_with_TH": True,
+                "has_inner_whitespace": False,
+                "user_id_is_digits": True,
+            },
+        )
 
         def err_transport(req, timeout=25):
             raise urllib.error.HTTPError(
@@ -230,6 +239,16 @@ class ThreadsDigestTests(unittest.TestCase):
         self.assertFalse(bad["ok"])
         self.assertNotIn(token, bad["reason"])
         self.assertIn("[REDACTED]", bad["reason"])
+        self.assertEqual(
+            bad["diagnostics"],
+            {
+                "token_len": len(token),
+                "starts_with_TH": True,
+                "has_inner_whitespace": False,
+                "user_id_is_digits": True,
+            },
+        )
+        self.assertNotIn(token, str(bad["diagnostics"]))
 
     def test_threads_digest_workflow_is_sha_pinned_isolated_and_gated(self):
         wf_path = ROOT / ".github/workflows/threads-digest.yml"

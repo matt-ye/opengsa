@@ -461,8 +461,14 @@ def verify_threads_auth(user_id, access_token, transport=_default_urlopen):
     """Verify OPENGSA_THREADS_USER_ID and OPENGSA_THREADS_ACCESS_TOKEN via GET /me or /{id} without posting."""
     uid = str(user_id or "").strip()
     token = str(access_token or "").strip()
+    diag = {
+        "token_len": len(token),
+        "starts_with_TH": token.startswith("TH"),
+        "has_inner_whitespace": any(ch.isspace() for ch in token),
+        "user_id_is_digits": uid.isdigit() or uid == "me",
+    }
     if not uid or not token:
-        return {"ok": False, "reason": "missing_threads_credentials"}
+        return {"ok": False, "reason": "missing_threads_credentials", "diagnostics": diag}
     user_segment = urllib.parse.quote(uid, safe="")
     url = (
         f"{THREADS_GRAPH_BASE}/{user_segment}?"
@@ -482,20 +488,23 @@ def verify_threads_auth(user_id, access_token, transport=_default_urlopen):
             err.close()
         except Exception:
             body = ""
-        return {"ok": False, "reason": _redact_secret(f"http_{err.code}:{body}", token)}
+        return {"ok": False, "reason": _redact_secret(f"http_{err.code}:{body}", token), "diagnostics": diag}
     except Exception as err:
-        return {"ok": False, "reason": _redact_secret(str(err), token)}
+        return {"ok": False, "reason": _redact_secret(str(err), token), "diagnostics": diag}
 
     resolved_id = str(data.get("id") or "")
     if not resolved_id:
-        return {"ok": False, "reason": "missing_user_id_in_response"}
+        return {"ok": False, "reason": "missing_user_id_in_response", "diagnostics": diag}
     id_matches = uid == "me" or resolved_id == uid
-    return {
+    result = {
         "ok": bool(id_matches),
         "reason": "ok" if id_matches else "user_id_mismatch",
         "user_id": resolved_id,
         "username": str(data.get("username") or ""),
     }
+    if not id_matches:
+        result["diagnostics"] = diag
+    return result
 
 
 def main():

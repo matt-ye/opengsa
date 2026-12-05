@@ -67,6 +67,7 @@ jobs:
           OPENGSA_THREADS_ACCESS_TOKEN: ${{ secrets.OPENGSA_THREADS_ACCESS_TOKEN }}
         run: python scripts/threads_digest.py --verify-auth
       - name: Verify OPENGSA_SECRET_ROTATE_TOKEN access to repo secrets
+        if: always()
         env:
           GH_TOKEN: ${{ secrets.OPENGSA_SECRET_ROTATE_TOKEN }}
           GH_REPO: ${{ github.repository }}
