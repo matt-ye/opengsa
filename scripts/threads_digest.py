@@ -24,9 +24,8 @@ if str(ROOT) not in sys.path:
 
 from scripts.audit_providers import NoRedirect
 from scripts.build_pages import CATEGORY_LABELS, programme_slugs, seo_title_core
-from scripts.build_site import SITE_URL, load_full_library
-from scripts.expand_sources import save
-from scripts.radar_metadata import known_hand_authored, pending_extractor
+
+SITE_URL = "https://opengsa.mattye.dev/"
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
 DEFAULT_OUTPUT_DIR = ROOT / "work/threads-digest"
@@ -95,6 +94,8 @@ def _candidate_deadlines(cand, rec):
 def _unverified_set(root=ROOT):
     root = Path(root)
     if root.resolve() == ROOT.resolve():
+        from scripts.radar_metadata import known_hand_authored, pending_extractor
+
         return known_hand_authored() | pending_extractor()
     kh_path = root / "data/known-hand-authored-candidates.json"
     if not kh_path.exists():
@@ -121,6 +122,8 @@ def collect_digest_items(
     deadline_until = as_of_date + timedelta(days=cfg["deadline_days"])
 
     if candidates_bundle is None or observations is None:
+        from scripts.build_site import load_full_library
+
         candidates_bundle, observations = load_full_library(root)
     cands = candidates_bundle.get("candidates") or []
     records = (observations or {}).get("records") or {}
@@ -539,6 +542,8 @@ def main():
         "posts": posts,
         "publish_result": publish_result,
     }
+    from scripts.expand_sources import save
+
     save(out_dir / "draft.json", draft_payload)
     (out_dir / "issue.md").write_text(draft_issue_markdown(digest, posts, publish_result), encoding="utf-8")
     print(
