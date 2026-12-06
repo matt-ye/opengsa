@@ -443,18 +443,19 @@ def collect_digest_items(
     }
 
 
-def _format_casual_item_line(item, max_title_len=52):
+def _format_casual_item_line(item, index=None, max_title_len=52):
     if item.get("deadline"):
         mm_dd = item["deadline"][5:].replace("-", "/")
-        tag = f"{mm_dd} 截止"
+        meta = f"⏰ {mm_dd} 截止"
     elif item.get("scope") in ("ntu", "local"):
-        tag = "校內／地方" if item.get("scope") == "local" else "校內方案"
+        meta = "🏷️ 校內／地方" if item.get("scope") == "local" else "🏷️ 校內方案"
     else:
-        tag = item.get("short_label") or "獎助"
+        meta = f"🏷️ {item.get('short_label') or '獎助'}"
     title = item["title"]
     if len(title) > max_title_len:
         title = title[: max_title_len - 1].rstrip(" 　·｜-") + "…"
-    return f"• {tag}｜{title}"
+    head = f"{index}. {title}" if index is not None else f"• {title}"
+    return f"{head}\n{meta}"
 
 
 def _format_formal_item_line(item, max_line_len=140):
@@ -468,16 +469,19 @@ def _format_formal_item_line(item, max_line_len=140):
     return f"{prefix}{title}{suffix}"
 
 
-def _pack_lines_into_posts(header, lines, max_chars, max_posts):
+def _pack_lines_into_posts(header, lines, max_chars, max_posts, separator="\n\n"):
     if not lines:
         return []
     posts = []
     idx = 0
     while idx < len(lines) and len(posts) < max_posts:
-        part_header = header if not posts else f"{header}（續）"
+        part_header = (header if not posts else f"{header}（續）") if header else ""
         current = part_header
         while idx < len(lines):
-            candidate = f"{current}\n{lines[idx]}" if current else lines[idx]
+            if current == part_header:
+                candidate = f"{part_header}\n\n{lines[idx]}" if part_header else lines[idx]
+            else:
+                candidate = f"{current}{separator}{lines[idx]}"
             if len(candidate) <= max_chars:
                 current = candidate
                 idx += 1
@@ -485,7 +489,7 @@ def _pack_lines_into_posts(header, lines, max_chars, max_posts):
                 break
         if current == part_header:
             trimmed = lines[idx][: max(20, max_chars - len(part_header) - 2)]
-            current = f"{part_header}\n{trimmed}" if part_header else trimmed
+            current = f"{part_header}\n\n{trimmed}" if part_header else trimmed
             idx += 1
         posts.append(current)
     return posts
@@ -610,7 +614,7 @@ def build_thread_posts(digest, max_chars=THREADS_SOFT_CHAR_LIMIT, tone=None, ann
         )
     else:
         intro = _casual_intro(digest, len(featured))
-        lines = [_format_casual_item_line(item) for item in featured]
+        lines = [_format_casual_item_line(item, index=idx) for idx, item in enumerate(featured, 1)]
         body_posts = _pack_lines_into_posts("", lines, max_chars=max_chars, max_posts=MAX_POSTS_PER_RUN - 2)
         outro = _casual_outro(digest, tcfg)
 

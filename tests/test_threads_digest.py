@@ -154,7 +154,7 @@ class ThreadsDigestTests(unittest.TestCase):
 
     def test_casual_and_formal_posts_respect_char_limits_and_url_placement(self):
         cands = [
-            _make_cand(f"cand-{i:02d}", f"opp-{i:02d}", f"合成獎學金方案測試名稱第{i:02d}號", "2026-11-30T09:00:00+08:00", f"2026-12-{(i % 14) + 2:02d}")
+            _make_cand(f"cand-{i:02d}", f"opp-{i:02d}", f"合成{chr(64 + i)}基金會研究獎學金方案", "2026-11-30T09:00:00+08:00", f"2026-12-{(i % 14) + 2:02d}")
             for i in range(1, 12)
         ]
         digest = collect_digest_items(
@@ -170,6 +170,9 @@ class ThreadsDigestTests(unittest.TestCase):
         for p in casual_posts:
             self.assertLessEqual(len(p), THREADS_HARD_CHAR_LIMIT)
         self.assertNotIn("http", casual_posts[0])
+        self.assertIn("\n\n", casual_posts[1])
+        self.assertIn("1. ", casual_posts[1])
+        self.assertRegex(casual_posts[1], r"\n(?:⏰ |🏷️ )")
         self.assertIn("https://opengsa.mattye.dev/deadlines/upcoming/", casual_posts[-1])
 
         formal_ann = build_announcement_posts(
