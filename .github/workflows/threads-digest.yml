@@ -1,33 +1,76 @@
-name: Threads digest draft
+name: Threads digest and publish
 
-# Stage D-2b：純草稿 Issue 版 Threads 週／月報（docs/THREADS-DIGEST-DESIGN.md）。
-# 在 Meta API 憑證尚未開通前，透過排程或手動產出可複製貼上的 Threads 串文草稿並開／更新單一草稿 Issue。
+# Stage D-2d：主題分眾自動週／雙週排程、GitHub Issue HITL 人工審核發布、憑證檢核與 60 天權杖自動續期（docs/THREADS-DIGEST-DESIGN.md）。
 on:
   workflow_dispatch:
     inputs:
-      period:
-        description: '週期（weekly / monthly）'
+      action:
+        description: '執行動作（draft 僅草稿／建審核 Issue / verify_auth 驗證憑證 / publish 直接發文 / refresh_token 刷新權杖）'
         type: choice
         required: false
-        default: 'weekly'
+        default: 'draft'
         options:
-          - weekly
-          - monthly
+          - draft
+          - verify_auth
+          - publish
+          - refresh_token
+      topic:
+        description: '發文主題（auto 依週次輪播 / deadlines / grad / undergrad / k12 / tools / announcement）'
+        type: choice
+        required: false
+        default: 'deadlines'
+        options:
+          - auto
+          - deadlines
+          - grad
+          - undergrad
+          - k12
+          - tools
+          - announcement
+      tone:
+        description: '語氣覆寫（預設依主題決定：資料類為 casual 學長姐提醒；announcement 為 formal 正式公告）'
+        type: choice
+        required: false
+        default: ''
+        options:
+          - ''
+          - casual
+          - formal
       as_of:
         description: '篩選基準日 YYYY-MM-DD（留空代表臺北今日）'
         type: string
         required: false
         default: ''
       dry_run:
-        description: '乾跑（產出草稿與 artifact，但不建立或留言 Issue）'
+        description: '乾跑（產出草稿與 artifact，但不發文也不建 Issue）'
         type: boolean
         required: false
         default: false
+      announcement_title:
+        description: '僅 topic=announcement 時使用：公告標題'
+        type: string
+        required: false
+        default: ''
+      announcement_summary:
+        description: '僅 topic=announcement 時使用：公告摘要'
+        type: string
+        required: false
+        default: ''
+      announcement_highlights:
+        description: '僅 topic=announcement 時使用：重點項目（以 | 分隔多筆）'
+        type: string
+        required: false
+        default: ''
   schedule:
-    # 每週一 10:47（臺北時間 02:47 UTC）產出週報草稿。
-    - cron: '47 2 * * 1'
-    # 每月 1 日 11:17（臺北時間 03:17 UTC）產出月報草稿。
-    - cron: '17 3 1 * *'
+    # 每週一 09:47（臺北時間 01:47 UTC）：近期截止提醒（deadlines）。
+    - cron: '47 1 * * 1'
+    # 每週四 09:47（臺北時間 01:47 UTC）：分眾主題輪播（grad / undergrad / tools / k12）。
+    - cron: '47 1 * * 4'
+    # 每月 1 日、15 日 11:23（臺北時間 03:23 UTC）：自動刷新 60 天長效權杖並回寫 Secret。
+    - cron: '23 3 1,15 * *'
+  issues:
+    types:
+      - labeled
 
 permissions:
   contents: read
@@ -37,7 +80,78 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify_auth:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'verify_auth'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Verify Meta Threads credentials without posting
+        env:
+          OPENGSA_THREADS_USER_ID: ${{ secrets.OPENGSA_THREADS_USER_ID }}
+          OPENGSA_THREADS_ACCESS_TOKEN: ${{ secrets.OPENGSA_THREADS_ACCESS_TOKEN }}
+        run: python scripts/threads_digest.py --verify-auth
+      - name: Verify OPENGSA_SECRET_ROTATE_TOKEN access to repo secrets
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.OPENGSA_SECRET_ROTATE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "OPENGSA_SECRET_ROTATE_TOKEN is not set" >&2
+            exit 1
+          fi
+          gh api "repos/$GH_REPO/actions/secrets/public-key" --jq '{key_id}'
+          gh api "repos/$GH_REPO/actions/secrets/OPENGSA_THREADS_ACCESS_TOKEN" --jq '{name, updated_at}'
+
+  refresh_token:
+    if: (github.event_name == 'schedule' && github.event.schedule == '23 3 1,15 * *') || (github.event_name == 'workflow_dispatch' && inputs.action == 'refresh_token')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Refresh 60-day Threads long-lived access token
+        env:
+          OPENGSA_THREADS_ACCESS_TOKEN: ${{ secrets.OPENGSA_THREADS_ACCESS_TOKEN }}
+        shell: bash
+        run: python scripts/threads_digest.py --refresh-token --token-output-file "$RUNNER_TEMP/threads_new_token.txt"
+      - name: Write refreshed token back to OPENGSA_THREADS_ACCESS_TOKEN secret
+        env:
+          GH_TOKEN: ${{ secrets.OPENGSA_SECRET_ROTATE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "OPENGSA_SECRET_ROTATE_TOKEN is not set" >&2
+            exit 1
+          fi
+          if [ ! -s "$RUNNER_TEMP/threads_new_token.txt" ]; then
+            echo "Refreshed token file is empty" >&2
+            exit 1
+          fi
+          gh secret set OPENGSA_THREADS_ACCESS_TOKEN --repo "$GH_REPO" < "$RUNNER_TEMP/threads_new_token.txt"
+      - name: Clean temporary token file
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/threads_new_token.txt"
+
   generate:
+    if: (github.event_name == 'schedule' && github.event.schedule != '23 3 1,15 * *') || (github.event_name == 'workflow_dispatch' && (inputs.action == 'draft' || inputs.action == 'publish'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -51,28 +165,64 @@ jobs:
           python-version: '3.13'
       - name: Install dependencies
         run: python -m pip install -r requirements-dev.txt
-      - name: Generate Threads digest draft
+      - name: Generate and optionally publish Threads digest
         env:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
-          INPUT_PERIOD: ${{ inputs.period }}
+          INPUT_ACTION: ${{ inputs.action }}
+          INPUT_TOPIC: ${{ inputs.topic }}
+          INPUT_TONE: ${{ inputs.tone }}
           AS_OF: ${{ github.event_name == 'schedule' && '' || inputs.as_of }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          AUTO_PUBLISH: ${{ vars.OPENGSA_THREADS_AUTO_PUBLISH }}
+          ANN_TITLE: ${{ inputs.announcement_title }}
+          ANN_SUMMARY: ${{ inputs.announcement_summary }}
+          ANN_HIGHLIGHTS: ${{ inputs.announcement_highlights }}
+          OPENGSA_THREADS_USER_ID: ${{ secrets.OPENGSA_THREADS_USER_ID }}
+          OPENGSA_THREADS_ACCESS_TOKEN: ${{ secrets.OPENGSA_THREADS_ACCESS_TOKEN }}
         shell: bash
         run: |
           if [ "$EVENT_NAME" = "schedule" ]; then
-            if [ "$EVENT_SCHEDULE" = "17 3 1 * *" ]; then
-              PERIOD="monthly"
+            if [ "$EVENT_SCHEDULE" = "47 1 * * 1" ]; then
+              TOPIC="deadlines"
             else
-              PERIOD="weekly"
+              TOPIC="auto"
             fi
           else
-            PERIOD="${INPUT_PERIOD:-weekly}"
+            TOPIC="${INPUT_TOPIC:-deadlines}"
           fi
-          if [ -n "$AS_OF" ]; then
-            python scripts/threads_digest.py --period "$PERIOD" --output work/threads-digest --as-of "$AS_OF"
-          else
-            python scripts/threads_digest.py --period "$PERIOD" --output work/threads-digest
+
+          PUBLISH_FLAG=""
+          SHOULD_DIRECT_PUBLISH="false"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$INPUT_ACTION" = "publish" ]; then
+            SHOULD_DIRECT_PUBLISH="true"
+          elif [ "$EVENT_NAME" = "schedule" ] && [ "$AUTO_PUBLISH" = "true" ]; then
+            SHOULD_DIRECT_PUBLISH="true"
           fi
+          if [ "$SHOULD_DIRECT_PUBLISH" = "true" ] && [ "$DRY_RUN" != "true" ] && [ -n "$OPENGSA_THREADS_USER_ID" ] && [ -n "$OPENGSA_THREADS_ACCESS_TOKEN" ]; then
+            PUBLISH_FLAG="--publish"
+          fi
+
+          python3 - <<'PY' "$TOPIC" "$INPUT_TONE" "$AS_OF" "$PUBLISH_FLAG" "$ANN_TITLE" "$ANN_SUMMARY" "$ANN_HIGHLIGHTS"
+          import subprocess, sys
+          topic, tone, as_of, publish_flag, ann_title, ann_summary, ann_highlights = sys.argv[1:8]
+          cmd = ["python", "scripts/threads_digest.py", "--topic", topic, "--output", "work/threads-digest"]
+          if tone:
+              cmd.extend(["--tone", tone])
+          if as_of:
+              cmd.extend(["--as-of", as_of])
+          if publish_flag:
+              cmd.append(publish_flag)
+          if ann_title:
+              cmd.extend(["--announcement-title", ann_title])
+          if ann_summary:
+              cmd.extend(["--announcement-summary", ann_summary])
+          if ann_highlights:
+              for part in ann_highlights.split("|"):
+                  if part.strip():
+                      cmd.extend(["--announcement-highlight", part.strip()])
+          subprocess.run(cmd, check=True)
+          PY
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: threads-digest
@@ -83,6 +233,7 @@ jobs:
 
   issue:
     needs: generate
+    if: always() && needs.generate.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -91,7 +242,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: threads-digest
-      - name: Create or update Threads digest draft Issue
+      - name: Create HITL review Issue when not already published
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -99,23 +250,77 @@ jobs:
         shell: bash
         run: |
           should_publish=$(python3 -c "import json; d=json.load(open('draft.json', encoding='utf-8')); print('true' if d.get('should_publish') else 'false')")
-          period=$(python3 -c "import json; d=json.load(open('draft.json', encoding='utf-8')); print((d.get('digest') or {}).get('period', 'weekly'))")
+          already_published=$(python3 -c "import json; d=json.load(open('draft.json', encoding='utf-8')); print('true' if (d.get('publish_result') or {}).get('published') else 'false')")
+          topic=$(python3 -c "import json; d=json.load(open('draft.json', encoding='utf-8')); print((d.get('digest') or {}).get('topic', 'deadlines'))")
+          topic_label=$(python3 -c "import json; d=json.load(open('draft.json', encoding='utf-8')); print((d.get('digest') or {}).get('topic_label', '獎助動態'))")
+          as_of=$(python3 -c "import json; d=json.load(open('draft.json', encoding='utf-8')); print((d.get('digest') or {}).get('as_of', ''))")
+
           if [ "$DRY_RUN" = "true" ]; then
-            echo "Dry run enabled (should_publish=$should_publish, period=$period); skipping issue creation or comment."
+            echo "Dry run enabled (should_publish=$should_publish, topic=$topic); skipping issue creation."
             exit 0
           fi
           if [ "$should_publish" != "true" ]; then
-            echo "should_publish is false for period=$period; skipping issue creation or comment."
+            echo "should_publish is false for topic=$topic; skipping issue creation."
             exit 0
           fi
-          if [ "$period" = "monthly" ]; then
-            title="Threads 月報草稿（待貼上發布）"
-          else
-            title="Threads 週報草稿（待貼上發布）"
+          if [ "$already_published" = "true" ]; then
+            echo "Already published to Meta Threads for topic=$topic; skipping HITL review issue."
+            exit 0
           fi
-          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+
+          gh label create "threads-draft" --color "1D76DB" --description "OpenGSA Threads HITL 待審核草稿" --force
+          gh label create "threads-approved" --color "0E8A16" --description "核准發布此 Threads 草稿（貼上後觸發發文）" --force
+          gh label create "threads-published" --color "5319E7" --description "此草稿已透過 Threads API 發布完成" --force
+
+          title="[Threads 草稿｜${topic}] ${as_of} ${topic_label}"
+          number=$(gh issue list --state open --label "threads-draft" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
           if [ -z "$number" ]; then
-            gh issue create --title "$title" --body-file issue.md
+            gh issue create --title "$title" --label "threads-draft" --body-file issue.md
           else
-            gh issue comment "$number" --body-file issue.md
+            gh issue edit "$number" --body-file issue.md
           fi
+
+  publish_approved_issue:
+    if: github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'threads-approved' && github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Fetch approved Issue body and publish to Meta Threads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          OPENGSA_THREADS_USER_ID: ${{ secrets.OPENGSA_THREADS_USER_ID }}
+          OPENGSA_THREADS_ACCESS_TOKEN: ${{ secrets.OPENGSA_THREADS_ACCESS_TOKEN }}
+        shell: bash
+        run: |
+          gh api "repos/$GH_REPO/issues/$ISSUE_NUMBER" > "$RUNNER_TEMP/issue.json"
+          python3 - <<'PY' "$RUNNER_TEMP/issue.json" "$RUNNER_TEMP/issue_body.md"
+          import json, pathlib, sys
+          data = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          labels = {lb["name"] for lb in (data.get("labels") or [])}
+          if "threads-draft" not in labels:
+              raise SystemExit("Issue lacks threads-draft label; refusing to publish.")
+          if "threads-published" in labels:
+              raise SystemExit("Issue already marked threads-published; skipping duplicate publish.")
+          if data.get("state") != "open":
+              raise SystemExit("Issue is not open; refusing to publish.")
+          pathlib.Path(sys.argv[2]).write_text(data.get("body") or "", encoding="utf-8")
+          PY
+
+          python scripts/threads_digest.py --publish-from-issue-file "$RUNNER_TEMP/issue_body.md" > "$RUNNER_TEMP/publish_result.json"
+          cat "$RUNNER_TEMP/publish_result.json"
+
+          post_ids=$(python3 -c "import json; d=json.load(open('$RUNNER_TEMP/publish_result.json', encoding='utf-8')); print(', '.join(str(i) for i in d.get('post_ids', [])))")
+          gh issue comment "$ISSUE_NUMBER" --body "已透過 Threads API 發布完成，貼文 ID：\`${post_ids}\`。"
+          gh issue edit "$ISSUE_NUMBER" --remove-label "threads-approved" --add-label "threads-published"
+          gh issue close "$ISSUE_NUMBER"
