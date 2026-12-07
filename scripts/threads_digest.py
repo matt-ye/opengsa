@@ -53,6 +53,7 @@ ROTATION_TOPICS = ("grad", "undergrad", "tools", "k12")
 TOPIC_CONFIG = {
     "deadlines": {
         "label": "近期截止提醒",
+        "post_tag": "#近期截止獎助",
         "deadline_days": 30,
         "new_days": 14,
         "evergreen": False,
@@ -62,6 +63,7 @@ TOPIC_CONFIG = {
     },
     "grad": {
         "label": "碩博研究與出國補助",
+        "post_tag": "#碩博研究獎助",
         "deadline_days": 45,
         "new_days": 30,
         "evergreen": True,
@@ -72,6 +74,7 @@ TOPIC_CONFIG = {
     },
     "undergrad": {
         "label": "大學部獎助與急難支持",
+        "post_tag": "#大學獎助學金",
         "deadline_days": 45,
         "new_days": 30,
         "evergreen": True,
@@ -82,6 +85,7 @@ TOPIC_CONFIG = {
     },
     "k12": {
         "label": "國高中職與五專獎助",
+        "post_tag": "#國高中職獎助學金",
         "deadline_days": 45,
         "new_days": 30,
         "evergreen": True,
@@ -91,6 +95,7 @@ TOPIC_CONFIG = {
     },
     "tools": {
         "label": "學生軟體優惠與 AI 算力",
+        "post_tag": "#學生軟體與AI優惠",
         "deadline_days": 45,
         "new_days": 30,
         "evergreen": True,
@@ -100,6 +105,7 @@ TOPIC_CONFIG = {
     },
     "announcement": {
         "label": "站台服務與改版公告",
+        "post_tag": "#系統服務公告",
         "deadline_days": 0,
         "new_days": 0,
         "evergreen": False,
@@ -495,38 +501,46 @@ def _pack_lines_into_posts(header, lines, max_chars, max_posts, separator="\n\n"
     return posts
 
 
+def _post_prefix(topic):
+    post_tag = TOPIC_CONFIG.get(topic, {}).get("post_tag", "#獎助學金資訊")
+    return f"[OpenGSA] {post_tag}"
+
+
 def _casual_intro(digest, shown_count):
     topic = digest.get("topic") or "all"
     total = digest.get("total_topic_programmes", 0)
+    prefix = _post_prefix(topic)
     if topic == "deadlines":
-        return (
+        body = (
             f"提醒一下，接下來 {digest['deadline_window_days']} 天內有 {digest['expiring_count']} 個獎助學金／補助準備截止。\n\n"
             f"幫大家挑了最近比較常被漏掉的 {shown_count} 筆放在下面，還沒送件的可以趁這幾天對一下資格。👇"
         )
-    if topic == "grad":
-        return (
+    elif topic == "grad":
+        body = (
             f"碩博班同學看過來，這週從資料庫挑了 {shown_count} 個值得先存起來的研究獎助跟出國補助。\n\n"
             "不用自己一個個翻簡章，重點先幫大家整理在下面 👇"
         )
-    if topic == "undergrad":
-        return (
+    elif topic == "undergrad":
+        body = (
             "這陣子有不少大學部能申請的獎助學金跟生活／急難支持更新，從政府助學到民間基金會都有。\n\n"
             f"先挑 {shown_count} 個比較常用的整理在下面 👇"
         )
-    if topic == "tools":
-        return (
+    elif topic == "tools":
+        body = (
             "有 .edu 學生信箱其實可以省下不少軟體跟算力費。\n\n"
             f"從專業軟體、AI 工具到雲端研究額度（全庫共收錄 {total} 項），這次先點名 {shown_count} 個實用的方案 👇"
         )
-    if topic == "k12":
-        return (
+    elif topic == "k12":
+        body = (
             "家裡有國中小、高中職或五專的弟弟妹妹，這幾個獎助學金跟補助方案可以幫忙留意一下。\n\n"
             f"先挑了 {shown_count} 個整理在下面 👇"
         )
-    return (
-        f"幫大家整理了 {shown_count} 個近期值得留意的獎助與資源動態。\n\n"
-        "重點項目放在下面 👇"
-    )
+    else:
+        body = (
+            f"幫大家整理了 {shown_count} 個近期值得留意的獎助與資源動態。\n\n"
+            "重點項目放在下面 👇"
+        )
+    return f"{prefix}\n\n{body}"
 
 
 def _casual_outro(digest, tcfg):
@@ -559,7 +573,7 @@ def build_announcement_posts(announcement, max_chars=THREADS_SOFT_CHAR_LIMIT):
         return []
 
     max_chars = min(int(max_chars), THREADS_HARD_CHAR_LIMIT - 20)
-    intro_parts = [f"【OpenGSA 服務更新公告｜{as_of}】"]
+    intro_parts = [f"{_post_prefix('announcement')}｜{as_of}"]
     if title:
         intro_parts.append(title)
     if summary:
@@ -599,9 +613,8 @@ def build_thread_posts(digest, max_chars=THREADS_SOFT_CHAR_LIMIT, tone=None, ann
 
     tcfg = TOPIC_CONFIG.get(topic, TOPIC_CONFIG["undergrad"])
     if effective_tone == "formal":
-        label = digest.get("topic_label") or tcfg["label"]
         intro = (
-            f"【OpenGSA {label}資訊整理｜{digest['as_of']}】\n"
+            f"{_post_prefix(topic)}｜{digest['as_of']}\n"
             f"整理通過公開來源查證的重點方案（精選 {len(featured)}/{digest.get('total_topic_programmes', len(featured))} 筆）：\n"
             f"主題清單：{tcfg['cta_url']}"
         )
