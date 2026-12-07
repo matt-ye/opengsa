@@ -8,7 +8,7 @@
 
 ## 來源台帳（下表為 2026-10-31 的觀察）
 
-[scan-sources.json](../data/scan-sources.json)是來源台帳，來源數與啟用數以該檔為準（2026-11-10 實算：407 個來源、啟用 199 個）。下表與連結是 2026-10-31 當時 16 個 profile 的觀察，現況未逐項重查。[完整來源驗收與成本](SOURCE-COVERAGE-AUDIT.md)、[145個網址逐項清單](SOURCE-LINKS-2026-10-31.md)。
+[scan-sources.json](../data/scan-sources.json)是來源台帳，來源數與啟用數以該檔為準（2026-11-10 實算：407 個來源、啟用 199 個）。讀取契約：早期來源允許省略 `enabled`，程式與測試一律用 `.get("enabled", True)` 視為啟用。下表與連結是 2026-10-31 當時 16 個 profile 的觀察，現況未逐項重查。[完整來源驗收與成本](SOURCE-COVERAGE-AUDIT.md)、[145個網址逐項清單](SOURCE-LINKS-2026-10-31.md)。
 
 | 群組 | 狀態 |
 |---|---|
@@ -107,7 +107,14 @@ repo 設定 `can_approve_pull_request_reviews` 關閉時 Actions 開不了 PR，
 
 ## 上架與駁回（2026-11-08 使用者決定）
 
-提案前會去掉重複：同一份文件只留一張，同網站同標題只留一張；標題只是頁面或專區名稱、條文片段、心得或得獎名單的不成卡，申請表、報告書、流程圖與修正對照表也不成卡。這些都列在提案摘要的 `dropped_not_distinct`。
+提案合併前由 `distinct_named_cards(cards, existing=...)` 做兩層去重：先在本批內比對，再和在庫的流程卡（`data/candidates/source-review.json`）比對。
+
+- **保留順序**：官網層級優先（`.gov.tw` > `.org`／`.org.tw` > `.edu.tw` > 其他），同層級網頁優先於附件。
+- **只留一張**：同一份文件（`canonical_url`）；同網站同標題或標題互相包含的方案；跨站完全相同的專有長詞幹（至少 10 字元且非泛稱，記為 `same_program_cross_site`）。
+- **不誤殺**：兩邊各自帶明確且不同的年度（如 `114` 與 `115`）時視為不同梯次。和在庫卡比對時排除手寫基準卡及其網址、本輪更新或替換的網址與代號，以免擋住取代。
+- **不成卡**：標題只是頁面或專區名稱、條文片段、心得或得獎名單；申請表、報告書、流程圖與修正對照表等附件。
+
+所有排除項目都列在提案摘要的 `dropped_not_distinct` 供人工覆核，跨站重複或比到在庫卡時附 `duplicate_of`。官方更換網址但標題與年度不變時，新版也會列在這裡，需要人工檢視。
 
 通用萃取路徑不認識文件結構，只填分得清的值，其他留白讓讀者看來源：整份文件只有一個像獎助的金額才填（捐款、基金、所得上限不算）；文件也提到大學或高中職時不填學制；提到外籍生或僑生時不填國籍。分類也不預設成博士：標題明說只給博士才歸博士研究，提到急難或出國研修的各歸其類，其他獎學金歸生活／學費。公告標題會去掉網站名稱、公告分類和轉知字樣，截止日留著。
 
@@ -136,7 +143,8 @@ noted／dismissed是文件層級佇列處置；帶candidate_id的處置只影響
 - 每輪最多50次HTTP（2026-11-08使用者決定的暫時值，原為20；含robots／轉向／重試／附件）、10份變更、60份待審（2026-11-09 使用者決定，原為5與24，配合每週彙整）；至少3秒主機間隔、一次一請求。待審滿只擋新增，其他來源照常檢查，該文件下一輪仍算變更；不覆蓋未審候選；已進資料庫的版本自動離開佇列；同一網址出現新版本時，新版本取代舊版本。當輪抽好的結構化候選（不是原文）存在 state，下一輪直接沿用；還沒抽到的項目在保留的 6 次請求與 30 秒內重抓，3 次都抽不到就移出佇列並忘掉雜湊，下次輪到重新當成變更，內文已改就等掃描產生新版本。時間紀錄用同一份內文當輪產出（`temporal-records.json`），和卡片一起進提案，不多發請求；手動 `temporal_replay` 仍用來重查舊卡。
 - HTTPS白名單逐次檢查重新導向、TLS正常驗證；不登入、不下載名單或帶session／token連結。robots每輪重查，404不等於轉載授權；禁止路徑不以代理、換IP或偽裝瀏覽器繞過。
 - 連續失敗的來源輪到時略過（第1次失敗不略過，之後1、3，最多4次），略過不花請求，成功即清除；只有真的花了請求而失敗才計入。連續失敗3次以上列在報告上提醒。傳輸失敗重試後當輪暫停該主機。
-- 403／429暫停主機；傳輸失敗／5xx共用最多一次重試，Retry-After延後下輪。HTML上限2MB；PDF10MB／50頁，文字抽取20秒；Linux子程序限CPU／768MB，Windows無相同記憶體硬上限。加密、掃描圖或解析問題轉人工，不做OCR。
+- `http_get.cjs` 除了 20 秒 socket 閒置逾時，另有 20 秒總牆上時間定時器（`request_timeout`）。`node_get()` 把 `subprocess.TimeoutExpired` 與逾時 stderr 統一轉成 `ScanError("transport_timeout")`；`Fetcher.get()` 遇到它立即在當輪暫停該主機（`transport_timeout_host_paused`）且不重試，避免單一慢站拖垮巡檢或探索預算。這和 `transport_error`／5xx 的一次重試不同。
+- 403／429暫停主機；傳輸失敗（逾時除外）／5xx共用最多一次重試，Retry-After延後下輪。HTML上限2MB；PDF10MB／50頁，文字抽取20秒；Linux子程序限CPU／768MB，Windows無相同記憶體硬上限。加密、掃描圖或解析問題轉人工，不做OCR。
 - 新請求啟動預算180秒、單次逾時23秒、workflow10分鐘。故障保留舊正式資料及候選，不當停辦。舊版雜湊或304沒有完整原文可用時，不重新宣稱內容通過。
 
 離線測試與建置指令見[資料契約](DATA-CONTRACT.md)；本輪驗收見[可靠性紀錄](archive/RELIABILITY-AUDIT.md)。依據：[GitHub排程事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)、[RFC9309](https://www.rfc-editor.org/rfc/rfc9309.html)、[教務處聲明](https://www.aca.ntu.edu.tw/w/aca/Privacy)、[pypdf限制](https://pypdf.readthedocs.io/en/stable/user/extract-text.html)。

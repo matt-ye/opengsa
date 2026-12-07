@@ -1,6 +1,19 @@
 # 規劃與待辦
 
-最後更新：2026-12-03。做完的項目移到對應的 PR 或查核紀錄，這裡只留還沒做的。最新全庫健檢與四階段擴展藍圖見 [docs/audits/health-and-expansion-roadmap-2026-12-01.md](audits/health-and-expansion-roadmap-2026-12-01.md)（由 Gemini 盤點建檔）。
+最後更新：2026-12-07。做完的項目移到對應的 PR 或查核紀錄，這裡只留還沒做的。最新全庫健檢與四階段擴展藍圖見 [docs/audits/health-and-expansion-roadmap-2026-12-01.md](audits/health-and-expansion-roadmap-2026-12-01.md)（由 Gemini 盤點建檔）。
+
+## 管線實作不變量（跨 session 開發必讀，2026-12-07，PR #200）
+
+1. **`data/scan-sources.json` 的 `enabled` 預設為 `True`**：早期來源允許省略 `"enabled"`。任何讀這個檔的腳本與測試（如 `scripts/scan_sources.py`、`scripts/temporal_model.py` 的 `source_allowed()`、`tests/test_temporal_backfill.py`）一律用 `.get("enabled", True)`，不可寫成 `not prof.get("enabled")`；否則沒有該鍵、又是 `short_excerpt` 的來源在重掃轉為可用時，會讓測試失敗。
+2. **共用傳輸層 `node_get` 的逾時契約**：
+   - `scripts/http_get.cjs` 同時有 20 秒 socket 閒置逾時和 20 秒總牆上時間逾時（`hardTimer`），逾時一律在 stderr 寫 `request_timeout`。
+   - `scripts/scan_sources.py` 的 `node_get()` 把 `subprocess.TimeoutExpired` 和逾時 stderr 統一拋成 `ScanError("transport_timeout")`。
+   - `Fetcher.get()` 遇到 `transport_timeout` 立即暫停該主機（`transport_timeout_host_paused`），不重試。
+   - 新的呼叫端要捕捉 `ScanError` 並辨識 `"transport_timeout"`（參考 `scripts/close_source_verification.py`、`scripts/verify_candidate_sources.py`、`scripts/verify_university_roster.py`），不能只靠外層的 `except subprocess.TimeoutExpired`。
+3. **探索與建卡的雙層去重**：
+   - **全網探索**（`scripts/discover_web_sources.py`）：排除 `tavily.com`、`substack.com`、`scribd.com`、`getaiperks.com`。`dedupe_url_key()` 比對時忽略 `http`/`https`、`www.`、結尾斜線、`utm_*`/`fbclid`/`gclid` 等追蹤參數與 `#fragment`，已知網址包含 `data/pilot.json`。`program_title_key()` 加跨輪的 `seen_titles` 過濾同方案標題（泛稱與少於 8 字元不擋，明確不同年度不誤殺）。
+   - **提案合併**（`scripts/propose_radar_update.py`）：`distinct_named_cards(cards, existing=...)` 依官網層級排優先（`.gov.tw` > `.org`／`.org.tw` > `.edu.tw` > 其他，同層級網頁優先於附件），再比對在庫的流程卡（`data/candidates/source-review.json`）；年度明確不同的不算重複。跨站只認完全相同的專有詞幹（至少 10 字元且非泛稱，記為 `same_program_cross_site`）。比對時一定要排除手寫卡、手寫卡網址和本輪替換的網址／ID。被擋的項目列在 `summary["dropped_not_distinct"]`，跨站或比到在庫卡時附 `duplicate_of`。
+   - **已知的保守邊界**：民國年與西元年不換算；官方換了新網址但標題和年度沒變時，新版會進 `dropped_not_distinct`，由人工處置。
 
 ## 階段 B～D：萃取品質、探索版圖、GEO/UI 優化與社群自動分發（規劃）
 
