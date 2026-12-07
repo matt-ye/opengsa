@@ -169,11 +169,32 @@ class ThreadsDigestTests(unittest.TestCase):
         self.assertLessEqual(len(casual_posts), MAX_POSTS_PER_RUN)
         for p in casual_posts:
             self.assertLessEqual(len(p), THREADS_HARD_CHAR_LIMIT)
+        self.assertTrue(casual_posts[0].startswith("[OpenGSA] #近期截止獎助\n\n"))
         self.assertNotIn("http", casual_posts[0])
         self.assertIn("\n\n", casual_posts[1])
         self.assertIn("1. ", casual_posts[1])
         self.assertRegex(casual_posts[1], r"\n(?:⏰ |🏷️ )")
         self.assertIn("https://opengsa.mattye.dev/deadlines/upcoming/", casual_posts[-1])
+
+        topic_prefixes = {
+            "grad": "[OpenGSA] #碩博研究獎助",
+            "undergrad": "[OpenGSA] #大學獎助學金",
+            "k12": "[OpenGSA] #國高中職獎助學金",
+            "tools": "[OpenGSA] #學生軟體與AI優惠",
+        }
+        topic_cands = [
+            _make_cand("tg", "opp-tg", "國科會博士生研究獎學金", "2026-12-01T09:00:00+08:00", None, category="phd_research", degrees=["phd"]),
+            _make_cand("tu", "opp-tu", "某大學清寒助學金", "2026-12-01T09:00:00+08:00", None, category="living_tuition", degrees=["undergraduate"]),
+            _make_cand("tk", "opp-tk", "某高中職獎助學金", "2026-12-01T09:00:00+08:00", None, category="living_tuition", degrees=["senior_high"]),
+            _make_cand("tt", "opp-tt", "GitHub Student Pack", "2026-12-01T09:00:00+08:00", None, category="research_tools", resource_kind="tool_subscription"),
+        ]
+        for tname, expected_prefix in topic_prefixes.items():
+            td = collect_digest_items(as_of="2026-12-05", candidates_bundle={"candidates": topic_cands}, observations={"records": {}}, unverified_ids=set(), topic=tname)
+            tposts = build_thread_posts(td, tone="casual")
+            self.assertTrue(tposts[0].startswith(f"{expected_prefix}\n\n"), (tname, tposts[0]))
+            self.assertNotIn("http", tposts[0])
+            for p in tposts:
+                self.assertLessEqual(len(p), THREADS_HARD_CHAR_LIMIT)
 
         formal_ann = build_announcement_posts(
             {
@@ -185,7 +206,7 @@ class ThreadsDigestTests(unittest.TestCase):
             }
         )
         self.assertEqual(len(formal_ann), 3)
-        self.assertIn("【OpenGSA 服務更新公告｜2026-12-05】", formal_ann[0])
+        self.assertTrue(formal_ann[0].startswith("[OpenGSA] #系統服務公告｜2026-12-05"))
         for p in formal_ann:
             self.assertLessEqual(len(p), THREADS_HARD_CHAR_LIMIT)
 
