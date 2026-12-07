@@ -94,8 +94,8 @@ def fetch_page(fetcher, url, dead_hosts):
     except ScanError as error:
         if str(error) == "run_budget_exhausted":
             raise
-        if str(error) == "transport_error":
-            dead_hosts[host] = "transport_error"
+        if str(error) in ("transport_error", "transport_timeout"):
+            dead_hosts[host] = str(error)
         return str(error), url, None
     except subprocess.TimeoutExpired:
         dead_hosts[host] = "transport_timeout"

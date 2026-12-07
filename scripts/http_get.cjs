@@ -9,8 +9,9 @@ if(!Number.isInteger(limit) || limit<1 || limit>10*1024*1024) throw new Error('I
 const request=https.get(url,{agent:false,rejectUnauthorized:true,headers:input.headers},response=>{
  const chunks=[];let size=0;
  response.on('data',chunk=>{size+=chunk.length;if(size>limit){response.destroy(new Error('response_too_large'));return;}chunks.push(chunk);});
- response.on('error',error=>{process.stderr.write(error.code||'response_error');process.exitCode=1;});
+ response.on('error',error=>fail(error,'response_error'));
  response.on('end',()=>{
+  clearTimeout(hardTimer);
   if(size>limit) return;
   const headers={};
   for(const key of ['content-type','etag','last-modified','location','retry-after']) if(response.headers[key]) headers[key]=response.headers[key];
@@ -18,4 +19,16 @@ const request=https.get(url,{agent:false,rejectUnauthorized:true,headers:input.h
  });
 });
 request.setTimeout(20000,()=>request.destroy(new Error('request_timeout')));
-request.on('error',error=>{process.stderr.write(error.code||'request_error');process.exitCode=1;});
+request.on('error',error=>fail(error,'request_error'));
+// setTimeout 只管 socket 閒置；慢速滴流的回應另外用總時間擋。
+const hardTimer=setTimeout(()=>{const error=new Error('request_timeout');fail(error,'request_error');request.destroy(error);process.exit(1);},20000);
+hardTimer.unref();
+// 只寫出第一個錯誤；逾時固定寫 request_timeout，讓呼叫端分得出來。
+let failed=false;
+function fail(error,fallback){
+ clearTimeout(hardTimer);
+ process.exitCode=1;
+ if(failed) return;
+ failed=true;
+ process.stderr.write(error.message==='request_timeout'?'request_timeout':error.code||fallback);
+}

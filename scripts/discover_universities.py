@@ -162,7 +162,10 @@ def _office_links(page, visited):
 
 def rule_find(browser, home, base):
     """規則版本（最多兩跳）：首頁 -> 行政／學務處室（hop-1，最多 3 站）-> 生輔／獎助子單位（hop-2，每站最多 2 站）。"""
-    page = browser.open(home, base)
+    try:
+        page = browser.open(home, base)
+    except ScanError:
+        return []
     found = keyword_links(page)
     visited = {home, page["url"]}
     explored = 0
@@ -324,7 +327,10 @@ def discover(school, browser, provider, cache, budget):
             steps = attempt_steps
             if all(p in paused for p in candidates):
                 budget["paused"] = "model_paused_after_429"
-    rule_links = rule_find(browser, home, base)
+    try:
+        rule_links = rule_find(browser, home, base)
+    except ScanError:
+        rule_links = []
     checked = {}
     for link in model_links + rule_links:
         if link["url"] not in checked and browser.used < browser.fetcher.config["max_requests"]:

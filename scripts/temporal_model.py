@@ -337,6 +337,9 @@ def model_for_temporal(tokenizer_path, environ=None):
 
 
 def source_allowed(candidate, profile):
+    # 省略 enabled 視為啟用，與 scan_sources 一致。
+    if not profile or not profile.get("enabled", True):
+        return False
     host = urlsplit(candidate["source_metadata"]["url"]).hostname
     return (
         candidate["source_metadata"]["evidence_mode"] == "short_excerpt"

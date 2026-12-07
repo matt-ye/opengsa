@@ -3,13 +3,14 @@ from copy import deepcopy
 from io import BytesIO
 import json
 from pathlib import Path
+import subprocess
 import unittest
 from unittest.mock import patch
 
 from pypdf import PdfWriter
 from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
 from scripts.scan_sources import (MAX_REFETCH_ATTEMPTS, ROOT, VERSION, Fetcher, ScanError, digest, evidence_mentions,
-                                 html_document, markdown_report, pdf_document, robots_policy, safe_url, read_any_source, resolved_revisions, scan, scan_and_extract, validate_config)
+                                 html_document, markdown_report, node_get, pdf_document, robots_policy, safe_url, read_any_source, resolved_revisions, scan, scan_and_extract, validate_config)
 
 CONFIG = json.loads((ROOT / "data/scan-sources.json").read_text(encoding="utf-8"))
 
@@ -522,6 +523,28 @@ class HostSpacingDefaultTests(unittest.TestCase):
         with patch.dict('os.environ',{'OPENGSA_FIXTURES':'x'}),patch('scripts.scan_sources.time.sleep') as sleep:
             scan_sources.pause(3)
         sleep.assert_called_once_with(3)
+
+
+class TransportTimeoutTests(unittest.TestCase):
+    """單站逾時要變成 ScanError，而且不重試。"""
+
+    def test_node_get_turns_subprocess_timeout_into_scan_error(self):
+        with patch('scripts.scan_sources.subprocess.run',side_effect=subprocess.TimeoutExpired('node',23)):
+            with self.assertRaisesRegex(ScanError,'^transport_timeout$'):
+                node_get('https://example.org/a',{},100)
+
+    def test_timeout_pauses_host_without_retry(self):
+        calls=[]
+        def transport(url,headers,limit):
+            calls.append(url)
+            if url.endswith('/robots.txt'):return response(status=404)
+            raise ScanError('transport_timeout')
+        config={'allowed_hosts':['example.org'],'max_requests':5,'minimum_host_interval_seconds':3,'max_run_seconds':60}
+        fetcher=Fetcher(config,transport=transport,sleeper=lambda _:None)
+        with self.assertRaisesRegex(ScanError,'^transport_timeout$'):
+            fetcher.get('https://example.org/a',{},100)
+        self.assertEqual(fetcher.blocked['example.org'],'transport_timeout_host_paused')
+        self.assertEqual(calls,['https://example.org/robots.txt','https://example.org/a'])
 
 
 if __name__=='__main__':

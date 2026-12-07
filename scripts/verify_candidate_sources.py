@@ -44,7 +44,7 @@ def check(fetcher, url, dead_hosts):
     except ScanError as error:
         if str(error) == "run_budget_exhausted":
             raise
-        if str(error) in ("transport_error", "robots_unavailable"):
+        if str(error) in ("transport_error", "transport_timeout", "robots_unavailable"):
             dead_hosts[host] = str(error)
         return {"status": str(error)}
     except subprocess.TimeoutExpired:

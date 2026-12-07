@@ -138,6 +138,35 @@ class RadarProposalTests(unittest.TestCase):
         self.assertEqual({(c['title'],c['source_metadata']['url']) for c in kept},{('甲獎學金','https://a.test/p'),('甲獎學金表格','https://a.test/x.pdf'),('甲獎學金','https://b.test/p')})
         self.assertEqual(sorted(r['reason'] for r in dropped),['same_document','same_title_same_site'])
 
+    def _prepare_against(self,old_title,old_url,new_title,new_url):
+        """在庫放一張合成的流程卡，再送進一張新卡。"""
+        bundle,config=self._synthetic_candidate_for_url('SYNTH-new',new_url,'b'*64)
+        bundle['candidates'][0]['title']=new_title
+        config['allowed_hosts']+=['a.example.test','school.example.edu.tw']
+        old=self.card(old_title,old_url);old['candidate_id']='SYNTH-old'
+        def stand_in(cards,existing=()):
+            # 只替換比對用的在庫清單，避免合成卡進到後面的完整資料驗證。
+            return distinct_named_cards(cards,[old] if existing else ())
+        with patch('scripts.propose_radar_update.distinct_named_cards',stand_in):
+            _,summary=prepare(bundle,config)
+        return summary
+
+    def test_incoming_card_is_checked_against_cards_already_in_stock(self):
+        title='114年某某紀念基金會清寒研究獎學金'
+        for new_title,new_url,reason in ((title,'https://a.example.test/new','same_title_same_site'),
+                ('[轉知] '+title,'https://school.example.edu.tw/news','same_program_cross_site')):
+            with self.subTest(reason=reason):
+                summary=self._prepare_against(title,'https://a.example.test/old',new_title,new_url)
+                self.assertEqual([(r['reason'],r['duplicate_of']) for r in summary['dropped_not_distinct']],[(reason,'SYNTH-old')])
+                self.assertEqual((summary['accepted_for_radar_proposal'],summary['withheld_failed_checks']),(0,0))
+
+    def test_different_years_are_not_duplicates(self):
+        for host in ('a','b'):
+            with self.subTest(host=host):
+                kept,dropped=distinct_named_cards([self.card('115年某某紀念基金會清寒研究獎學金',f'https://{host}.test/new')],
+                    existing=[self.card('114年某某紀念基金會清寒研究獎學金','https://a.test/old')])
+                self.assertEqual((len(kept),dropped),(1,[]))
+
     def test_listing_page_title_is_not_a_program_name(self):
         for title in ('校內獎助學金一覽表  - 國立某大學','獎助學金資訊網','研究生獎助學金','校內獎學金','└ 校外獎助學金 ┘','某大學 學生事務處 | 獎助學金公告','::: 校內獎學金'):
             with self.subTest(title=title):

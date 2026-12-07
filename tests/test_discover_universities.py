@@ -111,6 +111,18 @@ class DiscoverTest(unittest.TestCase):
         self.assertIn("已經走過", seen[1][1]["content"])
         self.assertNotIn("最新消息", seen[1][1]["content"])  # 首頁的連結清單不再重送
 
+    def test_timeout_on_one_school_does_not_stop_the_next(self):
+        def flaky(url, headers, limit):
+            if "slow.edu.tw" in url:
+                raise du.ScanError("transport_timeout")
+            return transport(url, headers, limit)
+
+        shared = du.Browser(50, transport=flaky, sleeper=lambda _: None)
+        slow = {"id": "T000", "name": "逾時大學", "url": "https://www.slow.edu.tw/"}
+        first, second = [du.discover(s, shared, None, None, {"model_calls": 0}) for s in (slow, SCHOOL)]
+        self.assertEqual(first["status"], "home_unreachable:transport_timeout")
+        self.assertEqual(second["status"], "found")
+
     def test_off_site_links_are_refused(self):
         with self.assertRaises(du.ScanError):
             browser().open("https://evil.example.com/", "demo.edu.tw")

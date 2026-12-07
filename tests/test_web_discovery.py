@@ -19,6 +19,8 @@ from scripts.discover_web_sources import (
     QuotaLedger,
     TRACK_ORDER,
     approved_targets,
+    dedupe_url_key,
+    program_title_key,
     run_discovery,
 )
 
@@ -180,6 +182,80 @@ class WebDiscoveryTests(unittest.TestCase):
             picked = approved_targets(ticked_body, report["candidates"])
             self.assertEqual(len(picked), 1)
             self.assertEqual(picked[0]["id"], "W001")
+
+    def _discover(self, results, candidate_title=None):
+        """跑一次只含一個 Tavily 查詢的探索，回傳 report。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp) / "repo"
+            self._write_fake_repo(fake_root)
+            if candidate_title:
+                (fake_root / "data/candidates/extra.json").write_text(
+                    json.dumps({"candidates": [{"candidate_id": "cand-x", "title": candidate_title}]}),
+                    encoding="utf-8",
+                )
+            return run_discovery(
+                output_dir=Path(tmp) / "out",
+                queries_path=ROOT / "data/discovery-queries.json",
+                providers_arg="tavily",
+                tavily_cap=1,
+                root=fake_root,
+                environ={"OPENGSA_TAVILY_API_KEY": "tvly-test"},
+                transport=lambda req, timeout=25: FakeHTTPResponse(
+                    {"results": [{"url": url, "title": title} for url, title in results]}
+                ),
+            )
+
+    def test_noise_hosts_are_blocked(self):
+        report = self._discover(
+            [
+                ("https://www.tavily.com/knowledge/company/x", "a"),
+                ("https://someone.substack.com/p/x", "b"),
+                ("https://www.scribd.com/document/1", "c"),
+                ("https://getaiperks.com/x", "d"),
+            ]
+        )
+        self.assertEqual(report["filtered_counts"]["blocked_host"], 4)
+        self.assertEqual(report["candidates"], [])
+
+    def test_url_variants_are_one_source(self):
+        report = self._discover(
+            [
+                ("http://www.new.org.tw/a//b/?utm_source=x&id=1", "甲"),
+                ("https://new.org.tw/a/b?id=1&fbclid=y#top", "乙"),
+                ("http://edu.tw/known-award/", "丙"),
+            ]
+        )
+        self.assertEqual([c["url"] for c in report["candidates"]], ["http://www.new.org.tw/a//b/?utm_source=x&id=1"])
+        self.assertEqual(report["filtered_counts"]["known_or_seen"], 2)
+        key = dedupe_url_key("https://a.test/%3F/%E7%8D%8E")
+        self.assertEqual(dedupe_url_key(key), key)
+
+    def test_same_program_title_across_sites_is_kept_once(self):
+        title = "勞動部114學年度第2學期失業勞工子女就學補助"
+        report = self._discover(
+            [("https://a.gov.tw/1", title), ("https://b.edu.tw/2", f"[轉知] {title} - 某某高中")]
+        )
+        self.assertEqual(len(report["candidates"]), 1)
+        self.assertEqual(report["filtered_counts"]["duplicate_program_title"], 1)
+        known = self._discover(
+            [("https://b.edu.tw/2", "[轉知] 114學年度第2學期失業勞工子女就學補助 - 某某高中")],
+            candidate_title="失業勞工子女就學補助",
+        )
+        self.assertEqual(known["candidates"], [])
+        self.assertEqual(known["filtered_counts"]["duplicate_program_title"], 1)
+
+    def test_other_years_and_generic_titles_are_not_deduplicated(self):
+        report = self._discover(
+            [
+                ("https://a.org.tw/114", "114年度某某特定基金會優秀獎學金"),
+                ("https://a.org.tw/115", "115年度某某特定基金會優秀獎學金"),
+                ("https://a.org.tw/g", "獎助學金"),
+                ("https://b.org.tw/g", "獎助學金"),
+            ]
+        )
+        self.assertEqual(len(report["candidates"]), 4)
+        self.assertEqual(program_title_key("2026年度某某特定基金會優秀獎學金")[1], "2026")
+        self.assertEqual(program_title_key("某某營隊補助 6/12-7/3 K-12")[0], "某某營隊補助61273k12")
 
     def test_monthly_quota_cap_clamp_and_429_circuit_breaker(self):
         with tempfile.TemporaryDirectory() as tmp:
