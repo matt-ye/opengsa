@@ -16,14 +16,18 @@ from scripts.threads_digest import (
     MAX_POSTS_PER_RUN,
     ROTATION_TOPICS,
     THREADS_HARD_CHAR_LIMIT,
+    TOPIC_CONFIG,
     build_announcement_posts,
     build_thread_posts,
     collect_digest_items,
     draft_issue_markdown,
     extract_posts_from_issue_markdown,
+    extract_topic_tag_from_issue_markdown,
     publish_thread,
     refresh_threads_token,
     resolve_topic,
+    resolve_topic_tag,
+    sanitize_topic_tag,
     verify_threads_auth,
 )
 
@@ -262,6 +266,55 @@ class ThreadsDigestTests(unittest.TestCase):
             publish_thread(["單則測試"], "123456789", token, transport=failing_transport, container_wait_seconds=0)
         self.assertNotIn(token, str(ctx.exception))
         self.assertIn("[REDACTED]", str(ctx.exception))
+
+    def test_sanitize_and_resolve_topic_tag(self):
+        self.assertEqual(sanitize_topic_tag(" #近期截止獎助 "), "近期截止獎助")
+        self.assertEqual(sanitize_topic_tag("字" * 50), "字" * 50)
+        for bad in (None, "", "  ", "#", "字" * 51, "a.b", "A&B"):
+            self.assertEqual(sanitize_topic_tag(bad), "", bad)
+        for topic in TOPIC_CONFIG:
+            tag = resolve_topic_tag(topic)
+            self.assertTrue(0 < len(tag) <= 50, topic)
+            self.assertFalse(set("#.&") & set(tag), topic)
+        self.assertEqual(resolve_topic_tag("unknown"), "獎助學金資訊")
+
+    def test_topic_tag_round_trips_through_issue_markdown(self):
+        md = draft_issue_markdown({"topic": "grad", "as_of": "2026-12-05"}, ["首則"])
+        self.assertIn("- Threads 主題標籤：`碩博研究獎助`", md)
+        self.assertEqual(extract_topic_tag_from_issue_markdown(md), "碩博研究獎助")
+
+        edited = md.replace("標籤：`碩博研究獎助`", "標籤：`#自訂標籤`")
+        self.assertEqual(extract_topic_tag_from_issue_markdown(edited), "自訂標籤")
+
+        legacy = md.replace("- Threads 主題標籤：`碩博研究獎助`\n", "")
+        self.assertNotIn("Threads 主題標籤", legacy)
+        self.assertEqual(extract_topic_tag_from_issue_markdown(legacy.replace("\n", "\r\n")), "碩博研究獎助")
+        self.assertEqual(extract_topic_tag_from_issue_markdown("# 無 metadata"), "")
+
+    def test_publish_thread_sends_topic_tag_on_every_post_or_not_at_all(self):
+        def run(**kwargs):
+            creates = []
+
+            def transport(req, timeout=25):
+                if req.full_url.endswith("/threads"):
+                    creates.append(urllib.parse.parse_qs(req.data.decode("utf-8")))
+                return FakeHTTPResponse({"id": "x"})
+
+            result = publish_thread(["一", "二", "三"], "123", "THQW-SYNTH", transport=transport, container_wait_seconds=0, **kwargs)
+            self.assertTrue(result["published"])
+            self.assertEqual(len(creates), 3)
+            return result, creates
+
+        result, creates = run(topic_tag="#近期截止獎助")
+        self.assertEqual(result["topic_tag"], "近期截止獎助")
+        for params in creates:
+            self.assertEqual(params["topic_tag"], ["近期截止獎助"])
+
+        for kwargs in ({}, {"topic_tag": "a.b"}, {"topic_tag": "A&B"}):
+            result, creates = run(**kwargs)
+            self.assertIsNone(result["topic_tag"])
+            for params in creates:
+                self.assertNotIn("topic_tag", params)
 
     def test_refresh_threads_token_returns_new_token_and_redacts_failures(self):
         old_token = "THQW-OLD-TOKEN-111"

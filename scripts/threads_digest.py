@@ -41,6 +41,7 @@ THREADS_REFRESH_URL = "https://graph.threads.net/refresh_access_token"
 THREADS_HARD_CHAR_LIMIT = 500
 THREADS_SOFT_CHAR_LIMIT = 460
 MAX_POSTS_PER_RUN = 4
+THREADS_TOPIC_TAG_MAX_LEN = 50
 DEFAULT_TIMEOUT_SECONDS = 25
 
 PERIOD_CONFIG = {
@@ -215,6 +216,18 @@ def resolve_topic(topic="auto", as_of=None, event_schedule=None):
     if topic not in (*TOPIC_CONFIG, "all"):
         raise ValueError(f"Unsupported topic: {topic}")
     return topic
+
+
+def sanitize_topic_tag(tag):
+    """Return a Threads API-safe topic_tag, or "" when it cannot be sent."""
+    clean = str(tag or "").strip().lstrip("#").strip()
+    if len(clean) > THREADS_TOPIC_TAG_MAX_LEN or "." in clean or "&" in clean:
+        return ""
+    return clean
+
+
+def resolve_topic_tag(topic):
+    return sanitize_topic_tag(TOPIC_CONFIG.get(topic, {}).get("post_tag", "#獎助學金資訊"))
 
 
 def _clean_display_title(raw_title):
@@ -433,6 +446,7 @@ def collect_digest_items(
         "schema_version": "threads-digest-2",
         "topic": resolved_topic,
         "topic_label": tcfg.get("label", "獎助動態"),
+        "topic_tag": resolve_topic_tag(resolved_topic),
         "tone": tcfg.get("default_tone", "casual"),
         "period": period,
         "period_label": cfg["label"],
@@ -657,14 +671,26 @@ def extract_posts_from_issue_markdown(markdown_text):
     return posts
 
 
+def extract_topic_tag_from_issue_markdown(markdown_text):
+    """Read the reviewer-editable topic tag; older drafts fall back to the topic key."""
+    text = str(markdown_text or "")
+    tag = re.search(r"^- Threads 主題標籤：`([^`\r\n]+)`", text, flags=re.MULTILINE)
+    if tag:
+        return sanitize_topic_tag(tag.group(1))
+    topic = re.search(r"^- 主題：`([^`\r\n]+)`", text, flags=re.MULTILINE)
+    return resolve_topic_tag(topic.group(1)) if topic else ""
+
+
 def draft_issue_markdown(digest, posts, publish_result=None):
     topic = digest.get("topic", "all")
     topic_label = digest.get("topic_label") or TOPIC_CONFIG.get(topic, {}).get("label", digest.get("period_label", ""))
     tone = digest.get("tone", "casual")
+    topic_tag = sanitize_topic_tag(digest.get("topic_tag")) or resolve_topic_tag(topic)
     lines = [
         f"# Threads 草稿審核｜{topic_label}（{digest['as_of']}）",
         "",
         f"- 主題：`{topic}`（{topic_label}）· 語氣：`{tone}` · 基準日：`{digest['as_of']}`",
+        *([f"- Threads 主題標籤：`{topic_tag}`"] if topic_tag else []),
         f"- 篩選摘要：主題總收錄 `{digest.get('total_topic_programmes', 0)}` 項 · 近期截止 `{digest.get('expiring_count', 0)}` 項 · 新增／更新 `{digest.get('new_count', 0)}` 項",
         f"- 狀態：{'待審核發布（共 ' + str(len(posts)) + ' 則）' if posts else '本期無符合項目，略過不發'}",
         "- 審核操作：可直接編輯下方 ` ```text ` 區塊文字；確認無誤後加上 **`threads-approved`** 標籤即自動送發至 Threads，若不發則直接關閉 Issue。",
@@ -724,6 +750,7 @@ def publish_thread(
     transport=_default_urlopen,
     sleep_fn=time.sleep,
     container_wait_seconds=1.5,
+    topic_tag=None,
 ):
     """Publish a sequential text reply thread using Meta Threads two-step container API."""
     if not posts:
@@ -740,6 +767,7 @@ def publish_thread(
     create_url = f"{THREADS_GRAPH_BASE}/{user_segment}/threads"
     publish_url = f"{THREADS_GRAPH_BASE}/{user_segment}/threads_publish"
 
+    clean_tag = sanitize_topic_tag(topic_tag)
     published_ids = []
     parent_id = None
     for idx, text in enumerate(posts):
@@ -748,6 +776,8 @@ def publish_thread(
             "text": text,
             "access_token": access_token,
         }
+        if clean_tag:
+            create_params["topic_tag"] = clean_tag
         if idx > 0 and parent_id:
             create_params["reply_to_id"] = parent_id
         created = _post_form(create_url, create_params, access_token, transport=transport)
@@ -775,7 +805,7 @@ def publish_thread(
             }
         published_ids.append(post_id)
         parent_id = post_id
-    return {"published": True, "reason": "ok", "post_ids": published_ids}
+    return {"published": True, "reason": "ok", "post_ids": published_ids, "topic_tag": clean_tag or None}
 
 
 def refresh_threads_token(access_token, transport=_default_urlopen):
@@ -904,7 +934,8 @@ def main():
         posts = extract_posts_from_issue_markdown(body)
         user_id = os.environ.get("OPENGSA_THREADS_USER_ID", "").strip()
         token = os.environ.get("OPENGSA_THREADS_ACCESS_TOKEN", "").strip()
-        publish_result = publish_thread(posts, user_id, token)
+        topic_tag = extract_topic_tag_from_issue_markdown(body)
+        publish_result = publish_thread(posts, user_id, token, topic_tag=topic_tag)
         print(json.dumps({"posts": len(posts), **publish_result}, ensure_ascii=False))
         sys.exit(0 if publish_result.get("published") else 1)
 
@@ -923,6 +954,7 @@ def main():
             "schema_version": "threads-digest-2",
             "topic": "announcement",
             "topic_label": TOPIC_CONFIG["announcement"]["label"],
+            "topic_tag": resolve_topic_tag(resolved_topic),
             "tone": args.tone or "formal",
             "period": args.period,
             "period_label": PERIOD_CONFIG[args.period]["label"],
@@ -948,7 +980,9 @@ def main():
     if args.publish:
         user_id = os.environ.get("OPENGSA_THREADS_USER_ID", "").strip()
         token = os.environ.get("OPENGSA_THREADS_ACCESS_TOKEN", "").strip()
-        publish_result = publish_thread(posts, user_id, token)
+        publish_result = publish_thread(
+            posts, user_id, token, topic_tag=digest.get("topic_tag") or resolve_topic_tag(digest["topic"])
+        )
 
     out_dir = Path(args.output)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -966,6 +1000,7 @@ def main():
         json.dumps(
             {
                 "topic": digest["topic"],
+                "topic_tag": digest.get("topic_tag") or resolve_topic_tag(digest["topic"]),
                 "tone": digest["tone"],
                 "period": digest["period"],
                 "as_of": digest["as_of"],
