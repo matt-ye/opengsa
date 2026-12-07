@@ -28,6 +28,25 @@ def same_program(left,right):
     left,right=(re.sub(r'\W+','',title).casefold() for title in (left,right))
     return min(len(left),len(right))>=6 and (left in right or right in left)
 
+# 通用泛稱：很多單位各自辦同名方案，不能只憑名稱判定重複（discover_web_sources 也用）。
+GENERIC_TITLE_STEMS=frozenset(('獎助學金','急難救助','急難慰助','急難慰問金','清寒優秀學生獎學金','清寒學生獎學金','優秀學生獎學金',
+    '研究生獎學金','研究生獎助學金','低收入戶助學金','低收入戶學生助學金','新住民子女獎學金','原住民學生獎學金',
+    'scholarship','financialaid','travelgrant','studentscholarship'))
+# 民國年要接「年／學年」或學期代碼才算，西元年排除金額；中文字也算 \w，所以不用 \b。
+TITLE_YEAR=re.compile(r'(?<!\d)(1[01]\d)(?=\s*(?:學)?年|-[12](?!\d)|[12](?!\w))|(?<!\d)(20\d{2})(?![\d元萬名])')
+
+def title_year(title):
+    """標題裡的明確年度；沒有就回空字串。"""
+    match=TITLE_YEAR.search(title)
+    return (match.group(1) or match.group(2)) if match else ''
+
+def _cross_site_stem(title):
+    """跨站比對用的專有詞幹：去掉公告標記、開頭年度學期、單位尾綴和文件尾詞。"""
+    title=re.sub(r'^(?:\s|【[^】]*】|\[[^\]]*\]|轉知|轉發|函轉|\d{2,4}\s*(?:學)?年度?|第\s*[12一二]\s*學期|[上下]學期)+','',title)
+    title=re.split(r'[｜|]|\s+[-—–]\s+',title)[0]
+    title=re.sub(r'申請公告|訊息公告|申請辦法|實施要點|設置要點|作業要點|甄選簡章|簡章','',title)
+    return re.sub(r'\W+','',title).casefold()
+
 def retire_hand_cards(good,replaced_urls=()):
     """新卡取代同方案的手寫卡，不論舊卡的網址（舊網址常是錯的）。同網址不代表同方案（同校首頁可能有急難金和獎學金），認不出來就不刪，交給人判斷。"""
     baseline=read(ROOT/HAND_BASELINE);known=set(baseline['candidate_ids'])
@@ -77,25 +96,49 @@ GENERIC_TITLE=re.compile(r'一覽表?|資訊網|專區|相關辦法|獎助學金
 # 申請表、報告書、流程圖、修正對照表都只是附件，不是方案說明；「獎助學金申請相關表單」這種表單下載頁也是。
 FORM_DOCUMENT=re.compile(r'申請[表書]|表單(?![／/]?辦法)|報名表|推薦表|報告書|對照表|流程|附表|說明表|標準表|檢核表|切結書|應繳文件|應計列|Q\s*&?\s*A\b|shinsehyo|houkokusho|application[-_ ]?form',re.I)
 
-def distinct_named_cards(cards):
-    """同一份文件只留一張（同一 PDF 可能從多個入口讀到），同網站同標題也只留一張（常是同方案的申請表、報告表）；
-    標題看不出方案的不成卡。都列在提案摘要，不是靜默丟棄。"""
+def _source_priority(card):
+    """官方層級優先（政府、法人、學校、其他），同層級網頁優先於附件（內容通常比表格完整）。"""
+    parts=urlsplit(card['source_metadata']['url']);host=parts.hostname or ''
+    tier=0 if host.endswith('.gov.tw') else 1 if host.endswith(('.org.tw','.org')) else 2 if host.endswith('.edu.tw') else 3
+    return tier,bool(re.search(r'\.(?:pdf|docx?|odt)$',parts.path,re.I))
+
+def _duplicate_reason(card,others):
+    """和已留下或已在庫的卡比對；兩邊都有明確年度且不同，就是不同梯次。回傳（原因, 對方卡片）。"""
+    # 比對時忽略開頭的年度：「115年單親培力計畫」附件和「單親培力計畫」網頁是同一方案。
+    plain=lambda title:re.sub(r'\W+','',re.sub(r'^\d{2,4}\s*(?:學)?年度?','',title.strip())).casefold()
+    host=urlsplit(card['source_metadata']['url']).hostname;year=title_year(card['title'])
+    peers=[o for o in others if not year or title_year(o['title']) in ('',year)]
+    same_site=[o for o in peers if urlsplit(o['source_metadata']['url']).hostname==host]
+    for other in same_site:
+        if plain(other['title'])==plain(card['title']):return 'same_title_same_site',other
+    # 同站一個標題包含另一個（「不利處境學生助學金」與「…不利處境學生助學金申請簡介」）是同一方案的不同文件。
+    for other in same_site:
+        if same_program(other['title'],card['title']):return 'same_program_same_site',other
+    # 跨站只認完全相同的長專有詞幹，寧可多留給人審。
+    stem=_cross_site_stem(card['title'])
+    if len(stem)>=10 and stem not in GENERIC_TITLE_STEMS:
+        for other in peers:
+            if urlsplit(other['source_metadata']['url']).hostname!=host and _cross_site_stem(other['title'])==stem:
+                return 'same_program_cross_site',other
+    return None,None
+
+def distinct_named_cards(cards,existing=()):
+    """同一份文件只留一張（同一 PDF 可能從多個入口讀到），同方案也只留一張（常是申請表、報告表或轉貼公告）；
+    標題看不出方案的不成卡。existing 是已在庫的卡，只用來比對、不會回傳。都列在提案摘要，不是靜默丟棄。"""
     kept,seen,dropped=[],set(),[]
-    # 網頁優先於附件，內容通常比表格完整。
-    for card in sorted(cards,key=lambda c:bool(re.search(r'\.(?:pdf|docx?|odt)$',urlsplit(c['source_metadata']['url']).path,re.I))):
-        # 比對時忽略開頭的年度：「115年單親培力計畫」附件和「單親培力計畫」網頁是同一方案。
-        meta=card['source_metadata'];title=re.sub(r'\W+','',re.sub(r'^\d{2,4}\s*(?:學)?年度?','',card['title'].strip())).casefold()
+    known={c['candidate_id'] for c in existing}
+    for card in sorted(cards,key=_source_priority):
+        meta=card['source_metadata'];url=canonical_url(meta['url']);other=None
         reason=('generic_title' if GENERIC_TITLE.search(card['title']) else
                 'form_document' if FORM_DOCUMENT.search(card['title']+unquote(urlsplit(meta['url']).path)) else
-                'same_document' if canonical_url(meta['url']) in seen else
-                'same_title_same_site' if (urlsplit(meta['url']).hostname,title) in seen else
-                # 同站一個標題包含另一個（「不利處境學生助學金」與「…不利處境學生助學金申請簡介」）是同一方案的不同文件。
-                'same_program_same_site' if any(urlsplit(k['source_metadata']['url']).hostname==urlsplit(meta['url']).hostname
-                                                and same_program(k['title'],card['title']) for k in kept) else None)
+                'same_document' if url in seen else None)
+        if not reason:reason,other=_duplicate_reason(card,[*kept,*existing])
         if reason:
-            dropped.append({'candidate_id':card['candidate_id'],'title':card['title'],'url':meta['url'],'reason':reason})
+            row={'candidate_id':card['candidate_id'],'title':card['title'],'url':meta['url'],'reason':reason}
+            if other and (reason=='same_program_cross_site' or other['candidate_id'] in known):row['duplicate_of']=other['candidate_id']
+            dropped.append(row)
             continue
-        seen|={canonical_url(meta['url']),(urlsplit(meta['url']).hostname,title)}
+        seen.add(url)
         kept.append(card)
     return kept,dropped
 
@@ -117,11 +160,24 @@ def prepare(incoming,config,observations=None,replaced_urls=(),temporal=None):
     base=read(ROOT/'data/candidates/source-review.json')
     good=[deepcopy(c) for c in incoming['candidates'] if c['verification']['status'] in ACCEPT]
     good,dropped=distinct_named_cards(good)
+    if good:
+        # 再和在庫的流程卡比對。手寫卡和它們的網址要排除，否則新卡進不來、retire_hand_cards 無法取代舊卡；
+        # 同網址或同代號的舊卡是被更新的對象，也不算重複。
+        hand=set(read(ROOT/HAND_BASELINE)['candidate_ids'])
+        skip_urls={canonical_url(c['source_metadata']['url']) for c in good}|{canonical_url(u) for u in replaced_urls}
+        skip_urls|={canonical_url(c['source_metadata']['url']) for path in sorted((ROOT/'data/candidates').glob('*.json'))
+                    for c in read(path)['candidates'] if c['candidate_id'] in hand}
+        skip_ids=hand|{c['candidate_id'] for c in good}
+        existing=[c for c in base['candidates'] if c['candidate_id'] not in skip_ids
+                  and canonical_url(c['source_metadata']['url']) not in skip_urls]
+        good,dropped_existing=distinct_named_cards(good,existing=existing)
+        dropped+=dropped_existing
     good,withheld_contract=split_site_ready(good,incoming,config)
     if any(c['review']['promotion_ready'] or c['review'].get('independent_reviewer') for c in good):raise ValueError('automatic_approval_not_allowed')
     urls={c['source_metadata']['url'] for c in good}
     fresh_ids={c['candidate_id'] for c in good}
-    keep=[c for c in base['candidates'] if c['source_metadata']['url'] not in urls and c['candidate_id'] not in fresh_ids]
+    canon_urls={canonical_url(c['source_metadata']['url']) for c in good}
+    keep=[c for c in base['candidates'] if canonical_url(c['source_metadata']['url']) not in canon_urls and c['candidate_id'] not in fresh_ids]
     merged={**base,'generated_at':base['generated_at'] if incoming['as_of']<base['as_of'] else incoming['generated_at'],'as_of':max(base['as_of'],incoming['as_of']),
         'model_enabled':incoming['model_enabled'],'model_calls':incoming['model_calls'],'candidates':keep+good}
     merged.pop('model_usage',None) # No stale usage claims from an unrelated scan.

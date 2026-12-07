@@ -25,6 +25,7 @@ if str(ROOT) not in sys.path:
 from scripts.audit_providers import NoRedirect
 from scripts.audit_sources import canonical_url
 from scripts.expand_sources import read, save
+from scripts.propose_radar_update import GENERIC_TITLE_STEMS, title_year
 from scripts.run_source_intake import safe_text
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
@@ -81,6 +82,23 @@ BLOCKED_HOST_SUFFIXES = (
     "medium.com",
     "pixnet.net",
     "line.me",
+    "tavily.com",
+    "substack.com",
+    "scribd.com",
+    "getaiperks.com",
+)
+
+TRACKING_PARAMS = {"fbclid", "gclid", "mc_cid", "mc_eid", "ref", "spm", "from"}
+
+_NOTICE = r"(?:【[^】]*】|\[[^\]]*\]|轉知|轉發|函轉|生活組公告|生輔組公告)"
+_NOTICE_EDGE = re.compile(rf"^[\s:：]*{_NOTICE}[\s:：]*|[\s:：]*{_NOTICE}[\s:：]*$")
+_YEAR_TERMS = re.compile(
+    r"(?<!\d)(?:20\d{2}|1[01]\d)\s*(?:學年度|學年|年度|年)"
+    r"|(?<!\d)1[01]\d(?:-[12](?!\d)|[12](?!\w))"
+    r"|第\s*[12一二]\s*學期|[上下]學期|學期"
+)
+_TITLE_TAIL = re.compile(
+    "申請公告|訊息公告|最新消息|申請資訊|申請辦法|實施要點|實施計畫|設置要點|作業要點|甄選簡章|簡章|開始申請|受理申請|申請表"
 )
 
 TRACK_ORDER = ("tw_scholarships", "k12", "ai_academic", "overseas")
@@ -114,6 +132,69 @@ def _is_blocked_host(host):
     if not h:
         return True
     return any(h == suffix or h.endswith("." + suffix) for suffix in BLOCKED_HOST_SUFFIXES)
+
+
+def dedupe_url_key(url):
+    """去重專用鍵（不對外輸出）：忽略 scheme、www.、結尾斜線、追蹤參數與 fragment。"""
+    parts = urllib.parse.urlsplit(canonical_url(url))
+    host = parts.hostname.removeprefix("www.")
+    if parts.port not in (None, 80, 443):
+        host += f":{parts.port}"
+    path = re.sub(r"/{2,}", "/", urllib.parse.unquote(parts.path)).rstrip("/") or "/"
+    # 保留字元重新編碼，鍵再套一次本函式（state.json 讀回）結果才會相同。
+    path = re.sub(r"[%?#<>]", lambda m: f"%{ord(m[0]):02X}", path)
+    query = sorted(
+        (k, v)
+        for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+        if not (k.lower().startswith("utm_") or k.lower() in TRACKING_PARAMS)
+    )
+    return urllib.parse.urlunsplit(("https", host, path, urllib.parse.urlencode(query), ""))
+
+
+def _url_key_or_none(url):
+    url = (url or "").strip()
+    if not url.startswith(("http://", "https://")):
+        return None
+    try:
+        return dedupe_url_key(url)
+    except ValueError:
+        return None
+
+
+def _strip_notices(text):
+    text = text.strip()
+    while True:
+        stripped = _NOTICE_EDGE.sub("", text).strip()
+        if stripped == text:
+            return text
+        text = stripped
+
+
+def program_title_key(title):
+    """回傳 (方案詞幹, 年度)；認不出專一方案時回傳 None，不做標題去重。"""
+    text = _strip_notices(title or "")
+    # 只切直線或前後有空白的破折號，不能切到 6/12-7/3、K-12。
+    head = re.split(r"[｜|]|\s+[-—–]\s+", text, maxsplit=1)[0]
+    if len(re.sub(r"\s", "", head)) >= 8:
+        text = _strip_notices(head)
+    year = title_year(text)
+    text = _YEAR_TERMS.sub("", text)
+    if year:
+        text = text.replace(year, "")  # 沒接「年」的西元年，例如 "2026 Fellowship"
+    text = _TITLE_TAIL.sub("", text)
+    stem = re.sub(r"\W+", "", text).casefold()
+    if len(stem) < 8 or stem in GENERIC_TITLE_STEMS:
+        return None
+    return stem, year
+
+
+def _is_duplicate_title(title_map, core_stem, year):
+    years = title_map.get(core_stem)
+    return years is not None and (not year or "" in years or year in years)
+
+
+def _record_title(title_map, core_stem, year):
+    title_map.setdefault(core_stem, set()).add(year)
 
 
 def classify_host(host):
@@ -265,67 +346,64 @@ class QuotaLedger:
 
 
 def known_inventory(root=ROOT):
-    """Collect already tracked/dismissed canonical URLs and allowed hosts from repo data."""
+    """Collect already tracked/dismissed URL dedupe keys, program titles and allowed hosts from repo data."""
     root = Path(root)
     known_urls = set()
+    known_titles = {}
     allowed_hosts = set()
     source_urls_by_id = {}
     cand_urls_by_id = {}
+
+    def add_url(url):
+        key = _url_key_or_none(url)
+        if key:
+            known_urls.add(key)
+        return key
+
+    def add_title(title):
+        found = program_title_key(title)
+        if found:
+            _record_title(known_titles, *found)
 
     cfg_path = root / "data/scan-sources.json"
     if cfg_path.exists():
         cfg = read(cfg_path)
         allowed_hosts.update((h or "").lower() for h in cfg.get("allowed_hosts") or [])
         for src in cfg.get("sources") or []:
-            u = (src.get("url") or "").strip()
-            if u.startswith(("http://", "https://")):
-                try:
-                    cu = canonical_url(u)
-                    known_urls.add(cu)
-                    source_urls_by_id[src["id"]] = cu
-                except ValueError:
-                    pass
+            key = add_url(src.get("url"))
+            if key:
+                source_urls_by_id[src["id"]] = key
 
     ep_path = root / "data/entry-pages.json"
     if ep_path.exists():
-        ep = read(ep_path)
-        for page in ep.get("pages") or []:
-            u = (page.get("url") or "").strip()
-            if u.startswith(("http://", "https://")):
-                try:
-                    known_urls.add(canonical_url(u))
-                except ValueError:
-                    pass
+        for page in read(ep_path).get("pages") or []:
+            add_url(page.get("url"))
+
+    pilot_path = root / "data/pilot.json"
+    if pilot_path.exists():
+        for src in read(pilot_path).get("sources") or []:
+            add_url(src.get("url"))
+            add_title(src.get("title") or "")
 
     for cpath in sorted((root / "data/candidates").glob("*.json")):
         bundle = read(cpath)
         for cand in bundle.get("candidates") or []:
-            meta_url = ((cand.get("source_metadata") or {}).get("url") or "").strip()
-            if meta_url.startswith(("http://", "https://")):
-                try:
-                    cu = canonical_url(meta_url)
-                    known_urls.add(cu)
-                    cand_urls_by_id[cand["candidate_id"]] = cu
-                except ValueError:
-                    pass
+            add_title(cand.get("title") or "")
+            key = add_url((cand.get("source_metadata") or {}).get("url"))
+            if key:
+                cand_urls_by_id[cand["candidate_id"]] = key
 
     rev_path = root / "data/scan-reviews.json"
     if rev_path.exists():
         rev = read(rev_path)
         for item in rev.get("reviews") or []:
-            for key in ("url",):
-                u = (item.get(key) or "").strip()
-                if u.startswith(("http://", "https://")):
-                    try:
-                        known_urls.add(canonical_url(u))
-                    except ValueError:
-                        pass
+            add_url(item.get("url"))
             if item.get("source_id") in source_urls_by_id:
                 known_urls.add(source_urls_by_id[item["source_id"]])
             if item.get("candidate_id") in cand_urls_by_id:
                 known_urls.add(cand_urls_by_id[item["candidate_id"]])
 
-    return {"known_urls": known_urls, "allowed_hosts": allowed_hosts}
+    return {"known_urls": known_urls, "known_titles": known_titles, "allowed_hosts": allowed_hosts}
 
 
 def _interleave_by_track(queries):
@@ -435,15 +513,26 @@ def run_discovery(
     )
 
     inventory = known_inventory(root=root)
-    known_urls = set(inventory["known_urls"]) | set(state.get("seen_urls") or [])
+    # 舊版 state.json 存原始網址，讀入時一律轉成去重鍵。
+    seen_url_keys = [k for k in map(_url_key_or_none, state.get("seen_urls") or []) if k]
+    known_urls = inventory["known_urls"] | set(seen_url_keys)
+    known_titles = inventory["known_titles"]
+    stored = state.get("seen_titles") or []
+    if isinstance(stored, dict):
+        stored = [{"stem": stem, "year": year} for stem, years in stored.items() for year in years]
+    seen_title_pairs = [(row["stem"], row.get("year") or "") for row in stored]
+    for pair in seen_title_pairs:
+        _record_title(known_titles, *pair)
     allowed_hosts = inventory["allowed_hosts"]
 
     http_calls = 0
     paused_providers = {}
     query_runs = []
     candidates = []
-    filtered_counts = {"known_or_seen": 0, "blocked_host": 0, "invalid_url": 0}
-    run_seen_urls = set()
+    filtered_counts = {"known_or_seen": 0, "blocked_host": 0, "invalid_url": 0, "duplicate_program_title": 0}
+    run_seen_urls = {}  # 用 dict 保留順序，裁切時才是留最近的
+    run_seen_titles = {}
+    new_title_pairs = []
 
     for q in plan:
         provider = q["assigned_provider"]
@@ -531,6 +620,7 @@ def run_discovery(
                 continue
             try:
                 norm_url = canonical_url(raw_url)
+                url_key = dedupe_url_key(norm_url)
             except ValueError:
                 filtered_counts["invalid_url"] += 1
                 continue
@@ -538,10 +628,17 @@ def run_discovery(
             if _is_blocked_host(host):
                 filtered_counts["blocked_host"] += 1
                 continue
-            if norm_url in known_urls or norm_url in run_seen_urls:
+            if url_key in known_urls or url_key in run_seen_urls:
                 filtered_counts["known_or_seen"] += 1
                 continue
-            run_seen_urls.add(norm_url)
+            found = program_title_key(item.get("title") or "")
+            if found:
+                if _is_duplicate_title(known_titles, *found) or _is_duplicate_title(run_seen_titles, *found):
+                    filtered_counts["duplicate_program_title"] += 1
+                    continue
+                _record_title(run_seen_titles, *found)
+                new_title_pairs.append(found)
+            run_seen_urls[url_key] = None
             accepted_here += 1
             cid = f"W{len(candidates) + 1:03d}"
             candidates.append(
@@ -574,7 +671,11 @@ def run_discovery(
         ledger.save()
         if plan:
             state["cursor"] = next_cursor
-        state["seen_urls"] = sorted(set(state.get("seen_urls") or []) | run_seen_urls)[-2000:]
+        state["seen_urls"] = list(dict.fromkeys([*seen_url_keys, *run_seen_urls]))[-2000:]
+        state["seen_titles"] = [
+            {"stem": stem, "year": year}
+            for stem, year in list(dict.fromkeys([*seen_title_pairs, *new_title_pairs]))[-2000:]
+        ]
         save(state_path, state)
 
     report = {
@@ -623,6 +724,11 @@ def issue_markdown(report):
         "",
         f"- 本輪模式：{'乾跑（未送出外部請求）' if report['dry_run'] else '實際探索'} · HTTP 請求：{report['http_calls']} 次 · 新候選：{len(report['candidates'])} 筆",
     ]
+    counts = report.get("filtered_counts") or {}
+    lines.append(
+        f"- 已去重略過：已知／重複網址 {counts.get('known_or_seen', 0)} 筆、"
+        f"重複方案標題 {counts.get('duplicate_program_title', 0)} 筆、黑名單網域 {counts.get('blocked_host', 0)} 筆"
+    )
     if report.get("missing_keys"):
         lines.append(f"- 尚未設定金鑰之供應商：{', '.join(report['missing_keys'])}")
     if report.get("paused_providers"):
