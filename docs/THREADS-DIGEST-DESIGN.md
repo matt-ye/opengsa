@@ -16,7 +16,7 @@
    - `tools`（學生軟體優惠與 AI 算力）：獨立分組，並依 ISO 週次輪播常青精選方案。
    - `announcement`（站台服務與改版公告）：僅供大改版或新服務上線使用。
 4. **雙語氣切換、前置識別標籤與版面紀律**：
-   - **統一識別首行 `[OpenGSA] #<類型>`**：每串第 1 則開頭固定標示 `[OpenGSA]` 與該篇類型標籤（`#近期截止獎助`、`#碩博研究獎助`、`#大學獎助學金`、`#國高中職獎助學金`、`#學生軟體與AI優惠`、`#系統服務公告`），明確區隔自動系統發文與個人貼文並即時交代獎助類別。
+   - **統一識別首行 `[OpenGSA] #<類型>` 與 API `topic_tag`**：每串第 1 則開頭固定標示 `[OpenGSA]` 與該篇類型標籤（`#近期截止獎助`、`#碩博研究獎助`、`#大學獎助學金`、`#國高中職獎助學金`、`#學生軟體與AI優惠`、`#系統服務公告`）；透過 Threads API 發布時，主文與每則回覆皆統一帶入同一個 `topic_tag` 參數（去掉前導 `#`，遵守 1–50 字元且不含 `.`、`&` 的規則），不需發文後再手動指定主題。
    - **日常資料主題預設 `casual`（學長姐口語提醒）**：嚴格維持 **2～4 則**串文、每則 `≤ 500` 字元；**第 1 則純文字不放任何連結**，中間則條列 `4～5` 筆精選，最後一則統一附對應主題頁連結、合規提醒與話題標籤。
    - **大改版／新服務支援 `formal`（正式資訊快報）**：透過 `--topic announcement` 或 `--tone formal` 啟用結構化更新公告格式。
 
@@ -30,7 +30,7 @@
   - 每月 1 日、15 日 `11:23`（`23 3 1,15 * *`）：執行 `--refresh-token` 並透過 `OPENGSA_SECRET_ROTATE_TOKEN` 回寫 `OPENGSA_THREADS_ACCESS_TOKEN`。
 - **預設 HITL 人工把關門檻**：
   1. 排程預設只建立／更新帶有 `threads-draft` 標籤的 GitHub Issue，不直接對外發帖（若未來確認要改為全自動直發，於 GitHub Repository Variables 設定 `OPENGSA_THREADS_AUTO_PUBLISH=true` 即可）。
-  2. 維護者（限 `github.repository_owner`）可在該 Issue 內直接修改 `` ```text ... ``` `` 區塊內容，確認無誤後加上 **`threads-approved`** 標籤。
+  2. 維護者（限 `github.repository_owner`）可在該 Issue 內直接修改 `` ```text ... ``` `` 區塊內容或 `- Threads 主題標籤：\`...\`` 欄位，確認無誤後加上 **`threads-approved`** 標籤。
   3. `publish_approved_issue` job 會檢查 sender 為 repo owner 且 Issue 同時具備 `threads-draft`、尚未有 `threads-published`，接著呼叫 `--publish-from-issue-file` 發布至 Meta Threads，完成後留言附上貼文 ID、將標籤切換為 `threads-published` 並關閉 Issue；若本期決定不發，直接關閉 Issue 即可。
 
 ---
