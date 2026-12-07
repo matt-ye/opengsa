@@ -81,12 +81,21 @@ class TemporalBackfillTests(unittest.TestCase):
             sid = cand["source_metadata"]["source_id"]
             prof = profiles.get(sid)
             host = (urlsplit(cand["source_metadata"]["url"]).hostname or "").lower()
-            if "ntu.edu.tw" in host or not prof or not prof.get("enabled"):
+            if "ntu.edu.tw" in host or not prof or not prof.get("enabled", True):
                 self.assertFalse(source_allowed(cand, prof) if prof else False, sid)
                 self.assertNotIn(sid, selection["selected_source_ids"])
         for cand in selection["selected_candidates"]:
             sid = cand["source_metadata"]["source_id"]
             self.assertTrue(source_allowed(cand, profiles[sid]), sid)
+
+    def test_source_allowed_defaults_missing_enabled_to_true_and_blocks_disabled(self):
+        """省略 enabled 視為啟用；明確設為 False 才擋下。合成資料。"""
+        from scripts.temporal_model import source_allowed
+
+        cand = {"source_metadata": {"url": "https://www.nstc.gov.tw/rule", "evidence_mode": "short_excerpt"}}
+        profile = {"id": "nstc-conference-rule", "evidence_mode": "short_excerpt"}
+        self.assertTrue(source_allowed(cand, profile))
+        self.assertFalse(source_allowed(cand, {**profile, "enabled": False}))
 
     def test_free_verified_pool_and_auto_pool_provider_selection(self):
         fake_env = {

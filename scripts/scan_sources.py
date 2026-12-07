@@ -118,11 +118,15 @@ def pause(seconds):
 
 
 def node_get(url, headers, limit):
-    result = subprocess.run(["node", str(ROOT / "scripts/http_get.cjs")],
-                            input=json.dumps({"url": url, "headers": headers, "limit": limit}).encode(),
-                            capture_output=True, timeout=23)
+    try:
+        result = subprocess.run(["node", str(ROOT / "scripts/http_get.cjs")],
+                                input=json.dumps({"url": url, "headers": headers, "limit": limit}).encode(),
+                                capture_output=True, timeout=23)
+    except subprocess.TimeoutExpired:
+        raise ScanError("transport_timeout")
     if result.returncode:
-        raise ScanError("transport_error")
+        timed_out = b"timeout" in (result.stderr or b"").lower()
+        raise ScanError("transport_timeout" if timed_out else "transport_error")
     response = json.loads(result.stdout)
     response["body"] = base64.b64decode(response["body"], validate=True)
     return response
@@ -201,6 +205,9 @@ class Fetcher:
                 response = self.follow(url, headers, limit)
             except ScanError as error:
                 # Same TLS/robots/host budget on retry; never retry access denials or 429.
+                if str(error)=="transport_timeout":
+                    # 逾時一次就暫停該主機，不重試，免得耗掉時間與請求預算。
+                    self.blocked[urlsplit(url).hostname]="transport_timeout_host_paused"
                 if str(error)=="transport_error":
                     if attempt==0:continue
                     # 連不上的主機，這一輪其他來源不用再花請求試。
