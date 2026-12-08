@@ -92,10 +92,42 @@ console.log(items.length+' items: temporal labels, geometry, ambiguous years, in
         hubs = {f"{h['path']}/index.html" for h in TOPIC_HUBS}
         self.assertTrue(all(re.fullmatch(r"p/[a-z0-9][a-z0-9-]*/index\.html", f) for f in pages), pages)
         self.assertTrue(hubs.issubset(files), hubs - files)
-        self.assertEqual(files - pages - hubs, {"index.html", "assets/opengsa-social-preview.jpg", "BingSiteAuth.xml", ".nojekyll", "feed.xml",
+        self.assertEqual(files - pages - hubs, {"index.html", "assets/opengsa-social-preview.jpg", "assets/favicon.svg", "assets/apple-touch-icon.png", "BingSiteAuth.xml", ".nojekyll", "feed.xml",
             "feed-deadlines.xml", "sitemap.xml", "robots.txt", "404.html"})
         self.assertEqual((self.output / "assets/opengsa-social-preview.jpg").read_bytes(), (ROOT / "docs/assets/opengsa-social-preview.jpg").read_bytes())
+        self.assertEqual((self.output / "assets/favicon.svg").read_bytes(), (ROOT / "docs/assets/favicon.svg").read_bytes())
+        self.assertEqual((self.output / "assets/apple-touch-icon.png").read_bytes(), (ROOT / "docs/assets/apple-touch-icon.png").read_bytes())
         self.assertEqual((self.output / "BingSiteAuth.xml").read_bytes(), (ROOT / "docs/assets/BingSiteAuth.xml").read_bytes())
+
+    def test_social_meta_and_favicon_precede_inline_styles(self):
+        self.assertNotIn('href="data:,"', self.html)
+        self.assertIn('href="https://opengsa.mattye.dev/assets/favicon.svg"', self.html)
+        self.assertIn('href="https://opengsa.mattye.dev/assets/apple-touch-icon.png"', self.html)
+        raw = self.html.encode("utf-8")
+        style_pos = raw.find(b"<style")
+        self.assertGreater(style_pos, 0)
+        for marker in (
+            b'name="description"',
+            b'property="og:title"',
+            b'property="og:description"',
+            b'property="og:image"',
+            b'property="og:image:width"',
+            b'property="og:image:height"',
+            b'name="twitter:card"',
+        ):
+            pos = raw.find(marker)
+            self.assertGreater(pos, 0, f"missing {marker!r}")
+            self.assertLess(pos, style_pos, f"{marker!r} must precede <style>")
+            self.assertLess(pos, 4096, f"{marker!r} must be within first 4 KB")
+
+        sample_prog = next((self.output / "p").glob("*/index.html")).read_text(encoding="utf-8")
+        sample_hub = (self.output / "deadlines/upcoming/index.html").read_text(encoding="utf-8")
+        not_found = (self.output / "404.html").read_text(encoding="utf-8")
+        for sub_html in (sample_prog, sample_hub, not_found):
+            self.assertIn("assets/favicon.svg", sub_html)
+            self.assertIn('property="og:image:width" content="1280"', sub_html)
+            self.assertIn('property="og:image:height" content="640"', sub_html)
+            self.assertIn('property="og:image:alt"', sub_html)
 
     def test_preview_is_self_contained_and_uses_named_radar_snapshot(self):
         self.assertNotIn('<script src=', self.html)

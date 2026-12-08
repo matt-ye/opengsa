@@ -16,6 +16,7 @@ __pycache__/
 *.log
 *.pdf
 *.png
+!docs/assets/apple-touch-icon.png
 *.jpg
 !docs/assets/opengsa-social-preview.jpg
 *.jpeg

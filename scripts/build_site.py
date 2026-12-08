@@ -17,6 +17,7 @@ from scripts.build_pages import (
     DEGREE_LABELS,
     TOPIC_HUBS,
     card_future_deadlines,
+    icon_links_html,
     index_section,
     match_topic_hubs,
     not_found_html,
@@ -29,6 +30,7 @@ from scripts.build_pages import (
     robots_txt,
     seo_page_titles,
     sitemap_xml,
+    social_image_meta_html,
     website_jsonld,
 )
 from scripts.check_data import validate_candidate_snapshot
@@ -159,24 +161,22 @@ def build(output):
             raise ValueError("Preview template changed; review publication markers")
         html = html.replace(old, new, 1)
 
-    replace_once("<title>OpenGSA｜四頁線框審閱稿</title>", "<title>OpenGSA｜臺灣碩博士獎助與研究生權益</title>")
     description = "把時間留給研究，把獎助檢索交給 OpenGSA。獎助雷達整理來源摘要；未明資訊請至官方來源確認，篩選不代表資格核定。"
-    replace_once("</head>", f'''<meta name="description" content="{description}">
+    replace_once('<link rel="icon" href="data:,"/>', icon_links_html(URL))
+    # 將說明與 Open Graph 標籤放在 <style>（約 58 KB）之前，確保社群爬蟲於前幾 KB 內即可讀到縮圖與摘要。
+    replace_once("<title>OpenGSA｜四頁線框審閱稿</title>", f'''<title>OpenGSA｜臺灣碩博士獎助與研究生權益</title>
+<meta name="description" content="{description}">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" type="application/rss+xml" title="OpenGSA 獎助雷達最新動態" href="{URL}feed.xml">
 <link rel="alternate" type="application/rss+xml" title="OpenGSA 獎助截止倒數提醒" href="{URL}feed-deadlines.xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="OpenGSA｜臺灣碩博士獎助與研究生權益">
-<script type="application/ld+json">{website_jsonld(URL, description)}</script>
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{URL}">
-<meta property="og:image" content="{URL}assets/opengsa-social-preview.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="OpenGSA：把時間留給研究，研究與安心生活">
-<meta name="twitter:card" content="summary_large_image">
-{ANALYTICS_HEAD}
+{social_image_meta_html(URL)}
+<script type="application/ld+json">{website_jsonld(URL, description)}</script>''')
+    replace_once("</head>", f'''{ANALYTICS_HEAD}
 </head>''')
     footer_html = f'''<p class="footer-links"><span>作者 <a href="https://mattye.dev/">Matt Ye</a></span><a href="https://github.com/matt-ye">GitHub</a><a href="https://github.com/matt-ye/opengsa">原始碼與資料說明</a><a href="{FEEDBACK}">回報問題</a><a href="{URL}feed.xml">全庫 RSS</a><a href="{URL}feed-deadlines.xml">截止倒數 RSS</a></p>
 <p>OpenGSA 0.9：自動整理的來源摘要，非資格核定，請以官方公告為準。目前有{len(known_hand_authored())}筆標示「未經來源查證」的資料尚未從來源萃取，內容可能有誤。</p>
@@ -276,6 +276,8 @@ def build(output):
     assets = output / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / "docs/assets/opengsa-social-preview.jpg", assets / "opengsa-social-preview.jpg")
+    shutil.copy2(ROOT / "docs/assets/favicon.svg", assets / "favicon.svg")
+    shutil.copy2(ROOT / "docs/assets/apple-touch-icon.png", assets / "apple-touch-icon.png")
     shutil.copy2(ROOT / "docs/assets/BingSiteAuth.xml", output / "BingSiteAuth.xml")
     build_feeds(output, candidates["candidates"], observations)
     (output / ".nojekyll").touch()

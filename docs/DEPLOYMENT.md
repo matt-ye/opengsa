@@ -14,7 +14,7 @@
 - `p/<方案代號>/index.html`：每個方案一頁，附官方來源；代號用`opportunity_id`（不含來源版本雜湊，來源改版網址不變），同代號重複時加首個來源id區分。
 - `sitemap.xml`、`robots.txt`：sitemap列首頁與全部方案頁；robots.txt只補`Sitemap:`，線上實際內容由Cloudflare代管規則合併產生。
 - `feed.xml`、`feed-deadlines.xml`：全庫最新動態與截止倒數兩個 RSS（`scripts/build_feed.py`）。
-- `assets/opengsa-social-preview.jpg`：已核可的專案縮圖，供Open Graph分享使用。
+- `assets/opengsa-social-preview.jpg`、`assets/favicon.svg`、`assets/apple-touch-icon.png`：已核可的專案分享縮圖與書本 LOGO 圖示，供 Open Graph 分享、瀏覽器分頁與行動裝置書籤使用。
 - `BingSiteAuth.xml`：Bing Webmaster Tools 網域所有權驗證檔，複製至網站根目錄供驗證使用。
 - `.nojekyll`：靜態成品標記。
 
@@ -65,6 +65,7 @@ python -m http.server 8771 --bind 127.0.0.1 --directory dist/site
 
 - 檢查及建置成功，部署顯示成功後，實際網址須回應200並能操作四分頁、篩選、甘特圖及研討會試算。
 - 分享圖片可讀，回饋表及原始碼連結正確；手機不產生整頁橫向溢出。
+- 首頁 `og:*` 與 `description` 標籤須位於 `<style>` 之前（UTF-8 前 4 KB 內），確保社群爬蟲不會因內嵌樣式過長而漏抓預覽圖；部署生效後可於 LinkedIn Post Inspector、Meta Sharing Debugger 與 LINE Page Poker 重新抓取清快取。
 - 不能把來源草稿、事件基準估算或合成示範呈現成已核定資料。
 - 發布失敗保留GitHub先前成功版本；回復可revert有問題的main commit，通過檢查後重新部署。停止公開則停用repo的Pages，不影響個人首頁。
 - 本次發布不等於20筆正式資料、至少5筆全國方案及5筆仍受理機會的正式服務驗收。
