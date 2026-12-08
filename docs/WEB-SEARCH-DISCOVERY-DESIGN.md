@@ -37,8 +37,10 @@
 4. `overseas`：駐台機構與外國政府獎學金（Fulbright / Chevening / DAAD / MEXT）、公費留學、頂會 Student Travel Grant 與博士 Fellowship。
 
 ### 噪音過濾與去重
-- 自動排除已登記於 `data/scan-sources.json`、`data/entry-pages.json`、`data/candidates/*.json` 或曾於 `data/scan-reviews.json` 駁回的標準化 URL（`canonical_url`）。
-- 自動過濾社群平台、論壇、購物網站與內容農場（`BLOCKED_HOST_SUFFIXES`）。
+- **網址去重**：自動排除已登記於 `data/scan-sources.json`、`data/entry-pages.json`、`data/pilot.json`、`data/candidates/*.json` 與 `data/scan-reviews.json`（含駁回紀錄）的網址，以及先前輪次看過的網址。內部用 `dedupe_url_key()` 比對，忽略 `http`/`https`、`www.`、結尾斜線、`utm_*`/`fbclid`/`gclid` 等追蹤參數與 `#fragment`；對外候選仍輸出 `canonical_url`。
+- **方案標題去重**：`program_title_key()` 比對在庫標題、本輪結果與跨輪 `work/web-discovery/state.json` 的 `seen_titles`（保留最近 2000 筆）。泛稱、少於 8 字元的短名與明確不同年度不擋。
+- **網域黑名單**（`BLOCKED_HOST_SUFFIXES`）：除社群平台、論壇、購物網站與內容農場外，也排除 `tavily.com`、`substack.com`、`scribd.com`、`getaiperks.com` 等非官方的百科、轉貼與彙整站。
+- **摘要揭露**：`issue.md` 摘要列出三類略過筆數：已知／重複網址、重複方案標題、黑名單網域。
 - 針對保留的候選網址標註：`[既在白名單]`（主機已於 `allowed_hosts`）或 `[新網域待核可]`。
 
 ---
