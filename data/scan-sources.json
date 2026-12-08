@@ -8854,6 +8854,22 @@
       "resource_kind": "scholarship",
       "scope": "nationwide",
       "enabled": true
+    },
+    {
+      "id": "gputw-academic-gpu",
+      "title": "GPUtw.ai 學研方案（台灣機房 GPU 算力與試用額度）",
+      "url": "https://gputw.ai/zh-TW",
+      "body_selector": "body",
+      "required_markers": [
+        "學研優惠",
+        "台灣機房"
+      ],
+      "pdf_include": [],
+      "evidence_mode": "short_excerpt",
+      "enabled": false,
+      "max_pdfs": 0,
+      "review_note": "官網公開頁（https://gputw.ai/zh-TW）僅載明儲值滿萬 85 折與團隊帳戶；.edu.tw NT$200 試用額度須登入驗證後才顯示、實驗室 NT$2,000 點數（教授名義申請）尚無免登入公開專頁。2026-12-08 owner 決定改手寫卡先上架，網域暫不加入 allowed_hosts，停用巡檢；待官網補公開學研頁後啟用自動萃取取代。",
+      "format": "html"
     }
   ],
   "deferred_sources": [

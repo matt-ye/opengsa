@@ -16,8 +16,9 @@ from scripts.verify_candidates import verify_candidate
 
 BASELINE = ROOT / "data/known-hand-authored-candidates.json"
 # 2026-11-19 由 1 升到 3：owner 決定 openai.com（擋自動抓取，403）的兩張卡手寫，見基準清單的 openai_exception_note。
-# 這是一次性例外；其餘情況上限只降不升。
-MAX_BASELINE = 3
+# 2026-12-08 由 3 升到 4：owner 決定 GPUtw.ai 學研方案（免費試用須登入驗證、實驗室點數尚無免登入公開頁）先手寫一張卡，見基準清單的 gputw_exception_note。
+# 其餘情況上限只降不升。
+MAX_BASELINE = 4
 
 
 def problems(candidate):
