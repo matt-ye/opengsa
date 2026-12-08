@@ -13,13 +13,16 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.threads_digest import (
+    FRIDAY_ROTATION,
     MAX_POSTS_PER_RUN,
     ROTATION_TOPICS,
     THREADS_HARD_CHAR_LIMIT,
     TOPIC_CONFIG,
+    WEDNESDAY_ROTATION,
     build_announcement_posts,
     build_thread_posts,
     collect_digest_items,
+    collect_digest_with_fallback,
     draft_issue_markdown,
     extract_posts_from_issue_markdown,
     extract_topic_tag_from_issue_markdown,
@@ -152,9 +155,59 @@ class ThreadsDigestTests(unittest.TestCase):
         self.assertEqual([x["slug"] for x in ug_d["featured"]], ["opp-ug"])
         self.assertEqual(ug_d["featured"][0]["title"], "某大學清寒助學金")
 
-        seen_rotations = {resolve_topic("auto", as_of=f"2026-12-{day:02d}") for day in (3, 10, 17, 24)}
-        self.assertEqual(seen_rotations, set(ROTATION_TOPICS))
+        seen_fri = {resolve_topic("auto_fri", as_of=f"2026-12-{day:02d}") for day in (4, 11, 18, 25)}
+        self.assertEqual(seen_fri, set(FRIDAY_ROTATION))
+        seen_wed = {resolve_topic("auto_wed", as_of=f"2026-12-{day:02d}") for day in (2, 9)}
+        self.assertEqual(seen_wed, set(WEDNESDAY_ROTATION))
         self.assertEqual(resolve_topic("auto", event_schedule="47 1 * * 1"), "deadlines")
+        self.assertEqual(resolve_topic("auto_wed", as_of="2026-12-09", event_schedule="47 1 * * 3"), "undergrad")
+        self.assertEqual(resolve_topic("auto_wed", as_of="2026-12-16", event_schedule="47 1 * * 3"), "grad")
+        self.assertEqual(resolve_topic("auto_fri", as_of="2026-12-11", event_schedule="47 1 * * 5"), "overseas")
+
+    def test_overseas_emergency_recent_and_deadline_fallback(self):
+        bundle = {
+            "candidates": [
+                _make_cand("c-overseas", "opp-overseas", "國科會博士生赴國外研究", "2026-12-01T09:00:00+08:00", None, category="overseas_research", degrees=["phd"]),
+                _make_cand("c-emergency", "opp-emergency", "某校學生急難救助辦法", "2026-12-01T09:00:00+08:00", None, category="living_emergency", degrees=["undergraduate"]),
+                _make_cand("c-tool", "opp-tool", "AWS Educate", "2026-10-01T09:00:00+08:00", None, category="research_tools", resource_kind="tool_subscription"),
+            ]
+        }
+        obs = {"records": {}}
+
+        ov = collect_digest_items(as_of="2026-12-09", candidates_bundle=bundle, observations=obs, unverified_ids=set(), topic="overseas")
+        self.assertEqual([x["slug"] for x in ov["featured"]], ["opp-overseas"])
+        self.assertEqual(ov["topic_tag"], "出國研究與會議補助")
+
+        em = collect_digest_items(as_of="2026-12-09", candidates_bundle=bundle, observations=obs, unverified_ids=set(), topic="emergency")
+        self.assertEqual([x["slug"] for x in em["featured"]], ["opp-emergency"])
+        self.assertEqual(em["topic_tag"], "急難救助與生活扶助")
+
+        # deadlines has 0 expiring on 2026-12-09 -> falls back to recent (14-day observed items).
+        fb_recent = collect_digest_with_fallback(
+            as_of="2026-12-09",
+            candidates_bundle=bundle,
+            observations=obs,
+            unverified_ids=set(),
+            topic="deadlines",
+            allow_deadline_fallback=True,
+        )
+        self.assertEqual(fb_recent["topic"], "recent")
+        self.assertEqual(fb_recent["fallback_from"], "deadlines")
+        self.assertEqual(fb_recent["topic_tag"], "新收錄獎助精選")
+        self.assertTrue(len(fb_recent["featured"]) >= 1)
+
+        # Far-future date with 0 deadlines and 0 recent -> falls back cleanly to evergreen tools.
+        fb_tools = collect_digest_with_fallback(
+            as_of="2027-06-01",
+            candidates_bundle=bundle,
+            observations=obs,
+            unverified_ids=set(),
+            topic="deadlines",
+            allow_deadline_fallback=True,
+        )
+        self.assertEqual(fb_tools["topic"], "tools")
+        self.assertEqual(fb_tools["fallback_from"], "deadlines")
+        self.assertEqual([x["slug"] for x in fb_tools["featured"]], ["opp-tool"])
 
     def test_casual_and_formal_posts_respect_char_limits_and_url_placement(self):
         cands = [
@@ -173,22 +226,30 @@ class ThreadsDigestTests(unittest.TestCase):
         self.assertLessEqual(len(casual_posts), MAX_POSTS_PER_RUN)
         for p in casual_posts:
             self.assertLessEqual(len(p), THREADS_HARD_CHAR_LIMIT)
+            self.assertNotIn("👇", p)
+            self.assertNotIn("🏷️", p)
         self.assertTrue(casual_posts[0].startswith("[OpenGSA] #近期截止獎助\n\n"))
         self.assertNotIn("http", casual_posts[0])
+        self.assertTrue(casual_posts[1].startswith("[OpenGSA] "))
         self.assertIn("\n\n", casual_posts[1])
         self.assertIn("1. ", casual_posts[1])
-        self.assertRegex(casual_posts[1], r"\n(?:⏰ |🏷️ )")
+        self.assertRegex(casual_posts[1], r"\n(?:⏰ |▸ )")
+        self.assertTrue(casual_posts[-1].startswith("[OpenGSA] "))
         self.assertIn("https://opengsa.mattye.dev/deadlines/upcoming/", casual_posts[-1])
 
         topic_prefixes = {
             "grad": "[OpenGSA] #碩博研究獎助",
             "undergrad": "[OpenGSA] #大學獎助學金",
+            "overseas": "[OpenGSA] #出國研究與會議補助",
+            "emergency": "[OpenGSA] #急難救助與生活扶助",
             "k12": "[OpenGSA] #國高中職獎助學金",
             "tools": "[OpenGSA] #學生軟體與AI優惠",
         }
         topic_cands = [
             _make_cand("tg", "opp-tg", "國科會博士生研究獎學金", "2026-12-01T09:00:00+08:00", None, category="phd_research", degrees=["phd"]),
             _make_cand("tu", "opp-tu", "某大學清寒助學金", "2026-12-01T09:00:00+08:00", None, category="living_tuition", degrees=["undergraduate"]),
+            _make_cand("to", "opp-to", "國科會補助出席國際會議", "2026-12-01T09:00:00+08:00", None, category="international_conference", degrees=["phd"]),
+            _make_cand("te", "opp-te", "某校學生急難救助", "2026-12-01T09:00:00+08:00", None, category="living_emergency", degrees=["undergraduate"]),
             _make_cand("tk", "opp-tk", "某高中職獎助學金", "2026-12-01T09:00:00+08:00", None, category="living_tuition", degrees=["senior_high"]),
             _make_cand("tt", "opp-tt", "GitHub Student Pack", "2026-12-01T09:00:00+08:00", None, category="research_tools", resource_kind="tool_subscription"),
         ]
@@ -197,8 +258,11 @@ class ThreadsDigestTests(unittest.TestCase):
             tposts = build_thread_posts(td, tone="casual")
             self.assertTrue(tposts[0].startswith(f"{expected_prefix}\n\n"), (tname, tposts[0]))
             self.assertNotIn("http", tposts[0])
+            self.assertTrue(tposts[1].startswith("[OpenGSA] "))
+            self.assertTrue(tposts[-1].startswith("[OpenGSA] "))
             for p in tposts:
                 self.assertLessEqual(len(p), THREADS_HARD_CHAR_LIMIT)
+                self.assertNotIn("👇", p)
 
         formal_ann = build_announcement_posts(
             {
@@ -408,8 +472,10 @@ class ThreadsDigestTests(unittest.TestCase):
         self.assertIn("verify_auth", raw)
         self.assertIn("refresh_token", raw)
         self.assertIn("47 1 * * 1", raw)
-        self.assertIn("47 1 * * 4", raw)
+        self.assertIn("47 1 * * 3", raw)
+        self.assertIn("47 1 * * 5", raw)
         self.assertIn("23 3 1,15 * *", raw)
+        self.assertIn("--allow-deadline-fallback", raw)
         self.assertIn("\n  verify_auth:\n", raw)
         self.assertIn("\n  refresh_token:\n", raw)
         self.assertIn("\n  generate:\n", raw)

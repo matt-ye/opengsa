@@ -1,6 +1,6 @@
 name: Threads digest and publish
 
-# Stage D-2d：主題分眾自動週／雙週排程、GitHub Issue HITL 人工審核發布、憑證檢核與 60 天權杖自動續期（docs/THREADS-DIGEST-DESIGN.md）。
+# Stage D-2e：Threads 1-3-5 三軌分眾排程、演算法對齊寫作結構、原生 topic_tag、HITL Issue 人工審核發布與 60 天權杖自動續期（docs/THREADS-DIGEST-DESIGN.md）。
 on:
   workflow_dispatch:
     inputs:
@@ -15,17 +15,21 @@ on:
           - publish
           - refresh_token
       topic:
-        description: '發文主題（auto 依週次輪播 / deadlines / grad / undergrad / k12 / tools / announcement）'
+        description: '發文主題（auto_wed 週三輪播 / auto_fri 週五輪播 / deadlines / recent / grad / undergrad / tools / overseas / emergency / k12 / announcement）'
         type: choice
         required: false
         default: 'deadlines'
         options:
-          - auto
+          - auto_wed
+          - auto_fri
           - deadlines
+          - recent
           - grad
           - undergrad
-          - k12
           - tools
+          - overseas
+          - emergency
+          - k12
           - announcement
       tone:
         description: '語氣覆寫（預設依主題決定：資料類為 casual 學長姐提醒；announcement 為 formal 正式公告）'
@@ -62,10 +66,12 @@ on:
         required: false
         default: ''
   schedule:
-    # 每週一 09:47（臺北時間 01:47 UTC）：近期截止提醒（deadlines）。
+    # 每週一 09:47（臺北時間 01:47 UTC）：近期截止提醒（deadlines；0 筆到期自動改發 recent／tools）。
     - cron: '47 1 * * 1'
-    # 每週四 09:47（臺北時間 01:47 UTC）：分眾主題輪播（grad / undergrad / tools / k12）。
-    - cron: '47 1 * * 4'
+    # 每週三 09:47（臺北時間 01:47 UTC）：主力學制軌輪播（grad / undergrad）。
+    - cron: '47 1 * * 3'
+    # 每週五 09:47（臺北時間 01:47 UTC）：特色專題軌輪播（tools / overseas / emergency / k12）。
+    - cron: '47 1 * * 5'
     # 每月 1 日、15 日 11:23（臺北時間 03:23 UTC）：自動刷新 60 天長效權杖並回寫 Secret。
     - cron: '23 3 1,15 * *'
   issues:
@@ -185,11 +191,18 @@ jobs:
           if [ "$EVENT_NAME" = "schedule" ]; then
             if [ "$EVENT_SCHEDULE" = "47 1 * * 1" ]; then
               TOPIC="deadlines"
+            elif [ "$EVENT_SCHEDULE" = "47 1 * * 3" ]; then
+              TOPIC="auto_wed"
             else
-              TOPIC="auto"
+              TOPIC="auto_fri"
             fi
           else
             TOPIC="${INPUT_TOPIC:-deadlines}"
+          fi
+
+          FALLBACK_FLAG=""
+          if [ "$TOPIC" = "deadlines" ]; then
+            FALLBACK_FLAG="--allow-deadline-fallback"
           fi
 
           PUBLISH_FLAG=""
@@ -203,10 +216,12 @@ jobs:
             PUBLISH_FLAG="--publish"
           fi
 
-          python3 - <<'PY' "$TOPIC" "$INPUT_TONE" "$AS_OF" "$PUBLISH_FLAG" "$ANN_TITLE" "$ANN_SUMMARY" "$ANN_HIGHLIGHTS"
+          python3 - <<'PY' "$TOPIC" "$INPUT_TONE" "$AS_OF" "$PUBLISH_FLAG" "$FALLBACK_FLAG" "$ANN_TITLE" "$ANN_SUMMARY" "$ANN_HIGHLIGHTS"
           import subprocess, sys
-          topic, tone, as_of, publish_flag, ann_title, ann_summary, ann_highlights = sys.argv[1:8]
+          topic, tone, as_of, publish_flag, fallback_flag, ann_title, ann_summary, ann_highlights = sys.argv[1:9]
           cmd = ["python", "scripts/threads_digest.py", "--topic", topic, "--output", "work/threads-digest"]
+          if fallback_flag:
+              cmd.append(fallback_flag)
           if tone:
               cmd.extend(["--tone", tone])
           if as_of:
