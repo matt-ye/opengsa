@@ -108,6 +108,9 @@ console.log(items.length+' items: temporal labels, geometry, ambiguous years, in
         self.assertGreater(style_pos, 0)
         for marker in (
             b'name="description"',
+            b'name="author" content="Matt Ye"',
+            b'name="publish_date" property="og:publish_date"',
+            b'property="article:published_time"',
             b'property="og:title"',
             b'property="og:description"',
             b'property="og:image"',
@@ -120,9 +123,19 @@ console.log(items.length+' items: temporal labels, geometry, ambiguous years, in
             self.assertLess(pos, style_pos, f"{marker!r} must precede <style>")
             self.assertLess(pos, 4096, f"{marker!r} must be within first 4 KB")
 
+        soup = BeautifulSoup(self.html, "html.parser")
+        serp_desc = soup.select_one('meta[name="description"]')["content"]
+        og_desc = soup.select_one('meta[property="og:description"]')["content"]
+        self.assertLessEqual(len(serp_desc), 90)
+        self.assertGreaterEqual(len(og_desc), 100)
+
         sample_prog = next((self.output / "p").glob("*/index.html")).read_text(encoding="utf-8")
         sample_hub = (self.output / "deadlines/upcoming/index.html").read_text(encoding="utf-8")
         not_found = (self.output / "404.html").read_text(encoding="utf-8")
+        for dated_html in (sample_prog, sample_hub):
+            self.assertIn('<meta name="author" content="Matt Ye">', dated_html)
+            self.assertIn('property="og:publish_date"', dated_html)
+            self.assertIn('property="article:published_time"', dated_html)
         for sub_html in (sample_prog, sample_hub, not_found):
             self.assertIn("assets/favicon.svg", sub_html)
             self.assertIn('property="og:image:width" content="1280"', sub_html)

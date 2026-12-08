@@ -16,6 +16,7 @@ from scripts.build_feed import SITE_URL, build_feeds
 from scripts.build_pages import (
     DEGREE_LABELS,
     TOPIC_HUBS,
+    author_and_date_meta_html,
     card_future_deadlines,
     icon_links_html,
     index_section,
@@ -161,21 +162,25 @@ def build(output):
             raise ValueError("Preview template changed; review publication markers")
         html = html.replace(old, new, 1)
 
-    description = "把時間留給研究，把獎助檢索交給 OpenGSA。獎助雷達整理來源摘要；未明資訊請至官方來源確認，篩選不代表資格核定。"
+    as_of = candidates["as_of"]
+    description = "把時間留給研究，把獎助檢索交給 OpenGSA。整理臺灣碩博士、大專與各級學校獎助學金、出國補助與學生權益摘要，未明資訊請查對官方來源。"
+    og_description = "把時間留給研究，把獎助檢索交給 OpenGSA。本開源獎助雷達整理臺灣碩博士、大專校院與各級學校之獎助學金、出國研討會補助、學生數位工具優惠與研究生勞動權益摘要，提供時間軸檢索與 RSS 訂閱；未明資訊請以官方來源為準，篩選不代表資格核定。"
     replace_once('<link rel="icon" href="data:,"/>', icon_links_html(URL))
-    # 將說明與 Open Graph 標籤放在 <style>（約 58 KB）之前，確保社群爬蟲於前幾 KB 內即可讀到縮圖與摘要。
+    # 將說明與 Open Graph 標籤放在 <style>（約 58 KB）之前，確保社群爬蟲於前幾 KB 內即可讀到縮圖與摘要；
+    # 搜尋摘要 description 維持 ≤ 90 CJK 字元，og:description ≥ 100 字元以兼顧 LinkedIn Post Inspector 要求。
     replace_once("<title>OpenGSA｜四頁線框審閱稿</title>", f'''<title>OpenGSA｜臺灣碩博士獎助與研究生權益</title>
 <meta name="description" content="{description}">
+{author_and_date_meta_html(as_of)}
 <link rel="canonical" href="{URL}">
 <link rel="alternate" type="application/rss+xml" title="OpenGSA 獎助雷達最新動態" href="{URL}feed.xml">
 <link rel="alternate" type="application/rss+xml" title="OpenGSA 獎助截止倒數提醒" href="{URL}feed-deadlines.xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="OpenGSA｜臺灣碩博士獎助與研究生權益">
-<meta property="og:description" content="{description}">
+<meta property="og:description" content="{og_description}">
 <meta property="og:url" content="{URL}">
 {social_image_meta_html(URL)}
-<script type="application/ld+json">{website_jsonld(URL, description)}</script>''')
+<script type="application/ld+json">{website_jsonld(URL, description, as_of=as_of)}</script>''')
     replace_once("</head>", f'''{ANALYTICS_HEAD}
 </head>''')
     footer_html = f'''<p class="footer-links"><span>作者 <a href="https://mattye.dev/">Matt Ye</a></span><a href="https://github.com/matt-ye">GitHub</a><a href="https://github.com/matt-ye/opengsa">原始碼與資料說明</a><a href="{FEEDBACK}">回報問題</a><a href="{URL}feed.xml">全庫 RSS</a><a href="{URL}feed-deadlines.xml">截止倒數 RSS</a></p>
