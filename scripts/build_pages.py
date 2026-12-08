@@ -675,6 +675,32 @@ def robots_txt(site_url):
     return f"User-agent: *\nAllow: /\n\nSitemap: {site_url}sitemap.xml\n"
 
 
+def llms_txt(site_url, groups_count, hubs=TOPIC_HUBS, as_of=None):
+    """依 llmstxt.org 格式輸出網站內容地圖，方便 AI 系統與編碼代理檢索公開入口與主題專頁。"""
+    hub_lines = "\n".join(
+        f"- [{h['title']}]({site_url}{h['path'].strip('/')}/)：{h['description']}"
+        for h in (hubs or ())
+    )
+    updated_line = f"- 目前資料快照日期：{as_of}\n" if as_of else ""
+    return (
+        "# OpenGSA｜臺灣碩博士獎助與研究生權益\n\n"
+        "> 開源獎助雷達（OpenGSA），自動整理臺灣碩博士、大專校院與各級學校獎助學金、出國研討會補助、學生數位工具優惠與研究生勞動權益之公開來源摘要。所有條目均保留未明欄位並附官方來源連結，篩選與摘要不代表個人資格核定。\n\n"
+        "## 主要入口\n\n"
+        f"- [OpenGSA 首頁（全庫互動檢索與甘特圖）]({site_url})：瀏覽全部收錄方案、截止時間軸、條件篩選與研討會試算。\n"
+        f"- [全部方案網址清單（sitemap.xml）]({site_url}sitemap.xml)：收錄首頁、{len(hubs or ())} 個主題專頁與 {groups_count} 個靜態方案實體頁（`{site_url}p/<slug>/`）。\n"
+        f"- [全庫最新動態（RSS）]({site_url}feed.xml)：訂閱最新收錄或更新的獎助與工具方案摘要。\n"
+        f"- [近期截止倒數提醒（RSS）]({site_url}feed-deadlines.xml)：追蹤近期即將截止的已知官方申請期限。\n"
+        "- [GitHub 原始碼與資料說明](https://github.com/matt-ye/opengsa)：檢視萃取架構、資料驗證腳本、授權與文件。\n\n"
+        "## 主題與截止專頁\n\n"
+        f"{hub_lines}\n\n"
+        "## 資料規模與引用原則\n\n"
+        f"{updated_line}"
+        f"- 靜態方案總數：{groups_count} 個獨立方案頁面，每頁皆附對應官方來源網址與系統查證／未經來源查證標示。\n"
+        "- 公開專案作者：Matt Ye（[mattye.dev](https://mattye.dev/)）。\n"
+        "- 引用本網站內容時，請導向對應的 `/p/<slug>/` 頁面與原始官方公告，勿將未明或待查欄位推論為「符合申請資格」。\n"
+    )
+
+
 def website_jsonld(site_url, description, as_of=None):
     data = {
         "@context": "https://schema.org",

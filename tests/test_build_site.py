@@ -93,7 +93,7 @@ console.log(items.length+' items: temporal labels, geometry, ambiguous years, in
         self.assertTrue(all(re.fullmatch(r"p/[a-z0-9][a-z0-9-]*/index\.html", f) for f in pages), pages)
         self.assertTrue(hubs.issubset(files), hubs - files)
         self.assertEqual(files - pages - hubs, {"index.html", "assets/opengsa-social-preview.jpg", "assets/favicon.svg", "assets/apple-touch-icon.png", "BingSiteAuth.xml", ".nojekyll", "feed.xml",
-            "feed-deadlines.xml", "sitemap.xml", "robots.txt", "404.html"})
+            "feed-deadlines.xml", "sitemap.xml", "robots.txt", "llms.txt", "404.html"})
         self.assertEqual((self.output / "assets/opengsa-social-preview.jpg").read_bytes(), (ROOT / "docs/assets/opengsa-social-preview.jpg").read_bytes())
         self.assertEqual((self.output / "assets/favicon.svg").read_bytes(), (ROOT / "docs/assets/favicon.svg").read_bytes())
         self.assertEqual((self.output / "assets/apple-touch-icon.png").read_bytes(), (ROOT / "docs/assets/apple-touch-icon.png").read_bytes())
@@ -219,6 +219,17 @@ console.log(items.length+' items: temporal labels, geometry, ambiguous years, in
         robots = (self.output / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("Sitemap: https://opengsa.mattye.dev/sitemap.xml", robots)
         self.assertNotIn("Disallow: /" + chr(10), robots)
+
+    def test_llms_txt_lists_core_entry_points_and_hubs(self):
+        from scripts.build_pages import TOPIC_HUBS
+        llms = (self.output / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("# OpenGSA", llms)
+        self.assertIn("https://opengsa.mattye.dev/sitemap.xml", llms)
+        self.assertIn("https://opengsa.mattye.dev/feed.xml", llms)
+        self.assertIn("https://opengsa.mattye.dev/feed-deadlines.xml", llms)
+        self.assertIn("不代表個人資格核定", llms)
+        for hub in TOPIC_HUBS:
+            self.assertIn(f"https://opengsa.mattye.dev/{hub['path']}/", llms)
 
     def test_existing_output_is_not_overwritten_or_uploaded(self):
         with tempfile.TemporaryDirectory() as directory:

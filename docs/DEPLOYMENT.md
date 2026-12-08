@@ -12,7 +12,7 @@
 
 - `index.html`：內嵌程式與資料快照，標示合成示範及待覆核草稿；`<main>`尾端另有純HTML方案索引，不執行JS也讀得到每一筆方案。
 - `p/<方案代號>/index.html`：每個方案一頁，附官方來源；代號用`opportunity_id`（不含來源版本雜湊，來源改版網址不變），同代號重複時加首個來源id區分。
-- `sitemap.xml`、`robots.txt`：sitemap列首頁與全部方案頁；robots.txt只補`Sitemap:`，線上實際內容由Cloudflare代管規則合併產生。
+- `sitemap.xml`、`robots.txt`、`llms.txt`：`sitemap.xml` 列首頁、主題／截止專頁與全部方案頁；`robots.txt` 僅補 `Sitemap:`，線上實際內容由 Cloudflare 代管規則合併產生；`llms.txt` 依 llmstxt.org 格式提供 AI 與編碼代理閱讀網站入口與主題專頁清單。
 - `feed.xml`、`feed-deadlines.xml`：全庫最新動態與截止倒數兩個 RSS（`scripts/build_feed.py`）。
 - `assets/opengsa-social-preview.jpg`、`assets/favicon.svg`、`assets/apple-touch-icon.png`：已核可的專案分享縮圖與書本 LOGO 圖示，供 Open Graph 分享、瀏覽器分頁與行動裝置書籤使用。
 - `BingSiteAuth.xml`：Bing Webmaster Tools 網域所有權驗證檔，複製至網站根目錄供驗證使用。
