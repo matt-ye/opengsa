@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="OpenGSA Logo">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FAF8F1" stroke="#D8E4DC" stroke-width="2"/>
+  <path d="M12 20 C19 18 27 19 32 23 C37 19 45 18 52 20 L52 44 C45 42 37 43 32 47 C27 43 19 42 12 44 Z" fill="#E2EDE5" stroke="#244835" stroke-width="3.2" stroke-linejoin="round"/>
+  <line x1="32" y1="23" x2="32" y2="47" stroke="#244835" stroke-width="3" stroke-linecap="round"/>
+</svg>

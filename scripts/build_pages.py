@@ -305,6 +305,25 @@ def _card_body(o, heading):
     )
 
 
+def icon_links_html(site_url):
+    """Returns favicon and Apple Touch Icon link tags for public HTML pages."""
+    return (
+        f'<link rel="icon" type="image/svg+xml" href="{site_url}assets/favicon.svg">\n'
+        f'<link rel="apple-touch-icon" sizes="180x180" href="{site_url}assets/apple-touch-icon.png">'
+    )
+
+
+def social_image_meta_html(site_url):
+    """Returns shared Open Graph image and Twitter card meta tags."""
+    return (
+        f'<meta property="og:image" content="{site_url}assets/opengsa-social-preview.jpg">\n'
+        f'<meta property="og:image:width" content="1280">\n'
+        f'<meta property="og:image:height" content="640">\n'
+        f'<meta property="og:image:alt" content="OpenGSA：把時間留給研究，把獎助檢索交給 OpenGSA。">\n'
+        f'<meta name="twitter:card" content="summary_large_image">'
+    )
+
+
 def render_programme(cards, slug, sources, unverified_ids, site_url, head_extra, footer_html, as_of, title,
                      sources_by_id=None, seo_title=None, related_links=None, topic_links=None, date_modified=None):
     o = cards[0]
@@ -386,6 +405,7 @@ def render_programme(cards, slug, sources, unverified_ids, site_url, head_extra,
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(page_title)}｜OpenGSA</title>
+{icon_links_html(site_url)}
 <meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
@@ -393,8 +413,7 @@ def render_programme(cards, slug, sources, unverified_ids, site_url, head_extra,
 <meta property="og:title" content="{escape(page_title)}｜OpenGSA">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{site_url}assets/opengsa-social-preview.jpg">
-<meta name="twitter:card" content="summary_large_image">
+{social_image_meta_html(site_url)}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
 :root{{--bg:#F8FAFC;--card:#FFFFFF;--fg:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#1D4ED8;--warn:#92400E}}
@@ -550,6 +569,7 @@ def render_topic_hub(hub, entries, site_url, head_extra, footer_html, as_of, tot
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(hub["title"])}｜OpenGSA</title>
+{icon_links_html(site_url)}
 <meta name="description" content="{escape(hub["description"])}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
@@ -557,8 +577,7 @@ def render_topic_hub(hub, entries, site_url, head_extra, footer_html, as_of, tot
 <meta property="og:title" content="{escape(hub["title"])}｜OpenGSA">
 <meta property="og:description" content="{escape(hub["description"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{site_url}assets/opengsa-social-preview.jpg">
-<meta name="twitter:card" content="summary_large_image">
+{social_image_meta_html(site_url)}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
 :root{{--bg:#F8FAFC;--fg:#0F172A;--muted:#475569;--line:#E2E8F0;--accent:#1D4ED8;--card:#FFFFFF}}
@@ -663,10 +682,11 @@ def not_found_html(site_url):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>找不到這個頁面｜OpenGSA</title>
+{icon_links_html(site_url)}
 <meta name="robots" content="noindex">
 <meta property="og:title" content="找不到這個頁面｜OpenGSA">
 <meta property="og:description" content="這個方案可能已下架或換了網址，請回 OpenGSA 首頁搜尋。">
-<meta property="og:image" content="{site_url}assets/opengsa-social-preview.jpg">
+{social_image_meta_html(site_url)}
 <style>body{{margin:0;padding:40px 16px;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;background:#F8FAFC;color:#0F172A}}a{{color:#1D4ED8}}
 @media (prefers-color-scheme:dark){{body{{background:#0F172A;color:#F8FAFC}}a{{color:#60A5FA}}}}main{{max-width:640px;margin:0 auto}}</style>
 </head>
