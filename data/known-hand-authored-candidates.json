@@ -3,9 +3,11 @@
   "candidate_ids": [
     "cand-ntu-med-oia-conference-40192a8b",
     "cand-openai-academic-researchers-hand",
-    "cand-openai-chatgpt-edu-hand"
+    "cand-openai-chatgpt-edu-hand",
+    "cand-gputw-academic-gpu-hand"
   ],
   "pending_extractor_note": "2026-11-08 使用者決定：學生優惠卡先保留並標示「萃取方式待補」；萃取流程為獎學金設計，抽不出產品頁的優惠內容。",
   "pending_extractor": [],
-  "openai_exception_note": "2026-11-19 owner 決定的例外：openai.com／help.openai.com 對自動抓取回 403，萃取流程產不出卡，cand-openai-academic-researchers-hand 與 cand-openai-chatgpt-edu-hand 兩張為手寫，內容依 owner 當天以瀏覽器讀取官方頁整理；revision_id 是該份讀取紀錄的 sha256，不是官方頁雜湊。網站可抓取後以萃取流程產出取代並移除。除此之外清單只減不增。"
+  "openai_exception_note": "2026-11-19 owner 決定的例外：openai.com／help.openai.com 對自動抓取回 403，萃取流程產不出卡，cand-openai-academic-researchers-hand 與 cand-openai-chatgpt-edu-hand 兩張為手寫，內容依 owner 當天以瀏覽器讀取官方頁整理；revision_id 是該份讀取紀錄的 sha256，不是官方頁雜湊。網站可抓取後以萃取流程產出取代並移除。除此之外清單只減不增。",
+  "gputw_exception_note": "2026-12-08 owner 決定的例外：gputw.ai/zh-TW 免登入公開頁僅載明儲值滿萬 85 折與團隊帳戶，.edu.tw NT$200 試用額度須登入驗證後才顯示、實驗室以教授名義申請 NT$2,000 點數尚無免登入公開專頁；依執行長公開討論授權與 owner 實測將 cand-gputw-academic-gpu-hand 列入基準清單，待官網補上免登入公開學研頁後以萃取流程產出取代並移除。除此之外清單只減不增。"
 }

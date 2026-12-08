@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0-candidate",
-  "generated_at": "2026-11-19T00:00:00Z",
-  "as_of": "2026-11-19",
+  "generated_at": "2026-12-08T05:30:00Z",
+  "as_of": "2026-12-08",
   "timezone": "Asia/Taipei",
   "model_enabled": false,
   "model_calls": 0,
@@ -493,6 +493,264 @@
       "review": {
         "status": "pending",
         "editor": "hand-authored-2026-11-19",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-gputw-academic-gpu-hand",
+      "opportunity_id": "gputw-academic-gpu",
+      "program_key": "gputw-academic-gpu",
+      "title": "GPUtw.ai 學研方案（台灣機房 GPU 試用額度、實驗室點數與 85 折）",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "policy_snapshot",
+        "label": "常態開放（依官網公告）",
+        "year_system": "none",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "student",
+        "beneficiary": "student",
+        "awardee": "student",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "GPUtw.ai",
+          "refs": [
+            {
+              "source": "gputw-academic-gpu",
+              "locator": "官網學研方案與學研驗證說明"
+            }
+          ]
+        },
+        "announcer": {
+          "text": "GPUtw.ai",
+          "refs": [
+            {
+              "source": "gputw-academic-gpu",
+              "locator": "官網學研方案與學研驗證說明"
+            }
+          ]
+        },
+        "receiver": {
+          "text": "GPUtw.ai（線上以 .edu.tw 註冊並完成學研實名驗證；實驗室點數與計畫核銷開票另洽官方）",
+          "refs": [
+            {
+              "source": "gputw-academic-gpu",
+              "locator": "官網學研方案與學研驗證說明"
+            }
+          ]
+        }
+      },
+      "eligibility": {
+        "degrees": [
+          "undergraduate",
+          "master",
+          "phd"
+        ],
+        "institution": "domestic_eligible_institution",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "使用台灣學校信箱（.edu.tw）並上傳學生證或教職員證完成實名學研身分驗證（一般 1–3 分鐘完成）即可取得個人試用額度與學研 85 折資格；實驗室 NT$2,000 免費點數方案須由教授以教授名義申請，學生可加入實驗室團隊帳戶共用額度。",
+          "refs": [
+            {
+              "source": "gputw-academic-gpu",
+              "locator": "官網學研驗證說明與執行長公開說明"
+            }
+          ]
+        },
+        "other_conditions": [
+          {
+            "text": "學研試用額度 NT$200 每人限領一次（一張證件僅驗證一個帳號），僅限台灣機房 GPU 使用（不適用海外機房）；未滿 18 歲須先取得家長或監護人同意。",
+            "refs": [
+              {
+                "source": "gputw-academic-gpu",
+                "locator": "官網登入後學研驗證步驟說明（2026-12-08）"
+              }
+            ]
+          },
+          {
+            "text": "學研 85 折：每筆滿 NT$10,000 儲值用於台灣機房 GPU 享 85 折（海外機房價格不變）；可開立報價單與發票供研究計畫核銷，亦支援團隊帳戶共用餘額與成員花費上限管理。",
+            "refs": [
+              {
+                "source": "gputw-academic-gpu",
+                "locator": "官網學研優惠公開頁 https://gputw.ai/zh-TW"
+              }
+            ]
+          },
+          {
+            "text": "台灣機房提供 96GB RTX PRO 6000 與 128GB DGX Spark 等 GPU 算力；實驗室以教授名義申請 NT$2,000 免費點數之細則與窗口請以官方最新回覆或公告為準。",
+            "refs": [
+              {
+                "source": "gputw-academic-gpu",
+                "locator": "執行長公開說明與官網規格頁"
+              }
+            ]
+          }
+        ]
+      },
+      "benefit": {
+        "summary": "完成 .edu.tw 學研實名驗證即獲得 NT$200 台灣機房 GPU 試用額度（每人限一次）；實驗室以教授名義申請另可獲 NT$2,000 免費點數；學研帳戶單筆儲值滿 NT$10,000 享台灣機房 GPU 85 折，支援團隊帳戶與計畫核銷報價開票。",
+        "items": [],
+        "refs": [
+          {
+            "source": "gputw-academic-gpu",
+            "locator": "官網學研方案與學研驗證說明"
+          }
+        ]
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "官方頁未載明",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "官方頁未載明",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "常態開放申請，實際方案與額度依官網最新公告為準"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "以 .edu.tw 學校信箱註冊並上傳學生證或教職員證完成實名驗證以領取 NT$200 試用額度；實驗室 NT$2,000 免費點數則由教授以教授名義向官方申請。",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "常態開放，未載明申請截止日"
+            },
+            "refs": [
+              {
+                "source": "gputw-academic-gpu",
+                "locator": "官網學研驗證說明與執行長公開說明"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "個人學研證件實名驗證約 1–3 分鐘完成；實驗室申請審核時間官方頁未載明",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "open",
+        "as_of": "2026-12-08",
+        "reason": "常態開放：以 .edu.tw 信箱註冊並上傳學生證／教職員證完成驗證即可領取 NT$200 學研試用額度並開通儲值滿萬 85 折；實驗室 NT$2,000 免費點數須由教授名義向官方申請。",
+        "refs": [
+          {
+            "source": "gputw-academic-gpu",
+            "locator": "官網學研驗證說明與執行長公開說明"
+          }
+        ]
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "依 2026-12-08 GPUtw.ai 官網公開頁、執行長於公開討論授權說明與 owner 實測整理",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "gputw-academic-gpu",
+        "revision_id": "aa9a4546b98b28b0f4f6cb996a29b4afd4e55a7e95de39eebfd827aeaff0625a",
+        "url": "https://gputw.ai/zh-TW",
+        "observed_at": "2026-12-08T05:30:00Z",
+        "evidence_mode": "short_excerpt",
+        "context_sufficiency": "robots_or_access_restricted",
+        "extractor_version": "hand-authored-2026-12-08",
+        "adapter_used": "none_insufficient_context",
+        "prompt_version": null
+      },
+      "field_evidence": [],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "gputw:public_academic_landing_page",
+          "gputw:professor_lab_credit_application_url"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "免登入公開頁目前僅列儲值滿萬 85 折與團隊帳戶；.edu.tw 驗證 NT$200 試用額度須登入後顯示，實驗室 NT$2,000 點數（教授名義申請）尚無免登入公開專頁。",
+          "本卡為 2026-12-08 owner 例外核可手寫建檔，待官網補上免登入公開學研頁後應改由自動萃取取代並移除基準清單例外。"
+        ]
+      },
+      "evidence_status": "incomplete",
+      "verification": {
+        "status": "needs_context",
+        "verifier_version": "hand-authored-2026-12-08",
+        "checked_at": "2026-12-08T05:30:00Z",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": false,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "hand_authored_owner_exception_2026-12-08"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "hand-authored-2026-12-08",
         "independent_reviewer": null,
         "reviewed_on": null,
         "ledger_action": "unreviewed",
