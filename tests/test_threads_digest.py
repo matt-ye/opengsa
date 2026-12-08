@@ -13,12 +13,15 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.threads_digest import (
+    DATA_TOPICS,
     FRIDAY_ROTATION,
     MAX_POSTS_PER_RUN,
     ROTATION_TOPICS,
     THREADS_HARD_CHAR_LIMIT,
     TOPIC_CONFIG,
     WEDNESDAY_ROTATION,
+    _casual_intro,
+    _casual_outro,
     build_announcement_posts,
     build_thread_posts,
     collect_digest_items,
@@ -282,6 +285,36 @@ class ThreadsDigestTests(unittest.TestCase):
         self.assertIn("threads-approved", md)
         extracted = extract_posts_from_issue_markdown(md)
         self.assertEqual(extracted, casual_posts)
+
+    def test_intro_and_outro_rotate_by_iso_week(self):
+        from datetime import date, timedelta
+
+        for topic in DATA_TOPICS:
+            step_weeks = (
+                len(WEDNESDAY_ROTATION)
+                if topic in WEDNESDAY_ROTATION
+                else len(FRIDAY_ROTATION)
+                if topic in FRIDAY_ROTATION
+                else 1
+            )
+            base = date(2026, 2, 2)
+            dates = [(base + timedelta(weeks=step_weeks * i)).isoformat() for i in range(4)]
+            digests = [
+                {"topic": topic, "as_of": d, "total_topic_programmes": 999, "expiring_count": 999, "deadline_window_days": 30}
+                for d in dates
+            ]
+            intros = [_casual_intro(d, 5) for d in digests]
+            self.assertEqual(len(set(intros)), 4, topic)
+            for intro in intros:
+                self.assertNotIn("http", intro)
+                self.assertLessEqual(len(intro), THREADS_HARD_CHAR_LIMIT)
+
+            outros = [_casual_outro(d, TOPIC_CONFIG[topic]) for d in digests[:3]]
+            self.assertEqual(len({o.rsplit("\n\n", 1)[1] for o in outros}), 3, topic)
+            for outro in outros:
+                self.assertLessEqual(len(outro), THREADS_HARD_CHAR_LIMIT)
+                for bait in ("+1", "幫轉", "轉傳"):
+                    self.assertNotIn(bait, outro)
 
     def test_extract_posts_from_issue_markdown_rejects_empty_or_oversized_blocks(self):
         with self.assertRaises(ValueError):
