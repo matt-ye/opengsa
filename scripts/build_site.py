@@ -28,6 +28,7 @@ from scripts.build_pages import (
     programme_sources,
     render_programme,
     render_topic_hub,
+    llms_txt,
     robots_txt,
     seo_page_titles,
     sitemap_xml,
@@ -185,7 +186,7 @@ def build(output):
 </head>''')
     footer_html = f'''<p class="footer-links"><span>作者 <a href="https://mattye.dev/">Matt Ye</a></span><a href="https://github.com/matt-ye">GitHub</a><a href="https://github.com/matt-ye/opengsa">原始碼與資料說明</a><a href="{FEEDBACK}">回報問題</a><a href="{URL}feed.xml">全庫 RSS</a><a href="{URL}feed-deadlines.xml">截止倒數 RSS</a></p>
 <p>OpenGSA 0.9：自動整理的來源摘要，非資格核定，請以官方公告為準。目前有{len(known_hand_authored())}筆標示「未經來源查證」的資料尚未從來源萃取，內容可能有誤。</p>
-<p>個人條件與研討會輸入只留本次瀏覽。以Cloudflare Web Analytics與Google Analytics統計瀏覽量及外連點擊：<a href="https://policies.google.com/privacy">Google Analytics</a>會使用Cookie辨識回訪瀏覽器；兩者皆不記錄你輸入的搜尋與篩選內容。GitHub Pages託管與Cloudflare可能保留連線紀錄（<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub隱私聲明</a>、<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare隱私政策</a>）。回報內容公開，請勿提交個資或私人申訴。原創內容依專案授權，官方文件保留原權利。</p>'''
+<p>個人條件與研討會輸入只留本次瀏覽。以 Cloudflare Web Analytics 與 Google Analytics 統計瀏覽量及外連點擊：<a href="https://policies.google.com/privacy">Google Analytics</a> 會使用 Cookie 辨識回訪瀏覽器；兩者皆不記錄你輸入的搜尋與篩選內容。GitHub Pages 託管與 Cloudflare 可能保留連線紀錄（<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隱私聲明</a>、<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隱私政策</a>）。回報內容公開，請勿提交個資或私人申訴。原創內容依專案授權，官方文件保留原權利。</p>'''
     footer_html = footer_html.replace('</a><a ', '</a> <a ').replace('</span><a ', '</span> <a ')
     replace_once("設計審閱稿 · 四分頁互動線框 · 資料快照 2026.10.28 · 所有獎助資料待獨立覆核，非申請建議", '獎助雷達 · 來源摘要，非即時資格核定 · ⚠ 不明，請見來源')
     replace_once("互動原型 · 不進行個人資格核定", "來源摘要 · 不進行個人資格核定")
@@ -277,6 +278,7 @@ def build(output):
 
     (output / "sitemap.xml").write_text(sitemap_xml(URL, slugs, extra_paths=hub_paths), encoding="utf-8")
     (output / "robots.txt").write_text(robots_txt(URL), encoding="utf-8")
+    (output / "llms.txt").write_text(llms_txt(URL, len(groups), TOPIC_HUBS, as_of), encoding="utf-8")
     (output / "404.html").write_text(not_found_html(URL), encoding="utf-8")
     assets = output / "assets"
     assets.mkdir(parents=True, exist_ok=True)
@@ -286,7 +288,7 @@ def build(output):
     shutil.copy2(ROOT / "docs/assets/BingSiteAuth.xml", output / "BingSiteAuth.xml")
     build_feeds(output, candidates["candidates"], observations)
     (output / ".nojekyll").touch()
-    print(f"Built public site: index.html, {len(groups)} programme pages, {len(hub_paths)} topic hubs, sitemap.xml, robots.txt, BingSiteAuth.xml, feeds, assets, .nojekyll")
+    print(f"Built public site: index.html, {len(groups)} programme pages, {len(hub_paths)} topic hubs, sitemap.xml, robots.txt, llms.txt, BingSiteAuth.xml, feeds, assets, .nojekyll")
 
 
 if __name__ == "__main__":
