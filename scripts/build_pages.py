@@ -324,6 +324,19 @@ def social_image_meta_html(site_url):
     )
 
 
+def author_and_date_meta_html(published_date, modified_date=None):
+    """Returns author and publish/modified date metadata tags for search and social crawlers."""
+    mod = modified_date or published_date
+    pub_iso = f"{escape(published_date)}T00:00:00+08:00"
+    mod_iso = f"{escape(mod)}T00:00:00+08:00"
+    return (
+        '<meta name="author" content="Matt Ye">\n'
+        f'<meta name="publish_date" property="og:publish_date" content="{pub_iso}">\n'
+        f'<meta property="article:published_time" content="{pub_iso}">\n'
+        f'<meta property="article:modified_time" content="{mod_iso}">'
+    )
+
+
 def render_programme(cards, slug, sources, unverified_ids, site_url, head_extra, footer_html, as_of, title,
                      sources_by_id=None, seo_title=None, related_links=None, topic_links=None, date_modified=None):
     o = cards[0]
@@ -407,6 +420,7 @@ def render_programme(cards, slug, sources, unverified_ids, site_url, head_extra,
 <title>{escape(page_title)}｜OpenGSA</title>
 {icon_links_html(site_url)}
 <meta name="description" content="{escape(description)}">
+{author_and_date_meta_html(modified)}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_TW">
@@ -571,6 +585,7 @@ def render_topic_hub(hub, entries, site_url, head_extra, footer_html, as_of, tot
 <title>{escape(hub["title"])}｜OpenGSA</title>
 {icon_links_html(site_url)}
 <meta name="description" content="{escape(hub["description"])}">
+{author_and_date_meta_html(as_of)}
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
@@ -660,8 +675,8 @@ def robots_txt(site_url):
     return f"User-agent: *\nAllow: /\n\nSitemap: {site_url}sitemap.xml\n"
 
 
-def website_jsonld(site_url, description):
-    return json.dumps({
+def website_jsonld(site_url, description, as_of=None):
+    data = {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "@id": f"{site_url}#website",
@@ -670,8 +685,12 @@ def website_jsonld(site_url, description):
         "alternateName": "OpenGSA 臺灣碩博士獎助與研究生權益",
         "description": description,
         "inLanguage": "zh-Hant",
+        "author": {"@type": "Person", "name": "Matt Ye", "url": "https://mattye.dev/"},
         "publisher": {"@type": "Person", "name": "Matt Ye", "url": "https://mattye.dev/"},
-    }, ensure_ascii=False)
+    }
+    if as_of:
+        data["dateModified"] = as_of
+    return json.dumps(data, ensure_ascii=False)
 
 
 def not_found_html(site_url):

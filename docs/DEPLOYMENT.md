@@ -65,7 +65,7 @@ python -m http.server 8771 --bind 127.0.0.1 --directory dist/site
 
 - 檢查及建置成功，部署顯示成功後，實際網址須回應200並能操作四分頁、篩選、甘特圖及研討會試算。
 - 分享圖片可讀，回饋表及原始碼連結正確；手機不產生整頁橫向溢出。
-- 首頁 `og:*` 與 `description` 標籤須位於 `<style>` 之前（UTF-8 前 4 KB 內），確保社群爬蟲不會因內嵌樣式過長而漏抓預覽圖；部署生效後可於 LinkedIn Post Inspector、Meta Sharing Debugger 與 LINE Page Poker 重新抓取清快取。
+- 首頁 `og:*`、`description`、`author`、`publish_date` 與 `article:published_time` 標籤須位於 `<style>` 之前（UTF-8 前 4 KB 內），其中 `meta[name="description"]` 控制在 90 字元內供搜尋摘要、首頁 `og:description` 至少 100 字元供 LinkedIn 檢核；部署生效後可於 LinkedIn Post Inspector 與 Meta Sharing Debugger 重新抓取清快取（LINE Page Poker 已於 2025-06-02 停服，LINE 端可改用網址查詢參數如 `?v=YYYYMMDD` 或等待自然過期）。
 - 不能把來源草稿、事件基準估算或合成示範呈現成已核定資料。
 - 發布失敗保留GitHub先前成功版本；回復可revert有問題的main commit，通過檢查後重新部署。停止公開則停用repo的Pages，不影響個人首頁。
 - 本次發布不等於20筆正式資料、至少5筆全國方案及5筆仍受理機會的正式服務驗收。
