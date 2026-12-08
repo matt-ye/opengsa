@@ -1,11 +1,11 @@
-"""第 4 階段：Threads 主題分眾串文產製、口語提醒／正式公告雙語氣、Issue 審核後發布及權杖續期工具。
+"""第 4 階段：Threads 1-3-5 三軌分眾串文產製、原生 topic_tag、獨立子串排版、Issue 審核後發布及權杖續期工具。
 
 設計重點（docs/THREADS-DIGEST-DESIGN.md）：
 - 僅採計通過來源驗證之正式候選卡片（排除手寫／待補萃取卡片），並以 opportunity_id 與主題詞幹去重。
-- 依主題分眾產稿（deadlines／grad／undergrad／k12／tools／announcement），軟體優惠與 K-12 各自獨立，不與大專碩博互混。
-- 預設為「學長姐口語提醒」2～4 則短串文（首則純文字無網址、中間條列精選、末則統一導流與合規提醒）；大改版或新服務支援 `--tone formal` / `--topic announcement`。
+- 1-3-5 三軌分眾產稿（deadlines／recent／grad／undergrad／tools／overseas／emergency／k12／announcement），單一受眾搭配單一原生 topic_tag。
+- 日常預設「學長姐口語提醒」3 則短串文：首則 `[OpenGSA] #<類型>` + 痛點 Hook（無網址）、第 2 則獨立脈絡清單（兩行空行排版、去重複 emoji）、第 3 則單一主題連結 + 實務提醒 + 對話邀請。
 - 僅於顯式傳入 `--publish` 或 `--publish-from-issue-file` 且具備憑證時執行兩段式發文。
-- 每則嚴格 ≤ 500 字元（軟目標 460 字元），無有效內容時靜默不發文。
+- 每則嚴格 ≤ 500 字元（軟目標 460 字元），無有效內容時靜默不發文（deadlines 可選 fallback 整串改發 recent／tools）。
 """
 import argparse
 from datetime import date, datetime, timedelta, timezone
@@ -49,7 +49,9 @@ PERIOD_CONFIG = {
     "monthly": {"label": "本月", "new_days": 30, "deadline_days": 45},
 }
 
-ROTATION_TOPICS = ("grad", "undergrad", "tools", "k12")
+WEDNESDAY_ROTATION = ("grad", "undergrad")
+FRIDAY_ROTATION = ("tools", "overseas", "emergency", "k12")
+ROTATION_TOPICS = FRIDAY_ROTATION
 
 TOPIC_CONFIG = {
     "deadlines": {
@@ -60,7 +62,25 @@ TOPIC_CONFIG = {
         "evergreen": False,
         "default_tone": "casual",
         "cta_url": f"{SITE_URL}deadlines/upcoming/",
+        "cta_label": "完整近期截止倒數清單與官方原文連結",
+        "reply_header": "[OpenGSA] 接下來 30 天內即將截止的獎助學金與補助：",
+        "outro_tip": "實務提醒：多數校內初審與線上送件會比主辦單位公告早 3～7 天關門，資格條件與截止時刻仍以官方最新原文為準。",
+        "outro_prompt": "如果這幾項你剛好也在準備，或有發現漏列哪一筆近期截止獎助，歡迎留言告訴我們。",
         "hashtags": "#獎學金 #截止倒數 #OpenGSA",
+    },
+    "recent": {
+        "label": "近期新收錄精選",
+        "post_tag": "#新收錄獎助精選",
+        "deadline_days": 45,
+        "new_days": 14,
+        "evergreen": False,
+        "default_tone": "casual",
+        "cta_url": SITE_URL,
+        "cta_label": "近期新收錄方案完整篩選與原文對照",
+        "reply_header": "[OpenGSA] 最近兩週通過來源查證、值得先存的精選獎助資源：",
+        "outro_tip": "實務提醒：新收錄案常在學期轉換前後開放申請，詳細資格與收件期限請點進對應來源再確認。",
+        "outro_prompt": "平常都在找哪一類獎助或研究資源？歡迎留言許願，我們排優先收錄來源。",
+        "hashtags": "#獎學金 #OpenGSA",
     },
     "grad": {
         "label": "碩博研究與出國補助",
@@ -70,7 +90,10 @@ TOPIC_CONFIG = {
         "evergreen": True,
         "default_tone": "casual",
         "cta_url": f"{SITE_URL}topics/phd/",
-        "secondary_url": f"{SITE_URL}topics/overseas-grants/",
+        "cta_label": "碩博研究獎助完整清單與官方來源",
+        "reply_header": "[OpenGSA] 碩博士班可優先評估申請的研究獎助與論文獎勵：",
+        "outro_tip": "實務提醒：部分國科會或校內博士生方案有「不得兼職」或「不得重複請領」規定，送件前務必看清楚排除條款。",
+        "outro_prompt": "有申請過哪一項覺得特別推薦或地雷要注意的嗎？歡迎在下面分享給學弟妹。",
         "hashtags": "#研究所 #碩博生 #OpenGSA",
     },
     "undergrad": {
@@ -81,18 +104,11 @@ TOPIC_CONFIG = {
         "evergreen": True,
         "default_tone": "casual",
         "cta_url": SITE_URL,
-        "secondary_url": f"{SITE_URL}topics/emergency-aid/",
+        "cta_label": "大學部獎助學金全庫互動篩選與原文連結",
+        "reply_header": "[OpenGSA] 大學部近期可優先對照資格的獎助學金精選：",
+        "outro_tip": "實務提醒：民間基金會常要求附上成績單、在學證明或推薦信，建議提前一週準備好文件，實際資格以主辦公告為準。",
+        "outro_prompt": "你申請過門檻最友善的大學部獎學金是哪一個？歡迎留言補充。",
         "hashtags": "#獎學金 #大學生 #OpenGSA",
-    },
-    "k12": {
-        "label": "國高中職與五專獎助",
-        "post_tag": "#國高中職獎助學金",
-        "deadline_days": 45,
-        "new_days": 30,
-        "evergreen": True,
-        "default_tone": "casual",
-        "cta_url": f"{SITE_URL}topics/k12/",
-        "hashtags": "#獎學金 #高中職 #OpenGSA",
     },
     "tools": {
         "label": "學生軟體優惠與 AI 算力",
@@ -102,7 +118,53 @@ TOPIC_CONFIG = {
         "evergreen": True,
         "default_tone": "casual",
         "cta_url": f"{SITE_URL}topics/ai-student-tools/",
+        "cta_label": "學生軟體與 AI 算力完整清單",
+        "reply_header": "[OpenGSA] 學生信箱／研究身分可直接申請的免費軟體與算力：",
+        "outro_tip": "小提醒：多數方案要驗證學校信箱（.edu.tw）或在學證明，部分每年需續驗一次；實際資格與免費額度仍以各家最新官網為準。",
+        "outro_prompt": "如果還有哪個你覺得超划算、站上還沒收到的學生方案，歡迎留言分享，我們一起補進公開資料庫。",
         "hashtags": "#學生優惠 #AI工具 #OpenGSA",
+    },
+    "overseas": {
+        "label": "出國研究與會議補助",
+        "post_tag": "#出國研究與會議補助",
+        "deadline_days": 45,
+        "new_days": 30,
+        "evergreen": True,
+        "default_tone": "casual",
+        "cta_url": f"{SITE_URL}topics/overseas-grants/",
+        "cta_label": "出國研究與國際會議補助完整專區",
+        "reply_header": "[OpenGSA] 出國開會、海外實習與短期研究可搭配申請的補助：",
+        "outro_tip": "實務提醒：出席國際會議與海外研究補助通常要預留 4～8 週跑校內推薦與核銷流程，出發前務必先確認是否可追溯核銷。",
+        "outro_prompt": "最近有準備去哪裡開會或交換嗎？哪一關經費申請最卡，歡迎聊聊。",
+        "hashtags": "#國際會議 #出國研究 #OpenGSA",
+    },
+    "emergency": {
+        "label": "急難救助與生活扶助",
+        "post_tag": "#急難救助與生活扶助",
+        "deadline_days": 45,
+        "new_days": 30,
+        "evergreen": True,
+        "default_tone": "casual",
+        "cta_url": f"{SITE_URL}topics/emergency-aid/",
+        "cta_label": "急難救助與生活扶助方案總覽",
+        "reply_header": "[OpenGSA] 遇突發狀況或經濟壓力時可優先聯繫的急難與生活支持：",
+        "outro_tip": "實務提醒：急難慰問與生活扶助多半為常態收件、不限固定梯次，若校內生輔組或學產基金有同時符合者，可先詢問導師或學務處窗口。",
+        "outro_prompt": "如果身邊有同學需要緊急支援卻不知道窗口在哪，這篇可以先存起來備用。",
+        "hashtags": "#急難救助 #生活助學 #OpenGSA",
+    },
+    "k12": {
+        "label": "國高中職與五專獎助",
+        "post_tag": "#國高中職獎助學金",
+        "deadline_days": 45,
+        "new_days": 30,
+        "evergreen": True,
+        "default_tone": "casual",
+        "cta_url": f"{SITE_URL}topics/k12/",
+        "cta_label": "國高中職與五專獎助完整專區",
+        "reply_header": "[OpenGSA] 國中小、高中職與五專學生可留意申請的獎助方案：",
+        "outro_tip": "實務提醒：地方政府與高職獎學金多半由學校教務／學務處統一彙辦送件，記得先問班導或註冊組校內收件截止日。",
+        "outro_prompt": "家裡或身邊有需要這類資訊的弟妹與家長嗎？歡迎轉傳或留言告訴我們還想查哪個縣市。",
+        "hashtags": "#獎學金 #高中職 #OpenGSA",
     },
     "announcement": {
         "label": "站台服務與改版公告",
@@ -112,11 +174,15 @@ TOPIC_CONFIG = {
         "evergreen": False,
         "default_tone": "formal",
         "cta_url": SITE_URL,
+        "cta_label": "正式入口與完整說明",
+        "reply_header": "本次更新重點：",
+        "outro_tip": "若發現資料疏漏或有新獎助來源想補充，歡迎於頁面「提供回饋／提供獎助來源」告知。",
+        "outro_prompt": "",
         "hashtags": "#OpenGSA #服務更新",
     },
 }
 
-DATA_TOPICS = ("deadlines", "grad", "undergrad", "k12", "tools")
+DATA_TOPICS = ("deadlines", "recent", "grad", "undergrad", "tools", "overseas", "emergency", "k12")
 
 GRAD_CATEGORIES = {
     "phd_research",
@@ -206,13 +272,15 @@ def _unverified_set(root=ROOT):
 
 
 def resolve_topic(topic="auto", as_of=None, event_schedule=None):
-    """Resolve 'auto' or scheduled cron trigger into one concrete topic."""
+    """Resolve schedule/auto tokens into one concrete topic code."""
     if event_schedule == "47 1 * * 1":
         return "deadlines"
-    if event_schedule == "47 1 * * 4" or topic == "auto":
-        as_of_str = as_of or taipei_today_str()
-        iso_week = date.fromisoformat(as_of_str).isocalendar()[1]
-        return ROTATION_TOPICS[(iso_week - 1) % len(ROTATION_TOPICS)]
+    as_of_str = as_of or taipei_today_str()
+    iso_week = date.fromisoformat(as_of_str).isocalendar()[1]
+    if event_schedule == "47 1 * * 3" or topic == "auto_wed":
+        return WEDNESDAY_ROTATION[(iso_week - 1) % len(WEDNESDAY_ROTATION)]
+    if event_schedule in ("47 1 * * 4", "47 1 * * 5") or topic in ("auto", "auto_fri"):
+        return FRIDAY_ROTATION[(iso_week - 1) % len(FRIDAY_ROTATION)]
     if topic not in (*TOPIC_CONFIG, "all"):
         raise ValueError(f"Unsupported topic: {topic}")
     return topic
@@ -259,7 +327,7 @@ def _classify_card_topics(cand, clean_title):
     degrees = set((cand.get("eligibility") or {}).get("degrees") or [])
 
     # 軟體優惠／AI 工具與算力獨立成組，不混入獎助學金主題。
-    if cat == "research_tools" or rk == "tool_subscription" or TOOL_TITLE_RE.search(clean_title):
+    if cat == "research_tools" or rk == "tool_subscription":
         return {"tools"}
 
     topics = set()
@@ -273,6 +341,10 @@ def _classify_card_topics(cand, clean_title):
 
     if has_k12:
         topics.add("k12")
+    if cat in {"international_conference", "overseas_research"}:
+        topics.add("overseas")
+    if cat == "living_emergency":
+        topics.add("emergency")
     if has_grad and (not has_k12 or bool(degrees & {"phd", "master"})):
         topics.add("grad")
     if cat in {"living_tuition", "living_emergency"}:
@@ -300,7 +372,7 @@ def collect_digest_items(
     """Collect verified programmes filtered and deduplicated by topic and period."""
     if period not in PERIOD_CONFIG:
         raise ValueError(f"Unsupported period: {period}")
-    resolved_topic = resolve_topic(topic, as_of=as_of) if topic == "auto" else topic
+    resolved_topic = resolve_topic(topic, as_of=as_of) if topic in ("auto", "auto_wed", "auto_fri") else topic
     if resolved_topic not in (*DATA_TOPICS, "all"):
         raise ValueError(f"Unsupported data topic: {resolved_topic}")
 
@@ -339,7 +411,7 @@ def collect_digest_items(
         if NOISE_TITLE_RE.search(clean_title) or NOISE_TITLE_RE.search(raw_title):
             continue
         card_topics = _classify_card_topics(cand, clean_title)
-        if resolved_topic not in ("all", "deadlines") and resolved_topic not in card_topics:
+        if resolved_topic not in ("all", "deadlines", "recent") and resolved_topic not in card_topics:
             continue
 
         slug = slug_map[cid]
@@ -406,7 +478,12 @@ def collect_digest_items(
 
     # 挑選精選項目：期限迫近優先 -> 全國性優先於單校 -> 近期更新 -> 依週次輪播常青項目。
     evergreen = bool(tcfg.get("evergreen"))
-    candidates_pool = list(expiring) if resolved_topic == "deadlines" else list(pool)
+    if resolved_topic == "deadlines":
+        candidates_pool = list(expiring)
+    elif resolved_topic == "recent":
+        candidates_pool = list(new_items)
+    else:
+        candidates_pool = list(pool)
     candidates_pool.sort(
         key=lambda x: (
             0 if x["deadline"] else 1,
@@ -463,14 +540,59 @@ def collect_digest_items(
     }
 
 
+def collect_digest_with_fallback(
+    period="weekly",
+    as_of=None,
+    root=ROOT,
+    candidates_bundle=None,
+    observations=None,
+    unverified_ids=None,
+    topic="deadlines",
+    max_items=5,
+    allow_deadline_fallback=False,
+):
+    """Collect digest items; when deadlines is empty and fallback enabled, switch the whole thread to recent -> tools."""
+    resolved = resolve_topic(topic, as_of=as_of) if topic in ("auto", "auto_wed", "auto_fri") else topic
+    if candidates_bundle is None or observations is None:
+        from scripts.build_site import load_full_library
+
+        candidates_bundle, observations = load_full_library(root)
+    digest = collect_digest_items(
+        period=period,
+        as_of=as_of,
+        root=root,
+        candidates_bundle=candidates_bundle,
+        observations=observations,
+        unverified_ids=unverified_ids,
+        topic=resolved,
+        max_items=max_items,
+    )
+    if resolved == "deadlines" and allow_deadline_fallback and not digest["featured"]:
+        for fb_topic in ("recent", "tools"):
+            fb = collect_digest_items(
+                period=period,
+                as_of=as_of,
+                root=root,
+                candidates_bundle=candidates_bundle,
+                observations=observations,
+                unverified_ids=unverified_ids,
+                topic=fb_topic,
+                max_items=max_items,
+            )
+            if fb["featured"]:
+                fb["fallback_from"] = "deadlines"
+                return fb
+    return digest
+
+
 def _format_casual_item_line(item, index=None, max_title_len=52):
     if item.get("deadline"):
         mm_dd = item["deadline"][5:].replace("-", "/")
         meta = f"⏰ {mm_dd} 截止"
     elif item.get("scope") in ("ntu", "local"):
-        meta = "🏷️ 校內／地方" if item.get("scope") == "local" else "🏷️ 校內方案"
+        meta = "▸ 校內／地方" if item.get("scope") == "local" else "▸ 校內方案"
     else:
-        meta = f"🏷️ {item.get('short_label') or '獎助'}"
+        meta = f"▸ {item.get('short_label') or '獎助'}"
     title = item["title"]
     if len(title) > max_title_len:
         title = title[: max_title_len - 1].rstrip(" 　·｜-") + "…"
@@ -524,35 +646,98 @@ def _casual_intro(digest, shown_count):
     topic = digest.get("topic") or "all"
     total = digest.get("total_topic_programmes", 0)
     prefix = _post_prefix(topic)
-    if topic == "deadlines":
-        body = (
-            f"提醒一下，接下來 {digest['deadline_window_days']} 天內有 {digest['expiring_count']} 個獎助學金／補助準備截止。\n\n"
-            f"幫大家挑了最近比較常被漏掉的 {shown_count} 筆放在下面，還沒送件的可以趁這幾天對一下資格。👇"
-        )
-    elif topic == "grad":
-        body = (
-            f"碩博班同學看過來，這週從資料庫挑了 {shown_count} 個值得先存起來的研究獎助跟出國補助。\n\n"
-            "不用自己一個個翻簡章，重點先幫大家整理在下面 👇"
-        )
-    elif topic == "undergrad":
-        body = (
-            "這陣子有不少大學部能申請的獎助學金跟生活／急難支持更新，從政府助學到民間基金會都有。\n\n"
-            f"先挑 {shown_count} 個比較常用的整理在下面 👇"
-        )
-    elif topic == "tools":
-        body = (
-            "有 .edu 學生信箱其實可以省下不少軟體跟算力費。\n\n"
-            f"從專業軟體、AI 工具到雲端研究額度（全庫共收錄 {total} 項），這次先點名 {shown_count} 個實用的方案 👇"
-        )
-    elif topic == "k12":
-        body = (
-            "家裡有國中小、高中職或五專的弟弟妹妹，這幾個獎助學金跟補助方案可以幫忙留意一下。\n\n"
-            f"先挑了 {shown_count} 個整理在下面 👇"
-        )
+    as_of_str = digest.get("as_of") or taipei_today_str()
+    variant = date.fromisoformat(as_of_str).isocalendar()[1]
+
+    hooks = {
+        "deadlines": [
+            (
+                f"提醒一下，接下來 {digest['deadline_window_days']} 天內有 {digest['expiring_count']} 筆獎助學金或補助準備截止。\n\n"
+                f"很多同學都在最後兩天發現少附在學證明或來不及跑校內核章，先挑 {shown_count} 個急件整理在下面回覆。"
+            ),
+            (
+                f"近期 30 天內一共有 {digest['expiring_count']} 個獎助方案進入收件倒數。\n\n"
+                f"幫大家先把最迫近的 {shown_count} 筆排出來，有符合資格的可以先趁這幾天核對申請窗口與應附文件。"
+            ),
+        ],
+        "recent": [
+            (
+                f"這週沒有近期截止的急件，改成幫大家整理過去兩週剛補齊來源查證的 {shown_count} 筆獎助精選。\n\n"
+                "許多新公告的辦法趁早看過一輪，開跑時就不用臨時趕件，名單放在下面回覆。"
+            ),
+            (
+                f"這期沒有 30 天內截止項目，幫大家改推最近 14 天剛收錄進站內的 {shown_count} 個新方案。\n\n"
+                "先存起來對照自己的身份跟學制，之後開放申請時會省很多翻簡章的時間。"
+            ),
+        ],
+        "grad": [
+            (
+                f"碩博班不少研究獎助跟論文獎勵都散在各學院與民間基金會公告裡，不常逛系網很容易直接錯過。\n\n"
+                f"站上共收錄 {total} 筆通過查證的碩博資源，這期先挑 {shown_count} 個實用的方案整理在下面回覆。"
+            ),
+            (
+                f"念研究所除了國科會與校內經費，其實還有許多不限領域或特定專題的研究獎學金可以並用或銜接。\n\n"
+                f"這期從站內 {total} 筆碩博資源裡挑出 {shown_count} 個值得先對資格的項目。"
+            ),
+        ],
+        "undergrad": [
+            (
+                f"大學部的民間獎學金跟公部門助學方案很多在學期中或考完試前後才公告，常常滑過去就沒看到。\n\n"
+                f"這次從站內 {total} 筆大學部適用的資源裡，先整理 {shown_count} 個近期可直接對照條件的項目。"
+            ),
+            (
+                f"不少清寒、優秀或特定專業領域的大學部獎助學金其實可以單獨申請、不一定要等校內公告轉發。\n\n"
+                f"這週從 {total} 筆已查證方案挑出 {shown_count} 個門檻清楚的清單，整理在下面回覆。"
+            ),
+        ],
+        "tools": [
+            (
+                "很多研究生跟大學生直到快畢業，才知道學校給的 .edu.tw 信箱能省下一整年軟體跟算力費。\n\n"
+                f"站上整理了 {total} 個通過公開來源查證的學生軟體、AI 工具與雲端額度，這期先挑 {shown_count} 個最容易被忽略的清單，整理在下面回覆。"
+            ),
+            (
+                f"寫論文、跑實驗或做專題常要買軟體跟雲端額度，其實用學生身分就有 {total} 個合法免費或減免方案可以領。\n\n"
+                f"這期先幫大家點名 {shown_count} 個最實用的工具資源放在下面。"
+            ),
+        ],
+        "overseas": [
+            (
+                "準備投稿國際研討會或規劃短期出國研究的碩博生，最常在註冊費與機票補助才發現校內窗口早早就截止。\n\n"
+                f"這期整理了 {shown_count} 個公部門與基金會的出國會議／研究補助路徑，建議出發前兩個月先看一次。"
+            ),
+            (
+                f"除了國科會千里馬與出席國際會議補助，站內一共整理了 {total} 筆出國研究與交流資源。\n\n"
+                f"這週先挑 {shown_count} 個可以提前規劃的補助辦法放在下面回覆。"
+            ),
+        ],
+        "emergency": [
+            (
+                "遇到突發家庭變故、醫療支出或臨時經濟壓力時，很多同學只知道找就學貸款，其實校內與公部門都有常態受理的急難慰問金。\n\n"
+                f"從站內 {total} 筆生活扶助與急難支持方案中，先整理 {shown_count} 個能優先洽詢的窗口在下面。"
+            ),
+            (
+                f"急難救助跟生活助學方案多半不需要等特定學期申請期，站上目前共收錄 {total} 筆已查證窗口。\n\n"
+                f"先整理 {shown_count} 個適用對象最廣的資源放在下面，有需要可以先存著備用。"
+            ),
+        ],
+        "k12": [
+            (
+                "國高中職與五專有不少縣市政府、學校校友會或民間基金會的清寒與優秀獎學金，常需要家長或老師幫忙留意校內收件期限。\n\n"
+                f"這期從站內 {total} 筆資源中挑出 {shown_count} 個整理在下面回覆。"
+            ),
+            (
+                f"家裡如果有國中小、高中職或五專學生，這 {shown_count} 個公部門急難慰問與地方獎助學金方案可以幫忙存下來對照。\n\n"
+                f"完整清單來自站內 {total} 筆查證紀錄，重點放在下面。"
+            ),
+        ],
+    }
+    if topic in hooks:
+        choices = hooks[topic]
+        body = choices[variant % len(choices)]
     else:
         body = (
-            f"幫大家整理了 {shown_count} 個近期值得留意的獎助與資源動態。\n\n"
-            "重點項目放在下面 👇"
+            f"整理了 {shown_count} 個近期值得留意並已完成來源查證的獎助資源動態。\n\n"
+            "重點項目放在下面回覆。"
         )
     return f"{prefix}\n\n{body}"
 
@@ -561,19 +746,16 @@ def _casual_outro(digest, tcfg):
     topic = digest.get("topic") or "all"
     total = digest.get("total_topic_programmes", 0)
     primary_url = tcfg.get("cta_url", SITE_URL)
-    secondary_url = tcfg.get("secondary_url")
-    hashtags = tcfg.get("hashtags", "#獎學金 #OpenGSA")
-    if topic == "deadlines":
-        link_block = f"完整倒數清單跟原文連結都在這：\n{primary_url}"
+    cta_label = tcfg.get("cta_label", "完整清單與官方原文連結")
+    tip = tcfg.get("outro_tip") or "實務提醒：申請資格與實際截止日仍以主辦單位最新官網公告為準。"
+    prompt = tcfg.get("outro_prompt") or "歡迎留言補充漏列的公開來源或分享申請經驗。"
+
+    if topic in ("deadlines", "recent"):
+        head = f"[OpenGSA] {cta_label}：\n{primary_url}"
     else:
-        link_block = f"這個分類站上目前共收錄 {total} 筆，申請條件與原文連結都在這裡：\n{primary_url}"
-        if secondary_url and len(link_block) + len(secondary_url) + 120 <= THREADS_SOFT_CHAR_LIMIT:
-            link_block += f"\n相關專區：{secondary_url}"
-    return (
-        f"{link_block}\n\n"
-        "實際資格跟截止時間還是以主辦單位最新公告為準，送件前記得點進原文再確認一次。\n\n"
-        f"{hashtags}"
-    )
+        head = f"[OpenGSA] {cta_label}（共 {total} 筆）：\n{primary_url}"
+
+    return f"{head}\n\n{tip}\n\n{prompt}"
 
 
 def build_announcement_posts(announcement, max_chars=THREADS_SOFT_CHAR_LIMIT):
@@ -642,7 +824,8 @@ def build_thread_posts(digest, max_chars=THREADS_SOFT_CHAR_LIMIT, tone=None, ann
     else:
         intro = _casual_intro(digest, len(featured))
         lines = [_format_casual_item_line(item, index=idx) for idx, item in enumerate(featured, 1)]
-        body_posts = _pack_lines_into_posts("", lines, max_chars=max_chars, max_posts=MAX_POSTS_PER_RUN - 2)
+        reply_header = tcfg.get("reply_header", "[OpenGSA] 本期整理項目如下：")
+        body_posts = _pack_lines_into_posts(reply_header, lines, max_chars=max_chars, max_posts=MAX_POSTS_PER_RUN - 2)
         outro = _casual_outro(digest, tcfg)
 
     if len(intro) > THREADS_HARD_CHAR_LIMIT:
@@ -897,7 +1080,8 @@ def verify_threads_auth(user_id, access_token, transport=_default_urlopen):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--period", choices=tuple(PERIOD_CONFIG), default="weekly")
-    parser.add_argument("--topic", choices=("auto", *TOPIC_CONFIG, "all"), default="deadlines")
+    parser.add_argument("--topic", choices=("auto", "auto_wed", "auto_fri", *TOPIC_CONFIG, "all"), default="deadlines")
+    parser.add_argument("--allow-deadline-fallback", action="store_true", help="deadlines 為 0 筆時整串自動改發 recent／tools")
     parser.add_argument("--tone", choices=("casual", "formal"), default=None)
     parser.add_argument("--as-of", default=None, help="基準日 YYYY-MM-DD（預設臺北今日）")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_DIR)
@@ -940,7 +1124,7 @@ def main():
         sys.exit(0 if publish_result.get("published") else 1)
 
     as_of_str = args.as_of or taipei_today_str()
-    resolved_topic = resolve_topic(args.topic, as_of=as_of_str) if args.topic == "auto" else args.topic
+    resolved_topic = resolve_topic(args.topic, as_of=as_of_str) if args.topic in ("auto", "auto_wed", "auto_fri") else args.topic
     if resolved_topic == "announcement":
         highlights = [h.strip() for h in args.announcement_highlight if str(h).strip()]
         ann = {
@@ -971,7 +1155,13 @@ def main():
         }
         posts = build_thread_posts(digest, tone=digest["tone"], announcement=ann)
     else:
-        digest = collect_digest_items(period=args.period, as_of=as_of_str, root=ROOT, topic=resolved_topic)
+        digest = collect_digest_with_fallback(
+            period=args.period,
+            as_of=as_of_str,
+            root=ROOT,
+            topic=resolved_topic,
+            allow_deadline_fallback=args.allow_deadline_fallback,
+        )
         if args.tone:
             digest["tone"] = args.tone
         posts = build_thread_posts(digest, tone=digest["tone"])
