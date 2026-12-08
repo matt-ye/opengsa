@@ -66,6 +66,11 @@ TOPIC_CONFIG = {
         "reply_header": "[OpenGSA] 接下來 30 天內即將截止的獎助學金與補助：",
         "outro_tip": "實務提醒：多數校內初審與線上送件會比主辦單位公告早 3～7 天關門，資格條件與截止時刻仍以官方最新原文為準。",
         "outro_prompt": "如果這幾項你剛好也在準備，或有發現漏列哪一筆近期截止獎助，歡迎留言告訴我們。",
+        "outro_prompts": [
+            "這幾件裡，你覺得哪個單位的核章或收件最趕？",
+            "你申請時最常卡在哪份文件：推薦信、成績單，還是清寒證明？",
+            "有沒有哪次差點錯過截止日？當時是卡在哪一關？",
+        ],
         "hashtags": "#獎學金 #截止倒數 #OpenGSA",
     },
     "recent": {
@@ -80,6 +85,11 @@ TOPIC_CONFIG = {
         "reply_header": "[OpenGSA] 最近兩週通過來源查證、值得先存的精選獎助資源：",
         "outro_tip": "實務提醒：新收錄案常在學期轉換前後開放申請，詳細資格與收件期限請點進對應來源再確認。",
         "outro_prompt": "平常都在找哪一類獎助或研究資源？歡迎留言許願，我們排優先收錄來源。",
+        "outro_prompts": [
+            "這批裡面哪一筆的資格條件你看不太懂？留言說是哪一條。",
+            "你平常是從系網、學務處公告，還是同學口中得知獎助消息？",
+            "你最缺哪一類資源：生活費、研究經費，還是出國補助？",
+        ],
         "hashtags": "#獎學金 #OpenGSA",
     },
     "grad": {
@@ -94,6 +104,11 @@ TOPIC_CONFIG = {
         "reply_header": "[OpenGSA] 碩博士班可優先評估申請的研究獎助與論文獎勵：",
         "outro_tip": "實務提醒：部分國科會或校內博士生方案有「不得兼職」或「不得重複請領」規定，送件前務必看清楚排除條款。",
         "outro_prompt": "有申請過哪一項覺得特別推薦或地雷要注意的嗎？歡迎在下面分享給學弟妹。",
+        "outro_prompts": [
+            "你申請研究獎助時，最花時間的是研究計畫、推薦信還是系所簽核？",
+            "有沒有被「不得兼職」或「不得重複請領」卡住過？是哪種情況？",
+            "你的研究經費缺口最常出現在哪裡：生活費、耗材還是開會？",
+        ],
         "hashtags": "#研究所 #碩博生 #OpenGSA",
     },
     "undergrad": {
@@ -108,6 +123,11 @@ TOPIC_CONFIG = {
         "reply_header": "[OpenGSA] 大學部近期可優先對照資格的獎助學金精選：",
         "outro_tip": "實務提醒：民間基金會常要求附上成績單、在學證明或推薦信，建議提前一週準備好文件，實際資格以主辦公告為準。",
         "outro_prompt": "你申請過門檻最友善的大學部獎學金是哪一個？歡迎留言補充。",
+        "outro_prompts": [
+            "你申請獎學金時卡過哪份文件？成績單、自傳還是推薦信？",
+            "你們學校的獎學金公告最常出現在哪裡？",
+            "第一次申請獎學金時，你最希望有人先告訴你什麼？",
+        ],
         "hashtags": "#獎學金 #大學生 #OpenGSA",
     },
     "tools": {
@@ -122,6 +142,11 @@ TOPIC_CONFIG = {
         "reply_header": "[OpenGSA] 學生信箱／研究身分可直接申請的免費軟體與算力：",
         "outro_tip": "小提醒：多數方案要驗證學校信箱（.edu.tw）或在學證明，部分每年需續驗一次；實際資格與免費額度仍以各家最新官網為準。",
         "outro_prompt": "如果還有哪個你覺得超划算、站上還沒收到的學生方案，歡迎留言分享，我們一起補進公開資料庫。",
+        "outro_prompts": [
+            "你用 .edu.tw 信箱領過哪個學生優惠最省錢？",
+            "學生身分驗證時，哪一家最難過？卡在哪一步？",
+            "寫論文或做專題時，哪個軟體或算力費用最讓你心痛？",
+        ],
         "hashtags": "#學生優惠 #AI工具 #OpenGSA",
     },
     "overseas": {
@@ -136,6 +161,11 @@ TOPIC_CONFIG = {
         "reply_header": "[OpenGSA] 出國開會、海外實習與短期研究可搭配申請的補助：",
         "outro_tip": "實務提醒：出席國際會議與海外研究補助通常要預留 4～8 週跑校內推薦與核銷流程，出發前務必先確認是否可追溯核銷。",
         "outro_prompt": "最近有準備去哪裡開會或交換嗎？哪一關經費申請最卡，歡迎聊聊。",
+        "outro_prompts": [
+            "出國開會最常遇到哪一關核銷痛點？收據、匯率還是登機證？",
+            "從投稿被接受到補助送件，哪個單位的簽核你等最久？",
+            "出國費用裡哪一項最難找到補助：機票、住宿還是註冊費？",
+        ],
         "hashtags": "#國際會議 #出國研究 #OpenGSA",
     },
     "emergency": {
@@ -150,6 +180,11 @@ TOPIC_CONFIG = {
         "reply_header": "[OpenGSA] 遇突發狀況或經濟壓力時可優先聯繫的急難與生活支持：",
         "outro_tip": "實務提醒：急難慰問與生活扶助多半為常態收件、不限固定梯次，若校內生輔組或學產基金有同時符合者，可先詢問導師或學務處窗口。",
         "outro_prompt": "如果身邊有同學需要緊急支援卻不知道窗口在哪，這篇可以先存起來備用。",
+        "outro_prompts": [
+            "你知道自己學校的急難救助要找哪個窗口嗎？生輔組、導師還是其他？",
+            "申請急難或生活扶助時，哪份證明最難取得？",
+            "給剛遇到狀況的同學一個建議，你會請他先找誰？",
+        ],
         "hashtags": "#急難救助 #生活助學 #OpenGSA",
     },
     "k12": {
@@ -163,7 +198,12 @@ TOPIC_CONFIG = {
         "cta_label": "國高中職與五專獎助完整專區",
         "reply_header": "[OpenGSA] 國中小、高中職與五專學生可留意申請的獎助方案：",
         "outro_tip": "實務提醒：地方政府與高職獎學金多半由學校教務／學務處統一彙辦送件，記得先問班導或註冊組校內收件截止日。",
-        "outro_prompt": "家裡或身邊有需要這類資訊的弟妹與家長嗎？歡迎轉傳或留言告訴我們還想查哪個縣市。",
+        "outro_prompt": "家裡或身邊有需要這類資訊的弟妹與家長嗎？歡迎留言告訴我們還想查哪個縣市。",
+        "outro_prompts": [
+            "你們學校的獎學金是班導、註冊組還是學務處在收件？",
+            "幫孩子或自己申請時，哪份證明文件最難準備？",
+            "你最想查哪個縣市或哪一類學校的獎助？",
+        ],
         "hashtags": "#獎學金 #高中職 #OpenGSA",
     },
     "announcement": {
@@ -642,12 +682,22 @@ def _post_prefix(topic):
     return f"[OpenGSA] {post_tag}"
 
 
+def _topic_variant_index(topic, as_of_str):
+    """Return per-topic occurrence index so scheduled rotation cycles through all copy variants."""
+    iso_week = date.fromisoformat(as_of_str or taipei_today_str()).isocalendar()[1]
+    if topic in WEDNESDAY_ROTATION:
+        return (iso_week - 1) // len(WEDNESDAY_ROTATION)
+    if topic in FRIDAY_ROTATION:
+        return (iso_week - 1) // len(FRIDAY_ROTATION)
+    return iso_week - 1
+
+
 def _casual_intro(digest, shown_count):
     topic = digest.get("topic") or "all"
     total = digest.get("total_topic_programmes", 0)
     prefix = _post_prefix(topic)
     as_of_str = digest.get("as_of") or taipei_today_str()
-    variant = date.fromisoformat(as_of_str).isocalendar()[1]
+    variant = _topic_variant_index(topic, as_of_str)
 
     hooks = {
         "deadlines": [
@@ -659,6 +709,14 @@ def _casual_intro(digest, shown_count):
                 f"近期 30 天內一共有 {digest['expiring_count']} 個獎助方案進入收件倒數。\n\n"
                 f"幫大家先把最迫近的 {shown_count} 筆排出來，有符合資格的可以先趁這幾天核對申請窗口與應附文件。"
             ),
+            (
+                f"獎助申請最怕的不是條件不符，是推薦信跟系所核章還沒到手就截止，眼前有 {digest['expiring_count']} 筆正在倒數。\n\n"
+                f"先列 {shown_count} 個最近的期限，建議從截止日往回推，把需要別人簽章的文件排在最前面。"
+            ),
+            (
+                f"主辦單位寫的截止日不一定是你真正的截止日，校內收件常常更早，目前有 {digest['expiring_count']} 筆獎助快到期。\n\n"
+                f"下面回覆先放 {shown_count} 筆，看到符合的請順手查一下系辦或學務處的校內收件時間。"
+            ),
         ],
         "recent": [
             (
@@ -668,6 +726,14 @@ def _casual_intro(digest, shown_count):
             (
                 f"這期沒有 30 天內截止項目，幫大家改推最近 14 天剛收錄進站內的 {shown_count} 個新方案。\n\n"
                 "先存起來對照自己的身份跟學制，之後開放申請時會省很多翻簡章的時間。"
+            ),
+            (
+                f"每次看到喜歡的獎助都剛好剛截止？這次先看過去兩週新收錄的 {shown_count} 筆，趁還不用趕件時對資格。\n\n"
+                "重點是先確認學制、身分限制跟應附文件，名單在下面回覆。"
+            ),
+            (
+                f"獎助公告散在各單位網站，漏看比落選更可惜，這裡整理最近兩週新收錄的 {shown_count} 個方案。\n\n"
+                "不確定自己能不能申請的，可以先點來源看排除條件再決定要不要準備。"
             ),
         ],
         "grad": [
@@ -679,6 +745,14 @@ def _casual_intro(digest, shown_count):
                 f"念研究所除了國科會與校內經費，其實還有許多不限領域或特定專題的研究獎學金可以並用或銜接。\n\n"
                 f"這期從站內 {total} 筆碩博資源裡挑出 {shown_count} 個值得先對資格的項目。"
             ),
+            (
+                "研究生常卡在同一件事：找到獎助了，才發現有兼職限制或不得重複請領。\n\n"
+                f"站上 {total} 筆碩博資源申請前都值得先看排除條款，這期挑 {shown_count} 個放在下面回覆。"
+            ),
+            (
+                "指導教授不一定會主動轉寄每一則獎助公告，碩博生的經費機會很多要自己找。\n\n"
+                f"從站內 {total} 筆碩博資源挑出 {shown_count} 個，先看資格跟推薦信需求。"
+            ),
         ],
         "undergrad": [
             (
@@ -688,6 +762,14 @@ def _casual_intro(digest, shown_count):
             (
                 f"不少清寒、優秀或特定專業領域的大學部獎助學金其實可以單獨申請、不一定要等校內公告轉發。\n\n"
                 f"這週從 {total} 筆已查證方案挑出 {shown_count} 個門檻清楚的清單，整理在下面回覆。"
+            ),
+            (
+                "成績不是頂尖，不代表沒有獎學金可以申請，有些大學部方案看的是家庭狀況、科系或服務經歷。\n\n"
+                f"從站內 {total} 筆資源挑 {shown_count} 個，條件請逐項對照，清單在下面回覆。"
+            ),
+            (
+                "獎學金申請很花時間的常是成績單、在學證明跟自傳，文件備齊一次，後面幾件都用得上。\n\n"
+                f"站內 {total} 筆大學部適用資源裡，這週先列 {shown_count} 個放下面。"
             ),
         ],
         "tools": [
@@ -699,6 +781,14 @@ def _casual_intro(digest, shown_count):
                 f"寫論文、跑實驗或做專題常要買軟體跟雲端額度，其實用學生身分就有 {total} 個合法免費或減免方案可以領。\n\n"
                 f"這期先幫大家點名 {shown_count} 個最實用的工具資源放在下面。"
             ),
+            (
+                "自掏腰包訂閱軟體之前，先查一下有沒有學生方案，別付了好幾個月才發現。\n\n"
+                f"站上收錄 {total} 個學生軟體、AI 工具與算力資源，這期挑 {shown_count} 個在下面回覆。"
+            ),
+            (
+                "學生優惠容易踩的坑是驗證到期沒續、試用結束自動扣款，領之前先看清楚條款。\n\n"
+                f"從站內 {total} 個方案挑 {shown_count} 個，整理在下面回覆。"
+            ),
         ],
         "overseas": [
             (
@@ -708,6 +798,14 @@ def _casual_intro(digest, shown_count):
             (
                 f"除了國科會千里馬與出席國際會議補助，站內一共整理了 {total} 筆出國研究與交流資源。\n\n"
                 f"這週先挑 {shown_count} 個可以提前規劃的補助辦法放在下面回覆。"
+            ),
+            (
+                "論文被國際研討會接收很開心，接著就是機票、住宿、註冊費誰出，補助常要在出發前就送件。\n\n"
+                f"這期整理 {shown_count} 個出國會議與研究補助，清單在下面回覆。"
+            ),
+            (
+                "出國開會回來才發現收據抬頭不對或缺登機證，核銷會很痛苦，出發前先看補助規定。\n\n"
+                f"站內共 {total} 筆出國研究與交流資源，這次先列 {shown_count} 個。"
             ),
         ],
         "emergency": [
@@ -719,6 +817,14 @@ def _casual_intro(digest, shown_count):
                 f"急難救助跟生活助學方案多半不需要等特定學期申請期，站上目前共收錄 {total} 筆已查證窗口。\n\n"
                 f"先整理 {shown_count} 個適用對象最廣的資源放在下面，有需要可以先存著備用。"
             ),
+            (
+                "臨時繳不出房租或學費時，不用等到撐不下去才開口，急難支持本來就是給突發狀況用的。\n\n"
+                f"站內 {total} 筆生活扶助與急難方案中，先列 {shown_count} 個放在下面回覆。"
+            ),
+            (
+                "急難申請常需要事故或經濟狀況的佐證，診斷書、收據這類文件發生當下就先留著。\n\n"
+                f"這裡整理 {shown_count} 個可洽詢的方案，來自站內 {total} 筆查證資源。"
+            ),
         ],
         "k12": [
             (
@@ -728,6 +834,14 @@ def _casual_intro(digest, shown_count):
             (
                 f"家裡如果有國中小、高中職或五專學生，這 {shown_count} 個公部門急難慰問與地方獎助學金方案可以幫忙存下來對照。\n\n"
                 f"完整清單來自站內 {total} 筆查證紀錄，重點放在下面。"
+            ),
+            (
+                "高中職與五專的獎助常由學校統一送件，校內收件日比公告期限早，等看到消息可能已經來不及。\n\n"
+                f"從站內 {total} 筆資源挑 {shown_count} 個在下面回覆。"
+            ),
+            (
+                "以為獎學金只看段考名次嗎？有些國高中職方案看的是清寒、特殊才藝或家庭突發狀況。\n\n"
+                f"這期從站內 {total} 筆查證紀錄列出 {shown_count} 個。"
             ),
         ],
     }
@@ -748,7 +862,12 @@ def _casual_outro(digest, tcfg):
     primary_url = tcfg.get("cta_url", SITE_URL)
     cta_label = tcfg.get("cta_label", "完整清單與官方原文連結")
     tip = tcfg.get("outro_tip") or "實務提醒：申請資格與實際截止日仍以主辦單位最新官網公告為準。"
-    prompt = tcfg.get("outro_prompt") or "歡迎留言補充漏列的公開來源或分享申請經驗。"
+    prompts = tcfg.get("outro_prompts")
+    if prompts:
+        variant = _topic_variant_index(topic, digest.get("as_of") or taipei_today_str())
+        prompt = prompts[variant % len(prompts)]
+    else:
+        prompt = tcfg.get("outro_prompt") or "歡迎留言補充漏列的公開來源或分享申請經驗。"
 
     if topic in ("deadlines", "recent"):
         head = f"[OpenGSA] {cta_label}：\n{primary_url}"
