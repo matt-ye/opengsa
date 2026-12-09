@@ -3378,6 +3378,66 @@
       "program_key": "discovery-issue-a4fce8e1ee5c",
       "phase": "all",
       "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-crossref-rest-ff629ce0",
+      "program_key": "api-crossref-rest",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-openalex-reference-afa2128d",
+      "program_key": "api-openalex-reference",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-semantic-scholar-graph-009c23ed",
+      "program_key": "api-semantic-scholar-graph",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-zotero-web-v3-cd931feb",
+      "program_key": "api-zotero-web-v3",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-cloudflare-workers-ai-ff51f55d",
+      "program_key": "api-cloudflare-workers-ai",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-core-open-access-b73ad258",
+      "program_key": "api-core-open-access",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-groq-rate-limits-630eff7a",
+      "program_key": "api-groq-rate-limits",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-mistral-usage-limits-024bb65b",
+      "program_key": "api-mistral-usage-limits",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-nvidia-nim-developers-dd9632e6",
+      "program_key": "api-nvidia-nim-developers",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-openrouter-limits-250679a9",
+      "program_key": "api-openrouter-limits",
+      "phase": "all",
+      "historical_baseline_allowed": true
     }
   ],
   "http_requests": 15,

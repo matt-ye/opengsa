@@ -1,6 +1,6 @@
 {
   "schema_version": "source-chain-1",
-  "generated_at": "2026-12-04T01:46:50+00:00",
+  "generated_at": "2026-12-09T03:56:03+00:00",
   "model_calls": 0,
   "official_data_modified": false,
   "documents": [
@@ -4132,6 +4132,146 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-discovery-d5a19e9a943e07a71-65a412ae"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-51a4698716d631028fd2151a",
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "format": "html",
+      "revision_id": "ff629ce09b9f3ca624ff49a2fbbc047e0c3041abdba75d5b0806b7578c95e3b0",
+      "observed_at": "2026-12-09T03:55:32+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-api-crossref-rest-ff629ce0"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-94b8b61c7450f8b7ffc71c11",
+      "url": "https://help.openalex.org/api/",
+      "format": "html",
+      "revision_id": "afa2128dc2f3ef6b0374b802650d1a5fe007e4ea262f8f2f5849cc095b56101b",
+      "observed_at": "2026-12-09T03:55:49+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-api-openalex-reference-afa2128d"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-bd3fc4ef0fb815ce0aff0251",
+      "url": "https://www.semanticscholar.org/product/api",
+      "format": "html",
+      "revision_id": "009c23edef97ce69fb1c329b48eb8ea2508083821428f38b41a131bc4138b046",
+      "observed_at": "2026-12-09T03:55:56+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-api-semantic-scholar-graph-009c23ed"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-6ab371b713d133fea3a28bfd",
+      "url": "https://www.zotero.org/support/dev/web_api/v3/basics",
+      "format": "html",
+      "revision_id": "cd931feb458a84f2242e144442b0961a7ccc9c22b9eddabc57136a9d31b00f86",
+      "observed_at": "2026-12-09T03:55:59+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-api-zotero-web-v3-cd931feb"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-44b33d499ac0d60713d06179",
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "format": "html",
+      "revision_id": "ff51f55db8553a3b675ea01bb1f8b5e61b1bb33d686e2e2f1a63d62e9ccbbf5d",
+      "observed_at": "2026-12-09T03:55:24+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-api-cloudflare-workers-ai-ff51f55d"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-8d514c0b85620ed7126bb4bc",
+      "url": "https://core.ac.uk/services/api",
+      "format": "html",
+      "revision_id": "b73ad2589a40f1e2574b3cfafa6a19313c31f20ac9cc2b5e265f270e8210b721",
+      "observed_at": "2026-12-09T03:55:28+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-api-core-open-access-b73ad258"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-3a52db37bb8fe231aece9d56",
+      "url": "https://console.groq.com/docs/rate-limits",
+      "format": "html",
+      "revision_id": "630eff7a58485e3d90a002b720c8223df8d00d27a1eba4366cce721e2a913fb7",
+      "observed_at": "2026-12-09T03:55:37+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-api-groq-rate-limits-630eff7a"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-48afa1a1c86922c6b7f55c6a",
+      "url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
+      "format": "html",
+      "revision_id": "024bb65bc99af442e41acc41649a985c8ed6351aec9603f97ca69d270957fa42",
+      "observed_at": "2026-12-09T03:55:40+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-api-mistral-usage-limits-024bb65b"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-504e998f048176f5f683eb3b",
+      "url": "https://developer.nvidia.com/nim",
+      "format": "html",
+      "revision_id": "dd9632e6bfa5c6a8c0bcf5dd7df469cbb75783af1aa9da826394b00313f5847a",
+      "observed_at": "2026-12-09T03:55:45+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-api-nvidia-nim-developers-dd9632e6"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-e2a0a379eecf292208a92e9b",
+      "url": "https://openrouter.ai/docs/api_reference/limits",
+      "format": "html",
+      "revision_id": "250679a913d97b22485b7977230cb0e33eedfeb3f3510ebe62c53b290aecb67f",
+      "observed_at": "2026-12-09T03:55:52+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-api-openrouter-limits-250679a9"
       ],
       "events": [],
       "links": []

@@ -1,8 +1,8 @@
 {
   "schema_version": "source-chain-index-1",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-09",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "ee400efa4d22178df7828bd75316c02658b7eaf732955f381b1d6af909b9c2bf",
+  "candidate_sha256": "c98ba8b3cf99287e89f9cdd8dfd021aabbfa7fd22094b9b6c222ecf77990e711",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
@@ -4151,6 +4151,146 @@
       ],
       "rules": [],
       "audited_batch": null
+    },
+    {
+      "key": "api-crossref-rest",
+      "title": "Crossref REST API（DOI 與書目資料）",
+      "candidate_ids": [
+        "cand-api-crossref-rest-ff629ce0"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "api-openalex-reference",
+      "title": "OpenAlex API（全領域開放學術圖譜）",
+      "candidate_ids": [
+        "cand-api-openalex-reference-afa2128d"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "api-semantic-scholar-graph",
+      "title": "Semantic Scholar Academic Graph API",
+      "candidate_ids": [
+        "cand-api-semantic-scholar-graph-009c23ed"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "api-zotero-web-v3",
+      "title": "Zotero Web API v3（文獻庫讀寫與公開庫存取）",
+      "candidate_ids": [
+        "cand-api-zotero-web-v3-cd931feb"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "api-cloudflare-workers-ai",
+      "title": "Cloudflare Workers AI 免費額度與定價（每日 10,000 Neurons）",
+      "candidate_ids": [
+        "cand-api-cloudflare-workers-ai-ff51f55d"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "api-core-open-access",
+      "title": "CORE API（全球開放取用論文全文）",
+      "candidate_ids": [
+        "cand-api-core-open-access-b73ad258"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "api-groq-rate-limits",
+      "title": "Groq API 免費層與速率限制（Rate Limits）",
+      "candidate_ids": [
+        "cand-api-groq-rate-limits-630eff7a"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "api-mistral-usage-limits",
+      "title": "Mistral API 用量方案與速率限制（Usage and rate limits）",
+      "candidate_ids": [
+        "cand-api-mistral-usage-limits-024bb65b"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "api-nvidia-nim-developers",
+      "title": "NVIDIA NIM for Developers（免費原型推論 API）",
+      "candidate_ids": [
+        "cand-api-nvidia-nim-developers-dd9632e6"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "api-openrouter-limits",
+      "title": "OpenRouter API 免費模型額度與速率限制",
+      "candidate_ids": [
+        "cand-api-openrouter-limits-250679a9"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
     }
   ],
   "included_links": [
@@ -4214,6 +4354,7 @@
     "第一批以13方案／19候選為基線；本次為64份候選文件／58組暫定方案，未完成跨URL語義別名整併。",
     "batch-01僅表示原第一批3方案的資訊鏈規則；全原始URL盤查見original-source-verification.json。",
     "全部規則與候選維持pending，不是人工發布核准。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",

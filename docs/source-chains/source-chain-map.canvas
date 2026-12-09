@@ -6291,6 +6291,206 @@
       "text": "### 關懷緬甸僑生急難救助金實施要點\n\n原候選來源 · pdf · candidate_snapshot\n\n查核：2026-12-04\n\n[來源網站](https://dsanew.ntue.edu.tw/var/file/42/1042/img/602/111060600066_A49000000B_1110002872A_doc3_Attach2.pdf)\n\n`doc-5a19e9a943e07a716320efd8`"
     },
     {
+      "id": "bf520b8ad7e017ad",
+      "type": "text",
+      "x": 0,
+      "y": 114300,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## Crossref REST API（DOI 與書目資料）\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "fbfd151172877bd3",
+      "type": "text",
+      "x": 430,
+      "y": 114300,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### Crossref REST API（DOI 與書目資料）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://www.crossref.org/documentation/retrieve-metadata/rest-api/)\n\n`doc-51a4698716d631028fd2151a`"
+    },
+    {
+      "id": "bcbc48d28e237bbf",
+      "type": "text",
+      "x": 0,
+      "y": 114700,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## OpenAlex API（全領域開放學術圖譜）\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "deb5229866a6f724",
+      "type": "text",
+      "x": 430,
+      "y": 114700,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### OpenAlex API（全領域開放學術圖譜）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://help.openalex.org/api/)\n\n`doc-94b8b61c7450f8b7ffc71c11`"
+    },
+    {
+      "id": "ac22274d4192fbac",
+      "type": "text",
+      "x": 0,
+      "y": 115100,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## Semantic Scholar Academic Graph API\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "f92bfec71db16041",
+      "type": "text",
+      "x": 430,
+      "y": 115100,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### Semantic Scholar Academic Graph API\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://www.semanticscholar.org/product/api)\n\n`doc-bd3fc4ef0fb815ce0aff0251`"
+    },
+    {
+      "id": "9a9eaa557660592e",
+      "type": "text",
+      "x": 0,
+      "y": 115500,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## Zotero Web API v3（文獻庫讀寫與公開庫存取）\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "5fed352fc6689a44",
+      "type": "text",
+      "x": 430,
+      "y": 115500,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### Zotero Web API v3（文獻庫讀寫與公開庫存取）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://www.zotero.org/support/dev/web_api/v3/basics)\n\n`doc-6ab371b713d133fea3a28bfd`"
+    },
+    {
+      "id": "621d03fdd3c0b733",
+      "type": "text",
+      "x": 0,
+      "y": 115900,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## Cloudflare Workers AI 免費額度與定價（每日 10,000 Neurons）\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "dbcd16b8efb76220",
+      "type": "text",
+      "x": 430,
+      "y": 115900,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### Cloudflare Workers AI 免費額度與定價（每日 10,000 Neurons）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://developers.cloudflare.com/workers-ai/platform/pricing/)\n\n`doc-44b33d499ac0d60713d06179`"
+    },
+    {
+      "id": "91f8e2cf34272743",
+      "type": "text",
+      "x": 0,
+      "y": 116300,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## CORE API（全球開放取用論文全文）\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "a9eec43e049cdc7a",
+      "type": "text",
+      "x": 430,
+      "y": 116300,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### CORE API（全球開放取用論文全文）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://core.ac.uk/services/api)\n\n`doc-8d514c0b85620ed7126bb4bc`"
+    },
+    {
+      "id": "02499d32a764689d",
+      "type": "text",
+      "x": 0,
+      "y": 116700,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## Groq API 免費層與速率限制（Rate Limits）\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "6a7df91c7d6786d7",
+      "type": "text",
+      "x": 430,
+      "y": 116700,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### Groq API 免費層與速率限制（Rate Limits）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://console.groq.com/docs/rate-limits)\n\n`doc-3a52db37bb8fe231aece9d56`"
+    },
+    {
+      "id": "1b9ef506e04a8980",
+      "type": "text",
+      "x": 0,
+      "y": 117100,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## Mistral API 用量方案與速率限制（Usage and rate limits）\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "7d40dc49275da871",
+      "type": "text",
+      "x": 430,
+      "y": 117100,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### Mistral API 用量方案與速率限制（Usage and rate limits）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://docs.mistral.ai/admin/billing-usage/usage-limits)\n\n`doc-48afa1a1c86922c6b7f55c6a`"
+    },
+    {
+      "id": "71c707a9448c618d",
+      "type": "text",
+      "x": 0,
+      "y": 117500,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## NVIDIA NIM for Developers（免費原型推論 API）\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "2dc1aecf2afcbe91",
+      "type": "text",
+      "x": 430,
+      "y": 117500,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### NVIDIA NIM for Developers（免費原型推論 API）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://developer.nvidia.com/nim)\n\n`doc-504e998f048176f5f683eb3b`"
+    },
+    {
+      "id": "4db129aec11a28db",
+      "type": "text",
+      "x": 0,
+      "y": 117900,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## OpenRouter API 免費模型額度與速率限制\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "1bbe1bfc734dd5ec",
+      "type": "text",
+      "x": 430,
+      "y": 117900,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### OpenRouter API 免費模型額度與速率限制\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://openrouter.ai/docs/api_reference/limits)\n\n`doc-e2a0a379eecf292208a92e9b`"
+    },
+    {
       "id": "f94a583d91ca7514",
       "type": "text",
       "x": 0,
@@ -9875,6 +10075,106 @@
       "id": "1715f51e7fec6f76",
       "fromNode": "30d515466fd6c957",
       "toNode": "ae7f0bf1e670f0d1",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "3a2892358ebcf479",
+      "fromNode": "bf520b8ad7e017ad",
+      "toNode": "fbfd151172877bd3",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "076cb3a0c1b75823",
+      "fromNode": "bcbc48d28e237bbf",
+      "toNode": "deb5229866a6f724",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "697fd120ff08d5ac",
+      "fromNode": "ac22274d4192fbac",
+      "toNode": "f92bfec71db16041",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "236cbf6e161f79a8",
+      "fromNode": "9a9eaa557660592e",
+      "toNode": "5fed352fc6689a44",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "337d423418378817",
+      "fromNode": "621d03fdd3c0b733",
+      "toNode": "dbcd16b8efb76220",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "1b6f6bb5f9588fe2",
+      "fromNode": "91f8e2cf34272743",
+      "toNode": "a9eec43e049cdc7a",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "69c4fc09b23c509c",
+      "fromNode": "02499d32a764689d",
+      "toNode": "6a7df91c7d6786d7",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "711e3eeb70df741d",
+      "fromNode": "1b9ef506e04a8980",
+      "toNode": "7d40dc49275da871",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "3f30be856fb0e56c",
+      "fromNode": "71c707a9448c618d",
+      "toNode": "2dc1aecf2afcbe91",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "e50b35225ee4064c",
+      "fromNode": "4db129aec11a28db",
+      "toNode": "1bbe1bfc734dd5ec",
       "fromSide": "right",
       "toSide": "left",
       "toEnd": "arrow",
