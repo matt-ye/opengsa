@@ -2,7 +2,7 @@
   "schema_version": "source-chain-index-1",
   "as_of": "2026-12-09",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "c98ba8b3cf99287e89f9cdd8dfd021aabbfa7fd22094b9b6c222ecf77990e711",
+  "candidate_sha256": "62afb531773296817422f972e4144dfc0781d6508f91da4df3df8043fb87bab2",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
@@ -4291,6 +4291,34 @@
       ],
       "rules": [],
       "audited_batch": null
+    },
+    {
+      "key": "api-clinicaltrials-v2",
+      "title": "ClinicalTrials.gov API v2（臨床試驗登記查詢）",
+      "candidate_ids": [
+        "cand-api-clinicaltrials-v2-664e0548"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "api-pubmed-eutilities",
+      "title": "PubMed／NCBI E-utilities（Entrez 程式介面）",
+      "candidate_ids": [
+        "cand-api-pubmed-eutilities-dbba6970"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
     }
   ],
   "included_links": [
@@ -4354,6 +4382,7 @@
     "第一批以13方案／19候選為基線；本次為64份候選文件／58組暫定方案，未完成跨URL語義別名整併。",
     "batch-01僅表示原第一批3方案的資訊鏈規則；全原始URL盤查見original-source-verification.json。",
     "全部規則與候選維持pending，不是人工發布核准。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",

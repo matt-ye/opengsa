@@ -6491,6 +6491,46 @@
       "text": "### OpenRouter API 免費模型額度與速率限制\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://openrouter.ai/docs/api_reference/limits)\n\n`doc-e2a0a379eecf292208a92e9b`"
     },
     {
+      "id": "1f10a6b43608323a",
+      "type": "text",
+      "x": 0,
+      "y": 118300,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## ClinicalTrials.gov API v2（臨床試驗登記查詢）\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "f5852223536b6ba2",
+      "type": "text",
+      "x": 430,
+      "y": 118300,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### ClinicalTrials.gov API v2（臨床試驗登記查詢）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://www.nlm.nih.gov/pubs/techbull/ma24/ma24_clinicaltrials_api.html)\n\n`doc-39688d5dd182f06cb6ffffeb`"
+    },
+    {
+      "id": "a80eb8fdf7490af7",
+      "type": "text",
+      "x": 0,
+      "y": 118700,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## PubMed／NCBI E-utilities（Entrez 程式介面）\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "6ab7b3232381e648",
+      "type": "text",
+      "x": 430,
+      "y": 118700,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### PubMed／NCBI E-utilities（Entrez 程式介面）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-09\n\n[來源網站](https://www.nlm.nih.gov/dataguide/eutilities/utilities.html)\n\n`doc-183786e4e8dcb40157e976a0`"
+    },
+    {
       "id": "f94a583d91ca7514",
       "type": "text",
       "x": 0,
@@ -10175,6 +10215,26 @@
       "id": "e50b35225ee4064c",
       "fromNode": "4db129aec11a28db",
       "toNode": "1bbe1bfc734dd5ec",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "8f16db6326d45c24",
+      "fromNode": "1f10a6b43608323a",
+      "toNode": "f5852223536b6ba2",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "e977afc23b78b942",
+      "fromNode": "a80eb8fdf7490af7",
+      "toNode": "6ab7b3232381e648",
       "fromSide": "right",
       "toSide": "left",
       "toEnd": "arrow",

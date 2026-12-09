@@ -184,6 +184,22 @@ class OpenResearchApiExtractionTest(unittest.TestCase):
         ver = verify_candidate(card, in_memory_blocks=page)
         self.assertEqual(ver["verification"]["errors"], [])
 
+    def test_public_api_without_key_or_free_claim_does_not_say_free(self):
+        # NCBI／ClinicalTrials.gov 只寫「公開 API」：標開放對象，不宣稱免金鑰或免費額度。
+        page = blocks("The E-utilities are the public API to the NCBI Entrez system and allow access to all Entrez databases.")
+        claim = discover_identity(page, "research_tools")
+        self.assertEqual(claim["kind"], "eligibility_clause")
+        self.assertNotIn("免金鑰", claim["text"])
+        self.assertNotIn("免費", claim["text"])
+        self.assertIsNone(discover_identity(page, "living"))
+
+    def test_spelled_out_rate_limit_is_quoted_from_source(self):
+        from scripts.semantic_facts import discover_api_quota
+        page = blocks("Frequency: Please do not post more than three URL requests per second.")
+        quota = discover_api_quota(page)
+        self.assertIn("three URL requests per second", quota["text"])
+        self.assertIsNone(discover_api_quota(blocks("Please be polite to our servers.")))
+
     def test_scholarship_card_does_not_use_api_quota_rule(self):
         from scripts.extract_candidates import extract_from_in_memory_blocks
         source = {

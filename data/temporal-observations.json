@@ -360,6 +360,15 @@
         "https://www.zotero.org/support/dev/web_api/v3/basics"
       ],
       "observed_at": "2026-12-09T03:56:03+00:00"
+    },
+    {
+      "http_requests": 0,
+      "kind": "same_round",
+      "attempted_urls": [
+        "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html",
+        "https://www.nlm.nih.gov/pubs/techbull/ma24/ma24_clinicaltrials_api.html"
+      ],
+      "observed_at": "2026-12-09T04:22:12+00:00"
     }
   ],
   "records": {
@@ -60492,6 +60501,132 @@
       "diagnostics": [],
       "undetermined_subkind": "no_schedule_in_document",
       "candidate_sha256": "a8647b303c00f71fcce28652b2a61dad5093fcfd1c7a4446a9cab1442f21a65b"
+    },
+    "cand-api-clinicaltrials-v2-664e0548": {
+      "url": "https://www.nlm.nih.gov/pubs/techbull/ma24/ma24_clinicaltrials_api.html",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-09T04:22:05+00:00",
+      "raw_sha256": "45f8b8fe99fbfd3afb63a7f9895d74f26112e16b5112552d4dff20e77c079321",
+      "revision_id": "3ad54c0a88c2f03aa66101721bf78ee9f2d2be73017307b859ea761bca8cda23",
+      "format": "html",
+      "parser_sha256": "e1668f4481b6db49cdd7f690fb628184e7637b3c45931be59f75049a58f6297f",
+      "card_revision_id": "664e05482e14d5d7c5c69be662e3fc8ca4b27d839a5b9a2a6fe79f2088701eaf",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "main / text-block 7",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 9 + main / text-block 10 + main / text-block 11",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "202c931387e134f7924c36ec5533a15e0c8ef85b67c4d95c0136eda12ecdcb57"
+    },
+    "cand-api-pubmed-eutilities-dbba6970": {
+      "url": "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-09T04:22:08+00:00",
+      "raw_sha256": "89b96ab91d252ba8ab0c2dce16b765f9d1944e7896c81733ca41e6ff240c5c71",
+      "revision_id": "0a2fb711409b790a50b710317eedcb84e81f60926db5b4533adaf46de115d103",
+      "format": "html",
+      "parser_sha256": "e1668f4481b6db49cdd7f690fb628184e7637b3c45931be59f75049a58f6297f",
+      "card_revision_id": "dbba6970c8da54d115c803f2dc90f0a52d3c085c0ce742e44bc368b53a6d98c2",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "main / text-block 18",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 21",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 24 + main / text-block 25",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 25",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "c227ffe14ad3180d80abd33010ce77f35d511bafdcef0e135ca5e4f671cdf6b4"
     }
   },
   "baseline": {

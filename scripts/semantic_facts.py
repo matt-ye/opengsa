@@ -140,6 +140,8 @@ PERK_RULE=re.compile(r'eligib|enrolled|verif|accredited|schoolemail|free|discoun
 
 # 開放免費層／免金鑰研究 API 的公開文件頁（僅供 ai / research_tools 類別使用，不影響獎學金與急難規則）。
 OPEN_API_NO_KEY=re.compile(r'nokeyrequired|withoutauthentication|authenticationisnotrequired|publiclyavailable.{0,20}(?:rest)?api|openaccess.{0,40}api|politepool',re.I)
+# 官方只寫「公開 API」（NCBI、ClinicalTrials.gov），沒寫免金鑰也沒寫免費：只標開放對象，不宣稱免金鑰或免費額度。
+OPEN_API_PUBLIC=re.compile(r'publicapis?|publiclyaccessible.{0,12}apis?',re.I)
 OPEN_API_FREE_ACCESS=re.compile(r'(?:free(?:allocation|access|plan|tier|mode|model|tostart)|atnocharge|ratelimits?|apikeys?).{0,80}(?:anyone|users?|developers?|applications?|api|endpoints?|neurons?|requests?|prototyping|studio)',re.I)
 
 
@@ -154,6 +156,11 @@ def open_api_clause(blocks):
         if units[0].get('kind')=='heading':continue
         if OPEN_API_FREE_ACCESS.search(clause):
             return {'text':'公開開放之免費層／開發者 API（免限學生身分，多須註冊取得 API Key）；僅限處理公開資料，實際額度與條款請核對來源',
+                    'degrees':[],'units':units,'kind':'eligibility_clause'}
+    for clause,units in safe_units(blocks):
+        if units[0].get('kind')=='heading':continue
+        if OPEN_API_PUBLIC.search(clause):
+            return {'text':'公開之研究／書目 API（免限學生身分）；金鑰、速率與條款請核對來源',
                     'degrees':[],'units':units,'kind':'eligibility_clause'}
     return None
 
@@ -173,7 +180,7 @@ def discover_api_quota(blocks):
         neurons=re.search(r'(\d[\d,]*)\s*Neurons?\s*(?:per\s*day|/day)',raw,re.I)
         if neurons:
             add(f'免費額度：每日 {neurons.group(1)} Neurons（詳見來源）',units)
-        rate=re.search(r'(\d[\d,]*\s*(?:requests?\s*per\s*(?:second|minute|hour|day)|RPS|RPM|RPD))\b',raw,re.I)
+        rate=re.search(r'((?:\d[\d,]*|one|two|three|four|five|ten)\s*(?:URL\s*)?(?:requests?\s*per\s*(?:second|minute|hour|day)|RPS|RPM|RPD))\b',raw,re.I)
         if rate:
             add(f'速率限制提及 {rate.group(1)}（詳見來源原文與各端點條件）',units)
     for _,units in safe_units(blocks):

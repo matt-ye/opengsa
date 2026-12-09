@@ -3438,6 +3438,18 @@
       "program_key": "api-openrouter-limits",
       "phase": "all",
       "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-clinicaltrials-v2-664e0548",
+      "program_key": "api-clinicaltrials-v2",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-pubmed-eutilities-dbba6970",
+      "program_key": "api-pubmed-eutilities",
+      "phase": "all",
+      "historical_baseline_allowed": true
     }
   ],
   "http_requests": 15,
