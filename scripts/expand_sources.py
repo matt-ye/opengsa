@@ -29,10 +29,13 @@ VERSION='expansion-1'
 DENIED=re.compile(r'robots_|http_403|http_429|service_retry_after')
 RESOURCE=re.compile(r'獎學金|獎助學金|論文獎|著作獎|培育計畫|研究獎勵|人社論文獎勵|撰寫博士論文|補助博士生赴國外研究|出席.*會議.*補助|(?:scholarship|fellowship|travel grant)',re.I)
 # 急難救助、家庭補助與學生優惠的頁面不寫「獎學金」。只在這兩類來源放寬，獎學金來源維持原規則，排程掃描不多出雜卡。
+AI_RESOURCE=re.compile(r'學生|教師|教育|研究人員|研究者|students?|educat|academic|campus|scientists?|researchers?|\bAPIs?\b|REST\s*API|Web\s*API|Workers\s*AI|\bNIM\b|Rate\s*Limits?|Usage\s+and\s+rate\s+limits?|Pricing|Developers?',re.I)
+GENERIC_DOCS_HEADING=re.compile(r'^(?:pricing|rate\s*limits?|limits?|usage\s+and\s+rate\s+limits?|documentation|api\s*reference|overview|quickstart|authentication)$',re.I)
 CATEGORY_RESOURCE={
     'living':re.compile(r'急難|慰助|濟助|慰問金|紓困|助學金|就學(?:金|補助)|學雜費減免|托教補助|扶助|生活津貼|培力計畫|助學計畫|幼兒園|托育|獎學|學金|補助'),
-    # 學生優惠來源是人工挑的產品頁，標題提到學生、教育或研究人員就算（研究人員方案如「Claude Team plan for scientists」）。
-    'ai':re.compile(r'學生|教師|教育|研究人員|研究者|students?|educat|academic|campus|scientists?|researchers?',re.I)}
+    # 學生優惠與開放研究 API 來源是人工挑的產品／官方文件頁，標題提到學生、教育、研究人員或 API／速率／定價就算。
+    'ai':AI_RESOURCE,
+    'research_tools':AI_RESOURCE}
 
 def resource_title(title,category=None):
     pattern=CATEGORY_RESOURCE.get(category)
@@ -162,9 +165,14 @@ def prepare_response(response,profile,hosts,link_limit=8,broad_links=False,categ
         roots=content_roots(soup,selector)
         heading=next((r.select_one('h1') for r in roots if r.select_one('h1')),None)
         meta=soup.select_one('meta[property="og:title"]')
+        is_ai=category in ('ai','research_tools')
+        heading_text=heading.get_text(' ',strip=True) if heading else ''
+        meta_text=meta.get('content','') if meta else ''
+        page_title_text=soup.title.get_text(' ',strip=True) if soup.title else ''
+        # 開放 API 官方文件頁的 h1 常只是「Pricing」「Rate Limits」「Documentation」，改優先取含產品名稱的 og:title 或 <title>。
+        raw_names=(meta_text,page_title_text,heading_text) if (is_ai and GENERIC_DOCS_HEADING.fullmatch(heading_text)) else (heading_text,meta_text,page_title_text)
         # h1、og:title、<title> 依序看：先取看得出是方案的；都看不出就取第一個有字的（有些網站的 h1 是空的 logo）。
-        names=[t for t in (heading.get_text(' ',strip=True) if heading else '',meta.get('content','') if meta else '',
-                           soup.title.get_text(' ',strip=True) if soup.title else '') if t.strip()]
+        names=[re.sub(r'\s*#+$','',t.strip()) if is_ai else t.strip() for t in raw_names if t and t.strip()]
         title=next((t for t in names if resource_title(t,category) and not INDEX.fullmatch(t)),names[0] if names else '')
         # Generic site headings often hide the actual article title in a lower heading.
         if not resource_title(title,category) or INDEX.fullmatch(title):
@@ -172,12 +180,12 @@ def prepare_response(response,profile,hosts,link_limit=8,broad_links=False,categ
                 if resource_title(n.get_text(' ',strip=True),category) and not INDEX.fullmatch(n.get_text(' ',strip=True)) and len(n.get_text(' ',strip=True))<=200]
             options=list(dict.fromkeys(found))
             # 產品頁會重複放同一個方案小標題，常見問題只出現一次：學生優惠來源取出現最多次的那個。
-            if category=='ai' and len(options)>1:
+            if is_ai and len(options)>1:
                 ranked=sorted(options,key=found.count,reverse=True)
                 if found.count(ranked[0])>found.count(ranked[1]):options=ranked[:1]
             if len(options)==1:
                 # 產品頁的小標題常只寫「學生方案」，要接上產品名才看得出是哪個方案。
-                title=f'{title} {options[0]}' if category=='ai' and title and len(options[0])<=8 else options[0]
+                title=f'{title} {options[0]}' if is_ai and title and len(options[0])<=8 else options[0]
         # 政府網站常把名稱放在「名稱：…」「福利名稱：…」欄位，網站標題只是系統名稱（「福利補助自己查」）。
         # h1 本身看不出是方案時，名稱欄位比網站標題準。
         if not (heading and resource_title(heading.get_text(' ',strip=True),category)):
@@ -196,7 +204,7 @@ def prepare_response(response,profile,hosts,link_limit=8,broad_links=False,categ
     else:raise ScanError('format_parser_deferred')
     # 學生優惠的產品頁把資格放在動態區塊，標題常是唯一寫明對象的地方；只在這類來源把標題當成可引用的區塊。
     # 其他來源不加，否則所有文件的版本雜湊都會變，排程掃描會把每個來源都當成有變動。
-    if category=='ai' and title and blocks and not any(b['text']==title for b in blocks):
+    if category in ('ai','research_tools') and title and blocks and not any(b['text']==title for b in blocks):
         blocks=[{'locator':'html title','text':title,'kind':'heading'}]+blocks
     if not blocks or (sum(len(b['text']) for b in blocks)<80 and not broad_links):raise ScanError('insufficient_document_text')
     return {'kind':kind,'blocks':blocks,'links':links,'title':title,'publication':published}
@@ -295,7 +303,8 @@ def profile_for(row,prepared,known):
         return profile
     category,kind={'award':('outcome_award','award'),'mobility':('international_conference','travel_grant'),
         'living':('living_tuition','scholarship'),'foundation':('living_tuition','scholarship'),'campus':('living_tuition','scholarship'),
-        'identity':('living_tuition','scholarship'),'ai':('research_tools','tool_subscription')}.get(row['category'],('living_tuition','scholarship'))
+        'identity':('living_tuition','scholarship'),'ai':('research_tools','tool_subscription'),
+        'research_tools':('research_tools','tool_subscription')}.get(row['category'],('living_tuition','scholarship'))
     # 一般獎學金不能預設成博士：只有標題明說只給博士才算，碩博並列或博士後都不算。
     if kind=='scholarship':
         if re.search(r'急難',prepared['title'] or ''):category='living_emergency'
