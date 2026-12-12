@@ -139,10 +139,23 @@ PERK_RULE=re.compile(r'eligib|enrolled|verif|accredited|schoolemail|free|discoun
 
 
 # 開放免費層／免金鑰研究 API 的公開文件頁（僅供 ai / research_tools 類別使用，不影響獎學金與急難規則）。
-OPEN_API_NO_KEY=re.compile(r'nokeyrequired|withoutauthentication|authenticationisnotrequired|publiclyavailable.{0,20}(?:rest)?api|openaccess.{0,40}api|politepool',re.I)
+# 只認明寫免金鑰／免認證／禮貌池的句子；「open access papers through our API」「publicly available API」沒說免金鑰，不算。
+OPEN_API_NO_KEY=re.compile(r'nokeyrequired|withoutauthentication|authenticationisnotrequired|politepool',re.I)
 # 官方只寫「公開 API」（NCBI、ClinicalTrials.gov），沒寫免金鑰也沒寫免費：只標開放對象，不宣稱免金鑰或免費額度。
-OPEN_API_PUBLIC=re.compile(r'publicapis?|publiclyaccessible.{0,12}apis?',re.I)
+OPEN_API_PUBLIC=re.compile(r'publicapis?|publicly(?:accessible|available).{0,20}apis?',re.I)
 OPEN_API_FREE_ACCESS=re.compile(r'(?:free(?:allocation|access|plan|tier|mode|model|tostart)|atnocharge|ratelimits?|apikeys?).{0,80}(?:anyone|users?|developers?|applications?|api|endpoints?|neurons?|requests?|prototyping|studio)',re.I)
+
+
+# 「There is no free tier」「不提供免費方案」是在說沒有免費層。比對未去空白的原文，才分得出 no／not 是不是一個字。
+NEGATED_FREE=re.compile(r"\b(?:no|not|without|isn't|doesn't|don't)\s+(?:\w+\s+){0,3}free\b|(?:不提供|無|沒有)免費",re.I)
+# 標題寫明學生／教師／教育的是學生優惠；只有 Academic 的標題（Academic Graph API）不算。
+STUDENT_TITLE=re.compile(r'學生|教師|教育|students?|educat|campus',re.I)
+
+
+def open_api_page(blocks):
+    """開放 API 規則認得的頁面才回傳資格句。標題（第一個標題區塊）寫明學生優惠的頁面，正文提到 free plan、API keys 也不算。"""
+    title=next((b['text'] for b in blocks if b.get('kind')=='heading'),'')
+    return None if STUDENT_TITLE.search(title) else open_api_clause(blocks)
 
 
 def open_api_clause(blocks):
@@ -154,7 +167,7 @@ def open_api_clause(blocks):
                     'degrees':[],'units':units,'kind':'eligibility_clause'}
     for clause,units in safe_units(blocks):
         if units[0].get('kind')=='heading':continue
-        if OPEN_API_FREE_ACCESS.search(clause):
+        if OPEN_API_FREE_ACCESS.search(clause) and not NEGATED_FREE.search(' '.join(u['text'] for u in units)):
             return {'text':'公開開放之免費層／開發者 API（免限學生身分，多須註冊取得 API Key）；僅限處理公開資料，實際額度與條款請核對來源',
                     'degrees':[],'units':units,'kind':'eligibility_clause'}
     for clause,units in safe_units(blocks):
@@ -191,7 +204,7 @@ def discover_api_quota(blocks):
             add('免金鑰即可進行基本公開查詢（詳見來源）',units)
         elif re.search(r'polite\s+pool',raw,re.I):
             add('公開免費存取，請求附 email 可進入 Polite Pool 提升速率（詳見來源）',units)
-        elif re.search(r'free\s+(?:access|allocation|plan|tier|use|mode|to\s+start)|free-model\s+request\s+caps?|at\s+no\s+charge',raw,re.I):
+        elif not NEGATED_FREE.search(raw) and re.search(r'free\s+(?:access|allocation|plan|tier|use|mode|to\s+start)|free-model\s+request\s+caps?|at\s+no\s+charge',raw,re.I):
             add('提供免費層／免費存取方案（實際額度與限制以來源頁為準）',units)
         elif re.search(r'rate\s*limit(?:s|ing)?|\b(?:RPM|RPD|TPM|TPD)\b',raw,re.I):
             add('受速率限制規範（RPM／RPD／TPM 等額度詳見來源）',units)
@@ -219,7 +232,7 @@ def audience_clause(blocks,category):
     # 學生優惠的產品頁常把資格放在動態載入的區塊；標題寫明對象（例如「for Students」）就以標題為據，細節讓讀者看來源。
     # 公開研究 API 正文有免金鑰／公開存取句時優先認成開放 API，避免「Academic Graph API」因標題含 Academic 被誤標為學生優惠。
     if norm_cat=='ai':
-        found=open_api_clause(blocks)
+        found=open_api_page(blocks)
         if found:return found
         for clause,units in safe_units(blocks):
             if units[0].get('kind')=='heading' and PERK_TITLE.search(clause):

@@ -215,5 +215,42 @@ class OpenResearchApiExtractionTest(unittest.TestCase):
         self.assertEqual(card["benefit"]["summary"], "金額請見來源")
 
 
+    def test_student_perk_card_benefit_summary_is_not_rewritten_by_api_quota(self):
+        # 學生優惠頁正文提到 free plan、API keys，也不改成開放 API 的額度摘要或資格。
+        from scripts.extract_candidates import extract_from_in_memory_blocks
+        source = {"id": "synthetic-student-perk-free-plan", "url": "https://example.org/education", "title": "Tool for Education",
+                  "category": "research_tools", "resource_kind": "tool_subscription", "evidence_mode": "hash_only"}
+        page = blocks("Tool for Education", kind="heading") + blocks(
+            "Get free access to the Plus plan with a verified school email.",
+            "Our free plan is available to all users, with rate limits on the API.",
+        )
+        card = extract_from_in_memory_blocks(source, page, "c" * 64, "2026-12-12T12:00:00+08:00", as_of="2026-12-12")[0]
+        self.assertEqual(card["benefit"], {"summary": "金額請見來源", "items": [], "refs": []})
+        self.assertNotIn("benefit.summary", {e["field_path"] for e in card["field_evidence"]})
+
+    def test_negated_free_tier_is_not_reported_as_free(self):
+        from scripts.semantic_facts import discover_api_quota
+        for text in ("There is no free tier; API keys are required for all applications.",
+                     "We do not offer a free plan for API users.", "本服務不提供免費方案，API 需付費。"):
+            page = blocks(text)
+            self.assertIsNone(discover_api_quota(page), text)
+            self.assertIsNone(discover_identity(page, "research_tools"), text)
+        self.assertIn("免費層", discover_api_quota(blocks("No credit card required. Free tier available to all developers."))["text"])
+
+    def test_open_access_content_is_not_a_no_key_claim(self):
+        page = blocks("Access millions of open access papers through our API.")
+        self.assertIsNone(discover_identity(page, "research_tools"))
+        available = discover_identity(blocks("Our publicly available REST API exposes the metadata."), "research_tools")
+        self.assertNotIn("免金鑰", available["text"])
+        self.assertIn("免金鑰", discover_identity(blocks("Polite pool: include your email in requests."), "research_tools")["text"])
+
+    def test_student_title_is_not_flipped_to_open_api(self):
+        for body in ("Our free plan gives all users unlimited pages.", "Create API keys for your applications in the dashboard."):
+            page = blocks("Tool for Students", kind="heading") + blocks(body)
+            claim = discover_identity(page, "research_tools")
+            self.assertIn("學生優惠", claim["text"], body)
+            self.assertNotIn("免限學生身分", claim["text"], body)
+
+
 if __name__ == "__main__":
     unittest.main()
