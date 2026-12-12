@@ -2,7 +2,7 @@
   "schema_version": "source-chain-index-1",
   "as_of": "2026-12-12",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "0ee4426bc75da77ba5521113d712860d30d067f78bf56e82c290c7347bd3c3cb",
+  "candidate_sha256": "c845743bdeb0a8147cdb04f5f1fc17f76bd7169e2cde03bd841e59009b29aa7c",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
@@ -4226,7 +4226,7 @@
       "key": "api-core-open-access",
       "title": "CORE API（全球開放取用論文全文）",
       "candidate_ids": [
-        "cand-api-core-open-access-e03b3ddf"
+        "cand-api-core-open-access-e0065970"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -4310,7 +4310,7 @@
       "key": "api-pubmed-eutilities",
       "title": "PubMed／NCBI E-utilities（Entrez 程式介面）",
       "candidate_ids": [
-        "cand-api-pubmed-eutilities-ba2f8f68"
+        "cand-api-pubmed-eutilities-e9556f27"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -4382,6 +4382,7 @@
     "第一批以13方案／19候選為基線；本次為64份候選文件／58組暫定方案，未完成跨URL語義別名整併。",
     "batch-01僅表示原第一批3方案的資訊鏈規則；全原始URL盤查見original-source-verification.json。",
     "全部規則與候選維持pending，不是人工發布核准。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",

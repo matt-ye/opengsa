@@ -379,6 +379,15 @@
         "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html"
       ],
       "observed_at": "2026-12-12T03:17:47+00:00"
+    },
+    {
+      "http_requests": 0,
+      "kind": "same_round",
+      "attempted_urls": [
+        "https://core.ac.uk/services/api",
+        "https://support.nlm.nih.gov/kbArticle/?pn=KA-05317"
+      ],
+      "observed_at": "2026-12-12T12:25:39+00:00"
     }
   ],
   "records": {
@@ -60525,16 +60534,16 @@
       "undetermined_subkind": "no_schedule_in_document",
       "candidate_sha256": "1333c3e731d86089da82ed94de2ecba40f873d16984277b1d6da2afc1346696f"
     },
-    "cand-api-core-open-access-e03b3ddf": {
+    "cand-api-core-open-access-e0065970": {
       "url": "https://core.ac.uk/services/api",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-12-12T03:17:34+00:00",
-      "raw_sha256": "d108b64ac00615c7a0851b1f9aea70e5b8c154e48807d37a362f29364f469b4c",
-      "revision_id": "b2ae25b7cb53651c5314335c438a3e3de73cf48d5dad732520a9dc084b12c9e2",
+      "observed_at": "2026-12-12T12:25:31+00:00",
+      "raw_sha256": "a0a1430665faa85bbb265ff733ec349057d827a437e07fa09be35290ff1a2bdc",
+      "revision_id": "62910259349c5d9ebdf58d1f16af4a34db649cb6f69d9f7ce6fe3b5669fa99e2",
       "format": "html",
       "parser_sha256": "9b2e11dcd97e7b7aaea8b51abf6cd011a9c4b407d58d32513eeac0d61488789d",
-      "card_revision_id": "e03b3ddf99d56a1fcb7695eaf727bd781d180e16b70231e03b1519a74a2a885c",
+      "card_revision_id": "e006597023221c4521a5c97808d54310d0893d9e15d063d2c71ca750f4d12ec8",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "undetermined",
@@ -60546,7 +60555,20 @@
       },
       "diagnostics": [
         {
-          "locator": "article / text-block 2",
+          "locator": "main / text-block 2 + main / text-block 3",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 13",
           "has_deadline": false,
           "has_student": false,
           "parsed_range": [
@@ -60560,18 +60582,18 @@
         }
       ],
       "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "c661df75d4225f538446071a0bb0f509fa41a3d4fd34052ad0284dcd29adf482"
+      "candidate_sha256": "19faa48ca0d9040a5666be6952c21b5955759c80009cca20e45f7b44998e0e69"
     },
-    "cand-api-pubmed-eutilities-ba2f8f68": {
-      "url": "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html",
+    "cand-api-pubmed-eutilities-e9556f27": {
+      "url": "https://support.nlm.nih.gov/kbArticle/?pn=KA-05317",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-12-12T03:17:43+00:00",
-      "raw_sha256": "89b96ab91d252ba8ab0c2dce16b765f9d1944e7896c81733ca41e6ff240c5c71",
-      "revision_id": "e9944dcd8acd714e70a1ca91dad7952b3cfc3c14e69d75ca88c387f4786b1159",
+      "observed_at": "2026-12-12T12:25:35+00:00",
+      "raw_sha256": "f3a0ea9cb4137c692d1bfbe491a950b927807518c4939cb0c528cb4742e9e94b",
+      "revision_id": "5fc940f1998c2befd17145106cba0a2c67fd1accdc4256c5293472e31164b07f",
       "format": "html",
       "parser_sha256": "9b2e11dcd97e7b7aaea8b51abf6cd011a9c4b407d58d32513eeac0d61488789d",
-      "card_revision_id": "ba2f8f68148f1472ea5805a24a766de6d0c9ab9db65209a52838ae0426fa11f8",
+      "card_revision_id": "e9556f27ecbf22b1b11fd32b47c9dc0cad3965d620d10558a31d7718a388cd7a",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "undetermined",
@@ -60581,62 +60603,9 @@
           "time_not_projected"
         ]
       },
-      "diagnostics": [
-        {
-          "locator": "main / text-block 18",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 21",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 24 + main / text-block 25",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 25",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        }
-      ],
+      "diagnostics": [],
       "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "d749a5d0237be7613e9594233dc2e0f75c2af00c90e5586757c60352bc666afb"
+      "candidate_sha256": "639eb31de8c4711235314abb416b0ea21a710eab37f3379a19a22e47604cfbd8"
     }
   },
   "baseline": {

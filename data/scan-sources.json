@@ -275,7 +275,8 @@
     "www.crossref.org",
     "www.nlm.nih.gov",
     "www.semanticscholar.org",
-    "www.zotero.org"
+    "www.zotero.org",
+    "support.nlm.nih.gov"
   ],
   "max_requests": 50,
   "max_changed_documents": 10,
@@ -9006,7 +9007,7 @@
       "id": "api-core-open-access",
       "title": "CORE API（全球開放取用論文全文）",
       "url": "https://core.ac.uk/services/api",
-      "body_selector": "article",
+      "body_selector": "main",
       "required_markers": [],
       "pdf_include": [],
       "max_pdfs": 0,
@@ -9035,9 +9036,9 @@
     {
       "id": "api-pubmed-eutilities",
       "title": "PubMed／NCBI E-utilities（Entrez 程式介面）",
-      "url": "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html",
-      "review_note": "免費學術檢索與書目 API；NCBI 官方頁受 reCAPTCHA 擋下，改用 NLM 免登入公開頁（該頁註明不再更新，額度以 NCBI 官方文件為準）。",
-      "body_selector": "main",
+      "url": "https://support.nlm.nih.gov/kbArticle/?pn=KA-05317",
+      "review_note": "免費學術檢索與書目 API；NCBI 官方文件頁受 reCAPTCHA 擋下，先前改用的 NLM dataguide 頁已註明不再更新，現改用 NLM Support Center 說明 E-utilities API 金鑰與請求速率的文章（免登入公開頁；該頁沒有 main／article 元素，正文以文章標題所在的容器選取）。",
+      "body_selector": "div:has(> #kbTitle)",
       "required_markers": [],
       "pdf_include": [],
       "max_pdfs": 0,

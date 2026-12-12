@@ -3440,13 +3440,13 @@
       "historical_baseline_allowed": true
     },
     {
-      "candidate_id": "cand-api-core-open-access-e03b3ddf",
+      "candidate_id": "cand-api-core-open-access-e0065970",
       "program_key": "api-core-open-access",
       "phase": "all",
       "historical_baseline_allowed": true
     },
     {
-      "candidate_id": "cand-api-pubmed-eutilities-ba2f8f68",
+      "candidate_id": "cand-api-pubmed-eutilities-e9556f27",
       "program_key": "api-pubmed-eutilities",
       "phase": "all",
       "historical_baseline_allowed": true
