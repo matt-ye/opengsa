@@ -466,7 +466,10 @@ def run_batch(inventory,state,batch,state_path,config,transport=node_get,progres
 def export_report(inventory,state,output):
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     config=read(ROOT/'data/scan-sources.json');combined={p['id']:p for p in config['sources']};combined.update(state['profiles'])
-    config['sources']=list(combined.values());config['allowed_hosts']=sorted(set(config['allowed_hosts'])|{urlsplit(p['url']).hostname for p in combined.values()})
+    config['sources']=list(combined.values())
+    # 停用的來源（手寫卡的來源頁、公告）不巡檢，網域不進 allowed_hosts；既有順序不動，新網域排在後面。
+    hosts={urlsplit(p['url']).hostname for p in combined.values() if p.get('enabled',True)}-set(config['allowed_hosts'])
+    config['allowed_hosts']=config['allowed_hosts']+sorted(hosts)
     bundle={'schema_version':'1.1.0-candidate','generated_at':now(),'as_of':datetime.now(timezone(timedelta(hours=8))).date().isoformat(),
         'timezone':'Asia/Taipei','model_enabled':False,'model_calls':0,'official_data_modified':False,'candidates':list(state['candidates'].values())}
     from scripts.check_data import validate_candidate_snapshot

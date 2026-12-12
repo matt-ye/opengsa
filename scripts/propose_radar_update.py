@@ -203,7 +203,8 @@ def prepare(incoming,config,observations=None,replaced_urls=(),temporal=None):
                   and p['id'] not in announcements)
             profiles[p['id']]={**p,'enabled':scan}
             if scan:active.add(p['url'])
-    newconfig={**oldconfig,'sources':list(profiles.values()),'allowed_hosts':sorted(set(oldconfig['allowed_hosts'])|set(config['allowed_hosts']))}
+    # allowed_hosts 既有順序不動，新網域排在後面：提案的差異只會是新增的網域。
+    newconfig={**oldconfig,'sources':list(profiles.values()),'allowed_hosts':oldconfig['allowed_hosts']+sorted(set(config['allowed_hosts'])-set(oldconfig['allowed_hosts']))}
     files['data/scan-sources.json']=newconfig
     index=read(ROOT/'data/source-chain-index.json')
     index.update(candidate_sha256=digest(merged),as_of=merged['as_of'])
