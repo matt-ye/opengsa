@@ -340,6 +340,44 @@ class OpenResearchApiExtractionTest(unittest.TestCase):
                 self.assertNotIn(word, (discover_api_quota(page) or {}).get("text", ""), text)
                 self.assertNotIn("免金鑰", (discover_api_quota(page) or {}).get("text", ""), text)
 
+    def test_guards_are_scoped_to_their_clause(self):
+        # 合成句（非來源原文）。肯定與否定要在同一個子句才互相抵銷；alone＝單獨一句就看得出是 API 文件。
+        from scripts.semantic_facts import discover_api_quota
+        doc = "Rate limits apply to every request."
+        for text, word, alone in (
+                ("No key required for search, but an API key is required for bulk downloads.", "免金鑰", True),
+                ("Most endpoints are available without authentication, although an API key is required for higher rate limits.", "免金鑰", True),
+                ("The free tier does not include priority support, but developers get 500 requests per day.", "免費層", True),
+                ("Our free tier gives developers 1,000 API calls per month. Sign up to get an API key.", "免費層", True),
+                ("The free tier (i.e. no credit card needed) lets developers make 100 requests per day.", "免費層", True),
+                ("Unlike a free trial, the free tier for developers never expires.", "免費層", False),
+                ("Free plan users are no longer required to add a credit card to call the API.", "免費層", False),
+                ("Free tier requests are not rejected when the quota is exceeded; they are queued.", "免費層", False),
+                ("Add your email to join the polite pool and no longer share rate limits with anonymous traffic.", "禮貌池", True)):
+            for page in [blocks(doc, text)] + ([blocks(text)] if alone else []):
+                self.assertIn(word, discover_identity(page, "research_tools")["text"], text)
+            quota_word = "Polite Pool" if word == "禮貌池" else word
+            self.assertIn(quota_word, discover_api_quota(blocks(text))["text"], text)
+        for text, word in (
+                ("Free plan for individual users. API access is not included in the free plan.", "免費"),
+                ("The free plan includes the web dashboard for all users. The API is not free: it requires a paid subscription.", "免費"),
+                ("The free plan for developers (approx. 100 requests per day) has been discontinued.", "免費"),
+                ("Only paid plans include API access; the free tier is for the dashboard.", "免費"),
+                ("Without authentication, requests are rejected.", "免金鑰"),
+                ("Access without authentication is not possible.", "免金鑰")):
+            for page in (blocks(text), blocks(doc, text)):
+                self.assertIsNone(discover_identity(page, "research_tools"), text)
+                self.assertNotIn(word, (discover_api_quota(page) or {}).get("text", ""), text)
+
+    def test_sentence_splitter_keeps_abbreviations_numbers_and_urls_whole(self):
+        from scripts.semantic_facts import discover_api_quota, unit_sentences
+        for text in ("Use a client (e.g. Python or curl) with v3.0 of the API at https://api.example.org/v3.0/works.",
+                     "Anonymous clients (i.e. Those without a key) may send approx. 1.5 requests per second vs. 10 for members etc. in total."):
+            self.assertEqual(unit_sentences(blocks(text)), [text])
+        self.assertEqual(len(unit_sentences(blocks("No key required. Rate limits apply! 每日上限 100 次。Sign up?"))), 4)
+        quota = discover_api_quota(blocks("Anonymous clients may send 1.5 requests per second."))
+        self.assertIn("提及 1.5 requests per second", quota["text"])
+
     def test_course_mentioning_api_endpoints_is_not_an_open_api_page(self):
         from scripts.extract_candidates import extract_from_in_memory_blocks
         from scripts.semantic_facts import open_api_page
