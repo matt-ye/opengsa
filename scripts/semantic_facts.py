@@ -150,9 +150,10 @@ OPEN_API_PUBLIC=re.compile(r'publicapis?|publicly(?:accessible|available).{0,20}
 # 是在說要認證。只看 without authentication 所在的子句。
 # 拒絕字樣後面接 after／once／when／if（「blocked after 100 calls per day」「return an error only when the rate limit is exceeded」）
 # 是超過額度才擋，額度內仍免認證，不算。
+# 拒絕字樣前面有否定（「are never rejected」「are not blocked」「won't be rejected」「you won't get an error」）是在說不會擋，也不算。
 _REFUSED=(r"(?:reject\w*|den(?:y|ied|ies)|refus\w*|block\w*|fail\w*|errors?|40[13]|forbidden|unauthori[sz]ed|impossible|unavailable|disabled|prohibit\w*"
           r"|(?:not|never|no\s+longer)\s+(?:be\s+)?(?:allowed|accepted|permitted|supported|possible|available|work(?:s|ing)?|served|processed)|(?:won't|doesn't|don't)\s+work|(?:cannot|can't|can\s+not)\s+\w+\s+any)\b(?!\s+(?:only\s+)?(?:after|once|when|if|beyond|above)\b)")
-OPEN_API_KEY_REQUIRED=re.compile(r"without\s+authentication,?\s+(?:[\w'-]+,?\s+){0,5}"+_REFUSED
+OPEN_API_KEY_REQUIRED=re.compile(r"without\s+authentication,?\s+(?:(?!(?:not|never|no)\b|\w+n't\b)[\w'-]+,?\s+){0,5}"+_REFUSED
     +r"|\b(?:cannot|can't|can\s+not|unable\s+to|(?:not|never|no\s+longer)\s+(?:possible|allowed|permitted)|(?:no\s+longer|does\s+not|doesn't|do\s+not|don't)\s+(?:accept|allow|support|permit|serve)s?)\s+(?:[\w'-]+,?\s+){0,6}without\s+authentication"
     r"|without\s+authentication.{0,12}(?:拒絕|失敗|錯誤|無法|不可|不能)|(?:拒絕|無法|不可|不能).{0,12}without\s+authentication",re.I)
 # 「The polite pool has been retired」「no longer exists」「We do not have a polite pool」是在說沒有禮貌池；
@@ -160,10 +161,14 @@ OPEN_API_KEY_REQUIRED=re.compile(r"without\s+authentication,?\s+(?:[\w'-]+,?\s+)
 _GONE=r"(?:no\s+longer\s+(?:available|offered|supported|exists?|provided|operat\w+|maintained)|not\s+available|unavailable|discontinued|retired|removed|deprecated|sunset(?:ted)?|phased\s+out|shut\s+down)"
 OPEN_API_POOL_GONE=re.compile(r"polite\s+pool\s+(?:\w+\s+){0,3}"+_GONE
     +r"|\b(?:no(?:\s+longer)?|not|without|\w+n't)\s+(?:\w+\s+){0,3}polite\s+pool",re.I)
+# 肯定字樣只認英文：本庫的開放 API 文件頁都是英文，卡片欄位本來就是固定的中文樣板，不必翻譯；
+# 中文的「免費方案／免費額度」加「請求／呼叫」在補助、課程、校園授權、獎項公告上到處都是，認了會誤標。
+# 中文頁因此不會得到開放 API 宣稱（與改動前相同）；中文的否定字樣仍保留，只會擋、不會觸發。
+# 「free use」要寫明是 API 的（free use of the API）：「Free use of the images is permitted」講的是圖片授權。
 # 免費層 API 要同時寫到免費字樣與 API 用量字樣：「Free plan for individual users.」只講免費方案，不算；
 # 只提到 rate limits 或 API keys（「API keys are issued to paying customers only」）也不算。
-OPEN_API_FREE=re.compile(r'\bfree[\s-]*(?:allocation|access|plan|tier|use\b|mode|model|to\s+start)|\bat\s+no\s+charge\b|免費(?:層|方案|額度)',re.I)
-OPEN_API_USAGE=re.compile(r'\bAPIs?\b|developers?|\brequests?\b|\bcalls?\b|\btokens?\b|rate[\s-]*limit|\bquotas?\b|\bendpoints?\b|\bneurons?\b|請求|呼叫',re.I)
+OPEN_API_FREE=re.compile(r'\bfree[\s-]*(?:allocation|access|plan|tier|use\s+of\s+(?:\w+\s+){0,2}APIs?\b|mode|model|to\s+start)|\bat\s+no\s+charge\b',re.I)
+OPEN_API_USAGE=re.compile(r'\bAPIs?\b|developers?|\brequests?\b|\bcalls?\b|\btokens?\b|rate[\s-]*limit|\bquotas?\b|\bendpoints?\b|\bneurons?\b',re.I)
 # 沒有免費層的寫法。否定只在同一個子句裡算數，所以這裡不必替每種「否定的是別的事」開例外：
 # - 前置否定：「There is no free tier」「The API is not free」「not included in the free plan」「不提供免費方案」；
 #   「No credit card needed for the free tier」否定的是信用卡，不算。
@@ -171,6 +176,7 @@ OPEN_API_USAGE=re.compile(r'\bAPIs?\b|developers?|\brequests?\b|\bcalls?\b|\btok
 #   no longer 後面要接「不存在／不提供」這類字，「no longer limited to 5 requests」「no longer required to add a credit card」不算。
 # - 免費方案不含 API：「free plan does not include API access」「免費方案不含 API 存取」；「does not include priority support」不算。
 # - API 只給付費方案：「API access requires a paid plan」「API 須付費」；免費方案的請求被拒絕（超過額度的請求被拒絕不算）。
+#   「does not require a paid account」「don't need a paid plan」是在說不必付費，不算。
 # - 「Unlike a free trial, …」「like the free trial」是拿試用來對比，比對前先拿掉（NOT_A_TRIAL）。
 # - 否定字只認 no／not／without／never／isn't／aren't／doesn't／don't：「We haven't changed the free tier limits」不是在否定免費層。
 # ponytail: 仍是字樣比對，沒列到的否定寫法會漏；再擴充就改用結構化的方案比較表，不要繼續加片語。
@@ -181,7 +187,7 @@ NEGATED_FREE=re.compile(r"\b(?:no|not|without|never|isn't|aren't|doesn't|don't)\
     +r"|(?<!n't\s)(?<!not\s)(?<!never\s)\b(?:sunset(?:ted|ting)?|retir(?:ed|ing)|discontinu(?:ed|ing)|remov(?:ed|ing)|deprecat(?:ed|ing))\s+(?:\w+\s+){0,3}free\b"
     r"|\bfree\s+(?:\w+\s+){0,6}(?:(?:does\s+not|do\s+not|doesn't|don't|no\s+longer|cannot|can't)\s+(?:include|cover|have|get|offer|provide|allow|support|access|use|call)s?|excludes?)\s+"+_API_THING
     +r"|(?:免費|\bfree\s+\w+).{0,10}(?:停止|終止|取消|結束|下架)|(?:免費|\bfree\s+\w+).{0,10}(?:不含|不包括|不提供|無法使用)\s*(?:API|存取|請求|呼叫)"
-    r"|\b(?:requires?|needs?|only\s+(?:on|for|with|to|available\s+(?:on|to|for|with)))\s+(?:\w+\s+){0,3}(?:paid|paying|subscription|premium|enterprise)\b|\b(?:paid|paying|premium|enterprise)\s+(?:\w+\s+){0,3}only\b|\bonly\s+(?:\w+\s+){0,2}(?:paid|paying|premium|enterprise)\b"
+    r"|\b(?:(?<!n't\s)(?<!not\s)(?<!never\s)(?:requires?|needs?)|only\s+(?:on|for|with|to|available\s+(?:on|to|for|with)))\s+(?:\w+\s+){0,3}(?:paid|paying|subscription|premium|enterprise)\b|\b(?:paid|paying|premium|enterprise)\s+(?:\w+\s+){0,3}only\b|\bonly\s+(?:\w+\s+){0,2}(?:paid|paying|premium|enterprise)\b"
     r"|[須需]付費|付費(?:方案|用戶|會員)?(?:才|限定|專屬)"
     r"|\bfree\s+(?:\w+\s+){1,3}(?:requests?|calls?|access)\s+(?:(?!not\b|never\b)\w+\s+){0,3}(?:rejected|denied|refused|blocked)\b|(?:免費|\bfree\s+\w+)[^，,;；]{0,16}(?:請求|存取)[^，,;；]{0,6}(?:拒絕|失敗)",re.I)
 # 限期試用不是免費層：試用字樣當成斷點，免費字樣與 API 用量字樣要在試用字樣的同一側才算。
@@ -202,7 +208,8 @@ NOT_STUDENT_ONLY=re.compile(r"(?:not|n't)(?:limited|restricted|exclusive|only|ju
 SENTENCE_END=re.compile(r'(?<=[.!?])(?<!\b[iI]\.e\.)(?<!\b[eE]\.g\.)(?<!\b[aA]pprox\.)(?<!\betc\.)(?<!\bvs\.)(?<!\b[A-Z]\.)\s+(?=[A-Z\u3400-\u9fff"“‘\'(\[]|$)|[。．！？\n]')
 # 子句界：轉折與並列。否定只抵銷同一個子句裡的肯定：
 # 「No key required for search, but an API key is required for bulk downloads.」前半仍成立。
-CLAUSE_END=re.compile(r',?\s*\b(?:but|although|though|however|whereas|while)\b,?|[;；，]|但是?|不過|惟|然而',re.I)
+# 「, and」也是子句界：「The free plan gives you 100 requests per day, and batch endpoints are only available on paid plans.」前半仍成立。
+CLAUSE_END=re.compile(r',?\s*\b(?:but|although|though|however|whereas|while)\b,?|,\s*and\b|[;；，]|但是?|不過|惟|然而',re.I)
 PARENTHETICAL=re.compile(r'\([^()]*\)|（[^（）]*）')
 
 
