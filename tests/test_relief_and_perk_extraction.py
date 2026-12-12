@@ -490,8 +490,11 @@ class OpenResearchApiExtractionTest(unittest.TestCase):
                 ("The Example API limits the number of requests per second (rps) to 3. Registering for an API key raises the rate to 10 rps.",
                  "速率限制提及 3 requests per second、10 rps（"),
                 ("Anonymous traffic is capped at requests per second to 1.5 for all endpoints.", "速率限制提及 1.5 requests per second（"),
-                ("Clients are limited to 5 requests per second; members get 20 requests per second and partners 50 requests per second.",
+                ("Clients are limited to 5 requests per second; registered clients get 20 requests per second and 50 requests per second at night.",
                  "速率限制提及 5 requests per second、20 requests per second（"),
+                # 第二個速率的子句有會員／方案字樣就不列。
+                ("Clients are limited to 5 requests per second; members get 20 requests per second and partners 50 requests per second.",
+                 "速率限制提及 5 requests per second（"),
                 ("We reduced latency per request and requests per day to the archive grew by 40 percent.", None)):
             summary = (discover_api_quota(blocks(text)) or {}).get("text", "")
             if expected:
@@ -499,6 +502,111 @@ class OpenResearchApiExtractionTest(unittest.TestCase):
             else:
                 self.assertNotIn("速率限制提及", summary, text)
         self.assertNotIn("50 requests", discover_api_quota(blocks("Limited to 5 requests per second; members get 20 requests per second and partners 50 requests per second."))["text"])
+
+    def test_narrowed_open_api_additions_claim_only_the_api_itself(self):
+        # 合成頁（非來源原文）。免註冊、金鑰只提高速率、free API access、數字後置的速率這四種寫法都收到最窄，守門看整頁：
+        # 寧可少報。每頁另加一段 API reference 的句子，讓頁面看得出是 API 文件。
+        from scripts.semantic_facts import discover_api_quota
+        ctx = "See the API reference for request parameters and response schemas."
+
+        def claims(paragraphs):
+            page = blocks(*paragraphs, ctx)
+            identity = (discover_identity(page, "research_tools") or {}).get("text", "")
+            summary = (discover_api_quota(page) or {}).get("text", "")
+            self.assertEqual(identity, (discover_identity(page, "ai") or {}).get("text", ""), paragraphs)
+            self.assertIsNone(discover_identity(page, "scholarship"), paragraphs)
+            return identity, summary, identity + "|" + summary
+
+        # (段落, 要有的宣稱字樣, 摘要要帶的速率)
+        for paragraphs, word, rates in (
+                (["Free API access without registration.", "Anonymous clients share a common pool of 5 requests per second."], "免金鑰", []),
+                (["No registration is needed to query the REST API.", "Requests are limited to 5 requests per second."], "免金鑰", []),
+                (["The API limits the number of requests per second (rps) to 3. Using an API key increases the limit to 10 requests per second."], "免金鑰", ["3 requests per second", "10 requests per second"]),
+                (["You can call the API without registering.", "If you register for an API key, your rate limit is raised to 10 requests per second."], "免金鑰", []),
+                (["We provide free API access to the scholarly community.", "Usage is limited to 100 requests per minute."], "免費層", []),
+                (["By default, clients are limited to 3 requests per second. With an API key you get a higher rate limit of 10 requests per second."], "免金鑰", ["3 requests per second", "10 requests per second"]),
+                (["Free API usage is available to all users, limited to 1,000 requests per day."], "免費層", ["1,000 requests per day"]),
+                (["To get a higher rate limit, include an API key with your requests."], "免金鑰", []),
+                (["Registering for an API key raises your limit from 1 to 10 requests per second."], "免金鑰", []),
+                (["All endpoints of the API can be used without registration.", "Please keep your usage below 60 requests per minute."], "免金鑰", []),
+                (["No registration required to use the API, but registered users get 50 requests per second."], "免金鑰", []),
+                (["Anonymous access is limited to requests per minute to 30.", "When you use an API key, a higher limit of 120 requests per minute applies."], "免金鑰", ["30 requests per minute"]),
+                (["Our service offers free API use for non-commercial projects.", "The rate limit is 2 requests per second."], "免費層", [])):
+            identity, summary, both = claims(paragraphs)
+            self.assertIn(word, identity, paragraphs)
+            for rate in rates:
+                self.assertIn(rate, summary, paragraphs)
+        # (段落, 免費層宣稱是否本來就成立, 摘要不可出現的字樣)：都不可宣稱免金鑰。
+        for paragraphs, free_ok, bad in (
+                (["The API reference can be read without registration.", "An API key is required for every request."], False, []),
+                (["The full data dump can be downloaded without registration, while the API requires a key.", "Keys are rate limited to 10 requests per second."], False, []),
+                (["You can subscribe to API status updates without registering.", "To call the API you must create an account and generate a token."], False, []),
+                (["Until 2023 the API could be used without registration.", "An API key is now mandatory for all endpoints."], False, []),
+                (["You can no longer use the API without registration.", "Sign up to obtain your credentials."], False, []),
+                (["The API is not accessible without registration.", "Rate limits are documented below."], False, []),
+                (["Using an API key from the Pro plan increases your limit to 100 requests per second.", "The Starter plan is limited to 10 requests per second."], False, []),
+                (["Every request must be authenticated with your API key.", "Using an API key with a verified email address increases the rate limit to 10 requests per second."], False, []),
+                (["Contact us to increase your rate limit.", "An API key is issued after your application is approved."], False, []),
+                (["An enterprise API key increases the limit to 1,000 requests per minute."], False, []),
+                (["You can increase the rate limit by upgrading your plan.", "Requests are limited to 60 requests per hour on the basic plan."], False, []),
+                (["Authentication is required for all endpoints.", "You can raise your rate limit by requesting an API key with elevated access."], False, []),
+                (["Free accounts are limited to 10 requests per minute; paid plans get 600 requests per minute.", "The free tier includes API access for personal projects."], True, ["600 requests per minute"]),
+                (["Last year we grew requests per day to 5 million across the platform.", "The public API has a rate limit."], True, ["5 requests per day"]),
+                (["We have reduced requests per day to 2019 levels after the migration.", "Rate limits apply to the REST API."], False, ["2019 requests per day"]),
+                (["Free API access is included with every paid subscription.", "Subscribers can send 100 requests per minute."], False, []),
+                (["Free API access ended on 1 March 2024.", "All API calls are now billed per request."], False, []),
+                (["The search widget works without registration, but the API is restricted to institutional members.", "Members receive an API key by email."], False, []),
+                (["The dashboard charts requests per minute to 2 decimal places.", "Rate limits depend on your plan."], False, ["2 requests per minute"]),
+                (["Requests without registration are rejected by the API.", "Rate limits are listed in the API reference."], False, []),
+                (["Registration is free. If you use an API key from a commercial license, your rate limit is higher.", "Academic users must request an API key by email."], False, []),
+                (["You can get a higher rate limit if you buy an API key."], False, []),
+                (["Unregistered use of the API is not permitted.", "With an API key you can make 5 requests per second."], False, []),
+                (["Each API key is limited to 100 requests per day. Higher limits are available with an API key on the Business tier."], False, []),
+                (["To use the API, sign up for a free account and create an API key.", "Using an API key with billing enabled increases the limit to 1,000 requests per minute."], True, []),
+                (["本服務提供 Free API access without registration，詳見 API 文件。"], False, []),
+                (["You can use the API explorer without registration.", "Production requests require an access token."], False, []),
+                (["No registration is required to use the API playground.", "Live calls are available to registered users only."], False, []),
+                (["No registration is needed to access the API documentation.", "Create an account to receive your client credentials."], False, []),
+                (["Developers previously could call the API without registration.", "Since January all calls need a token."], False, []),
+                (["We will soon let you query the API without registration.", "For now, sign in to the developer portal first."], False, []),
+                (["Only partners can access the API without registration.", "Everyone else signs in with an institutional account."], False, []),
+                (["Bots that call the API without registration are banned.", "Rate limits are listed in the API reference."], False, []),
+                (["The sandbox API can be used without registration.", "Production access is granted after review."], False, []),
+                (["Free API access without registration ended in 2022.", "Rate limits are listed in the API reference."], False, []),
+                (["Some endpoints let you query the API without registration; most others require a key.", "Rate limits apply."], False, []),
+                (["Anyone can use the API without registration during the beta period.", "After launch an account will be needed."], False, []),
+                (["Please do not use the API without registering your application.", "Rate limits apply to all clients."], False, []),
+                (["Using an API key does not increase the rate limit.", "Rate limits are the same for all clients of the REST API."], False, []),
+                (["With an API key from your institution, you get a higher rate limit of 50 requests per second."], False, []),
+                (["When you use an API key issued to sponsors, a higher limit applies.", "Rate limits are listed below."], False, []),
+                (["Requests without an API key are rejected.", "To get a higher rate limit, include an API key with your requests."], False, []),
+                (["All calls need a token.", "If you use an API key and a token together, your rate limit is raised to 20 requests per second."], False, []),
+                (["Get your API key before making requests.", "Using an API key increases the limit after your account is reviewed."], False, []),
+                (["Using an API key increases your limit to 100 requests per minute.", "Requests without credentials get HTTP 401."], False, []),
+                (["If you use an API key, your rate limit is higher.", "All API keys are linked to a credit card on file."], False, []),
+                (["Log in to the console and generate an API key to use the API.", "Using an API key increases the limit to 50 requests per second on request."], False, []),
+                (["Registering for an API key raises your limit to 10 requests per second.", "Pricing starts at $20 per month for every key."], False, []),
+                (["Load tests increased requests per second to 10,000 and the service stayed up.", "The public API has a rate limit."], False, ["10,000 requests per second"]),
+                (["Traffic increased from 2 million requests per day to 3 after the outage.", "Rate limits apply to the REST API."], False, ["3 requests per day"]),
+                (["The team limited requests per hour to 3 regions during testing.", "Rate limits apply to the REST API."], False, ["3 requests per hour"]),
+                (["The cluster raised requests per second to 3-5k during the sale.", "Rate limits apply to the REST API."], False, ["3 requests per second"]),
+                (["The free plan allows 60 requests per hour, and the Pro plan allows 5,000 requests per hour.", "API access is included in the free plan."], True, ["5,000 requests per hour"]),
+                (["Anonymous users get 10 requests per minute. Enterprise customers get 10,000 requests per minute.", "Rate limits apply to the REST API."], False, ["10,000 requests per minute"]),
+                (["Rate limits: 100 requests per day on Basic, 10,000 requests per day on Premium."], False, ["10,000 requests per day"]),
+                (["Free API access is a benefit of institutional membership.", "Members can send 50 requests per minute."], False, []),
+                (["Free API access for 14 days, then $49 per month.", "Rate limits apply."], False, []),
+                (["Free API access comes with every Pro account.", "Rate limits apply."], False, []),
+                (["Include an API key with every request.", "A higher limit applies when you use an API key."], False, []),
+                (["You can use the API without registering a payment method.", "Rate limits apply."], False, []),
+                (["Get free API access by joining the waitlist.", "Rate limits apply."], False, []),
+                (["Free API access for students only.", "Rate limits apply."], False, [])):
+            identity, summary, both = claims(paragraphs)
+            self.assertNotIn("免金鑰", both, paragraphs)
+            self.assertNotIn("禮貌池", identity, paragraphs)
+            if not free_ok:
+                self.assertNotIn("免費層", both, paragraphs)
+            for text in bad:
+                self.assertNotIn(text, summary, paragraphs)
 
     def test_course_mentioning_api_endpoints_is_not_an_open_api_page(self):
         from scripts.extract_candidates import extract_from_in_memory_blocks
