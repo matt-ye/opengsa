@@ -251,6 +251,64 @@ class OpenResearchApiExtractionTest(unittest.TestCase):
             self.assertIn("學生優惠", claim["text"], body)
             self.assertNotIn("免限學生身分", claim["text"], body)
 
+    def test_negation_after_phrase_and_trials_are_not_a_free_tier(self):
+        from scripts.semantic_facts import discover_api_quota
+        for text in ("The free tier is no longer available for API users.",
+                     "The free plan has been discontinued for all API users and developers.",
+                     "目前未提供 free tier，API users 須付費。",
+                     "免費方案已停止，free plan users 的 API 請求將被拒絕。",
+                     "Free plan 提供 14 天 free trial，供 API developers 試用。",
+                     "Free plan: start a 14-day free trial for API users."):
+            page = blocks("Rate limits apply to every endpoint.", text)
+            self.assertIsNone(discover_identity(page, "research_tools"), text)
+            self.assertNotIn("免費層", discover_api_quota(page)["text"], text)
+            self.assertIsNone(discover_api_quota(blocks(text)), text)
+
+    def test_key_required_or_retired_pool_is_not_a_no_key_claim(self):
+        from scripts.semantic_facts import discover_api_quota
+        for text in ("Requests without authentication are rejected.",
+                     "To call the endpoints, an API key is required.",
+                     "The polite pool has been retired."):
+            page = blocks(text)
+            self.assertIsNone(discover_identity(page, "research_tools"), text)
+            self.assertIsNone(discover_api_quota(page), text)
+        # 「No API key is required」不是在說要金鑰。
+        self.assertIn("免金鑰", discover_identity(blocks("No key required. No API key is required for the public endpoints."), "research_tools")["text"])
+
+    def test_rate_limits_or_api_keys_alone_are_not_a_free_tier(self):
+        for text in ("Rate limits regulate how frequently users and applications can access our API.",
+                     "Create API keys for your applications in the dashboard.",
+                     "API keys are issued to paying customers only; rate limits apply to all requests."):
+            self.assertIsNone(discover_identity(blocks(text), "research_tools"), text)
+            self.assertIsNone(discover_identity(blocks(text), "ai"), text)
+
+    def test_credit_grant_and_subsidy_pages_are_not_open_api_pages(self):
+        # 依四種頁面型態合成的文字（非來源原文）：研究雲端額度申請、地方政府課程、訂閱費補助。只出現 free／API 一詞不算開放 API 文件。
+        from scripts.extract_candidates import extract_from_in_memory_blocks
+        from scripts.semantic_facts import open_api_page
+        pages = {
+            "Cloud Credit for Research": ("The program gives researchers free access to cloud services at no charge to their applications.",
+                                          "Promotional credits can be used for compute, storage and API usage."),
+            "Apply for cloud research credits": ("Get free access to cloud computing for your research; credits cover API requests made by your applications.",
+                                                 "Faculty and PhD students at accredited institutions can submit a proposal."),
+            "青年數位工具人才培育計畫開放報名": ("課程全程免費（free access），學員可使用生成式 AI 工具與 API 完成專題，名額有限。",
+                                    "設籍或就學就業於本市之青年均可報名。"),
+            "青年AI工具補助計畫": ("補助 AI 工具訂閱費，每人每月上限 500 元；使用 free plan 的 users 不在補助範圍，API 用量費亦不補助。",
+                            "設籍本市之 18 至 35 歲青年得提出申請。"),
+        }
+        for title, body in pages.items():
+            page = blocks(title, kind="heading") + blocks(*body)
+            self.assertIsNone(open_api_page(page), title)
+            claim = discover_identity(page, "research_tools")
+            self.assertNotIn("API", (claim or {}).get("text", ""), title)
+            source = {"id": "synthetic-not-api", "url": "https://example.org/program", "title": title,
+                      "category": "research_tools", "resource_kind": "tool_subscription", "evidence_mode": "hash_only"}
+            for card in extract_from_in_memory_blocks(source, page, "d" * 64, "2026-12-12T12:00:00+08:00", as_of="2026-12-12"):
+                self.assertNotIn("API", card["eligibility"]["identity"]["text"], title)
+                self.assertNotIn("免費層", card["benefit"]["summary"], title)
+        # 同樣的免費句，頁面有端點／速率文件時才算開放 API。
+        self.assertIsNotNone(open_api_page(blocks("Free access for all developers.", "Rate limits: 30 requests per minute per endpoint.")))
+
 
 if __name__ == "__main__":
     unittest.main()
