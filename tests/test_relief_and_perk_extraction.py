@@ -731,6 +731,40 @@ class OpenResearchApiExtractionTest(unittest.TestCase):
             got = self._api_claims(self._api_page(title, paragraphs))
             self.assertEqual((identity, summary), got[:2], paragraphs)
 
+    def test_anchored_shapes_yield_to_restricting_notes_key_refusals_and_chinese_pages(self):
+        # 合成頁（非來源原文）。清單項目或速率句本身符合兩種版面，但括號補充在限縮範圍、頁面別處寫沒帶金鑰會被拒、
+        # 要先加卡付款，或頁面上有中文（可能用中文寫金鑰必要）時，都不得宣稱免金鑰。
+        item = ("list_item", "Free API access without registration")
+        rates = "The API allows 3 requests per second. You can increase the rate limit to 10 requests per second if you use an API key."
+        ref = "See the API reference for request parameters and rate limits."
+        refused = "Since 1 March, requests that do not include an API key are rejected."
+        for title, paragraphs in (
+                ("API Documentation", [("list_item", item[1] + " (sandbox data only)"), "Production endpoints expect the X-Api-Key header.", ref]),
+                ("API Documentation", [("list_item", item[1] + " (sandbox data only)"), ref]),
+                ("API Documentation", [item, "Production endpoints expect the X-Api-Key header.", ref]),
+                ("API Documentation", [("list_item", item[1] + " (closed to new integrations)"), ref]),
+                ("API Documentation", [("list_item", "Free API access without registering (launching in Q2)"), ref]),
+                ("API Documentation", [item, refused, ref]),
+                ("API Documentation", [rates, refused, ref]),
+                ("API Documentation", ["The free tier is limited to 5 requests per second. You can increase the rate limit to 50 requests per second "
+                                       "if you add a card and use an API key.", "Open the dashboard to copy the key created with your workspace.", ref]),
+                ("開放 API 說明", ["開放 API 說明", item, "以上為官方英文原文；實際上本校帳號須先向圖書館申請金鑰。", "請參考 API reference 與 rate limits 說明。"]),
+                ("開放 API 說明", ["官方英文說明如下：", rates, "請注意：本服務自今年起一律須先申請金鑰才能呼叫。", "請參考 API reference。"])):
+            page = [{"locator": "SYNTH/0", "text": title, "kind": "heading"}]
+            for i, p in enumerate(paragraphs):
+                kind, text = p if isinstance(p, tuple) else ("paragraph", p)
+                page.append({"locator": f"SYNTH/{i + 1}", "text": text, "kind": kind})
+            identity, summary, flags = self._api_claims(page)
+            self.assertNotIn("O", flags, paragraphs)
+            self.assertNotIn("免金鑰", identity + summary, paragraphs)
+        # 兩種版面本身（頁面全英文、沒有上述字樣）仍成立。
+        for paragraphs in ([item, ref], [rates, ref]):
+            page = [{"locator": "SYNTH/0", "text": "API Documentation", "kind": "heading"}]
+            for i, p in enumerate(paragraphs):
+                kind, text = p if isinstance(p, tuple) else ("paragraph", p)
+                page.append({"locator": f"SYNTH/{i + 1}", "text": text, "kind": kind})
+            self.assertEqual("O", self._api_claims(page)[2], paragraphs)
+
     def test_course_mentioning_api_endpoints_is_not_an_open_api_page(self):
         from scripts.extract_candidates import extract_from_in_memory_blocks
         from scripts.semantic_facts import open_api_page

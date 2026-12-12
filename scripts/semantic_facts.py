@@ -144,14 +144,14 @@ PERK_RULE=re.compile(r'eligib|enrolled|verif|accredited|schoolemail|free|discoun
 OPEN_API_NO_KEY=re.compile(r'no\s+(?:api\s+)?key\s+(?:is\s+)?required(?!\s+(?:\w+\s+){0,5}(?:documentation|docs|website|dashboard|pages?)\b)|(?:no\s+longer|does\s+not)\s+requires?\s+an?\s+(?:api\s+)?key|authentication\s+is\s+not\s+required',re.I)
 OPEN_API_NO_AUTH=re.compile(r'without\s+authentication',re.I)
 # 以下三種寫法（免註冊、金鑰只提高速率、數字後置的速率與第二個速率）是照兩個真實文件頁的版面錨定的，刻意不推廣到其他寫法；
-# 字樣守門列不完，所以改看結構。區塊裡有中日韓文字時三種都不啟用（_CJK），中文頁的結果與改動前相同。
+# 字樣守門列不完，所以改看結構。頁面上有中日韓文字時都不啟用（_CJK），中文頁的結果與改動前相同。
 _CJK=re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]')
 _NEG=re.compile(r"\b(?:no\s+longer|not|never|cannot|\w+n't)\b",re.I)
 # 免註冊＝拿不到金鑰，等同免金鑰。只認「整個區塊（清單項目）就是這一句」：以 Free API access without registration 開頭，
 # 後面只能有一個括號補充與標點。前面有主詞、動詞，或後面還有子句（… ended in 2022、… for members）都對不上。
 OPEN_API_NO_REG=re.compile(r"\s*free\s+API\s+access\s+without\s+regist(?:ration|ering)\s*(?:\(([^()]*)\))?\s*[.!]?\s*",re.I)
-# 括號補充若是在說已停止／以前／即將，不算。
-_NOTE_BAD=re.compile(r"\b(?:until|formerly|previously|was|were|end(?:s|ed|ing)?|discontinu\w+|retir\w+|remov\w+|deprecat\w+|soon|planned|beta|trial)\b",re.I)
+# 括號補充若是在說已停止／以前／即將，或是在限縮範圍（sandbox data only、closed to …），不算。
+_NOTE_BAD=re.compile(r"\b(?:until|formerly|previously|was|were|end(?:s|ed|ing)?|discontinu\w+|retir\w+|remov\w+|deprecat\w+|soon|planned|beta|trial|only|launch\w*|coming|closed)\b",re.I)
 OPEN_API_POLITE=re.compile(r'polite\s+pool',re.I)
 # 官方只寫「公開 API」（NCBI、ClinicalTrials.gov），沒寫免金鑰也沒寫免費：只標開放對象，不宣稱免金鑰或免費額度。
 OPEN_API_PUBLIC=re.compile(r'publicapis?|publicly(?:accessible|available).{0,20}apis?',re.I)
@@ -184,7 +184,7 @@ OPEN_API_KEY_RAISES_RATE=re.compile(r"\bincrease\s+"+_W+r"{0,4}?(?:rates?|limits
 _CREDENTIAL=re.compile(r"\b(?:keys?|tokens?|accounts?|credentials?|log(?:ged|ging)?[\s-]*ins?|sign(?:ed|ing)?[\s-]*(?:in|up)|regist\w+|authenticat\w+|members?(?:hip)?|subscri\w+)\b",re.I)
 _TIER_WORDS=(r"\b(?:paid|paying|pay|pro|plus|business|enterprise|premium|(?<!non-)(?<!non)commercial|credit\s+card|payment|billing|billed|buy|purchas\w+|pricing|priced|plans?|tiers?|licen[cs]\w+|subscri\w+"
     r"|elevated|verified|verif\w+|upgrad\w+|contact|approv\w+|appl(?:y|ication)\w*|partners?|member\w*|customers?|sponsor\w*|donat\w+|fees?|institution\w*)\b")
-_PAGE_PAID=r"\b(?:paid|paying|premium|enterprise|subscri\w+|upgrad\w+|purchas\w+|pricing|billing|billed|buy)\b"
+_PAGE_PAID=r"\b(?:paid|paying|premium|enterprise|subscri\w+|upgrad\w+|purchas\w+|pricing|billing|billed|buy|(?:credit|payment)\s+card|(?:add|enter|provide)\s+a\s+card|payment\s+(?:method|details))\b"
 _KEYISH=r"(?:API\s+keys?|keys?|tokens?|accounts?|credentials|authenticat\w+|authori[sz]ation|regist\w+|sign(?:ing)?\s+up|log(?:ging)?\s*in|membership)"
 OPEN_API_PAGE_KEY_NEEDED=re.compile(
     r"\b(?:API\s+)?keys?\s+(?:(?:is|are)\s+)?(?:now\s+)?(?:required|mandatory|needed|necessary)"
@@ -205,6 +205,9 @@ OPEN_API_PAGE_KEY_NEEDED=re.compile(
     r"|\b(?:not|never|no\s+longer|\w+n't)\s+(?:serve|accept|allow|support|permit)s?\s+anonymous\b"
     r"|\b(?:omit|omitting|lack|lacking|missing|without)\s+(?:(?:the|an?|any|your|valid)\s+)?(?:(?:API\s+)?keys?|credentials|tokens?)\b[^.;]{0,40}\b(?:turned\s+(?:away|down)|receive|return|get)\b"
     r"|\b(?:logged|signed)[\s-]+in\b"
+    # 沒帶金鑰的請求被拒（requests that do not include an API key are rejected）；端點「expects the X-Api-Key header」。
+    r"|\b(?:not|\w+n't)\s+(?:include|contain|carry|send|provide|supply|have)\s+(?:(?:the|an?|any|your|valid)\s+)?(?:(?:API\s+)?keys?|credentials|tokens?)\b[^.;]{0,60}?"+_REFUSED
+    +r"|\bexpects?\s+(?:\w+\s+){0,4}(?:X-)?(?:API[\s-]*)?(?:keys?|tokens?|credentials)\b"
     r"|"+_PAGE_PAID,re.I)
 # 肯定字樣只認英文：本庫的開放 API 文件頁都是英文，卡片欄位本來就是固定的中文樣板，不必翻譯；
 # 中文的「免費方案／免費額度」加「請求／呼叫」在補助、課程、校園授權、獎項公告上到處都是，認了會誤標。
@@ -316,7 +319,8 @@ def no_key_claim(units,blocks=None):
     """blocks 是整頁的區塊：免註冊與「金鑰只提高速率」兩種宣稱要整頁都沒有金鑰必要／付費字樣才成立。"""
     if clause_claims(units,OPEN_API_NO_KEY,None) or clause_claims(units,OPEN_API_NO_AUTH,OPEN_API_KEY_REQUIRED):return True
     raw=' '.join(u['text'] for u in units)
-    if _CJK.search(raw):return False
+    # 整頁任何一段有中日韓文字就不啟用（中文頁可能用中文寫金鑰必要，英文守門看不到）。
+    if any(_CJK.search(b['text']) for b in (blocks or units)):return False
     no_reg=OPEN_API_NO_REG.fullmatch(raw)
     if not (no_reg and not (_NOTE_BAD.search(no_reg.group(1) or '') or _NEG.search(no_reg.group(1) or ''))) and not key_raises_rate(units):return False
     page=page_sentences(blocks if blocks is not None else units)
