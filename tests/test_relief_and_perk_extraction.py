@@ -369,6 +369,35 @@ class OpenResearchApiExtractionTest(unittest.TestCase):
                 self.assertIsNone(discover_identity(page, "research_tools"), text)
                 self.assertNotIn(word, (discover_api_quota(page) or {}).get("text", ""), text)
 
+    def test_guards_cancel_only_claims_about_the_same_thing(self):
+        # 合成句（非來源原文）。否定要講的是免費層本身／免認證本身才抵銷；超過額度才拒絕、試用與免費層並列、改寫不算否定。
+        from scripts.semantic_facts import discover_api_quota
+        doc = "Rate limits apply to every request."
+        for text, word in (
+                ("The free tier allows 60 API requests per minute and additional requests are rejected with a 429 status code.", "免費層"),
+                ("免費層每分鐘可發 60 次 API 請求，超過額度的請求會被拒絕。", "免費層"),
+                ("We provide free access to U.S. Geological Survey data through this REST API.", "免費層"),
+                ("The read endpoints can be used without authentication and return an error only when the rate limit is exceeded.", "免金鑰"),
+                ("Requests without authentication are blocked after 100 calls per day; register for a key to raise the limit.", "免金鑰"),
+                ("Start on the free tier with 100 API calls per day, or begin a free trial of the Pro plan.", "免費層"),
+                ("We haven't changed the free tier limits: 100 API requests per day.", "免費層"),
+                ("We haven't removed the free tier; developers still get 100 requests per day.", "免費層"),
+                ("The free tier is not being discontinued: it still covers 200 API calls per day.", "免費層"),
+                ("The free plan, like the free trial, includes 100 API calls per day.", "免費層")):
+            self.assertIn(word, discover_identity(blocks(doc, text), "research_tools")["text"], text)
+            self.assertIn(word, discover_api_quota(blocks(text))["text"], text)
+        for text, word in (
+                ("Developers who want API calls must upgrade from the free plan. Rate limits start at 60 RPM.", "免費"),
+                ("Our API has separate pricing from the free plan. Rate limits are listed below.", "免費"),
+                ("No key is required to browse the API documentation, but every API call needs a bearer token.", "免金鑰"),
+                ("No key is required to view the pricing page, but all API requests need a token.", "免金鑰"),
+                ("Without authentication, you can't access any endpoints.", "免金鑰"),
+                ("Starting in v3, the REST API no longer accepts requests without authentication.", "免金鑰"),
+                ("Free plan requests are rejected with 403 since the API moved to paid plans in 2025.", "免費")):
+            for page in (blocks(text), blocks(doc, text)):
+                self.assertIsNone(discover_identity(page, "research_tools"), text)
+                self.assertNotIn(word, (discover_api_quota(page) or {}).get("text", ""), text)
+
     def test_sentence_splitter_keeps_abbreviations_numbers_and_urls_whole(self):
         from scripts.semantic_facts import discover_api_quota, unit_sentences
         for text in ("Use a client (e.g. Python or curl) with v3.0 of the API at https://api.example.org/v3.0/works.",
