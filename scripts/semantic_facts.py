@@ -138,10 +138,85 @@ PERK_TITLE=re.compile(r'學生|教師|教育|students?|educat|academic|campus',r
 PERK_RULE=re.compile(r'eligib|enrolled|verif|accredited|schoolemail|free|discount|\d+%off|學生身分|在學|驗證|認證|免費|優惠|折扣',re.I)
 
 
+# 開放免費層／免金鑰研究 API 的公開文件頁（僅供 ai / research_tools 類別使用，不影響獎學金與急難規則）。
+# 只認明寫免金鑰／免認證／禮貌池的句子；「open access papers through our API」「publicly available API」沒說免金鑰，不算。
+OPEN_API_NO_KEY=re.compile(r'nokeyrequired|withoutauthentication|authenticationisnotrequired|politepool',re.I)
+# 官方只寫「公開 API」（NCBI、ClinicalTrials.gov），沒寫免金鑰也沒寫免費：只標開放對象，不宣稱免金鑰或免費額度。
+OPEN_API_PUBLIC=re.compile(r'publicapis?|publicly(?:accessible|available).{0,20}apis?',re.I)
+OPEN_API_FREE_ACCESS=re.compile(r'(?:free(?:allocation|access|plan|tier|mode|model|tostart)|atnocharge|ratelimits?|apikeys?).{0,80}(?:anyone|users?|developers?|applications?|api|endpoints?|neurons?|requests?|prototyping|studio)',re.I)
+
+
+# 「There is no free tier」「不提供免費方案」是在說沒有免費層。比對未去空白的原文，才分得出 no／not 是不是一個字。
+NEGATED_FREE=re.compile(r"\b(?:no|not|without|isn't|doesn't|don't)\s+(?:\w+\s+){0,3}free\b|(?:不提供|無|沒有)免費",re.I)
+# 標題寫明學生／教師／教育的是學生優惠；只有 Academic 的標題（Academic Graph API）不算。
+STUDENT_TITLE=re.compile(r'學生|教師|教育|students?|educat|campus',re.I)
+
+
+def open_api_page(blocks):
+    """開放 API 規則認得的頁面才回傳資格句。標題（第一個標題區塊）寫明學生優惠的頁面，正文提到 free plan、API keys 也不算。"""
+    title=next((b['text'] for b in blocks if b.get('kind')=='heading'),'')
+    return None if STUDENT_TITLE.search(title) else open_api_clause(blocks)
+
+
+def open_api_clause(blocks):
+    """開放研究／免費層 API 資格：僅認公開正文裡明確寫到免金鑰、禮貌池、開放存取或免費層／速率規範的段落。"""
+    for clause,units in safe_units(blocks):
+        if units[0].get('kind')=='heading':continue
+        if OPEN_API_NO_KEY.search(clause):
+            return {'text':'公開開放之研究／書目 API（基本查詢免金鑰或採禮貌池，免限學生身分）；實際速率、授權與註冊條件請核對來源',
+                    'degrees':[],'units':units,'kind':'eligibility_clause'}
+    for clause,units in safe_units(blocks):
+        if units[0].get('kind')=='heading':continue
+        if OPEN_API_FREE_ACCESS.search(clause) and not NEGATED_FREE.search(' '.join(u['text'] for u in units)):
+            return {'text':'公開開放之免費層／開發者 API（免限學生身分，多須註冊取得 API Key）；僅限處理公開資料，實際額度與條款請核對來源',
+                    'degrees':[],'units':units,'kind':'eligibility_clause'}
+    for clause,units in safe_units(blocks):
+        if units[0].get('kind')=='heading':continue
+        if OPEN_API_PUBLIC.search(clause):
+            return {'text':'公開之研究／書目 API（免限學生身分）；金鑰、速率與條款請核對來源',
+                    'degrees':[],'units':units,'kind':'eligibility_clause'}
+    return None
+
+
+def discover_api_quota(blocks):
+    """僅用於 research_tools 開放 API：從原文正文萃取具原文佐證的免費額度／速率摘要，不編造未載數字。"""
+    parts=[];used_units=[];seen_locs=set()
+    def add(summary,units):
+        if summary in parts or len(parts)>=2:return
+        parts.append(summary)
+        for u in units:
+            if u['locator'] not in seen_locs:
+                seen_locs.add(u['locator']);used_units.append(u)
+    for _,units in safe_units(blocks):
+        if units[0].get('kind')=='heading':continue
+        raw=' '.join(u['text'] for u in units)
+        neurons=re.search(r'(\d[\d,]*)\s*Neurons?\s*(?:per\s*day|/day)',raw,re.I)
+        if neurons:
+            add(f'免費額度：每日 {neurons.group(1)} Neurons（詳見來源）',units)
+        rate=re.search(r'((?:\d[\d,]*|one|two|three|four|five|ten)\s*(?:URL\s*)?(?:requests?\s*per\s*(?:second|minute|hour|day)|RPS|RPM|RPD))\b',raw,re.I)
+        if rate:
+            add(f'速率限制提及 {rate.group(1)}（詳見來源原文與各端點條件）',units)
+    for _,units in safe_units(blocks):
+        if len(parts)>=2:break
+        if units[0].get('kind')=='heading':continue
+        raw=' '.join(u['text'] for u in units)
+        if re.search(r'no\s+(?:api\s+)?key\s+required|without\s+authentication|authentication\s+is\s+not\s+required',raw,re.I):
+            add('免金鑰即可進行基本公開查詢（詳見來源）',units)
+        elif re.search(r'polite\s+pool',raw,re.I):
+            add('公開免費存取，請求附 email 可進入 Polite Pool 提升速率（詳見來源）',units)
+        elif not NEGATED_FREE.search(raw) and re.search(r'free\s+(?:access|allocation|plan|tier|use|mode|to\s+start)|free-model\s+request\s+caps?|at\s+no\s+charge',raw,re.I):
+            add('提供免費層／免費存取方案（實際額度與限制以來源頁為準）',units)
+        elif re.search(r'rate\s*limit(?:s|ing)?|\b(?:RPM|RPD|TPM|TPD)\b',raw,re.I):
+            add('受速率限制規範（RPM／RPD／TPM 等額度詳見來源）',units)
+    if not parts:return None
+    return {'text':'；'.join(parts),'units':used_units}
+
+
 def audience_clause(blocks,category):
     """找不到學位資格時，依來源類別找申請對象的句子；只標出有這段，細節讓讀者看來源。"""
+    norm_cat='ai' if category=='research_tools' else category
     audience,rule,text={'living':(LIVING_AUDIENCE,LIVING_RULE,'申請對象請核對來源'),
-                        'ai':(PERK_AUDIENCE,PERK_RULE,'學生優惠；適用對象與驗證方式請看來源')}.get(category,(None,None,None))
+                        'ai':(PERK_AUDIENCE,PERK_RULE,'學生優惠；適用對象與驗證方式請看來源')}.get(norm_cat,(None,None,None))
     if not audience:return None
     for clause,units in safe_units(blocks):
         if units[0].get('kind')=='heading':continue
@@ -155,7 +230,10 @@ def audience_clause(blocks,category):
                 if audience.search(compact(other['text'])) and not (INJECTION.search(other['text']) or PRIVATE.search(other['text'])):
                     return {'text':text,'degrees':degree_terms(compact(other['text'])),'units':[other],'kind':'eligibility_clause'}
     # 學生優惠的產品頁常把資格放在動態載入的區塊；標題寫明對象（例如「for Students」）就以標題為據，細節讓讀者看來源。
-    if category=='ai':
+    # 公開研究 API 正文有免金鑰／公開存取句時優先認成開放 API，避免「Academic Graph API」因標題含 Academic 被誤標為學生優惠。
+    if norm_cat=='ai':
+        found=open_api_page(blocks)
+        if found:return found
         for clause,units in safe_units(blocks):
             if units[0].get('kind')=='heading' and PERK_TITLE.search(clause):
                 return {'text':text,'degrees':degree_terms(clause),'units':units,'kind':'eligibility_clause'}
@@ -188,7 +266,7 @@ ALUMNI=re.compile(r'(?:在學|學生)(?:或|及|、)(?:已)?(畢業(?:未滿)?[�
 
 
 def discover_identity(blocks,category=None):
-    if category=='ai':
+    if category in ('ai','research_tools'):
         found=researcher_clause(blocks)
         if found:return found
     options=[]

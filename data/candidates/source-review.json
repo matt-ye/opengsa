@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0-candidate",
-  "generated_at": "2026-12-04T01:46:50+00:00",
-  "as_of": "2026-12-04",
+  "generated_at": "2026-12-12T03:17:47+00:00",
+  "as_of": "2026-12-12",
   "timezone": "Asia/Taipei",
   "model_enabled": false,
   "model_calls": 0,
@@ -87589,6 +87589,3012 @@
         "warnings": [
           "coverage_gap:cycle_year_unknown",
           "coverage_gap:missing_structured_benefit_items",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-openalex-reference-afa2128d",
+      "opportunity_id": "api-openalex-reference",
+      "program_key": "api-openalex-reference",
+      "title": "OpenAlex API（全領域開放學術圖譜）",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "公開開放之研究／書目 API（基本查詢免金鑰或採禮貌池，免限學生身分）；實際速率、授權與註冊條件請核對來源",
+          "claim_kind": "eligibility_clause",
+          "refs": [
+            {
+              "source": "api-openalex-reference",
+              "locator": "article / text-block 2"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "免金鑰即可進行基本公開查詢（詳見來源）；受速率限制規範（RPM／RPD／TPM 等額度詳見來源）",
+        "items": [],
+        "refs": [
+          {
+            "source": "api-openalex-reference",
+            "locator": "article / text-block 2"
+          },
+          {
+            "source": "api-openalex-reference",
+            "locator": "article / text-block 19"
+          }
+        ]
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-openalex-reference",
+                "locator": "html title"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-09",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-openalex-reference",
+        "revision_id": "afa2128dc2f3ef6b0374b802650d1a5fe007e4ea262f8f2f5849cc095b56101b",
+        "url": "https://help.openalex.org/api/",
+        "observed_at": "2026-12-09T03:55:49+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "381b788be00054f1972ae39dd63a34039a40baa1fd9853aabfb5df30ff233d58"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-openalex-reference",
+          "revision_id": "afa2128dc2f3ef6b0374b802650d1a5fe007e4ea262f8f2f5849cc095b56101b",
+          "locator": "article / text-block 2",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "020d6befb41406f739d254c366c580f640d9a9d0b2a3c6cfab2e39557c5a90d1",
+          "source_block_sha256": "020d6befb41406f739d254c366c580f640d9a9d0b2a3c6cfab2e39557c5a90d1",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-openalex-reference",
+          "revision_id": "afa2128dc2f3ef6b0374b802650d1a5fe007e4ea262f8f2f5849cc095b56101b",
+          "locator": "article / text-block 2",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "020d6befb41406f739d254c366c580f640d9a9d0b2a3c6cfab2e39557c5a90d1",
+          "source_block_sha256": "020d6befb41406f739d254c366c580f640d9a9d0b2a3c6cfab2e39557c5a90d1",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-openalex-reference",
+          "revision_id": "afa2128dc2f3ef6b0374b802650d1a5fe007e4ea262f8f2f5849cc095b56101b",
+          "locator": "article / text-block 19",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "6e194a43bce52d6e5ee9b6d0503baab0ebaff70e28f804d73536542f820afe1d",
+          "source_block_sha256": "6e194a43bce52d6e5ee9b6d0503baab0ebaff70e28f804d73536542f820afe1d",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-09T03:55:49+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-semantic-scholar-graph-009c23ed",
+      "opportunity_id": "api-semantic-scholar-graph",
+      "program_key": "api-semantic-scholar-graph",
+      "title": "Semantic Scholar Academic Graph API",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "公開開放之研究／書目 API（基本查詢免金鑰或採禮貌池，免限學生身分）；實際速率、授權與註冊條件請核對來源",
+          "claim_kind": "eligibility_clause",
+          "refs": [
+            {
+              "source": "api-semantic-scholar-graph",
+              "locator": "main / text-block 38"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "速率限制提及 1000 requests per second（詳見來源原文與各端點條件）；速率限制提及 1 RPS（詳見來源原文與各端點條件）",
+        "items": [],
+        "refs": [
+          {
+            "source": "api-semantic-scholar-graph",
+            "locator": "main / text-block 38"
+          },
+          {
+            "source": "api-semantic-scholar-graph",
+            "locator": "main / text-block 40"
+          }
+        ]
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-semantic-scholar-graph",
+                "locator": "main / text-block 1"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-09",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-semantic-scholar-graph",
+        "revision_id": "009c23edef97ce69fb1c329b48eb8ea2508083821428f38b41a131bc4138b046",
+        "url": "https://www.semanticscholar.org/product/api",
+        "observed_at": "2026-12-09T03:55:56+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "d204890f6f33d5060dcf5b28c88f4df588fb23c3a8dff8e4ba14101c9fc016af"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-semantic-scholar-graph",
+          "revision_id": "009c23edef97ce69fb1c329b48eb8ea2508083821428f38b41a131bc4138b046",
+          "locator": "main / text-block 38",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "e1ccaf0cefec23181b755c7f22103a52e80ec2b5f64539487294f4861aa56f23",
+          "source_block_sha256": "e1ccaf0cefec23181b755c7f22103a52e80ec2b5f64539487294f4861aa56f23",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-semantic-scholar-graph",
+          "revision_id": "009c23edef97ce69fb1c329b48eb8ea2508083821428f38b41a131bc4138b046",
+          "locator": "main / text-block 38",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "e1ccaf0cefec23181b755c7f22103a52e80ec2b5f64539487294f4861aa56f23",
+          "source_block_sha256": "e1ccaf0cefec23181b755c7f22103a52e80ec2b5f64539487294f4861aa56f23",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-semantic-scholar-graph",
+          "revision_id": "009c23edef97ce69fb1c329b48eb8ea2508083821428f38b41a131bc4138b046",
+          "locator": "main / text-block 40",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "1fdfd8350ac1ef9ef3ee50e614c24f7927ab299e410ec6a64758c42092f2fb46",
+          "source_block_sha256": "1fdfd8350ac1ef9ef3ee50e614c24f7927ab299e410ec6a64758c42092f2fb46",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-09T03:55:56+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-zotero-web-v3-cd931feb",
+      "opportunity_id": "api-zotero-web-v3",
+      "program_key": "api-zotero-web-v3",
+      "title": "Zotero Web API v3（文獻庫讀寫與公開庫存取）",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "公開開放之研究／書目 API（基本查詢免金鑰或採禮貌池，免限學生身分）；實際速率、授權與註冊條件請核對來源",
+          "claim_kind": "eligibility_clause",
+          "refs": [
+            {
+              "source": "api-zotero-web-v3",
+              "locator": "article / text-block 17"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "免金鑰即可進行基本公開查詢（詳見來源）；受速率限制規範（RPM／RPD／TPM 等額度詳見來源）",
+        "items": [],
+        "refs": [
+          {
+            "source": "api-zotero-web-v3",
+            "locator": "article / text-block 17"
+          },
+          {
+            "source": "api-zotero-web-v3",
+            "locator": "article / text-block 317"
+          }
+        ]
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-zotero-web-v3",
+                "locator": "html title"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-09",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-zotero-web-v3",
+        "revision_id": "cd931feb458a84f2242e144442b0961a7ccc9c22b9eddabc57136a9d31b00f86",
+        "url": "https://www.zotero.org/support/dev/web_api/v3/basics",
+        "observed_at": "2026-12-09T03:55:59+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "c1fece4b24272a5e7fa1c55f40e17fd2e876298ae9ef07887bae147440994b3b"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-zotero-web-v3",
+          "revision_id": "cd931feb458a84f2242e144442b0961a7ccc9c22b9eddabc57136a9d31b00f86",
+          "locator": "article / text-block 17",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "21319449278000f4bcb8b896f9d0f9b8ff3649cabdcf58ae6b696291146183fc",
+          "source_block_sha256": "21319449278000f4bcb8b896f9d0f9b8ff3649cabdcf58ae6b696291146183fc",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-zotero-web-v3",
+          "revision_id": "cd931feb458a84f2242e144442b0961a7ccc9c22b9eddabc57136a9d31b00f86",
+          "locator": "article / text-block 17",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "21319449278000f4bcb8b896f9d0f9b8ff3649cabdcf58ae6b696291146183fc",
+          "source_block_sha256": "21319449278000f4bcb8b896f9d0f9b8ff3649cabdcf58ae6b696291146183fc",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-zotero-web-v3",
+          "revision_id": "cd931feb458a84f2242e144442b0961a7ccc9c22b9eddabc57136a9d31b00f86",
+          "locator": "article / text-block 317",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "c98cc9445cbc63213bf09989b73981a6f785459aa6f7c73ca75b62b65c2c9c70",
+          "source_block_sha256": "c98cc9445cbc63213bf09989b73981a6f785459aa6f7c73ca75b62b65c2c9c70",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-09T03:55:59+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-cloudflare-workers-ai-ff51f55d",
+      "opportunity_id": "api-cloudflare-workers-ai",
+      "program_key": "api-cloudflare-workers-ai",
+      "title": "Cloudflare Workers AI 免費額度與定價（每日 10,000 Neurons）",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "公開開放之免費層／開發者 API（免限學生身分，多須註冊取得 API Key）；僅限處理公開資料，實際額度與條款請核對來源",
+          "claim_kind": "eligibility_clause",
+          "refs": [
+            {
+              "source": "api-cloudflare-workers-ai",
+              "locator": "article / text-block 4"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "免費額度：每日 10,000 Neurons（詳見來源）；提供免費層／免費存取方案（實際額度與限制以來源頁為準）",
+        "items": [],
+        "refs": [
+          {
+            "source": "api-cloudflare-workers-ai",
+            "locator": "article / text-block 4"
+          }
+        ]
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-cloudflare-workers-ai",
+                "locator": "article / text-block 1"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-09",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-cloudflare-workers-ai",
+        "revision_id": "ff51f55db8553a3b675ea01bb1f8b5e61b1bb33d686e2e2f1a63d62e9ccbbf5d",
+        "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "observed_at": "2026-12-09T03:55:24+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "d3fb467eab34a8fbecd1dd402ef74f235d741193a72531a20fbd3c576dcadaf0"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-cloudflare-workers-ai",
+          "revision_id": "ff51f55db8553a3b675ea01bb1f8b5e61b1bb33d686e2e2f1a63d62e9ccbbf5d",
+          "locator": "article / text-block 4",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "674ac54093ccefb344b0137340eb655e8835ea285731e0f628b375d46c2ac14f",
+          "source_block_sha256": "674ac54093ccefb344b0137340eb655e8835ea285731e0f628b375d46c2ac14f",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-cloudflare-workers-ai",
+          "revision_id": "ff51f55db8553a3b675ea01bb1f8b5e61b1bb33d686e2e2f1a63d62e9ccbbf5d",
+          "locator": "article / text-block 4",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "674ac54093ccefb344b0137340eb655e8835ea285731e0f628b375d46c2ac14f",
+          "source_block_sha256": "674ac54093ccefb344b0137340eb655e8835ea285731e0f628b375d46c2ac14f",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-09T03:55:24+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-groq-rate-limits-630eff7a",
+      "opportunity_id": "api-groq-rate-limits",
+      "program_key": "api-groq-rate-limits",
+      "title": "Groq API 免費層與速率限制（Rate Limits）",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "公開開放之免費層／開發者 API（免限學生身分，多須註冊取得 API Key）；僅限處理公開資料，實際額度與條款請核對來源",
+          "claim_kind": "eligibility_clause",
+          "refs": [
+            {
+              "source": "api-groq-rate-limits",
+              "locator": "body / text-block 7"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "受速率限制規範（RPM／RPD／TPM 等額度詳見來源）",
+        "items": [],
+        "refs": [
+          {
+            "source": "api-groq-rate-limits",
+            "locator": "body / text-block 7"
+          }
+        ]
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-groq-rate-limits",
+                "locator": "html title"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-09",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-groq-rate-limits",
+        "revision_id": "630eff7a58485e3d90a002b720c8223df8d00d27a1eba4366cce721e2a913fb7",
+        "url": "https://console.groq.com/docs/rate-limits",
+        "observed_at": "2026-12-09T03:55:37+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "5a3aa8a0c3a4152a94a260cddfefc42b357afaa4c342fd43fe6f464bbb157e02"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-groq-rate-limits",
+          "revision_id": "630eff7a58485e3d90a002b720c8223df8d00d27a1eba4366cce721e2a913fb7",
+          "locator": "body / text-block 7",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "d5331dacce1568aeb85fa346a0082c79b1208de3d02b5d502b4865528d0b254f",
+          "source_block_sha256": "d5331dacce1568aeb85fa346a0082c79b1208de3d02b5d502b4865528d0b254f",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-groq-rate-limits",
+          "revision_id": "630eff7a58485e3d90a002b720c8223df8d00d27a1eba4366cce721e2a913fb7",
+          "locator": "body / text-block 7",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "d5331dacce1568aeb85fa346a0082c79b1208de3d02b5d502b4865528d0b254f",
+          "source_block_sha256": "d5331dacce1568aeb85fa346a0082c79b1208de3d02b5d502b4865528d0b254f",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-09T03:55:37+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-mistral-usage-limits-024bb65b",
+      "opportunity_id": "api-mistral-usage-limits",
+      "program_key": "api-mistral-usage-limits",
+      "title": "Mistral API 用量方案與速率限制（Usage and rate limits）",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "公開開放之免費層／開發者 API（免限學生身分，多須註冊取得 API Key）；僅限處理公開資料，實際額度與條款請核對來源",
+          "claim_kind": "eligibility_clause",
+          "refs": [
+            {
+              "source": "api-mistral-usage-limits",
+              "locator": "main / text-block 66"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "受速率限制規範（RPM／RPD／TPM 等額度詳見來源）；提供免費層／免費存取方案（實際額度與限制以來源頁為準）",
+        "items": [],
+        "refs": [
+          {
+            "source": "api-mistral-usage-limits",
+            "locator": "main / text-block 37"
+          },
+          {
+            "source": "api-mistral-usage-limits",
+            "locator": "main / text-block 140"
+          }
+        ]
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-mistral-usage-limits",
+                "locator": "html title"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-09",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-mistral-usage-limits",
+        "revision_id": "024bb65bc99af442e41acc41649a985c8ed6351aec9603f97ca69d270957fa42",
+        "url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
+        "observed_at": "2026-12-09T03:55:40+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "22d04a8c570076863d5c10254f138a2fced4ef46aaf6a7f9b8e462589657d730"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-mistral-usage-limits",
+          "revision_id": "024bb65bc99af442e41acc41649a985c8ed6351aec9603f97ca69d270957fa42",
+          "locator": "main / text-block 66",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "4aaed10b6fc1650bfa46896721e2dce94b378ab00cdc83a2335d6f8c3784428e",
+          "source_block_sha256": "4aaed10b6fc1650bfa46896721e2dce94b378ab00cdc83a2335d6f8c3784428e",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-mistral-usage-limits",
+          "revision_id": "024bb65bc99af442e41acc41649a985c8ed6351aec9603f97ca69d270957fa42",
+          "locator": "main / text-block 37",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "d8388e66653fde6ff8809da2d0887d0ca9bc27c2d9b252058896056f9cfb3af8",
+          "source_block_sha256": "d8388e66653fde6ff8809da2d0887d0ca9bc27c2d9b252058896056f9cfb3af8",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-mistral-usage-limits",
+          "revision_id": "024bb65bc99af442e41acc41649a985c8ed6351aec9603f97ca69d270957fa42",
+          "locator": "main / text-block 140",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "e56f1d951f25924c51f32734a1d1138aae7a26ea8516506a67f47d386722e547",
+          "source_block_sha256": "e56f1d951f25924c51f32734a1d1138aae7a26ea8516506a67f47d386722e547",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-09T03:55:40+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-nvidia-nim-developers-dd9632e6",
+      "opportunity_id": "api-nvidia-nim-developers",
+      "program_key": "api-nvidia-nim-developers",
+      "title": "NVIDIA NIM for Developers（免費原型推論 API）",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "公開開放之免費層／開發者 API（免限學生身分，多須註冊取得 API Key）；僅限處理公開資料，實際額度與條款請核對來源",
+          "claim_kind": "eligibility_clause",
+          "refs": [
+            {
+              "source": "api-nvidia-nim-developers",
+              "locator": "main / text-block 44"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "提供免費層／免費存取方案（實際額度與限制以來源頁為準）",
+        "items": [],
+        "refs": [
+          {
+            "source": "api-nvidia-nim-developers",
+            "locator": "main / text-block 44"
+          }
+        ]
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-nvidia-nim-developers",
+                "locator": "main / text-block 1"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-09",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-nvidia-nim-developers",
+        "revision_id": "dd9632e6bfa5c6a8c0bcf5dd7df469cbb75783af1aa9da826394b00313f5847a",
+        "url": "https://developer.nvidia.com/nim",
+        "observed_at": "2026-12-09T03:55:45+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "9df5feb4699abddb5fecdfda8410c11b4b907fe33e43cecbcb89ed5aba62e7b9"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-nvidia-nim-developers",
+          "revision_id": "dd9632e6bfa5c6a8c0bcf5dd7df469cbb75783af1aa9da826394b00313f5847a",
+          "locator": "main / text-block 44",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "e925b9d45b6bc328cef60ebb02d11926fe4389a7c82f27f90b9de55860b717a9",
+          "source_block_sha256": "e925b9d45b6bc328cef60ebb02d11926fe4389a7c82f27f90b9de55860b717a9",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-nvidia-nim-developers",
+          "revision_id": "dd9632e6bfa5c6a8c0bcf5dd7df469cbb75783af1aa9da826394b00313f5847a",
+          "locator": "main / text-block 44",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "e925b9d45b6bc328cef60ebb02d11926fe4389a7c82f27f90b9de55860b717a9",
+          "source_block_sha256": "e925b9d45b6bc328cef60ebb02d11926fe4389a7c82f27f90b9de55860b717a9",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-09T03:55:45+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-openrouter-limits-250679a9",
+      "opportunity_id": "api-openrouter-limits",
+      "program_key": "api-openrouter-limits",
+      "title": "OpenRouter API 免費模型額度與速率限制",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "公開開放之免費層／開發者 API（免限學生身分，多須註冊取得 API Key）；僅限處理公開資料，實際額度與條款請核對來源",
+          "claim_kind": "eligibility_clause",
+          "refs": [
+            {
+              "source": "api-openrouter-limits",
+              "locator": "main / text-block 25"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "速率限制提及 10,000 requests per day（詳見來源原文與各端點條件）；受速率限制規範（RPM／RPD／TPM 等額度詳見來源）",
+        "items": [],
+        "refs": [
+          {
+            "source": "api-openrouter-limits",
+            "locator": "main / text-block 97"
+          },
+          {
+            "source": "api-openrouter-limits",
+            "locator": "main / text-block 4"
+          }
+        ]
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-openrouter-limits",
+                "locator": "html title"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-09",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-openrouter-limits",
+        "revision_id": "250679a913d97b22485b7977230cb0e33eedfeb3f3510ebe62c53b290aecb67f",
+        "url": "https://openrouter.ai/docs/api_reference/limits",
+        "observed_at": "2026-12-09T03:55:52+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "119ba2497a12312f6d1a35bb15191d34c192d55cec503f8ac659cf88dfc16d6f"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-openrouter-limits",
+          "revision_id": "250679a913d97b22485b7977230cb0e33eedfeb3f3510ebe62c53b290aecb67f",
+          "locator": "main / text-block 25",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "6503bdeeaedbf1477d188ae4d14f76ed501289306caf56a53089a5c7247e4b2e",
+          "source_block_sha256": "6503bdeeaedbf1477d188ae4d14f76ed501289306caf56a53089a5c7247e4b2e",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-openrouter-limits",
+          "revision_id": "250679a913d97b22485b7977230cb0e33eedfeb3f3510ebe62c53b290aecb67f",
+          "locator": "main / text-block 97",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "8fb5ad05ae83a410ffb07821337c62b4bb1fdc0b54f8a6e39608e6581c423bfa",
+          "source_block_sha256": "8fb5ad05ae83a410ffb07821337c62b4bb1fdc0b54f8a6e39608e6581c423bfa",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-openrouter-limits",
+          "revision_id": "250679a913d97b22485b7977230cb0e33eedfeb3f3510ebe62c53b290aecb67f",
+          "locator": "main / text-block 4",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "5f8ca342d6414dd2298bc09d9da9019325f7ff92b865a5bf4f1757035bc6ad7a",
+          "source_block_sha256": "5f8ca342d6414dd2298bc09d9da9019325f7ff92b865a5bf4f1757035bc6ad7a",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-09T03:55:52+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-clinicaltrials-v2-664e0548",
+      "opportunity_id": "api-clinicaltrials-v2",
+      "program_key": "api-clinicaltrials-v2",
+      "title": "ClinicalTrials.gov API v2（臨床試驗登記查詢）",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "公開之研究／書目 API（免限學生身分）；金鑰、速率與條款請核對來源",
+          "claim_kind": "eligibility_clause",
+          "refs": [
+            {
+              "source": "api-clinicaltrials-v2",
+              "locator": "main / text-block 10"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "金額請見來源",
+        "items": [],
+        "refs": []
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-clinicaltrials-v2",
+                "locator": "main / text-block 1"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-09",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-clinicaltrials-v2",
+        "revision_id": "664e05482e14d5d7c5c69be662e3fc8ca4b27d839a5b9a2a6fe79f2088701eaf",
+        "url": "https://www.nlm.nih.gov/pubs/techbull/ma24/ma24_clinicaltrials_api.html",
+        "observed_at": "2026-12-09T04:22:05+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "4020ec665e7e5ce4b1dc7fbc251b6405beba10860a0ea9973034f56c1cc578d6"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-clinicaltrials-v2",
+          "revision_id": "664e05482e14d5d7c5c69be662e3fc8ca4b27d839a5b9a2a6fe79f2088701eaf",
+          "locator": "main / text-block 10",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "d51b13f478ac70c637e3e99c69ebac20052259c78d221a276f34e96e6bb2aac0",
+          "source_block_sha256": "d51b13f478ac70c637e3e99c69ebac20052259c78d221a276f34e96e6bb2aac0",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-09T04:22:05+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:fewer_than_2_field_evidence_entries",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-crossref-rest-c9ec7495",
+      "opportunity_id": "api-crossref-rest",
+      "program_key": "api-crossref-rest",
+      "title": "Crossref REST API（DOI 與書目資料）",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "公開開放之研究／書目 API（基本查詢免金鑰或採禮貌池，免限學生身分）；實際速率、授權與註冊條件請核對來源",
+          "claim_kind": "eligibility_clause",
+          "refs": [
+            {
+              "source": "api-crossref-rest",
+              "locator": "#content / text-block 9"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "公開免費存取，請求附 email 可進入 Polite Pool 提升速率（詳見來源）",
+        "items": [],
+        "refs": [
+          {
+            "source": "api-crossref-rest",
+            "locator": "#content / text-block 9"
+          }
+        ]
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-crossref-rest",
+                "locator": "html title"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-12",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-crossref-rest",
+        "revision_id": "c9ec749547f92470f842186ccf3488bbb0d68d31cdb2406df6ee3b26f1a8fa57",
+        "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+        "observed_at": "2026-12-12T03:17:38+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "e23942652a57a8ac7f4bba8191311d51bab50969c4138889c87b2bdf49d81c28"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-crossref-rest",
+          "revision_id": "c9ec749547f92470f842186ccf3488bbb0d68d31cdb2406df6ee3b26f1a8fa57",
+          "locator": "#content / text-block 9",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "ae2e043c9235ac25c1b99e27fee33e5621df6d60c09c8cce65fe8ed21851a661",
+          "source_block_sha256": "ae2e043c9235ac25c1b99e27fee33e5621df6d60c09c8cce65fe8ed21851a661",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.summary",
+          "source": "api-crossref-rest",
+          "revision_id": "c9ec749547f92470f842186ccf3488bbb0d68d31cdb2406df6ee3b26f1a8fa57",
+          "locator": "#content / text-block 9",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "ae2e043c9235ac25c1b99e27fee33e5621df6d60c09c8cce65fe8ed21851a661",
+          "source_block_sha256": "ae2e043c9235ac25c1b99e27fee33e5621df6d60c09c8cce65fe8ed21851a661",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-12T03:17:38+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-core-open-access-e03b3ddf",
+      "opportunity_id": "api-core-open-access",
+      "program_key": "api-core-open-access",
+      "title": "CORE API（全球開放取用論文全文）",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "身分條件請至來源定位核對",
+          "refs": [
+            {
+              "source": "api-core-open-access",
+              "locator": "html title"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "金額請見來源",
+        "items": [],
+        "refs": []
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-core-open-access",
+                "locator": "html title"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-12",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-core-open-access",
+        "revision_id": "e03b3ddf99d56a1fcb7695eaf727bd781d180e16b70231e03b1519a74a2a885c",
+        "url": "https://core.ac.uk/services/api",
+        "observed_at": "2026-12-12T03:17:34+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "adf061917035ac385810668535070f8069eb5506da0ed9f8117ff8258236de5d"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-core-open-access",
+          "revision_id": "e03b3ddf99d56a1fcb7695eaf727bd781d180e16b70231e03b1519a74a2a885c",
+          "locator": "html title",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "1f00fa6d6527c3c646f01a1c0efef6226fef3f7d204f97fdc6dbddc0b552f616",
+          "source_block_sha256": "1f00fa6d6527c3c646f01a1c0efef6226fef3f7d204f97fdc6dbddc0b552f616",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-12T03:17:34+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:fewer_than_2_field_evidence_entries",
+          "coverage_gap:eligibility.identity_not_extracted",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-api-pubmed-eutilities-ba2f8f68",
+      "opportunity_id": "api-pubmed-eutilities",
+      "program_key": "api-pubmed-eutilities",
+      "title": "PubMed／NCBI E-utilities（Entrez 程式介面）",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "身分條件請至來源定位核對",
+          "refs": [
+            {
+              "source": "api-pubmed-eutilities",
+              "locator": "main / text-block 1"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "金額請見來源",
+        "items": [],
+        "refs": []
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "api-pubmed-eutilities",
+                "locator": "main / text-block 1"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-12",
+        "reason": "年度期限是最晚上限；購買／達成條件後的相對期限及經費餘額仍須確認，不推定目前受理。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "api-pubmed-eutilities",
+        "revision_id": "ba2f8f68148f1472ea5805a24a766de6d0c9ab9db65209a52838ae0426fa11f8",
+        "url": "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html",
+        "observed_at": "2026-12-12T03:17:43+00:00",
+        "evidence_mode": "hash_only",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "8649dee3302f2e2428b61c242cfbfc7618d223a5e651f71d2b53511ee43213de"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "api-pubmed-eutilities",
+          "revision_id": "ba2f8f68148f1472ea5805a24a766de6d0c9ab9db65209a52838ae0426fa11f8",
+          "locator": "main / text-block 1",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "13f1c481027d1bbe772b68c911063a074cacb7513de1efc3c1bd0dfb31f6f6c6",
+          "source_block_sha256": "13f1c481027d1bbe772b68c911063a074cacb7513de1efc3c1bd0dfb31f6f6c6",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-12T03:17:43+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:fewer_than_2_field_evidence_entries",
+          "coverage_gap:eligibility.identity_not_extracted",
           "coverage_gap:unextracted:schedule.application_start",
           "coverage_gap:unextracted:schedule.student_deadline",
           "coverage_gap:unextracted:benefit",

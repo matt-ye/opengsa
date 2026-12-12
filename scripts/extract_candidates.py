@@ -32,7 +32,7 @@ from scripts.evaluate_deadlines import evaluate_application_window, parse_iso_da
 from scripts.scan_sources import CONTACT, SKIP, Fetcher, ScanError, digest, html_document, normalized, pdf_document, semantic_digest
 from scripts.verify_candidates import digest_text, evidence_digest, verify_candidate
 from scripts.application_process import infer_process
-from scripts.semantic_facts import compact as compact_text, title_line, INSTRUCTIONS, NON_ROC_ALLOWED, OTHER_LEVELS, PLACEHOLDER, award_clauses, discover_identity, discover_organizations, is_student_document, recurring_time, degree_terms, time_actor, labelled_date_clause
+from scripts.semantic_facts import compact as compact_text, title_line, INSTRUCTIONS, NON_ROC_ALLOWED, OTHER_LEVELS, PLACEHOLDER, award_clauses, discover_api_quota, discover_identity, open_api_page, discover_organizations, is_student_document, recurring_time, degree_terms, time_actor, labelled_date_clause
 from scripts.ai_tool_rules import benefit_tiers
 
 EXTRACTOR_VERSION = "extractor-1.12.1"
@@ -3102,6 +3102,17 @@ def withhold_unsure_generic_fields(cand, blocks, source_id, revision_id, evidenc
             item = {"branch_or_tier": cand["cycle"].get("branch"), **parsed, "refs": [ref]}
             cand["benefit"] = {"summary": _format_benefit_summary(item), "items": [item], "refs": [ref]}
             cand["field_evidence"].append(make_field_evidence("benefit.items/0", source_id, revision_id, block, evidence_mode))
+    # 只有開放 API 規則認得的頁面才填額度摘要；學生優惠卡維持「金額請見來源」。
+    if cand.get("category") == "research_tools" and not cand["benefit"]["items"] and open_api_page(blocks):
+        quota = discover_api_quota(blocks)
+        if quota:
+            cand["benefit"] = {
+                "summary": quota["text"],
+                "items": [],
+                "refs": [{"source": source_id, "locator": u["locator"]} for u in quota["units"]],
+            }
+            for u in quota["units"]:
+                cand["field_evidence"].append(make_field_evidence("benefit.summary", source_id, revision_id, u, evidence_mode))
     text = "".join(b["text"] for b in blocks)
     doc_degrees = set(degree_terms(text))
     if elig["degrees"] and (doc_degrees - set(elig["degrees"])):

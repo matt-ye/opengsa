@@ -343,6 +343,42 @@
         "https://stud.ntub.edu.tw/p/406-1007-119688%2Cr934.php?Lang=zh-tw"
       ],
       "observed_at": "2026-12-04T01:46:50+00:00"
+    },
+    {
+      "http_requests": 0,
+      "kind": "same_round",
+      "attempted_urls": [
+        "https://console.groq.com/docs/rate-limits",
+        "https://core.ac.uk/services/api",
+        "https://developer.nvidia.com/nim",
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "https://docs.mistral.ai/admin/billing-usage/usage-limits",
+        "https://help.openalex.org/api/",
+        "https://openrouter.ai/docs/api_reference/limits",
+        "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+        "https://www.semanticscholar.org/product/api",
+        "https://www.zotero.org/support/dev/web_api/v3/basics"
+      ],
+      "observed_at": "2026-12-09T03:56:03+00:00"
+    },
+    {
+      "http_requests": 0,
+      "kind": "same_round",
+      "attempted_urls": [
+        "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html",
+        "https://www.nlm.nih.gov/pubs/techbull/ma24/ma24_clinicaltrials_api.html"
+      ],
+      "observed_at": "2026-12-09T04:22:12+00:00"
+    },
+    {
+      "http_requests": 0,
+      "kind": "same_round",
+      "attempted_urls": [
+        "https://core.ac.uk/services/api",
+        "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+        "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html"
+      ],
+      "observed_at": "2026-12-12T03:17:47+00:00"
     }
   ],
   "records": {
@@ -59942,6 +59978,665 @@
       ],
       "undetermined_subkind": "regulation_without_schedule",
       "candidate_sha256": "fbc7f6fc9b3e194f198691cb257b8c834d8820b3b35690aea804a697ba9312c3"
+    },
+    "cand-api-openalex-reference-afa2128d": {
+      "url": "https://help.openalex.org/api/",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-09T03:55:49+00:00",
+      "raw_sha256": "f13ea1ab57d8a3ce2f8e01e0ee7d4ec94e94f285042a24ae58eb25e1fd5fcf6c",
+      "revision_id": "87db96b6fd2a2787969a300013512e8bec207f32d4a954a04d267865821bc3aa",
+      "format": "html",
+      "parser_sha256": "9846c93a7d5dcc63063404051be67ec33a599eca95a985abbd77b3fae231eed0",
+      "card_revision_id": "afa2128dc2f3ef6b0374b802650d1a5fe007e4ea262f8f2f5849cc095b56101b",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "d7c4fa9dd5e751e4af16e7b6498199888570fa4cb41bc8724a5a119daa1acaee"
+    },
+    "cand-api-semantic-scholar-graph-009c23ed": {
+      "url": "https://www.semanticscholar.org/product/api",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-09T03:55:56+00:00",
+      "raw_sha256": "e44e94c49f3dee8af281fddfb7ee132609f55ebed7d97ef574d6ba9a3307fb33",
+      "revision_id": "5e36a2a5baa96670fe1325468706d0dbcbc25a2517e0e1c32737d736ca58f96f",
+      "format": "html",
+      "parser_sha256": "9846c93a7d5dcc63063404051be67ec33a599eca95a985abbd77b3fae231eed0",
+      "card_revision_id": "009c23edef97ce69fb1c329b48eb8ea2508083821428f38b41a131bc4138b046",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "cad075c1701ef18bd5d75d36eef616d2b058a5991ccc21526da63fd03a409487"
+    },
+    "cand-api-zotero-web-v3-cd931feb": {
+      "url": "https://www.zotero.org/support/dev/web_api/v3/basics",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-09T03:55:59+00:00",
+      "raw_sha256": "2a8d6cdd96ea20816c59b9fff03924ee39af856290813fa831c1e7c3d9e592c4",
+      "revision_id": "71c5bf8f723843586021c563f417ad8742d4f6a23986bdbb6590743342566e5d",
+      "format": "html",
+      "parser_sha256": "9846c93a7d5dcc63063404051be67ec33a599eca95a985abbd77b3fae231eed0",
+      "card_revision_id": "cd931feb458a84f2242e144442b0961a7ccc9c22b9eddabc57136a9d31b00f86",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "article / text-block 108",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 109",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 110",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 111",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 112",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 113",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 114",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 115",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 116",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "78a0b07c5720b5953156fc7fa87bcd631d879a7c4b9219b00fb8983c78ceb1d0"
+    },
+    "cand-api-cloudflare-workers-ai-ff51f55d": {
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-09T03:55:24+00:00",
+      "raw_sha256": "3b65c282be818079c7dee5ecb5343b847448cea38f524402c6ae024ed59a03ad",
+      "revision_id": "a025535374fe89b393d8018f40475a7ce6fabe2b47b4a06a4eee5913a9223915",
+      "format": "html",
+      "parser_sha256": "9846c93a7d5dcc63063404051be67ec33a599eca95a985abbd77b3fae231eed0",
+      "card_revision_id": "ff51f55db8553a3b675ea01bb1f8b5e61b1bb33d686e2e2f1a63d62e9ccbbf5d",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "5bc5c4d847d01e01b035881bf2727879173fc48a1626d8db76ba097ee3bee87a"
+    },
+    "cand-api-groq-rate-limits-630eff7a": {
+      "url": "https://console.groq.com/docs/rate-limits",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-09T03:55:37+00:00",
+      "raw_sha256": "686959c5ed2a75e7140794eff1448fc414ad65c800f0a3e3dac6c7208c1d815f",
+      "revision_id": "b587e22c69df9b3b371f28384069d47d35eef5ab046a0a03ffe24f7f391228d5",
+      "format": "html",
+      "parser_sha256": "9846c93a7d5dcc63063404051be67ec33a599eca95a985abbd77b3fae231eed0",
+      "card_revision_id": "630eff7a58485e3d90a002b720c8223df8d00d27a1eba4366cce721e2a913fb7",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "body / text-block 30",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "08a1314971980d90049e41a3753c02d1abfbe7810b9ebf2b9cbc30af24e914e8"
+    },
+    "cand-api-mistral-usage-limits-024bb65b": {
+      "url": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-09T03:55:40+00:00",
+      "raw_sha256": "866ce6a93d49c838c051ec4cf1826864843ff50ad342cbb74495dbfa131f25c0",
+      "revision_id": "5e4858635face44891a75a910f75ccf3b8f2cba0f864e474470e36e58900df7b",
+      "format": "html",
+      "parser_sha256": "9846c93a7d5dcc63063404051be67ec33a599eca95a985abbd77b3fae231eed0",
+      "card_revision_id": "024bb65bc99af442e41acc41649a985c8ed6351aec9603f97ca69d270957fa42",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "401baf5a64e6879c01676ae14822978669bd00b4de47178aebc44602d4728b35"
+    },
+    "cand-api-nvidia-nim-developers-dd9632e6": {
+      "url": "https://developer.nvidia.com/nim",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-09T03:55:45+00:00",
+      "raw_sha256": "dec22c87e84b32013d11f10a4d11f940118e4a4cf92e06a9e4180399b71487c5",
+      "revision_id": "2f6eb02fbf7173023d40a15168eda0f692495ed7019cc7ad23ca3eeccac767f2",
+      "format": "html",
+      "parser_sha256": "9846c93a7d5dcc63063404051be67ec33a599eca95a985abbd77b3fae231eed0",
+      "card_revision_id": "dd9632e6bfa5c6a8c0bcf5dd7df469cbb75783af1aa9da826394b00313f5847a",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "main / text-block 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 5",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 21",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 23",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 32 + main / text-block 33",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 33",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 36",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 39 + main / text-block 40",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 42",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 47",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 60",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 61 + main / text-block 62",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "0125a6707b006aa88be81a3c247371734d87bb161778964e5b0c48c61b18e617"
+    },
+    "cand-api-openrouter-limits-250679a9": {
+      "url": "https://openrouter.ai/docs/api_reference/limits",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-09T03:55:52+00:00",
+      "raw_sha256": "a0c17c4ec47ba0648c0b100a1a7b2672c28378730a62a5381c975828d0cab18a",
+      "revision_id": "10ed8bc77ac691c10d772f843d8006a6bdaa29604453546d8f54f710a16e7d64",
+      "format": "html",
+      "parser_sha256": "9846c93a7d5dcc63063404051be67ec33a599eca95a985abbd77b3fae231eed0",
+      "card_revision_id": "250679a913d97b22485b7977230cb0e33eedfeb3f3510ebe62c53b290aecb67f",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "a8647b303c00f71fcce28652b2a61dad5093fcfd1c7a4446a9cab1442f21a65b"
+    },
+    "cand-api-clinicaltrials-v2-664e0548": {
+      "url": "https://www.nlm.nih.gov/pubs/techbull/ma24/ma24_clinicaltrials_api.html",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-09T04:22:05+00:00",
+      "raw_sha256": "45f8b8fe99fbfd3afb63a7f9895d74f26112e16b5112552d4dff20e77c079321",
+      "revision_id": "3ad54c0a88c2f03aa66101721bf78ee9f2d2be73017307b859ea761bca8cda23",
+      "format": "html",
+      "parser_sha256": "e1668f4481b6db49cdd7f690fb628184e7637b3c45931be59f75049a58f6297f",
+      "card_revision_id": "664e05482e14d5d7c5c69be662e3fc8ca4b27d839a5b9a2a6fe79f2088701eaf",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "main / text-block 7",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 9 + main / text-block 10 + main / text-block 11",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "202c931387e134f7924c36ec5533a15e0c8ef85b67c4d95c0136eda12ecdcb57"
+    },
+    "cand-api-crossref-rest-c9ec7495": {
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-12T03:17:38+00:00",
+      "raw_sha256": "ddc25e3a6a7fa5edb2f6e7360179ecc9e3a324f4b68f0a2c3206ff3fff280481",
+      "revision_id": "4605949dbe5084ee37c951b52b5cf4383637a3ba2c3257357dddb8c661964206",
+      "format": "html",
+      "parser_sha256": "9b2e11dcd97e7b7aaea8b51abf6cd011a9c4b407d58d32513eeac0d61488789d",
+      "card_revision_id": "c9ec749547f92470f842186ccf3488bbb0d68d31cdb2406df6ee3b26f1a8fa57",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "1333c3e731d86089da82ed94de2ecba40f873d16984277b1d6da2afc1346696f"
+    },
+    "cand-api-core-open-access-e03b3ddf": {
+      "url": "https://core.ac.uk/services/api",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-12T03:17:34+00:00",
+      "raw_sha256": "d108b64ac00615c7a0851b1f9aea70e5b8c154e48807d37a362f29364f469b4c",
+      "revision_id": "b2ae25b7cb53651c5314335c438a3e3de73cf48d5dad732520a9dc084b12c9e2",
+      "format": "html",
+      "parser_sha256": "9b2e11dcd97e7b7aaea8b51abf6cd011a9c4b407d58d32513eeac0d61488789d",
+      "card_revision_id": "e03b3ddf99d56a1fcb7695eaf727bd781d180e16b70231e03b1519a74a2a885c",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "article / text-block 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "c661df75d4225f538446071a0bb0f509fa41a3d4fd34052ad0284dcd29adf482"
+    },
+    "cand-api-pubmed-eutilities-ba2f8f68": {
+      "url": "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-12T03:17:43+00:00",
+      "raw_sha256": "89b96ab91d252ba8ab0c2dce16b765f9d1944e7896c81733ca41e6ff240c5c71",
+      "revision_id": "e9944dcd8acd714e70a1ca91dad7952b3cfc3c14e69d75ca88c387f4786b1159",
+      "format": "html",
+      "parser_sha256": "9b2e11dcd97e7b7aaea8b51abf6cd011a9c4b407d58d32513eeac0d61488789d",
+      "card_revision_id": "ba2f8f68148f1472ea5805a24a766de6d0c9ab9db65209a52838ae0426fa11f8",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "main / text-block 18",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 21",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 24 + main / text-block 25",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 25",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "d749a5d0237be7613e9594233dc2e0f75c2af00c90e5586757c60352bc666afb"
     }
   },
   "baseline": {

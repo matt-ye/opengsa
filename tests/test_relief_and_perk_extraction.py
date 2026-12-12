@@ -116,5 +116,141 @@ class ResearcherPlanTest(unittest.TestCase):
     def test_student_perk_unchanged(self):
         self.assertNotIn("計畫主持人", discover_identity(PERK, "ai")["text"])
 
+
+class OpenResearchApiExtractionTest(unittest.TestCase):
+    def test_open_api_titles_count_only_for_ai_and_research_tools(self):
+        for title in ("Rate Limits - GroqDocs", "Pricing · Cloudflare Workers AI docs", "REST API - Crossref", "CORE API"):
+            self.assertTrue(resource_title(title, "ai"), title)
+            self.assertTrue(resource_title(title, "research_tools"), title)
+            self.assertFalse(resource_title(title, "living"), title)
+            self.assertFalse(resource_title(title, "scholarship"), title)
+            self.assertFalse(resource_title(title, None), title)
+
+    def test_generic_docs_h1_prefers_page_title_for_research_tools(self):
+        from scripts.expand_sources import prepare_response
+        html = (
+            "<html><head><title>Pricing · Cloudflare Workers AI docs</title></head>"
+            "<body><article><h1>Pricing</h1>"
+            "<p>Our free allocation allows anyone to use a total of 10,000 Neurons per day at no charge. "
+            "Workers AI is included in both the Free and Paid Workers plans.</p></article></body></html>"
+        ).encode("utf-8")
+        resp = {"body": html, "headers": {"content-type": "text/html; charset=utf-8"}, "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"}
+        prepared = prepare_response(resp, {}, ["developers.cloudflare.com"], category="research_tools")
+        self.assertEqual(prepared["title"], "Pricing · Cloudflare Workers AI docs")
+
+    def test_open_api_eligibility_only_applies_to_ai_and_research_tools(self):
+        no_key = blocks("Query all of OpenAlex over HTTP — free to start, no key required.", "Basic use is free.")
+        free_tier = blocks("Our free allocation allows anyone to use a total of 10,000 Neurons per day at no charge.")
+        self.assertIsNone(discover_identity(no_key))
+        self.assertIsNone(discover_identity(no_key, "living"))
+        self.assertIsNone(discover_identity(free_tier, "scholarship"))
+
+        no_key_claim = discover_identity(no_key, "research_tools")
+        self.assertEqual(no_key_claim["kind"], "eligibility_clause")
+        self.assertIn("免金鑰", no_key_claim["text"])
+
+        free_claim = discover_identity(free_tier, "ai")
+        self.assertEqual(free_claim["kind"], "eligibility_clause")
+        self.assertIn("僅限處理公開資料", free_claim["text"])
+
+        # 標題含 Academic 但正文為公開免認證 API 時，不誤判為學生優惠。
+        academic_api = blocks("Semantic Scholar Academic Graph API", kind="heading") + blocks(
+            "Most Semantic Scholar endpoints are available to the public without authentication, rate-limited to 1000 requests per second."
+        )
+        academic_claim = discover_identity(academic_api, "research_tools")
+        self.assertIn("公開開放之研究／書目 API", academic_claim["text"])
+
+    def test_open_api_card_extracts_quota_with_field_evidence_and_passes_verification(self):
+        from scripts.extract_candidates import extract_from_in_memory_blocks
+        from scripts.verify_candidates import verify_candidate
+        source = {
+            "id": "synthetic-workers-ai",
+            "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+            "title": "Cloudflare Workers AI 免費額度與定價",
+            "category": "research_tools",
+            "resource_kind": "tool_subscription",
+            "evidence_mode": "hash_only",
+        }
+        page = blocks(
+            "Our free allocation allows anyone to use a total of 10,000 Neurons per day at no charge.",
+            "Workers AI is included in both the Free and Paid Workers plans.",
+        )
+        card = extract_from_in_memory_blocks(source, page, "a" * 64, "2026-12-09T12:00:00+08:00", as_of="2026-12-09")[0]
+        self.assertIn("10,000 Neurons", card["benefit"]["summary"])
+        self.assertTrue(card["benefit"]["refs"])
+        ev_paths = {e["field_path"] for e in card["field_evidence"]}
+        self.assertIn("benefit.summary", ev_paths)
+        self.assertIn("eligibility.identity", ev_paths)
+        ver = verify_candidate(card, in_memory_blocks=page)
+        self.assertEqual(ver["verification"]["errors"], [])
+
+    def test_public_api_without_key_or_free_claim_does_not_say_free(self):
+        # NCBI／ClinicalTrials.gov 只寫「公開 API」：標開放對象，不宣稱免金鑰或免費額度。
+        page = blocks("The E-utilities are the public API to the NCBI Entrez system and allow access to all Entrez databases.")
+        claim = discover_identity(page, "research_tools")
+        self.assertEqual(claim["kind"], "eligibility_clause")
+        self.assertNotIn("免金鑰", claim["text"])
+        self.assertNotIn("免費", claim["text"])
+        self.assertIsNone(discover_identity(page, "living"))
+
+    def test_spelled_out_rate_limit_is_quoted_from_source(self):
+        from scripts.semantic_facts import discover_api_quota
+        page = blocks("Frequency: Please do not post more than three URL requests per second.")
+        quota = discover_api_quota(page)
+        self.assertIn("three URL requests per second", quota["text"])
+        self.assertIsNone(discover_api_quota(blocks("Please be polite to our servers.")))
+
+    def test_scholarship_card_does_not_use_api_quota_rule(self):
+        from scripts.extract_candidates import extract_from_in_memory_blocks
+        source = {
+            "id": "synthetic-scholarship",
+            "url": "https://example.edu.tw/scholarship",
+            "title": "範例大學研究生獎學金",
+            "category": "living_tuition",
+            "resource_kind": "scholarship",
+            "evidence_mode": "hash_only",
+        }
+        page = blocks("本獎學金開放本校碩士班在學學生申請，提供 free access 與 rate limits 說明。")
+        card = extract_from_in_memory_blocks(source, page, "b" * 64, "2026-12-09T12:00:00+08:00", as_of="2026-12-09")[0]
+        self.assertEqual(card["benefit"]["summary"], "金額請見來源")
+
+
+    def test_student_perk_card_benefit_summary_is_not_rewritten_by_api_quota(self):
+        # 學生優惠頁正文提到 free plan、API keys，也不改成開放 API 的額度摘要或資格。
+        from scripts.extract_candidates import extract_from_in_memory_blocks
+        source = {"id": "synthetic-student-perk-free-plan", "url": "https://example.org/education", "title": "Tool for Education",
+                  "category": "research_tools", "resource_kind": "tool_subscription", "evidence_mode": "hash_only"}
+        page = blocks("Tool for Education", kind="heading") + blocks(
+            "Get free access to the Plus plan with a verified school email.",
+            "Our free plan is available to all users, with rate limits on the API.",
+        )
+        card = extract_from_in_memory_blocks(source, page, "c" * 64, "2026-12-12T12:00:00+08:00", as_of="2026-12-12")[0]
+        self.assertEqual(card["benefit"], {"summary": "金額請見來源", "items": [], "refs": []})
+        self.assertNotIn("benefit.summary", {e["field_path"] for e in card["field_evidence"]})
+
+    def test_negated_free_tier_is_not_reported_as_free(self):
+        from scripts.semantic_facts import discover_api_quota
+        for text in ("There is no free tier; API keys are required for all applications.",
+                     "We do not offer a free plan for API users.", "本服務不提供免費方案，API 需付費。"):
+            page = blocks(text)
+            self.assertIsNone(discover_api_quota(page), text)
+            self.assertIsNone(discover_identity(page, "research_tools"), text)
+        self.assertIn("免費層", discover_api_quota(blocks("No credit card required. Free tier available to all developers."))["text"])
+
+    def test_open_access_content_is_not_a_no_key_claim(self):
+        page = blocks("Access millions of open access papers through our API.")
+        self.assertIsNone(discover_identity(page, "research_tools"))
+        available = discover_identity(blocks("Our publicly available REST API exposes the metadata."), "research_tools")
+        self.assertNotIn("免金鑰", available["text"])
+        self.assertIn("免金鑰", discover_identity(blocks("Polite pool: include your email in requests."), "research_tools")["text"])
+
+    def test_student_title_is_not_flipped_to_open_api(self):
+        for body in ("Our free plan gives all users unlimited pages.", "Create API keys for your applications in the dashboard."):
+            page = blocks("Tool for Students", kind="heading") + blocks(body)
+            claim = discover_identity(page, "research_tools")
+            self.assertIn("學生優惠", claim["text"], body)
+            self.assertNotIn("免限學生身分", claim["text"], body)
+
+
 if __name__ == "__main__":
     unittest.main()
