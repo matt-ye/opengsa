@@ -447,6 +447,59 @@ class OpenResearchApiExtractionTest(unittest.TestCase):
         quota = discover_api_quota(blocks("Anonymous clients may send 1.5 requests per second."))
         self.assertIn("提及 1.5 requests per second", quota["text"])
 
+    def test_real_page_phrasings_free_api_access_no_registration_and_key_only_for_rate(self):
+        # 合成句（非來源原文），依兩個真實文件頁的句型寫：清單項目「Free API access without registration」，
+        # 以及「不帶金鑰每秒 N 次、帶金鑰提高到 M 次」。後者是推論：金鑰只用來提高速率，所以不帶金鑰也能用。
+        from scripts.semantic_facts import discover_api_quota
+        doc = "Rate limits apply to every request."
+        for text, word in (
+                ("Free API access without registration (shared pool for anonymous clients).", "免金鑰"),
+                ("No registration required to use the API.", "免金鑰"),
+                ("You can query the API without registering.", "免金鑰"),
+                ("Free API access for everyone.", "免費層"),
+                ("We offer free API usage to researchers and libraries.", "免費層"),
+                ("The Example API limits the number of requests per second (rps) to 3. Registering for an API key raises the rate to 10 rps.", "免金鑰"),
+                ("You can increase the rate limit to 10 requests per second if you obtain and use an API key.", "免金鑰"),
+                ("A higher rate limit is available when you use an API key.", "免金鑰"),
+                ("Using an API key increases your limit to 600 requests per minute.", "免金鑰")):
+            for page in (blocks(doc, text), blocks(doc, text, kind="list_item")):
+                self.assertIn(word, discover_identity(page, "research_tools")["text"], text)
+            self.assertIn(word, discover_api_quota(blocks(text))["text"], text)  # 摘要上限兩項，不放速率文件那段
+            self.assertIsNone(discover_identity(blocks(doc, text), "scholarship"), text)
+        for text in ("Free API access is no longer available without registration.",
+                     "You cannot use the API without registration.",
+                     "A paid API key raises the limit to 100 requests per second.",
+                     "Upgrade to a paid plan to increase your rate limit.",
+                     "API key required; premium keys get higher limits.",
+                     "An API key is required for all requests. Using an API key from a verified account increases the rate to 10 rps.",
+                     "You can increase the rate limit by using an API key from a paid plan."):
+            for page in (blocks(text), blocks(doc, text)):
+                self.assertIsNone(discover_identity(page, "research_tools"), text)
+                summary = (discover_api_quota(page) or {}).get("text", "")
+                self.assertNotIn("免金鑰", summary, text)
+                self.assertNotIn("免費", summary, text)
+        # 文件免註冊可讀，不代表 API 免註冊；同頁 API 段落寫要付費金鑰。
+        page = blocks("Free access to the documentation without registration.", "API access: a paid API key is required for every request.")
+        self.assertIsNone(discover_identity(page, "research_tools"))
+        self.assertIsNone(discover_api_quota(page))
+
+    def test_rate_summary_reads_postposed_numbers_and_lists_two_rates(self):
+        # 合成句（非來源原文）。數字不補、不改：小數整個取，最多列兩個。
+        from scripts.semantic_facts import discover_api_quota
+        for text, expected in (
+                ("The Example API limits the number of requests per second (rps) to 3. Registering for an API key raises the rate to 10 rps.",
+                 "速率限制提及 3 requests per second、10 rps（"),
+                ("Anonymous traffic is capped at requests per second to 1.5 for all endpoints.", "速率限制提及 1.5 requests per second（"),
+                ("Clients are limited to 5 requests per second; members get 20 requests per second and partners 50 requests per second.",
+                 "速率限制提及 5 requests per second、20 requests per second（"),
+                ("We reduced latency per request and requests per day to the archive grew by 40 percent.", None)):
+            summary = (discover_api_quota(blocks(text)) or {}).get("text", "")
+            if expected:
+                self.assertIn(expected, summary, text)
+            else:
+                self.assertNotIn("速率限制提及", summary, text)
+        self.assertNotIn("50 requests", discover_api_quota(blocks("Limited to 5 requests per second; members get 20 requests per second and partners 50 requests per second."))["text"])
+
     def test_course_mentioning_api_endpoints_is_not_an_open_api_page(self):
         from scripts.extract_candidates import extract_from_in_memory_blocks
         from scripts.semantic_facts import open_api_page

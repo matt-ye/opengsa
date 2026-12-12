@@ -143,6 +143,10 @@ PERK_RULE=re.compile(r'eligib|enrolled|verif|accredited|schoolemail|free|discoun
 # 只認明寫免金鑰／免認證／禮貌池的句子；「open access papers through our API」「publicly available API」沒說免金鑰，不算。
 OPEN_API_NO_KEY=re.compile(r'no\s+(?:api\s+)?key\s+(?:is\s+)?required(?!\s+(?:\w+\s+){0,5}(?:documentation|docs|website|dashboard|pages?)\b)|(?:no\s+longer|does\s+not)\s+requires?\s+an?\s+(?:api\s+)?key|authentication\s+is\s+not\s+required',re.I)
 OPEN_API_NO_AUTH=re.compile(r'without\s+authentication',re.I)
+# 「Free API access without registration」「No registration required to use the API」：不必註冊就拿不到金鑰，等同免金鑰。
+# 同一句要寫到 API；「Free access to the documentation without registration」講的是文件，不算。
+_NO_REG=r"(?:without\s+regist(?:ration|ering)|no\s+registration\s+(?:is\s+)?(?:required|needed))"
+OPEN_API_NO_REG=re.compile(r"\bAPIs?\b[^.;]{0,80}?"+_NO_REG+"|"+_NO_REG+r"[^.;]{0,80}?\bAPIs?\b",re.I)
 OPEN_API_POLITE=re.compile(r'polite\s+pool',re.I)
 # 官方只寫「公開 API」（NCBI、ClinicalTrials.gov），沒寫免金鑰也沒寫免費：只標開放對象，不宣稱免金鑰或免費額度。
 OPEN_API_PUBLIC=re.compile(r'publicapis?|publicly(?:accessible|available).{0,20}apis?',re.I)
@@ -161,6 +165,17 @@ OPEN_API_KEY_REQUIRED=re.compile(r"without\s+authentication,?\s+(?:(?!(?:not|nev
 _GONE=r"(?:no\s+longer\s+(?:available|offered|supported|exists?|provided|operat\w+|maintained)|not\s+available|unavailable|discontinued|retired|removed|deprecated|sunset(?:ted)?|phased\s+out|shut\s+down)"
 OPEN_API_POOL_GONE=re.compile(r"polite\s+pool\s+(?:\w+\s+){0,3}"+_GONE
     +r"|\b(?:no(?:\s+longer)?|not|without|\w+n't)\s+(?:\w+\s+){0,3}polite\s+pool",re.I)
+# 「… is no longer available without registration」「cannot use the API without registration」是在說要註冊。
+OPEN_API_REG_REQUIRED=re.compile(_GONE+"|"+_REFUSED+r"|\b(?:cannot|can't|can\s+not|unable\s+to|(?:not|never)\s+(?:possible|allowed|permitted))\b"
+    r"|\b(?:documentation|docs|website|dashboard)\b[^.;]{0,40}?"+_NO_REG,re.I)
+# 金鑰只用來提高速率（「Using an API key increases the limit to 10 requests per second」）＝不帶金鑰也能用。這是推論，不是原文明說：
+# 同一段只要寫到金鑰是必要的、或提到付費／升級方案，就不採用。
+# ponytail: 字樣比對；「higher limits are available to API key holders」這類寫法會漏，寧可漏。
+_GET_KEY=r"\b(?:us(?:e|ing)|regist(?:er|ering)\s+for|obtain(?:ing)?|get(?:ting)?|request(?:ing)?|includ(?:e|ing)|with|by|if|when)\s+(?:you\s+(?:\w+\s+){0,2})?an?\s+API\s+key\b"
+_MORE_RATE=r"\b(?:increas\w+|rais\w+|higher)\b[^.;]{0,60}?(?:\brates?\b|\blimits?\b|\brequests?\s+per\b)"
+OPEN_API_KEY_RAISES_RATE=re.compile(_MORE_RATE+r"[^.;]{0,80}?"+_GET_KEY+"|"+_GET_KEY+r"[^.;]{0,60}?"+_MORE_RATE,re.I)
+OPEN_API_KEY_OR_PAYMENT_NEEDED=re.compile(r"\bkeys?\s+(?:is\s+|are\s+)?(?:required|mandatory|needed)|\b(?:requires?|needs?|must\s+\w+)\s+an?\s+(?:\w+\s+)?(?:api\s+)?key"
+    r"|\b(?:paid|paying|premium|enterprise|subscri\w+|upgrad\w+|purchas\w+|pricing)\b",re.I)
 # 肯定字樣只認英文：本庫的開放 API 文件頁都是英文，卡片欄位本來就是固定的中文樣板，不必翻譯；
 # 中文的「免費方案／免費額度」加「請求／呼叫」在補助、課程、校園授權、獎項公告上到處都是，認了會誤標。
 # 中文頁因此不會得到開放 API 宣稱（與改動前相同）；中文的否定字樣仍保留，只會擋、不會觸發。
@@ -168,6 +183,8 @@ OPEN_API_POOL_GONE=re.compile(r"polite\s+pool\s+(?:\w+\s+){0,3}"+_GONE
 # 免費層 API 要同時寫到免費字樣與 API 用量字樣：「Free plan for individual users.」只講免費方案，不算；
 # 只提到 rate limits 或 API keys（「API keys are issued to paying customers only」）也不算。
 OPEN_API_FREE=re.compile(r'\bfree[\s-]*(?:allocation|access|plan|tier|use\s+of\s+(?:\w+\s+){0,2}APIs?\b|mode|model|to\s+start)|\bat\s+no\s+charge\b',re.I)
+# 「Free API access」「free API usage」本身就寫到 API，不必後面再有用量字樣。
+OPEN_API_FREE_ACCESS=re.compile(r'\bfree\s+APIs?\s+(?:access|usage|use)\b',re.I)
 OPEN_API_USAGE=re.compile(r'\bAPIs?\b|developers?|\brequests?\b|\bcalls?\b|\btokens?\b|rate[\s-]*limit|\bquotas?\b|\bendpoints?\b|\bneurons?\b',re.I)
 # 沒有免費層的寫法。否定只在同一個子句裡算數，所以這裡不必替每種「否定的是別的事」開例外：
 # - 前置否定：「There is no free tier」「The API is not free」「not included in the free plan」「不提供免費方案」；
@@ -230,7 +247,11 @@ def clause_claims(units,positive,guard,also=None):
 
 
 def no_key_claim(units):
-    return clause_claims(units,OPEN_API_NO_KEY,None) or clause_claims(units,OPEN_API_NO_AUTH,OPEN_API_KEY_REQUIRED)
+    if (clause_claims(units,OPEN_API_NO_KEY,None) or clause_claims(units,OPEN_API_NO_AUTH,OPEN_API_KEY_REQUIRED)
+            or clause_claims(units,OPEN_API_NO_REG,OPEN_API_REG_REQUIRED)):return True
+    raw=' '.join(u['text'] for u in units)
+    return (not OPEN_API_KEY_OR_PAYMENT_NEEDED.search(raw) and not OPEN_API_KEY_REQUIRED.search(raw)
+            and any(OPEN_API_KEY_RAISES_RATE.search(s) for s in unit_sentences(units)))
 
 
 def polite_pool_claim(units):
@@ -238,7 +259,7 @@ def polite_pool_claim(units):
 
 
 def free_tier_claim(units):
-    return clause_claims(units,OPEN_API_FREE,NEGATED_FREE,OPEN_API_USAGE)
+    return clause_claims(units,OPEN_API_FREE,NEGATED_FREE,OPEN_API_USAGE) or clause_claims(units,OPEN_API_FREE_ACCESS,NEGATED_FREE)
 
 
 def open_api_page(blocks):
@@ -269,6 +290,11 @@ def open_api_clause(blocks):
     return None
 
 
+_RATE_NUM=r'(?:\d[\d,]*(?:\.\d+)?|one|two|three|four|five|ten)'
+_RATE_UNIT=r'requests?\s*per\s*(?:second|minute|hour|day)'
+API_RATE=re.compile(r'(?<![\d.,])('+_RATE_NUM+r'\s*(?:URL\s*)?(?:'+_RATE_UNIT+r'|RPS|RPM|RPD))\b|\b('+_RATE_UNIT+r')(?:\s*\([^()]{0,12}\))?\s+to\s+('+_RATE_NUM+r')\b(?![.,]?\d|\s*(?:%|percent))',re.I)
+
+
 def discover_api_quota(blocks):
     """僅用於 research_tools 開放 API：從原文正文萃取具原文佐證的免費額度／速率摘要，不編造未載數字。"""
     parts=[];used_units=[];seen_locs=set()
@@ -285,9 +311,13 @@ def discover_api_quota(blocks):
         if neurons:
             add(f'免費額度：每日 {neurons.group(1)} Neurons（詳見來源）',units)
         # 數字要整個取：「1.5 requests per second」不能只取到 5。
-        rate=re.search(r'(?<![\d.,])((?:\d[\d,]*(?:\.\d+)?|one|two|three|four|five|ten)\s*(?:URL\s*)?(?:requests?\s*per\s*(?:second|minute|hour|day)|RPS|RPM|RPD))\b',raw,re.I)
-        if rate:
-            add(f'速率限制提及 {rate.group(1)}（詳見來源原文與各端點條件）',units)
+        # 數字寫在後面的（「requests per second (rps) to 3」）也認；同一段最多列兩個速率（匿名與帶金鑰）。
+        rates=[]
+        for m in API_RATE.finditer(raw):
+            rate=m.group(1) or f'{m.group(3)} {m.group(2)}'
+            if rate not in rates:rates.append(rate)
+        if rates:
+            add(f'速率限制提及 {"、".join(rates[:2])}（詳見來源原文與各端點條件）',units)
     for _,units in safe_units(blocks):
         if len(parts)>=2:break
         if units[0].get('kind')=='heading':continue
