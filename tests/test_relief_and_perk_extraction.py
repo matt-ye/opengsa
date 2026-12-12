@@ -309,6 +309,56 @@ class OpenResearchApiExtractionTest(unittest.TestCase):
         # 同樣的免費句，頁面有端點／速率文件時才算開放 API。
         self.assertIsNotNone(open_api_page(blocks("Free access for all developers.", "Rate limits: 30 requests per minute per endpoint.")))
 
+    def test_guards_only_cancel_the_sentence_they_are_in(self):
+        # 否定句只抵銷同一句的肯定句；每句都單獨成頁，另加一段速率文件讓頁面算 API 文件。
+        from scripts.semantic_facts import discover_api_quota
+        doc = "Rate limits apply to every request."
+        for text, claim, quota in (
+                ("No key required for basic search. An API key is required only for the bulk endpoints.", "免金鑰", "免金鑰"),
+                ("An API key is required only for write access; reading works without authentication.", "免金鑰", "免金鑰"),
+                ("Our free plan includes 1,000 API requests per day; start a free trial of Pro for higher limits.", "免費層", "免費層"),
+                ("Free tier users are no longer limited to 5 requests per minute.", "免費層", "免費層"),
+                ("No API key is required.", "免金鑰", "免金鑰"),
+                ("The API no longer requires an API key.", "免金鑰", "免金鑰")):
+            page = blocks(doc, text)
+            self.assertIn(claim, discover_identity(page, "research_tools")["text"], text)
+            self.assertIn(quota, discover_api_quota(blocks(text))["text"], text)  # 摘要上限兩項，不放速率文件那段
+
+    def test_negative_phrasings_do_not_yield_the_claim(self):
+        from scripts.semantic_facts import discover_api_quota
+        doc = "Rate limits apply to every request."
+        for text, word in (
+                ("You cannot call the endpoints without authentication.", "免金鑰"),
+                ("Requests without authentication return 403.", "免金鑰"),
+                ("The polite pool no longer exists.", "Polite Pool"),
+                ("We have sunset the free plan.", "免費"),
+                ("Free access to the API was removed in 2025.", "免費"),
+                ("The free plan does not include API access.", "免費"),
+                ("免費方案不含 API 存取。", "免費")):
+            for page in (blocks(text), blocks(doc, text)):
+                self.assertIsNone(discover_identity(page, "research_tools"), text)
+                self.assertNotIn(word, (discover_api_quota(page) or {}).get("text", ""), text)
+                self.assertNotIn("免金鑰", (discover_api_quota(page) or {}).get("text", ""), text)
+
+    def test_course_mentioning_api_endpoints_is_not_an_open_api_page(self):
+        from scripts.extract_candidates import extract_from_in_memory_blocks
+        from scripts.semantic_facts import open_api_page
+        page = blocks("青年 AI 應用課程", kind="heading") + blocks("課程免費（free access），學員可使用 API endpoints 完成專題。")
+        self.assertIsNone(open_api_page(page))
+        self.assertIsNone(discover_identity(page, "research_tools"))
+        source = {"id": "synthetic-course", "url": "https://example.org/course", "title": "青年 AI 應用課程",
+                  "category": "research_tools", "resource_kind": "tool_subscription", "evidence_mode": "hash_only"}
+        for card in extract_from_in_memory_blocks(source, page, "f" * 64, "2026-12-12T12:00:00+08:00", as_of="2026-12-12"):
+            self.assertNotIn("API", card["eligibility"]["identity"]["text"])
+            self.assertNotIn("免費層", card["benefit"]["summary"])
+
+    def test_not_limited_to_students_is_not_a_student_offer(self):
+        text = "The free tier is open to everyone and not limited to students."
+        for category in ("ai", "research_tools"):
+            self.assertNotIn("學生優惠", (discover_identity(blocks(text), category) or {}).get("text", ""))
+        # 同一段另有真正的學生優惠句時照舊。
+        self.assertIn("學生優惠", discover_identity(blocks(text + " Students get 50% off with a verified school email."), "ai")["text"])
+
 
 if __name__ == "__main__":
     unittest.main()

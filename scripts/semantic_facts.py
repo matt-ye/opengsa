@@ -140,13 +140,14 @@ PERK_RULE=re.compile(r'eligib|enrolled|verif|accredited|schoolemail|free|discoun
 
 # 開放免費層／免金鑰研究 API 的公開文件頁（僅供 ai / research_tools 類別使用，不影響獎學金與急難規則）。
 # 只認明寫免金鑰／免認證／禮貌池的句子；「open access papers through our API」「publicly available API」沒說免金鑰，不算。
-OPEN_API_NO_KEY=re.compile(r'nokeyrequired|withoutauthentication|authenticationisnotrequired|politepool',re.I)
+OPEN_API_NO_KEY=re.compile(r'no(?:api)?key(?:is)?required|(?:nolonger|doesnot)requires?an?(?:api)?key|withoutauthentication|authenticationisnotrequired|politepool',re.I)
 # 官方只寫「公開 API」（NCBI、ClinicalTrials.gov），沒寫免金鑰也沒寫免費：只標開放對象，不宣稱免金鑰或免費額度。
 OPEN_API_PUBLIC=re.compile(r'publicapis?|publicly(?:accessible|available).{0,20}apis?',re.I)
 # 「Requests without authentication are rejected」「an API key is required」「the polite pool has been retired」是在說要金鑰。比對未去空白的原文。
-OPEN_API_KEY_REQUIRED=re.compile(r"without\s+authentication\s+(?:\w+\s+){0,3}(?:rejected|denied|refused|blocked|fail(?:s|ed)?|not\s+(?:allowed|accepted|permitted|supported))"
+OPEN_API_KEY_REQUIRED=re.compile(r"without\s+authentication\s+(?:\w+\s+){0,3}(?:rejected|denied|refused|blocked|fail(?:s|ed)?|40[13]\b|errors?\b|not\s+(?:allowed|accepted|permitted|supported))"
+    r"|\b(?:cannot|can't|can\s+not|unable\s+to)\s+(?:\w+\s+){0,6}without\s+authentication"
     r"|(?<!\bno\s)(?<!\bno\sapi\s)\bkeys?\s+(?:is|are)\s+required"
-    r"|polite\s+pool\s+(?:\w+\s+){0,4}(?:retired|discontinued|removed|deprecated|shut\s+down)|no\s+longer\s+(?:\w+\s+){0,4}polite\s+pool",re.I)
+    r"|polite\s+pool\s+(?:\w+\s+){0,4}(?:retired|discontinued|removed|deprecated|shut\s+down|no\s+longer|not\s+available|unavailable)|no\s+longer\s+(?:\w+\s+){0,4}polite\s+pool",re.I)
 # 只提到 rate limits 或 API keys（例如「API keys are issued to paying customers only」）不算免費層，要有明寫免費的句子。
 OPEN_API_FREE_ACCESS=re.compile(r'(?:free(?:allocation|access|plan|tier|mode|model|tostart)|atnocharge).{0,80}(?:anyone|users?|developers?|applications?|api|endpoints?|neurons?|requests?|prototyping|studio)',re.I)
 
@@ -154,15 +155,26 @@ OPEN_API_FREE_ACCESS=re.compile(r'(?:free(?:allocation|access|plan|tier|mode|mod
 # 「There is no free tier」「不提供免費方案」是在說沒有免費層。比對未去空白的原文，才分得出 no／not 是不是一個字。
 # 否定也會寫在後面（「free tier is no longer available」「免費方案已停止」）；限期試用（free trial）不是免費層。
 NEGATED_FREE=re.compile(r"\b(?:no|not|without|isn't|doesn't|don't)\s+(?:\w+\s+){0,3}free\b|(?:不提供|無|沒有)免費"
-    r"|\bfree\s+(?:\w+\s+){0,4}(?:no\s+longer|not\s+available|unavailable|discontinued|retired|removed|deprecated)\b"
-    r"|(?:未|不再?)提供\s*(?:free|免費)|(?:免費|\bfree\s+\w+).{0,10}(?:停止|終止|取消|結束|下架)|\bfree\s+trial|免費試用",re.I)
-# 頁面要看得出是公開的開發者／研究 API 文件（端點、速率限制、計量額度、免金鑰、公開 API）才適用開放 API 規則；
+    r"|\bfree\s+(?:\w+\s+){0,6}(?:no\s+longer(?!\s+(?:limited|restricted|capped|throttled))|not\s+available|unavailable|discontinued|retired|removed|deprecated|(?:does\s+not|doesn't)\s+include)\b"
+    r"|\b(?:sunset(?:ted)?|retir(?:ed|ing)|discontinu(?:ed|ing)|remov(?:ed|ing)|deprecat(?:ed|ing))\s+(?:\w+\s+){0,3}free\b"
+    r"|(?:未|不再?)提供\s*(?:free|免費)|(?:免費|\bfree\s+\w+).{0,10}(?:停止|終止|取消|結束|下架|不含|不包括)|\bfree\s+trial|免費試用",re.I)
+# 「不再限 5 次」的 no longer 否定的是限制，不是免費層，所以 limited／restricted 不算。
+# 頁面要看得出是供應商自己的 API 條款（速率限制、計量額度、金鑰規定、公開 API 文件）才適用開放 API 規則；
+# 只出現「API endpoints」一詞（課程說學員可用 API endpoints 做專題）不算。
 # 研究額度申請頁、補助與課程公告只出現 free 或 API 一詞不算。比對未去空白的原文。
-OPEN_API_DOC=re.compile(r"\bAPI\s+(?:reference|documentation|docs|endpoints?)\b|\b(?:REST|public)\s+APIs?\b|publicly\s+(?:accessible|available)\s.{0,20}APIs?\b|\bendpoints?\b"
-    r"|rate[\s-]*limit|\b\d[\d,]*\s*(?:Neurons?|tokens?|requests?)\s*(?:per|/)\s*(?:second|minute|hour|day)|\b(?:RPS|RPM|RPD|TPM|TPD)\b"
-    r"|polite\s+pool|no\s+key\s+required|without\s+authentication|authentication\s+is\s+not\s+required",re.I)
+OPEN_API_DOC=re.compile(r"\bAPI\s+(?:reference|documentation|docs)\b|\b(?:REST|public)\s+APIs?\b|publicly\s+(?:accessible|available)\s.{0,20}APIs?\b"
+    r"|rate[\s-]*limit|\b\d[\d,]*\s*(?:API\s+)?(?:Neurons?|tokens?|requests?)\s*(?:per|/)\s*(?:second|minute|hour|day)|\b(?:RPS|RPM|RPD|TPM|TPD)\b"
+    r"|polite\s+pool|no\s+(?:api\s+)?key\s+(?:is\s+)?required|\bkeys?\s+(?:is|are)\s+required|requires?\s+an?\s+(?:api\s+)?key|without\s+authentication|authentication\s+is\s+not\s+required",re.I)
 # 標題寫明學生／教師／教育的是學生優惠；只有 Academic 的標題（Academic Graph API）不算。
 STUDENT_TITLE=re.compile(r'學生|教師|教育|students?|educat|campus',re.I)
+# 「not limited to students」是在說不限學生，不是學生優惠；找對象前先拿掉。比對去空白後的文字。
+NOT_STUDENT_ONLY=re.compile(r"(?:not|n't)(?:limited|restricted|exclusive|only|just)*(?:to|for)?(?:students?|educators?|teachers?)",re.I)
+# 否定句只抵銷同一句裡的肯定句：「No key required for basic search. An API key is required only for bulk.」前句仍成立。
+SENTENCE_END=re.compile(r'(?<=[.!?])\s+|[。．！？；;\n]')
+
+
+def unit_sentences(units):
+    return [s for s in SENTENCE_END.split(' '.join(u['text'] for u in units)) if s.strip()]
 
 
 def open_api_page(blocks):
@@ -177,12 +189,12 @@ def open_api_clause(blocks):
     """開放研究／免費層 API 資格：僅認公開正文裡明確寫到免金鑰、禮貌池、開放存取或免費層／速率規範的段落。"""
     for clause,units in safe_units(blocks):
         if units[0].get('kind')=='heading':continue
-        if OPEN_API_NO_KEY.search(clause) and not OPEN_API_KEY_REQUIRED.search(' '.join(u['text'] for u in units)):
+        if any(OPEN_API_NO_KEY.search(compact(s)) and not OPEN_API_KEY_REQUIRED.search(s) for s in unit_sentences(units)):
             return {'text':'公開開放之研究／書目 API（基本查詢免金鑰或採禮貌池，免限學生身分）；實際速率、授權與註冊條件請核對來源',
                     'degrees':[],'units':units,'kind':'eligibility_clause'}
     for clause,units in safe_units(blocks):
         if units[0].get('kind')=='heading':continue
-        if OPEN_API_FREE_ACCESS.search(clause) and not NEGATED_FREE.search(' '.join(u['text'] for u in units)):
+        if any(OPEN_API_FREE_ACCESS.search(compact(s)) and not NEGATED_FREE.search(s) for s in unit_sentences(units)):
             return {'text':'公開開放之免費層／開發者 API（免限學生身分，多須註冊取得 API Key）；僅限處理公開資料，實際額度與條款請核對來源',
                     'degrees':[],'units':units,'kind':'eligibility_clause'}
     for clause,units in safe_units(blocks):
@@ -215,12 +227,13 @@ def discover_api_quota(blocks):
         if len(parts)>=2:break
         if units[0].get('kind')=='heading':continue
         raw=' '.join(u['text'] for u in units)
-        keyless=not OPEN_API_KEY_REQUIRED.search(raw)
-        if keyless and re.search(r'no\s+(?:api\s+)?key\s+required|without\s+authentication|authentication\s+is\s+not\s+required',raw,re.I):
+        sentences=unit_sentences(units)
+        def has(positive,guard):return any(re.search(positive,s,re.I) and not guard.search(s) for s in sentences)
+        if has(r'no\s+(?:api\s+)?key\s+(?:is\s+)?required|(?:no\s+longer|does\s+not)\s+requires?\s+an?\s+(?:api\s+)?key|without\s+authentication|authentication\s+is\s+not\s+required',OPEN_API_KEY_REQUIRED):
             add('免金鑰即可進行基本公開查詢（詳見來源）',units)
-        elif keyless and re.search(r'polite\s+pool',raw,re.I):
+        elif has(r'polite\s+pool',OPEN_API_KEY_REQUIRED):
             add('公開免費存取，請求附 email 可進入 Polite Pool 提升速率（詳見來源）',units)
-        elif not NEGATED_FREE.search(raw) and re.search(r'free\s+(?:access|allocation|plan|tier|use|mode|to\s+start)|free-model\s+request\s+caps?|at\s+no\s+charge',raw,re.I):
+        elif has(r'free\s+(?:access|allocation|plan|tier|use|mode|to\s+start)|free-model\s+request\s+caps?|at\s+no\s+charge',NEGATED_FREE):
             add('提供免費層／免費存取方案（實際額度與限制以來源頁為準）',units)
         elif re.search(r'rate\s*limit(?:s|ing)?|\b(?:RPM|RPD|TPM|TPD)\b',raw,re.I):
             add('受速率限制規範（RPM／RPD／TPM 等額度詳見來源）',units)
@@ -236,7 +249,7 @@ def audience_clause(blocks,category):
     if not audience:return None
     for clause,units in safe_units(blocks):
         if units[0].get('kind')=='heading':continue
-        if audience.search(clause) and rule.search(clause):
+        if audience.search(NOT_STUDENT_ONLY.sub('',clause) if norm_cat=='ai' else clause) and rule.search(clause):
             return {'text':text,'degrees':degree_terms(clause),'units':units,'kind':'eligibility_clause'}
     # 資格常寫在「四、申請資格」這種小標題底下，段落本身不再重複「申請資格」：取小標題後第一段寫到身分的。
     for i,block in enumerate(blocks):
