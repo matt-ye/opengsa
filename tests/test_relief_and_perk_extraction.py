@@ -438,6 +438,67 @@ class OpenResearchApiExtractionTest(unittest.TestCase):
         self.assertIn("免費層", discover_identity(blocks("開發者文件：The free tier includes 1,000 API requests per day。"), "research_tools")["text"])
         self.assertIn("免費層", discover_identity(blocks("Free use of the API is limited to 1,000 requests per day."), "research_tools")["text"])
 
+    def test_free_statement_and_quota_statement_in_adjacent_sentences(self):
+        # 合成句（非來源原文）。免費句與額度句分在相鄰兩句／兩段（常見的兩句式頁面）：前後都沒有否定字樣時照樣認。
+        from scripts.semantic_facts import discover_api_quota, open_api_page
+        for body in (("Our API has a free tier.", "The rate limit is 100 requests per day."),
+                     ("The free tier is available to all users.", "You can make 1,000 API calls per day."),
+                     ("API access is included in the free plan.", "Rate limits: 60 requests per minute."),
+                     ("The API is available at no charge to all registered users.", "Each user may make 5,000 requests per day."),
+                     ("Access to the API is free for academic use, but you must register for an API key.", "Rate limits: 100 requests per 5 minutes."),
+                     ("Our free tier is generous: 1 million tokens per month for all developers.", "When you exceed it, requests fail with a 429 error."),
+                     ("The API is available at no charge to all registered users.", "Rate limits apply; see the API reference."),
+                     ("We offer a free plan.", "It includes 500 API requests per month."),
+                     ("Get started with our free tier.", "Rate limits: 30 requests per minute."),
+                     ("Free tier: 1M tokens per month for all developers.",),
+                     ("The free plan is available to all users at no charge.", "Limits: 10 requests per second."),
+                     ("Anyone can use the API at no charge.", "Limit: 3 requests per second."),
+                     # 額度句在前、免費句在後；另一句否定的是別的事。
+                     ("Clients may send 10 requests per second.", "This is part of the free plan.", "We do not offer phone support."),
+                     ("Start building on the free tier today.", "You get 500K tokens per month.", "Image generation isn't supported yet.")):
+            for page in (blocks("Pricing", kind="heading") + blocks(*body), blocks("Pricing", kind="heading") + blocks(" ".join(body))):
+                self.assertIn("免費層", (open_api_page(page) or {}).get("text", ""), body[0])
+                self.assertIn("免費層", discover_identity(page, "research_tools")["text"], body[0])
+                self.assertIn("免費層", discover_api_quota(page)["text"], body[0])
+        page = blocks("API", kind="heading") + blocks("The API is available at no charge to all registered users.", "Each user may make 5,000 requests per day.")
+        self.assertIn("提及 5,000 requests per day", discover_api_quota(page)["text"])
+        self.assertEqual([u["locator"] for u in open_api_page(page)["units"]], ["SYNTH/0"])
+        # 相鄰段落配對時，佐證帶上額度句那一段。
+        page = blocks("API", kind="heading") + blocks("The free tier is available to all users.", "You can make 1,000 API calls per day.")
+        self.assertEqual([u["text"] for u in open_api_page(page)["units"]], [b["text"] for b in page[1:]])
+        # tokens 額度寫成 1 million／1M／500K 也認得，摘要引用原文。
+        for text, quoted in (("Our free tier is generous: 1 million tokens per month for all developers.", "1 million tokens per month"),
+                             ("Free tier: 1M tokens per month for all developers.", "1M tokens per month"),
+                             ("The free tier gives developers 500K tokens per day.", "500K tokens per day")):
+            page = blocks("Pricing", kind="heading") + blocks(text)
+            self.assertIsNotNone(open_api_page(page), text)
+            self.assertIn("額度提及 " + quoted, discover_api_quota(page)["text"], text)
+
+    def test_adjacent_sentences_do_not_pair_when_a_guard_or_another_plan_is_involved(self):
+        # 合成句（非來源原文）。前後段落有否定字樣時維持同一句的規則，而且只寫 rate limits 不足以證明免費方案含 API；
+        # 相鄰的額度句講的是別的方案或價格時不配對。
+        from scripts.semantic_facts import discover_api_quota, open_api_page
+        for body in (("API access requires a paid subscription.", "There is a free plan for the web interface, with rate limits on exports."),
+                     ("The free plan does not include API access.", "Rate limits for paid plans: 60 requests per minute."),
+                     ("Free plan for individual users.", "API access is not included in the free plan."),
+                     ("API access is available on the Pro and Enterprise plans.", "The Free plan includes the web app with up to 3 projects."),
+                     ("The API is a paid add-on.", "Our free tier lets you use the editor.", "API customers get 10,000 requests per day."),
+                     ("The free tier ended in 2024.", "All plans now include 1 million tokens per month."),
+                     ("API access is reserved for enterprise customers.", "Everyone else can use the free plan on our website."),
+                     ("The API is sold separately.", "Free plan customers can use the web editor.", "API plans include 20,000 requests per month."),
+                     ("Our free plan has been closed to new sign-ups.", "Current pricing is $5 for 1 million tokens per month."),
+                     ("API access comes with the Team plan.", "The free plan is for personal use in the app.", "Team accounts get 500 requests per minute."),
+                     ("API access is an add-on.", "With the free plan you can export PDFs.", "The add-on allows 5,000 requests per day."),
+                     ("Try the API with a 30-day free trial.", "During the trial you can send 1,000 requests per day.", "Afterwards a subscription is required."),
+                     ("Our API has separate pricing from the free plan.", "Rate limits: 60 requests per minute.")):
+            for page in (blocks("Pricing", kind="heading") + blocks(*body), blocks("Pricing", kind="heading") + blocks(" ".join(body))):
+                self.assertNotIn("免費層", (open_api_page(page) or {}).get("text", ""), body[0])
+                self.assertNotIn("免費層", (discover_identity(page, "research_tools") or {}).get("text", ""), body[0])
+                self.assertNotIn("免費層", (discover_api_quota(page) or {}).get("text", ""), body[0])
+        # 否定的是別的事、免費句自己寫到請求數：照舊成立。
+        page = blocks("Pricing", kind="heading") + blocks("Bulk exports require a paid plan.", "The free tier includes 100 API requests per day.")
+        self.assertIn("免費層", open_api_page(page)["text"])
+
     def test_sentence_splitter_keeps_abbreviations_numbers_and_urls_whole(self):
         from scripts.semantic_facts import discover_api_quota, unit_sentences
         for text in ("Use a client (e.g. Python or curl) with v3.0 of the API at https://api.example.org/v3.0/works.",
