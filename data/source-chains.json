@@ -3380,12 +3380,6 @@
       "historical_baseline_allowed": true
     },
     {
-      "candidate_id": "cand-api-crossref-rest-ff629ce0",
-      "program_key": "api-crossref-rest",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
       "candidate_id": "cand-api-openalex-reference-afa2128d",
       "program_key": "api-openalex-reference",
       "phase": "all",
@@ -3406,12 +3400,6 @@
     {
       "candidate_id": "cand-api-cloudflare-workers-ai-ff51f55d",
       "program_key": "api-cloudflare-workers-ai",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-api-core-open-access-b73ad258",
-      "program_key": "api-core-open-access",
       "phase": "all",
       "historical_baseline_allowed": true
     },
@@ -3446,7 +3434,19 @@
       "historical_baseline_allowed": true
     },
     {
-      "candidate_id": "cand-api-pubmed-eutilities-dbba6970",
+      "candidate_id": "cand-api-crossref-rest-c9ec7495",
+      "program_key": "api-crossref-rest",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-core-open-access-e03b3ddf",
+      "program_key": "api-core-open-access",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-api-pubmed-eutilities-ba2f8f68",
       "program_key": "api-pubmed-eutilities",
       "phase": "all",
       "historical_baseline_allowed": true

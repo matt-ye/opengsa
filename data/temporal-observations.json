@@ -369,6 +369,16 @@
         "https://www.nlm.nih.gov/pubs/techbull/ma24/ma24_clinicaltrials_api.html"
       ],
       "observed_at": "2026-12-09T04:22:12+00:00"
+    },
+    {
+      "http_requests": 0,
+      "kind": "same_round",
+      "attempted_urls": [
+        "https://core.ac.uk/services/api",
+        "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+        "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html"
+      ],
+      "observed_at": "2026-12-12T03:17:47+00:00"
     }
   ],
   "records": {
@@ -59969,29 +59979,6 @@
       "undetermined_subkind": "regulation_without_schedule",
       "candidate_sha256": "fbc7f6fc9b3e194f198691cb257b8c834d8820b3b35690aea804a697ba9312c3"
     },
-    "cand-api-crossref-rest-ff629ce0": {
-      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-12-09T03:55:32+00:00",
-      "raw_sha256": "27a7aa92b6bbfbdb7d961db3f9919b1dc5b0e95de5604ba9568dbf9662d7821b",
-      "revision_id": "09361369d00a914be07cccd1e301137fd2f391a1cc9da7edd86c8bc91b9bb132",
-      "format": "html",
-      "parser_sha256": "9846c93a7d5dcc63063404051be67ec33a599eca95a985abbd77b3fae231eed0",
-      "card_revision_id": "ff629ce09b9f3ca624ff49a2fbbc047e0c3041abdba75d5b0806b7578c95e3b0",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "undetermined",
-        "review_mode": "not_stated",
-        "rules": [],
-        "gaps": [
-          "time_not_projected"
-        ]
-      },
-      "diagnostics": [],
-      "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "70c50655aa050b99e4f3bec75253e78ac2468c5959bc4277964fd520c4419945"
-    },
     "cand-api-openalex-reference-afa2128d": {
       "url": "https://help.openalex.org/api/",
       "status": "replayed",
@@ -60201,43 +60188,6 @@
       "diagnostics": [],
       "undetermined_subkind": "no_schedule_in_document",
       "candidate_sha256": "5bc5c4d847d01e01b035881bf2727879173fc48a1626d8db76ba097ee3bee87a"
-    },
-    "cand-api-core-open-access-b73ad258": {
-      "url": "https://core.ac.uk/services/api",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-12-09T03:55:28+00:00",
-      "raw_sha256": "7aa6d28c9ae9325d34bf9d535877322da4ddeec2e0f97efe126c72898d5bdc32",
-      "revision_id": "e9af246a564d8560de20f8ec1f5b7c103a8fcba526000d9c290672edf7e3b910",
-      "format": "html",
-      "parser_sha256": "9846c93a7d5dcc63063404051be67ec33a599eca95a985abbd77b3fae231eed0",
-      "card_revision_id": "b73ad2589a40f1e2574b3cfafa6a19313c31f20ac9cc2b5e265f270e8210b721",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "undetermined",
-        "review_mode": "not_stated",
-        "rules": [],
-        "gaps": [
-          "time_not_projected"
-        ]
-      },
-      "diagnostics": [
-        {
-          "locator": "article / text-block 2",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        }
-      ],
-      "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "5931a23b89a4102c61fd7528a678e9d29b2c019aee8b874b4bafc66b0185c946"
     },
     "cand-api-groq-rate-limits-630eff7a": {
       "url": "https://console.groq.com/docs/rate-limits",
@@ -60552,16 +60502,76 @@
       "undetermined_subkind": "no_schedule_in_document",
       "candidate_sha256": "202c931387e134f7924c36ec5533a15e0c8ef85b67c4d95c0136eda12ecdcb57"
     },
-    "cand-api-pubmed-eutilities-dbba6970": {
+    "cand-api-crossref-rest-c9ec7495": {
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-12T03:17:38+00:00",
+      "raw_sha256": "ddc25e3a6a7fa5edb2f6e7360179ecc9e3a324f4b68f0a2c3206ff3fff280481",
+      "revision_id": "4605949dbe5084ee37c951b52b5cf4383637a3ba2c3257357dddb8c661964206",
+      "format": "html",
+      "parser_sha256": "9b2e11dcd97e7b7aaea8b51abf6cd011a9c4b407d58d32513eeac0d61488789d",
+      "card_revision_id": "c9ec749547f92470f842186ccf3488bbb0d68d31cdb2406df6ee3b26f1a8fa57",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "1333c3e731d86089da82ed94de2ecba40f873d16984277b1d6da2afc1346696f"
+    },
+    "cand-api-core-open-access-e03b3ddf": {
+      "url": "https://core.ac.uk/services/api",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-12T03:17:34+00:00",
+      "raw_sha256": "d108b64ac00615c7a0851b1f9aea70e5b8c154e48807d37a362f29364f469b4c",
+      "revision_id": "b2ae25b7cb53651c5314335c438a3e3de73cf48d5dad732520a9dc084b12c9e2",
+      "format": "html",
+      "parser_sha256": "9b2e11dcd97e7b7aaea8b51abf6cd011a9c4b407d58d32513eeac0d61488789d",
+      "card_revision_id": "e03b3ddf99d56a1fcb7695eaf727bd781d180e16b70231e03b1519a74a2a885c",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "article / text-block 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "c661df75d4225f538446071a0bb0f509fa41a3d4fd34052ad0284dcd29adf482"
+    },
+    "cand-api-pubmed-eutilities-ba2f8f68": {
       "url": "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html",
       "status": "replayed",
       "reason": null,
-      "observed_at": "2026-12-09T04:22:08+00:00",
+      "observed_at": "2026-12-12T03:17:43+00:00",
       "raw_sha256": "89b96ab91d252ba8ab0c2dce16b765f9d1944e7896c81733ca41e6ff240c5c71",
-      "revision_id": "0a2fb711409b790a50b710317eedcb84e81f60926db5b4533adaf46de115d103",
+      "revision_id": "e9944dcd8acd714e70a1ca91dad7952b3cfc3c14e69d75ca88c387f4786b1159",
       "format": "html",
-      "parser_sha256": "e1668f4481b6db49cdd7f690fb628184e7637b3c45931be59f75049a58f6297f",
-      "card_revision_id": "dbba6970c8da54d115c803f2dc90f0a52d3c085c0ce742e44bc368b53a6d98c2",
+      "parser_sha256": "9b2e11dcd97e7b7aaea8b51abf6cd011a9c4b407d58d32513eeac0d61488789d",
+      "card_revision_id": "ba2f8f68148f1472ea5805a24a766de6d0c9ab9db65209a52838ae0426fa11f8",
       "policy": {
         "version": "time-policy-1",
         "submission_mode": "undetermined",
@@ -60626,7 +60636,7 @@
         }
       ],
       "undetermined_subkind": "no_schedule_in_document",
-      "candidate_sha256": "c227ffe14ad3180d80abd33010ce77f35d511bafdcef0e135ca5e4f671cdf6b4"
+      "candidate_sha256": "d749a5d0237be7613e9594233dc2e0f75c2af00c90e5586757c60352bc666afb"
     }
   },
   "baseline": {
