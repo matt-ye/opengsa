@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0-candidate",
-  "generated_at": "2026-12-12T12:25:39+00:00",
+  "generated_at": "2026-12-12T14:37:06+00:00",
   "as_of": "2026-12-12",
   "timezone": "Asia/Taipei",
   "model_enabled": false,
@@ -90157,7 +90157,7 @@
       "field_applicability": {}
     },
     {
-      "candidate_id": "cand-api-core-open-access-e0065970",
+      "candidate_id": "cand-api-core-open-access-523a9d0a",
       "opportunity_id": "api-core-open-access",
       "program_key": "api-core-open-access",
       "title": "CORE API（全球開放取用論文全文）",
@@ -90218,26 +90218,20 @@
         "prior_funding_rule": "unknown",
         "negated_conditions": [],
         "identity": {
-          "text": "公開開放之免費層／開發者 API（免限學生身分，多須註冊取得 API Key）；僅限處理公開資料，實際額度與條款請核對來源",
-          "claim_kind": "eligibility_clause",
+          "text": "身分條件請至來源定位核對",
           "refs": [
             {
               "source": "api-core-open-access",
-              "locator": "main / text-block 53"
+              "locator": "main / text-block 1"
             }
           ]
         },
         "other_conditions": []
       },
       "benefit": {
-        "summary": "受速率限制規範（RPM／RPD／TPM 等額度詳見來源）",
+        "summary": "金額請見來源",
         "items": [],
-        "refs": [
-          {
-            "source": "api-core-open-access",
-            "locator": "main / text-block 21"
-          }
-        ]
+        "refs": []
       },
       "compatibility": {
         "mode": "unknown",
@@ -90311,9 +90305,9 @@
       },
       "source_metadata": {
         "source_id": "api-core-open-access",
-        "revision_id": "e006597023221c4521a5c97808d54310d0893d9e15d063d2c71ca750f4d12ec8",
+        "revision_id": "523a9d0a6dd8045a617c9d40715b4db21814a7a72c9c2adf748e102d8b7c1f33",
         "url": "https://core.ac.uk/services/api",
-        "observed_at": "2026-12-12T12:25:31+00:00",
+        "observed_at": "2026-12-12T14:36:57+00:00",
         "evidence_mode": "hash_only",
         "context_sufficiency": "in_memory_full_blocks",
         "extractor_version": "extractor-1.12.1",
@@ -90326,23 +90320,12 @@
         {
           "field_path": "eligibility.identity",
           "source": "api-core-open-access",
-          "revision_id": "e006597023221c4521a5c97808d54310d0893d9e15d063d2c71ca750f4d12ec8",
-          "locator": "main / text-block 53",
+          "revision_id": "523a9d0a6dd8045a617c9d40715b4db21814a7a72c9c2adf748e102d8b7c1f33",
+          "locator": "main / text-block 1",
           "evidence_mode": "hash_only",
           "excerpt": null,
-          "excerpt_sha256": "993aff7760709960de534e88547f2b778439debbc4685d3cac9593b7a5c64c0d",
-          "source_block_sha256": "993aff7760709960de534e88547f2b778439debbc4685d3cac9593b7a5c64c0d",
-          "extraction_method": "deterministic_rule"
-        },
-        {
-          "field_path": "benefit.summary",
-          "source": "api-core-open-access",
-          "revision_id": "e006597023221c4521a5c97808d54310d0893d9e15d063d2c71ca750f4d12ec8",
-          "locator": "main / text-block 21",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "6ed021f7e822e17d4a0fa21539b0b1d801e04c244ad6b1f15fa79968a4e5b7fc",
-          "source_block_sha256": "6ed021f7e822e17d4a0fa21539b0b1d801e04c244ad6b1f15fa79968a4e5b7fc",
+          "excerpt_sha256": "1f00fa6d6527c3c646f01a1c0efef6226fef3f7d204f97fdc6dbddc0b552f616",
+          "source_block_sha256": "1f00fa6d6527c3c646f01a1c0efef6226fef3f7d204f97fdc6dbddc0b552f616",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -90363,7 +90346,7 @@
       "verification": {
         "status": "passed_with_gaps",
         "verifier_version": "verifier-1.4.0",
-        "checked_at": "2026-12-12T12:25:31+00:00",
+        "checked_at": "2026-12-12T14:36:57+00:00",
         "model_self_claim_ignored": true,
         "checks": {
           "schema_valid": true,
@@ -90377,6 +90360,8 @@
         "errors": [],
         "warnings": [
           "coverage_gap:cycle_year_unknown",
+          "coverage_gap:fewer_than_2_field_evidence_entries",
+          "coverage_gap:eligibility.identity_not_extracted",
           "coverage_gap:unextracted:schedule.application_start",
           "coverage_gap:unextracted:schedule.student_deadline",
           "coverage_gap:unextracted:benefit",
@@ -90405,7 +90390,7 @@
       "field_applicability": {}
     },
     {
-      "candidate_id": "cand-api-pubmed-eutilities-e9556f27",
+      "candidate_id": "cand-api-pubmed-eutilities-46ca608c",
       "opportunity_id": "api-pubmed-eutilities",
       "program_key": "api-pubmed-eutilities",
       "title": "PubMed／NCBI E-utilities（Entrez 程式介面）",
@@ -90466,26 +90451,20 @@
         "prior_funding_rule": "unknown",
         "negated_conditions": [],
         "identity": {
-          "text": "公開開放之免費層／開發者 API（免限學生身分，多須註冊取得 API Key）；僅限處理公開資料，實際額度與條款請核對來源",
-          "claim_kind": "eligibility_clause",
+          "text": "身分條件請至來源定位核對",
           "refs": [
             {
               "source": "api-pubmed-eutilities",
-              "locator": "div:has(> #kbTitle) / text-block 5"
+              "locator": "div:has(> #kbTitle) / text-block 1"
             }
           ]
         },
         "other_conditions": []
       },
       "benefit": {
-        "summary": "速率限制提及 10 rps（詳見來源原文與各端點條件）",
+        "summary": "金額請見來源",
         "items": [],
-        "refs": [
-          {
-            "source": "api-pubmed-eutilities",
-            "locator": "div:has(> #kbTitle) / text-block 5"
-          }
-        ]
+        "refs": []
       },
       "compatibility": {
         "mode": "unknown",
@@ -90559,9 +90538,9 @@
       },
       "source_metadata": {
         "source_id": "api-pubmed-eutilities",
-        "revision_id": "e9556f27ecbf22b1b11fd32b47c9dc0cad3965d620d10558a31d7718a388cd7a",
+        "revision_id": "46ca608ce38110d201acaeee30097983707e593ebec1985e4e5ff2cc573e2a80",
         "url": "https://support.nlm.nih.gov/kbArticle/?pn=KA-05317",
-        "observed_at": "2026-12-12T12:25:35+00:00",
+        "observed_at": "2026-12-12T14:37:02+00:00",
         "evidence_mode": "hash_only",
         "context_sufficiency": "in_memory_full_blocks",
         "extractor_version": "extractor-1.12.1",
@@ -90574,23 +90553,12 @@
         {
           "field_path": "eligibility.identity",
           "source": "api-pubmed-eutilities",
-          "revision_id": "e9556f27ecbf22b1b11fd32b47c9dc0cad3965d620d10558a31d7718a388cd7a",
-          "locator": "div:has(> #kbTitle) / text-block 5",
+          "revision_id": "46ca608ce38110d201acaeee30097983707e593ebec1985e4e5ff2cc573e2a80",
+          "locator": "div:has(> #kbTitle) / text-block 1",
           "evidence_mode": "hash_only",
           "excerpt": null,
-          "excerpt_sha256": "39929dd2bebbba1665408bbc19dfebcfa0d15d1f7d503e0ffdab869afd18857f",
-          "source_block_sha256": "39929dd2bebbba1665408bbc19dfebcfa0d15d1f7d503e0ffdab869afd18857f",
-          "extraction_method": "deterministic_rule"
-        },
-        {
-          "field_path": "benefit.summary",
-          "source": "api-pubmed-eutilities",
-          "revision_id": "e9556f27ecbf22b1b11fd32b47c9dc0cad3965d620d10558a31d7718a388cd7a",
-          "locator": "div:has(> #kbTitle) / text-block 5",
-          "evidence_mode": "hash_only",
-          "excerpt": null,
-          "excerpt_sha256": "39929dd2bebbba1665408bbc19dfebcfa0d15d1f7d503e0ffdab869afd18857f",
-          "source_block_sha256": "39929dd2bebbba1665408bbc19dfebcfa0d15d1f7d503e0ffdab869afd18857f",
+          "excerpt_sha256": "724e78a3254c899d16ef6324a7abc9a8f5240ffce8bff74976df397c68ce9d78",
+          "source_block_sha256": "724e78a3254c899d16ef6324a7abc9a8f5240ffce8bff74976df397c68ce9d78",
           "extraction_method": "deterministic_rule"
         }
       ],
@@ -90611,7 +90579,7 @@
       "verification": {
         "status": "passed_with_gaps",
         "verifier_version": "verifier-1.4.0",
-        "checked_at": "2026-12-12T12:25:35+00:00",
+        "checked_at": "2026-12-12T14:37:02+00:00",
         "model_self_claim_ignored": true,
         "checks": {
           "schema_valid": true,
@@ -90625,6 +90593,8 @@
         "errors": [],
         "warnings": [
           "coverage_gap:cycle_year_unknown",
+          "coverage_gap:fewer_than_2_field_evidence_entries",
+          "coverage_gap:eligibility.identity_not_extracted",
           "coverage_gap:unextracted:schedule.application_start",
           "coverage_gap:unextracted:schedule.student_deadline",
           "coverage_gap:unextracted:benefit",
