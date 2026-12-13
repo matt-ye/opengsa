@@ -71,7 +71,36 @@ def retire(ids, root=ROOT):
             return source
         return {**source, "enabled": False, **({"automation": "not_enabled"} if source["id"] in hand_sources else {})}
     save(config_path, {**config, "sources": [retired(s) for s in config["sources"]]})
+    sync_chain_index(ids, root)
     return found
+
+
+def sync_chain_index(ids, root=ROOT):
+    """資訊鏈索引記著卡片檔的雜湊與每個方案的卡；撤卡後跟著更新，資訊鏈圖也重新匯出，否則 check_data 會擋。"""
+    index_path = root / "data/source-chain-index.json"
+    if not index_path.exists():
+        return
+    from scripts.scan_sources import digest
+    from scripts.export_source_chain_graph import export
+    index = read(index_path)
+    for path in index["bundles"]:
+        bundle = read(root / path)
+        documents = []
+        for document in bundle["documents"]:
+            kept = [i for i in document.get("candidate_ids", []) if i not in ids]
+            # 只為卡片留的快照，卡撤掉就沒有意義；實際讀過的文件留著，只拿掉卡片參照。
+            if document.get("candidate_ids") and not kept and document["status"] == "candidate_snapshot":
+                continue
+            documents.append({**document, "candidate_ids": kept} if "candidate_ids" in document else document)
+        bindings = [b for b in bundle.get("candidate_bindings", []) if b["candidate_id"] not in ids]
+        save(root / path, {**bundle, "documents": documents, **({"candidate_bindings": bindings} if "candidate_bindings" in bundle else {})})
+    for program in index["programs"]:
+        program["candidate_ids"] = [i for i in program["candidate_ids"] if i not in ids]
+    index["programs"] = [p for p in index["programs"] if p["candidate_ids"]]
+    index["candidate_sha256"] = digest(read(root / index["candidate_file"]))
+    save(index_path, index)
+    if root == ROOT:
+        export(root / "docs/source-chains")
 
 
 def scrub(ids, root=ROOT, programs=()):

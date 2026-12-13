@@ -1085,20 +1085,6 @@
       "links": []
     },
     {
-      "id": "doc-8f9537ccf3b6e18b1a0088c5",
-      "url": "https://assistance.ncnu.edu.tw/p/405-1079-33488%2Cc694.php?Lang=zh-tw",
-      "format": "html",
-      "revision_id": "ded7c8cd044fcf0a3341a2ab27b52e5d82b63d78dbc9a48448b0c593b04854e2",
-      "observed_at": "2026-11-07T21:42:36+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-d8f9537ccf3b6e18b-ded7c8cd"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
       "id": "doc-374f1e978f0bd7b5c3b501c4",
       "url": "https://nkstu.nkut.edu.tw/front/stu_news_focus/news.php?ID=bmt1dF9zdHUmc3R1X25ld3NfZm9jdXM=&Sn=5064",
       "format": "html",
@@ -1262,76 +1248,6 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-discovery-d99ba8e3f9603e40f-75f8ff4d"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-882feb6feb91ce7419c2f6de",
-      "url": "https://studentlife.ccu.edu.tw/p/406-1034-96541%2Cr2791.php?Lang=zh-tw",
-      "format": "html",
-      "revision_id": "d556dc0f5af957001f80b69c7d7a47e56ea7fc64116a3b9ccae4f73296fbb47a",
-      "observed_at": "2026-11-07T21:51:44+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
-      "candidate_ids": [
-        "cand-discovery-d882feb6feb91ce74-d556dc0f"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-b2fed312658942994cfaa9b8",
-      "url": "https://staf-life.nptu.edu.tw/p/406-1074-201182%2Cr3893.php?Lang=zh-tw",
-      "format": "html",
-      "revision_id": "21f7c61945d45e7132fa770643b98c43789d9fe75ed99e523498182394422670",
-      "observed_at": "2026-11-07T22:49:45+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
-      "candidate_ids": [
-        "cand-discovery-db2fed31265894299-21f7c619"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-93da1f20365dd9d54aa6d516",
-      "url": "https://staf-life.nptu.edu.tw/p/406-1074-200966%2Cr3893.php?Lang=zh-tw",
-      "format": "html",
-      "revision_id": "8d1591587baa809b4ceb2f8bc119ec426f3f96f98dd9b7a318392630e1e6c8b9",
-      "observed_at": "2026-11-07T22:49:51+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
-      "candidate_ids": [
-        "cand-discovery-d93da1f20365dd9d5-8d159158"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-cc5647da1616508cb22483de",
-      "url": "https://staf-life.nptu.edu.tw/p/406-1074-198614%2Cr3893.php?Lang=zh-tw",
-      "format": "html",
-      "revision_id": "e962137abc81e684f9d1a98144d101fc6e8ce49799ad6378a5239b2feb68f6a5",
-      "observed_at": "2026-11-07T22:50:18+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
-      "candidate_ids": [
-        "cand-discovery-dcc5647da1616508c-e962137a"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-24a8faa322e171421ffd67a5",
-      "url": "https://staf-life.nptu.edu.tw/p/406-1074-198453%2Cr3893.php?Lang=zh-tw",
-      "format": "html",
-      "revision_id": "e9f3e0bc4ac58ccf5fd6e9f74ec1e8cc63489e06a9b20dda3b2e3f347f941335",
-      "observed_at": "2026-11-07T22:50:21+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
-      "candidate_ids": [
-        "cand-discovery-d24a8faa322e17142-e9f3e0bc"
       ],
       "events": [],
       "links": []
@@ -2256,20 +2172,6 @@
       "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-d2a53da2cfc4acb3d-4e7a4c06"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-d4c25ed2dab836dc98adf14d",
-      "url": "https://www.ccf.org.tw/unitoutweb/laravel-filemanager/files/39/68833a3f57de5.pdf",
-      "format": "pdf",
-      "revision_id": "4b73b6cce5b8746f9de8dfccae7257cb0fdb790fea7aff748fca3f5f50ae0cd6",
-      "observed_at": "2026-11-08T03:40:20+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-dd4c25ed2dab836dc-4b73b6cc"
       ],
       "events": [],
       "links": []
