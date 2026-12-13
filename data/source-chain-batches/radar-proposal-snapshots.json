@@ -1,6 +1,6 @@
 {
   "schema_version": "source-chain-1",
-  "generated_at": "2026-12-12T03:17:47+00:00",
+  "generated_at": "2026-12-12T20:19:08+00:00",
   "model_calls": 0,
   "official_data_modified": false,
   "documents": [
@@ -4280,26 +4280,26 @@
       "id": "doc-8d514c0b85620ed7126bb4bc",
       "url": "https://core.ac.uk/services/api",
       "format": "html",
-      "revision_id": "e03b3ddf99d56a1fcb7695eaf727bd781d180e16b70231e03b1519a74a2a885c",
-      "observed_at": "2026-12-12T03:17:34+00:00",
+      "revision_id": "7add2fcb109e0cc1acfe461e954da7d76c2fb817b48a3ecfca6efc8a4127cd78",
+      "observed_at": "2026-12-12T20:18:54+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
-        "cand-api-core-open-access-e03b3ddf"
+        "cand-api-core-open-access-7add2fcb"
       ],
       "events": [],
       "links": []
     },
     {
-      "id": "doc-183786e4e8dcb40157e976a0",
-      "url": "https://www.nlm.nih.gov/dataguide/eutilities/utilities.html",
+      "id": "doc-fa32ccffdf15a5a848b9a409",
+      "url": "https://support.nlm.nih.gov/kbArticle/?pn=KA-05317",
       "format": "html",
-      "revision_id": "ba2f8f68148f1472ea5805a24a766de6d0c9ab9db65209a52838ae0426fa11f8",
-      "observed_at": "2026-12-12T03:17:43+00:00",
+      "revision_id": "c86679e2efe8aa39f751e4f2ff3a9821402f749ae7167b9e4fc4d6d78fd649b8",
+      "observed_at": "2026-12-12T20:18:54+00:00",
       "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
+      "evidence_mode": "short_excerpt",
       "candidate_ids": [
-        "cand-api-pubmed-eutilities-ba2f8f68"
+        "cand-api-pubmed-eutilities-c86679e2"
       ],
       "events": [],
       "links": []

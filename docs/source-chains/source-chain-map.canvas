@@ -6521,14 +6521,14 @@
       "text": "## PubMed／NCBI E-utilities（Entrez 程式介面）\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
     },
     {
-      "id": "6ab7b3232381e648",
+      "id": "a49c1cbe41b0f2bd",
       "type": "text",
       "x": 430,
       "y": 118700,
       "width": 350,
       "height": 260,
       "color": "3",
-      "text": "### PubMed／NCBI E-utilities（Entrez 程式介面）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-12\n\n[來源網站](https://www.nlm.nih.gov/dataguide/eutilities/utilities.html)\n\n`doc-183786e4e8dcb40157e976a0`"
+      "text": "### PubMed／NCBI E-utilities（Entrez 程式介面）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-12\n\n[來源網站](https://support.nlm.nih.gov/kbArticle/?pn=KA-05317)\n\n`doc-fa32ccffdf15a5a848b9a409`"
     },
     {
       "id": "f94a583d91ca7514",
@@ -10232,9 +10232,9 @@
       "label": "方案引用"
     },
     {
-      "id": "e977afc23b78b942",
+      "id": "489f96d399b86475",
       "fromNode": "a80eb8fdf7490af7",
-      "toNode": "6ab7b3232381e648",
+      "toNode": "a49c1cbe41b0f2bd",
       "fromSide": "right",
       "toSide": "left",
       "toEnd": "arrow",
