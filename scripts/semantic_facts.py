@@ -143,6 +143,15 @@ PERK_RULE=re.compile(r'eligib|enrolled|verif|accredited|schoolemail|free|discoun
 # 只認明寫免金鑰／免認證／禮貌池的句子；「open access papers through our API」「publicly available API」沒說免金鑰，不算。
 OPEN_API_NO_KEY=re.compile(r'no\s+(?:api\s+)?key\s+(?:is\s+)?required(?!\s+(?:\w+\s+){0,5}(?:documentation|docs|website|dashboard|pages?)\b)|(?:no\s+longer|does\s+not)\s+requires?\s+an?\s+(?:api\s+)?key|authentication\s+is\s+not\s+required',re.I)
 OPEN_API_NO_AUTH=re.compile(r'without\s+authentication',re.I)
+# 以下三種寫法（免註冊、金鑰只提高速率、數字後置的速率與第二個速率）是照兩個真實文件頁的版面錨定的，刻意不推廣到其他寫法；
+# 字樣守門列不完，所以改看結構。頁面上有中日韓文字時都不啟用（_CJK），中文頁的結果與改動前相同。
+_CJK=re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]')
+_NEG=re.compile(r"\b(?:no\s+longer|not|never|cannot|\w+n't)\b",re.I)
+# 免註冊＝拿不到金鑰，等同免金鑰。只認「整個區塊（清單項目）就是這一句」：以 Free API access without registration 開頭，
+# 後面只能有一個括號補充與標點。前面有主詞、動詞，或後面還有子句（… ended in 2022、… for members）都對不上。
+OPEN_API_NO_REG=re.compile(r"\s*free\s+API\s+access\s+without\s+regist(?:ration|ering)\s*(?:\(([^()]*)\))?\s*[.!]?\s*",re.I)
+# 括號補充若是在說已停止／以前／即將，或是在限縮範圍（sandbox data only、closed to …），不算。
+_NOTE_BAD=re.compile(r"\b(?:until|formerly|previously|was|were|end(?:s|ed|ing)?|discontinu\w+|retir\w+|remov\w+|deprecat\w+|soon|planned|beta|trial|only|launch\w*|coming|closed)\b",re.I)
 OPEN_API_POLITE=re.compile(r'polite\s+pool',re.I)
 # 官方只寫「公開 API」（NCBI、ClinicalTrials.gov），沒寫免金鑰也沒寫免費：只標開放對象，不宣稱免金鑰或免費額度。
 OPEN_API_PUBLIC=re.compile(r'publicapis?|publicly(?:accessible|available).{0,20}apis?',re.I)
@@ -161,6 +170,45 @@ OPEN_API_KEY_REQUIRED=re.compile(r"without\s+authentication,?\s+(?:(?!(?:not|nev
 _GONE=r"(?:no\s+longer\s+(?:available|offered|supported|exists?|provided|operat\w+|maintained)|not\s+available|unavailable|discontinued|retired|removed|deprecated|sunset(?:ted)?|phased\s+out|shut\s+down)"
 OPEN_API_POOL_GONE=re.compile(r"polite\s+pool\s+(?:\w+\s+){0,3}"+_GONE
     +r"|\b(?:no(?:\s+longer)?|not|without|\w+n't)\s+(?:\w+\s+){0,3}polite\s+pool",re.I)
+# 金鑰只用來提高速率＝不帶金鑰也能用。這是推論，不是原文明說，所以只認一種版面（見 key_raises_rate）：
+# 同一個區塊裡，前面有一句寫了速率數字而且沒提到金鑰／帳號／登入／憑證（不帶金鑰的基準），
+# 後面一句是「… increase the rate limit to N … (register for and) use an API key.」：動詞 increase、數字、句尾是 use an API key，
+# N 比基準大、時間單位相同。「To increase your rate limit, log in and request an API key」「By using an API key you agree …」
+# 「higher error rates when using an API key」「Higher rate limits come with an API key from …」句型都對不上。
+# 另有整頁守門：頁面上任何一段寫到金鑰／認證／帳號／會員是必要的、匿名存取已關閉，或出現付費字樣，免註冊與金鑰提高速率都不採用。
+_RATE_NUM=r'(?:\d[\d,]*(?:\.\d+)?|one|two|three|four|five|ten)'
+_RATE_UNIT=r'requests?\s*per\s*(?:second|minute|hour|day)'
+_W=r"(?:[\w'/-]+,?\s+)"
+OPEN_API_KEY_RAISES_RATE=re.compile(r"\bincrease\s+"+_W+r"{0,4}?(?:rates?|limits?)\s+"+_W+r"{0,3}?to\s+("+_RATE_NUM+r"\s*(?:"+_RATE_UNIT+r"|RPS|RPM|RPD)),?"
+    r"\s+"+_W+r"{0,6}?use\s+an\s+API\s+key\s*\.?\s*$",re.I)
+_CREDENTIAL=re.compile(r"\b(?:keys?|tokens?|accounts?|credentials?|log(?:ged|ging)?[\s-]*ins?|sign(?:ed|ing)?[\s-]*(?:in|up)|regist\w+|authenticat\w+|members?(?:hip)?|subscri\w+)\b",re.I)
+_TIER_WORDS=(r"\b(?:paid|paying|pay|pro|plus|business|enterprise|premium|(?<!non-)(?<!non)commercial|credit\s+card|payment|billing|billed|buy|purchas\w+|pricing|priced|plans?|tiers?|licen[cs]\w+|subscri\w+"
+    r"|elevated|verified|verif\w+|upgrad\w+|contact|approv\w+|appl(?:y|ication)\w*|partners?|member\w*|customers?|sponsor\w*|donat\w+|fees?|institution\w*)\b")
+_PAGE_PAID=r"\b(?:paid|paying|premium|enterprise|subscri\w+|upgrad\w+|purchas\w+|pricing|billing|billed|buy|(?:credit|payment)\s+card|(?:add|enter|provide)\s+a\s+card|payment\s+(?:method|details))\b"
+_KEYISH=r"(?:API\s+keys?|keys?|tokens?|accounts?|credentials|authenticat\w+|authori[sz]ation|regist\w+|sign(?:ing)?\s+up|log(?:ging)?\s*in|membership)"
+OPEN_API_PAGE_KEY_NEEDED=re.compile(
+    r"\b(?:API\s+)?keys?\s+(?:(?:is|are)\s+)?(?:now\s+)?(?:required|mandatory|needed|necessary)"
+    r"|\b(?:authentication|authori[sz]ation|registration|membership|(?:an?\s+)?(?:account|token|login|subscription))\s+(?:is\s+)?(?:now\s+)?(?:required|mandatory|needed|necessary)"
+    r"|\b(?:requires?|needs?|must\s+have)\s+(?:an?\s+|your\s+|valid\s+){0,2}(?:\w+\s+)?(?:(?:api\s+)?key|token|account|authentication|registration|membership|login|credentials)\b"
+    r"|\bmust\s+(?:[\w'-]+\s+){0,6}"+_KEYISH
+    +r"|\bsign(?:ing)?\s+up\b[^.]{0,80}\b(?:API\s+key|token|credentials)"
+    r"|\bto\s+(?:use|call|access|query)\s+(?:the|our|this)\s+(?:\w+\s+)?API\b[^.]{0,80}\b(?:API\s+key|accounts?|tokens?|credentials|sign\s+up|log\s*in)\b"
+    r"|\b(?:create|generate|obtain|get|request)\s+(?:an?|your)\s+(?:API\s+key|token)\s+(?:to\s+(?:use|access|call|start|begin|make|authenticate)|before|first)\b"
+    r"|\bwithout\s+(?:an?\s+)?(?:(?:API\s+)?key|token|account|regist\w+|authentication)\b,?[^.;]{0,60}?"+_REFUSED
+    +r"|\b(?:restricted|limited|available|open)\s+(?:only\s+)?to\s+(?:\w+\s+){0,3}(?:members|subscribers|customers|partners|institutions|registered|authenticated|approved)\b"
+    r"|\b(?:members|subscribers|customers|registered\s+users)[\s-]+only\b|\bunregistered\b[^.]{0,60}\b(?:not|never|cannot)\b"
+    r"|\b(?:not|never|no\s+longer|cannot\s+be)\s+(?:accessible|available|permitted|allowed|possible|usable|used|accessed|called)\s+(?:\w+\s+){0,3}without\s+(?:regist\w+|an?\s+(?:API\s+)?key|authentication)"
+    r"|\b(?:every|all|each)\s+(?:API\s+)?(?:requests?|calls?)\b[^.]{0,40}\b(?:API\s+key|token|authenticat\w+)|\b(?:API\s+key|token)\b[^.]{0,40}\b(?:every|all|each)\s+(?:API\s+)?(?:requests?|calls?)\b"
+    r"|\b(?:each|every|per)\s+(?:API\s+)?key\b|\b(?:API\s+)?keys?\s+(?:is|are)\s+(?:rate[\s-]*)?limited\b|\b40[13]\b|\bunauthori[sz]ed\b"
+    # 匿名存取已關閉／不服務匿名流量／沒帶金鑰的請求被擋／已登入才有。
+    r"|\banonymous\s+(?:access|use|usage|traffic|requests?|calls?|clients?)\s+(?:\w+\s+){0,3}(?:turned\s+off|switched\s+off|disabled|removed|discontinued|retired|blocked|rejected)"
+    r"|\b(?:not|never|no\s+longer|\w+n't)\s+(?:serve|accept|allow|support|permit)s?\s+anonymous\b"
+    r"|\b(?:omit|omitting|lack|lacking|missing|without)\s+(?:(?:the|an?|any|your|valid)\s+)?(?:(?:API\s+)?keys?|credentials|tokens?)\b[^.;]{0,40}\b(?:turned\s+(?:away|down)|receive|return|get)\b"
+    r"|\b(?:logged|signed)[\s-]+in\b"
+    # 沒帶金鑰的請求被拒（requests that do not include an API key are rejected）；端點「expects the X-Api-Key header」。
+    r"|\b(?:not|\w+n't)\s+(?:include|contain|carry|send|provide|supply|have)\s+(?:(?:the|an?|any|your|valid)\s+)?(?:(?:API\s+)?keys?|credentials|tokens?)\b[^.;]{0,60}?"+_REFUSED
+    +r"|\bexpects?\s+(?:\w+\s+){0,4}(?:X-)?(?:API[\s-]*)?(?:keys?|tokens?|credentials)\b"
+    r"|"+_PAGE_PAID,re.I)
 # 肯定字樣只認英文：本庫的開放 API 文件頁都是英文，卡片欄位本來就是固定的中文樣板，不必翻譯；
 # 中文的「免費方案／免費額度」加「請求／呼叫」在補助、課程、校園授權、獎項公告上到處都是，認了會誤標。
 # 中文頁因此不會得到開放 API 宣稱（與改動前相同）；中文的否定字樣仍保留，只會擋、不會觸發。
@@ -229,8 +277,54 @@ def clause_claims(units,positive,guard,also=None):
     return False
 
 
-def no_key_claim(units):
-    return clause_claims(units,OPEN_API_NO_KEY,None) or clause_claims(units,OPEN_API_NO_AUTH,OPEN_API_KEY_REQUIRED)
+# 「No registration is needed」「does not require an API key」是在說不必，整頁守門前先拿掉。
+_NOT_NEEDED=re.compile(r"\bno\s+(?:API\s+)?(?:keys?|registration|authentication|account|token|login)\s+(?:is\s+|are\s+)?(?:required|needed|necessary)"
+    r"|\b(?:not|never|no\s+longer|\w+n't)\s+(?:require|need)s?\s+(?:an?\s+|any\s+)?(?:API\s+)?(?:keys?|registration|authentication|account|token|login)\b",re.I)
+
+
+def page_sentences(blocks):
+    return [s for b in blocks or () for s in SENTENCE_END.split(b['text']) if s.strip()]
+
+
+def _rate_value(rate):
+    """「3 requests per second」「10 rps」→ (3.0, 's')；讀不出來回 None。"""
+    m=re.match(r'\s*('+_RATE_NUM+r')\s*(?:URL\s*)?(?:requests?\s*per\s*([smhd])|RP([SMD]))',rate,re.I)
+    if not m:return None
+    word={'one':1,'two':2,'three':3,'four':4,'five':5,'ten':10}.get(m.group(1).lower())
+    return (float(word if word else m.group(1).replace(',','')),(m.group(2) or m.group(3)).lower())
+
+
+def sentence_rates(sentence):
+    """(速率字樣, 所在子句)。數字後置的那種在否定句裡不算（「We no longer limit requests per second to 3」）。"""
+    for part in CLAUSE_END.split(sentence):
+        for m in API_RATE.finditer(part or ''):
+            if m.group(1):yield m.group(1),part
+            elif not _NEG.search(part[:m.start(3)]):yield f'{m.group(3)} {m.group(2)}',part
+
+
+def key_raises_rate(units):
+    """同一區塊：先有一句不提金鑰的速率（基準），後面一句寫帶金鑰提高到更大的數字。"""
+    baselines=[]
+    for sentence in unit_sentences(units):
+        m=OPEN_API_KEY_RAISES_RATE.search(sentence)
+        if m and not _NEG.search(sentence):
+            raised=_rate_value(m.group(1))
+            if raised and any(b[1]==raised[1] and b[0]<raised[0] for b in baselines):return True
+        elif not _CREDENTIAL.search(sentence) and not _NEG.search(sentence):
+            baselines+=[v for v in (_rate_value(rate) for rate,_ in sentence_rates(sentence)) if v]
+    return False
+
+
+def no_key_claim(units,blocks=None):
+    """blocks 是整頁的區塊：免註冊與「金鑰只提高速率」兩種宣稱要整頁都沒有金鑰必要／付費字樣才成立。"""
+    if clause_claims(units,OPEN_API_NO_KEY,None) or clause_claims(units,OPEN_API_NO_AUTH,OPEN_API_KEY_REQUIRED):return True
+    raw=' '.join(u['text'] for u in units)
+    # 整頁任何一段有中日韓文字就不啟用（中文頁可能用中文寫金鑰必要，英文守門看不到）。
+    if any(_CJK.search(b['text']) for b in (blocks or units)):return False
+    no_reg=OPEN_API_NO_REG.fullmatch(raw)
+    if not (no_reg and not (_NOTE_BAD.search(no_reg.group(1) or '') or _NEG.search(no_reg.group(1) or ''))) and not key_raises_rate(units):return False
+    page=page_sentences(blocks if blocks is not None else units)
+    return not any(OPEN_API_PAGE_KEY_NEEDED.search(_NOT_NEEDED.sub(' ',s)) or OPEN_API_KEY_REQUIRED.search(s) for s in page)
 
 
 def polite_pool_claim(units):
@@ -253,7 +347,7 @@ def open_api_clause(blocks):
     """開放研究／免費層 API 資格：僅認公開正文裡明確寫到免金鑰、禮貌池、開放存取或免費層／速率規範的段落。"""
     for clause,units in safe_units(blocks):
         if units[0].get('kind')=='heading':continue
-        if no_key_claim(units) or polite_pool_claim(units):
+        if no_key_claim(units,blocks) or polite_pool_claim(units):
             return {'text':'公開開放之研究／書目 API（基本查詢免金鑰或採禮貌池，免限學生身分）；實際速率、授權與註冊條件請核對來源',
                     'degrees':[],'units':units,'kind':'eligibility_clause'}
     for clause,units in safe_units(blocks):
@@ -267,6 +361,16 @@ def open_api_clause(blocks):
             return {'text':'公開之研究／書目 API（免限學生身分）；金鑰、速率與條款請核對來源',
                     'degrees':[],'units':units,'kind':'eligibility_clause'}
     return None
+
+
+# 數字寫在後面的只認一種句型：「… limits (the number of) requests per second (rps) to 3」，數字後面就是子句結尾。
+# 「grew requests per day to 5 million」「restrict requests per minute to 100 during incidents」「the limit on requests per second to 3 of our mirrors」不算。
+RATE_PRE=re.compile(r'(?<![\d.,])('+_RATE_NUM+r'\s*(?:URL\s*)?(?:'+_RATE_UNIT+r'|RPS|RPM|RPD))\b',re.I)
+API_RATE=re.compile(RATE_PRE.pattern
+    +r'|\blimits?\s+(?:the\s+number\s+of\s+)?('+_RATE_UNIT+r')(?:\s*\([^()]{0,12}\))?\s+to\s+('+_RATE_NUM+r')\b(?=\s*[.!]?\s*$)',re.I)
+# 第二個速率只在它自己的子句寫到 API key 時才列（匿名與帶金鑰兩個數字）；子句講的是別的對象（方案、會員、贊助者、機構、合約）就不列。
+RATE_WITH_KEY=re.compile(r'\bAPI\s+keys?\b',re.I)
+RATE_AUDIENCE=re.compile(_TIER_WORDS+r"|\b(?:accounts?|backers?|organi[sz]ations?|supporters?|contracts?|gold|silver|platinum|teams?|staff)\b",re.I)
 
 
 def discover_api_quota(blocks):
@@ -285,14 +389,21 @@ def discover_api_quota(blocks):
         if neurons:
             add(f'免費額度：每日 {neurons.group(1)} Neurons（詳見來源）',units)
         # 數字要整個取：「1.5 requests per second」不能只取到 5。
-        rate=re.search(r'(?<![\d.,])((?:\d[\d,]*(?:\.\d+)?|one|two|three|four|five|ten)\s*(?:URL\s*)?(?:requests?\s*per\s*(?:second|minute|hour|day)|RPS|RPM|RPD))\b',raw,re.I)
-        if rate:
-            add(f'速率限制提及 {rate.group(1)}（詳見來源原文與各端點條件）',units)
+        # 數字寫在後面的（「limits requests per second (rps) to 3」）也認；同一段最多列兩個速率（匿名與帶金鑰）。
+        first=RATE_PRE.search(raw);rates=[]
+        if not _CJK.search(raw):
+            for sentence in unit_sentences(units):
+                for rate,part in sentence_rates(sentence):
+                    if rate not in rates and (not rates or (RATE_WITH_KEY.search(part) and not RATE_AUDIENCE.search(part) and not _NEG.search(part))):
+                        rates.append(rate)
+        if first and not rates:rates=[first.group(1)]
+        if rates:
+            add(f'速率限制提及 {"、".join(rates[:2])}（詳見來源原文與各端點條件）',units)
     for _,units in safe_units(blocks):
         if len(parts)>=2:break
         if units[0].get('kind')=='heading':continue
         raw=' '.join(u['text'] for u in units)
-        if no_key_claim(units):
+        if no_key_claim(units,blocks):
             add('免金鑰即可進行基本公開查詢（詳見來源）',units)
         elif polite_pool_claim(units):
             add('公開免費存取，請求附 email 可進入 Polite Pool 提升速率（詳見來源）',units)
