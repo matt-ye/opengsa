@@ -69,6 +69,11 @@ class RetireCandidatesTests(unittest.TestCase):
         after = read(self.root / "data/source-chain-batches/batch-registry.json")
         self.assertEqual(after["total_schemes_covered"], before["total_schemes_covered"] - 1)
         self.assertEqual(after["total_documents"], sum(e["documents"] for e in after["batches"]))
+        # 資訊鏈索引跟著卡片檔走，check_data 才不會擋（candidate_snapshot_changed）。
+        from scripts.scan_sources import digest
+        index = read(self.root / "data/source-chain-index.json")
+        self.assertEqual(index["candidate_sha256"], digest(read(self.root / index["candidate_file"])))
+        self.assertNotIn(self.card_id, [i for p in index["programs"] for i in p["candidate_ids"]])
 
     def test_hand_card_source_leaves_the_schedule_and_the_intake(self):
         retire([self.lone["candidate_id"]], self.root)
