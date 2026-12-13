@@ -21,7 +21,7 @@
   - 全教育階段 7 級 `eligibility.degrees` 規格、萃取器、靜態頁與前端標籤已完成統一（PR #164）；既有來源摘要於後續重掃／重萃時自動補齊學歷欄位。
   - `create_model_adapter_from_env()` 已串接已核對之免費模型能力規格（`model_limits`）與保守 token 估算器，未驗證模型仍預設拒絕呼叫（PR #165）。
   - 階段 B-3 已擴充 `labelled_date_clause()` 與英文／擴充中文截止日與區間解析、將 `data/discovery-queries.json` 擴充至 32 組四軌查詢（PR #174）。
-  - Issue `#130` 已勾選之澎科大 U033、勤益 U034、靜宜 U047 與慈濟 U054（`www.tcu.edu.tw`）已納入 `allowed_hosts` 與 `data/entry-pages.json`；本輪併入 Issue `#172` 已勾選之 46 筆安全網域來源（排除共用主機 `sites.google.com`），全庫由 242 筆擴增至 274 筆來源摘要。
+  - Issue `#130` 已勾選之澎科大 U033、勤益 U034、靜宜 U047 與慈濟 U054（`www.tcu.edu.tw`）已納入 `allowed_hosts` 與 `data/entry-pages.json`；Issue `#172` 兩批（2026-12-02 內文、2026-12-06 留言）共勾選 108 筆：PR #176 已把內文批 7 筆勾選網址登記為來源並由其子頁產出 32 張卡；核可 PR（data/issue-172-intake）再登記 67 筆為啟用來源（新增 39 個 `allowed_hosts`），卡片待排程掃描產出；其餘 34 筆排除（黑名單／共用主機／非官方彙整站、robots 不允許或無法判讀、403 或連不上、同頁重複），清單見該 PR。
   - 後續擴展：啟用受控免費 LLM 局部補抽提升明確截止日覆蓋率，並持續透過 `Web source discovery` 擴充 K-12 法定／基金會、AI 學術算力與國外雙邊／頂會獎學金（Issue `#172` 第 151 筆以內未勾選或後續排程發現項目待續）。
 - **階段 C（SEO/AEO/GEO 與 UI 瘦身）**：
   - 階段 C-1 已於 `build_pages.py`／`build_site.py` 修復全站過長與重複 `<title>`、新增 6 個靜態主題／近期截止專頁，並補齊方案頁 `dateModified`、首段結論與相關方案內部連結（PR #166）。
