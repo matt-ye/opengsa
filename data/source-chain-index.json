@@ -2,7 +2,7 @@
   "schema_version": "source-chain-index-1",
   "as_of": "2026-12-13",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "4ccebcf293a64fcf2b96c4c8c24e32b0844bcac492c8afe2d37a3ab4607a4a67",
+  "candidate_sha256": "b656e60940c998d6b13a6b626f1d1831c513cdfb393d24118c64522fdf5a5fe2",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
@@ -1300,20 +1300,6 @@
       "audited_batch": null
     },
     {
-      "key": "discovery-d8f9537ccf3b6e18b",
-      "title": "社團法人中華佛教善緣慈善會高中職專、大、碩【誌善】清寒學生進步獎學金",
-      "candidate_ids": [
-        "cand-discovery-d8f9537ccf3b6e18b-ded7c8cd"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
       "key": "discovery-issue-374f1e978f0b",
       "title": "南投市學生獎助學金發給實施要點",
       "candidate_ids": [
@@ -1459,76 +1445,6 @@
       "title": "115學年度中華電信方賢齊先生獎學金開放申請囉!!",
       "candidate_ids": [
         "cand-discovery-d99ba8e3f9603e40f-75f8ff4d"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-d882feb6feb91ce74",
-      "title": "本校精進校務經營計畫學業優秀獎助學金(具低收、中低收入證明者及其他)",
-      "candidate_ids": [
-        "cand-discovery-d882feb6feb91ce74-d556dc0f"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-db2fed31265894299",
-      "title": "115-1 台北市東莞同鄉會-114學年度獎學金(截止日11/30)",
-      "candidate_ids": [
-        "cand-discovery-db2fed31265894299-21f7c619"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-d93da1f20365dd9d5",
-      "title": "115-1 全國台南一中校友總會-母校畢業校友目前就讀各大學系所之獎助學金(截止日11/30)",
-      "candidate_ids": [
-        "cand-discovery-d93da1f20365dd9d5-8d159158"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-dcc5647da1616508c",
-      "title": "115-1 社團法人台灣癲癇之友協會-115年新光鋼添澄癲癇之友獎助學金(截止日11/30)",
-      "candidate_ids": [
-        "cand-discovery-dcc5647da1616508c-e962137a"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-d24a8faa322e17142",
-      "title": "115-1 社團法人中華佛教善緣慈善會-高中職專、大、碩【誌善】清寒學生進步獎學金(截止日11/13)",
-      "candidate_ids": [
-        "cand-discovery-d24a8faa322e17142-e9f3e0bc"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -2384,20 +2300,6 @@
       "title": "「中原大學清寒優秀學生勵學獎學金實施辦法與意願書」",
       "candidate_ids": [
         "cand-discovery-d2a53da2cfc4acb3d-4e7a4c06"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-dd4c25ed2dab836dc",
-      "title": "「114學年度第一學期韌世代獎助學金」申請辦法",
-      "candidate_ids": [
-        "cand-discovery-dd4c25ed2dab836dc-4b73b6cc"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],

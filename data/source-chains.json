@@ -2072,12 +2072,6 @@
       "historical_baseline_allowed": true
     },
     {
-      "candidate_id": "cand-discovery-d8f9537ccf3b6e18b-ded7c8cd",
-      "program_key": "discovery-d8f9537ccf3b6e18b",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
       "candidate_id": "cand-discovery-issue-374f1e978f0b-892264ea",
       "program_key": "discovery-issue-374f1e978f0b",
       "phase": "all",
@@ -2146,36 +2140,6 @@
     {
       "candidate_id": "cand-discovery-d99ba8e3f9603e40f-75f8ff4d",
       "program_key": "discovery-d99ba8e3f9603e40f",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-discovery-d882feb6feb91ce74-d556dc0f",
-      "program_key": "discovery-d882feb6feb91ce74",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-discovery-db2fed31265894299-21f7c619",
-      "program_key": "discovery-db2fed31265894299",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-discovery-d93da1f20365dd9d5-8d159158",
-      "program_key": "discovery-d93da1f20365dd9d5",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-discovery-dcc5647da1616508c-e962137a",
-      "program_key": "discovery-dcc5647da1616508c",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-discovery-d24a8faa322e17142-e9f3e0bc",
-      "program_key": "discovery-d24a8faa322e17142",
       "phase": "all",
       "historical_baseline_allowed": true
     },
@@ -2572,12 +2536,6 @@
     {
       "candidate_id": "cand-discovery-d2a53da2cfc4acb3d-4e7a4c06",
       "program_key": "discovery-d2a53da2cfc4acb3d",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-discovery-dd4c25ed2dab836dc-4b73b6cc",
-      "program_key": "discovery-dd4c25ed2dab836dc",
       "phase": "all",
       "historical_baseline_allowed": true
     },

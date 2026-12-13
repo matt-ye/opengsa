@@ -5659,12 +5659,12 @@
       "required_markers": [],
       "pdf_include": [],
       "max_pdfs": 0,
-      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁已無法找到同一則公告（列表頁網址亦 404），找不到現行頁面。已有流程卡，停用前須由 owner 決定撤卡，故暫保持啟用。",
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁已無法找到同一則公告（列表頁網址亦 404），找不到現行頁面。2026-12-13 owner 決定撤卡並停用：公告頁 HTTP 404、公告已下架，排程不再掃描；對應流程卡已用 scripts/retire_candidates.py 撤下。",
       "evidence_mode": "short_excerpt",
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-issue-374f1e978f0b",
@@ -5884,12 +5884,12 @@
       "required_markers": [],
       "pdf_include": [],
       "max_pdfs": 0,
-      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁找不到同一則公告，無法確認現行頁面。已有流程卡，停用前須由 owner 決定撤卡，故暫保持啟用。",
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁找不到同一則公告，無法確認現行頁面。2026-12-13 owner 決定撤卡並停用：公告頁 HTTP 404、公告已下架，排程不再掃描；對應流程卡已用 scripts/retire_candidates.py 撤下。",
       "evidence_mode": "hash_only",
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-db2fed31265894299",
@@ -5899,12 +5899,12 @@
       "required_markers": [],
       "pdf_include": [],
       "max_pdfs": 0,
-      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁已無此則公告，找不到現行頁面。已有流程卡，停用前須由 owner 決定撤卡，故暫保持啟用。",
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁已無此則公告，找不到現行頁面。2026-12-13 owner 決定撤卡並停用：公告頁 HTTP 404、公告已下架，排程不再掃描；對應流程卡已用 scripts/retire_candidates.py 撤下。",
       "evidence_mode": "hash_only",
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-d93da1f20365dd9d5",
@@ -5914,12 +5914,12 @@
       "required_markers": [],
       "pdf_include": [],
       "max_pdfs": 0,
-      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁已無此則公告，找不到現行頁面。已有流程卡，停用前須由 owner 決定撤卡，故暫保持啟用。",
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁已無此則公告，找不到現行頁面。2026-12-13 owner 決定撤卡並停用：公告頁 HTTP 404、公告已下架，排程不再掃描；對應流程卡已用 scripts/retire_candidates.py 撤下。",
       "evidence_mode": "hash_only",
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-dcc5647da1616508c",
@@ -5929,12 +5929,12 @@
       "required_markers": [],
       "pdf_include": [],
       "max_pdfs": 0,
-      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁已無此則公告，找不到現行頁面。已有流程卡，停用前須由 owner 決定撤卡，故暫保持啟用。",
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁已無此則公告，找不到現行頁面。2026-12-13 owner 決定撤卡並停用：公告頁 HTTP 404、公告已下架，排程不再掃描；對應流程卡已用 scripts/retire_candidates.py 撤下。",
       "evidence_mode": "hash_only",
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-d24a8faa322e17142",
@@ -5944,12 +5944,12 @@
       "required_markers": [],
       "pdf_include": [],
       "max_pdfs": 0,
-      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁已無此則公告，找不到現行頁面。已有流程卡，停用前須由 owner 決定撤卡，故暫保持啟用。",
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：原公告頁回 HTTP 404，同站公告列表第 1 頁已無此則公告，找不到現行頁面。2026-12-13 owner 決定撤卡並停用：公告頁 HTTP 404、公告已下架，排程不再掃描；對應流程卡已用 scripts/retire_candidates.py 撤下。",
       "evidence_mode": "hash_only",
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-d0e185fee797c8aeb",
@@ -6859,12 +6859,12 @@
       "required_markers": [],
       "pdf_include": [],
       "max_pdfs": 0,
-      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：主機對自動抓取回 HTTP 403，依規則不繞過、不換身分重試。已有流程卡，停用前須由 owner 決定撤卡，故暫保持啟用。",
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。2026-12-13 確認：主機對自動抓取回 HTTP 403，依規則不繞過、不換身分重試。2026-12-13 owner 決定撤卡並停用：主機回 HTTP 403，排程不再掃描；對應流程卡已用 scripts/retire_candidates.py 撤下。",
       "evidence_mode": "short_excerpt",
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-issue-7da91ea93707",
