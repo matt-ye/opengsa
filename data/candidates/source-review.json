@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0-candidate",
-  "generated_at": "2026-12-12T20:19:08+00:00",
+  "generated_at": "2026-12-13T03:58:20+00:00",
   "as_of": "2026-12-13",
   "timezone": "Asia/Taipei",
   "model_enabled": false,
@@ -90640,6 +90640,530 @@
         "errors": [],
         "warnings": [
           "coverage_gap:cycle_year_unknown",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:benefit",
+          "coverage_gap:unextracted:compatibility",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-issue-216-mofa-civil-exchange-rule-dd5506ce",
+      "opportunity_id": "issue-216-mofa-civil-exchange-rule",
+      "program_key": "issue-216-mofa-civil-exchange-rule",
+      "title": "外交部補助民間團體從事國際交流及活動要點",
+      "category": "international_conference",
+      "resource_kind": "travel_grant",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "academic_year",
+        "label": "待確認學年度",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [
+          {
+            "field": "compatibility",
+            "operator": "prohibit",
+            "text": "原文含不得重複請領或同年度不得再申請之限制",
+            "refs": [
+              {
+                "source": "issue-216-mofa-civil-exchange-rule",
+                "locator": "#ctl00_cp_content_divLawContent08 / text-block 10"
+              }
+            ]
+          }
+        ],
+        "identity": {
+          "text": "身分條件請至來源定位核對",
+          "refs": [
+            {
+              "source": "issue-216-mofa-civil-exchange-rule",
+              "locator": "#ctl00_cp_content_divLawContent08 / text-block 1"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "獎勵金新臺幣1,000,000元。",
+        "items": [
+          {
+            "branch_or_tier": null,
+            "amount_min": 1000000,
+            "amount_max": 1000000,
+            "currency": "TWD",
+            "unit": "lump_sum",
+            "basis": "fixed",
+            "duration_months_min": null,
+            "duration_months_max": null,
+            "tax_note": null,
+            "refs": [
+              {
+                "source": "issue-216-mofa-civil-exchange-rule",
+                "locator": "#ctl00_cp_content_divLawContent08 / text-block 33"
+              }
+            ]
+          }
+        ],
+        "refs": [
+          {
+            "source": "issue-216-mofa-civil-exchange-rule",
+            "locator": "#ctl00_cp_content_divLawContent08 / text-block 33"
+          }
+        ]
+      },
+      "compatibility": {
+        "mode": "conditional",
+        "prohibited_schemes": [
+          "同年度同性質或其他限制方案（依辦法條文核對）"
+        ],
+        "overlap_period_rule": "支領期間或同年度會議不得重複請領規定之互斥項目",
+        "note": "原文載有重複請領、同年度申請次數或經費分攤限制；跨方案兼領仍須逐案雙邊核對。",
+        "refs": [
+          {
+            "source": "issue-216-mofa-civil-exchange-rule",
+            "locator": "#ctl00_cp_content_divLawContent08 / text-block 10"
+          }
+        ]
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "issue-216-mofa-civil-exchange-rule",
+                "locator": "#ctl00_cp_content_divLawContent08 / text-block 1"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-13",
+        "reason": "尚無足以確認學生收件窗口的資料。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "issue-216-mofa-civil-exchange-rule",
+        "revision_id": "dd5506ced40c0bb4699334a25758e49941b19f19c972c9f215e853a3f0b4e6da",
+        "url": "https://law.mofa.gov.tw/LawContent.aspx?id=FL037920",
+        "observed_at": "2026-12-13T03:58:14+00:00",
+        "evidence_mode": "short_excerpt",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "04de8547a7de685e903e66cc885e3595c36584f9ab521414772090bfa8b46423"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "issue-216-mofa-civil-exchange-rule",
+          "revision_id": "dd5506ced40c0bb4699334a25758e49941b19f19c972c9f215e853a3f0b4e6da",
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "一、外交部（以下簡稱本部）為協助民間團體及機構參加或舉辦國際交流及與國際事務有關之會議或活動，特訂定本要點。",
+          "excerpt_sha256": "4d27f7a0976afaa474418140e92972a4096c0cf3115de4b91f63e2d729f235d6",
+          "source_block_sha256": "4d27f7a0976afaa474418140e92972a4096c0cf3115de4b91f63e2d729f235d6",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "compatibility",
+          "source": "issue-216-mofa-civil-exchange-rule",
+          "revision_id": "dd5506ced40c0bb4699334a25758e49941b19f19c972c9f215e853a3f0b4e6da",
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 10",
+          "evidence_mode": "hash_only",
+          "excerpt": null,
+          "excerpt_sha256": "92353f16a9f083a3ead6fb6c2664387327fba01feac84199b8206cf9bb359ef4",
+          "source_block_sha256": "92353f16a9f083a3ead6fb6c2664387327fba01feac84199b8206cf9bb359ef4",
+          "extraction_method": "deterministic_rule"
+        },
+        {
+          "field_path": "benefit.items/0",
+          "source": "issue-216-mofa-civil-exchange-rule",
+          "revision_id": "dd5506ced40c0bb4699334a25758e49941b19f19c972c9f215e853a3f0b4e6da",
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 33",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "（二）同一年度，同一申請補助團體之總補助額度超過新臺幣一百萬元。",
+          "excerpt_sha256": "c6fbdb914efe8db009eb2cbe64da685666692b4ac79ac4e017a78dfa66e827f5",
+          "source_block_sha256": "c6fbdb914efe8db009eb2cbe64da685666692b4ac79ac4e017a78dfa66e827f5",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-13T03:58:20+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:cycle_year_unknown",
+          "coverage_gap:eligibility.identity_not_extracted",
+          "coverage_gap:unextracted:schedule.application_start",
+          "coverage_gap:unextracted:schedule.student_deadline",
+          "coverage_gap:unextracted:application_method"
+        ],
+        "audit_findings": []
+      },
+      "review": {
+        "status": "pending",
+        "editor": "extractor-1.12.1",
+        "independent_reviewer": null,
+        "reviewed_on": null,
+        "ledger_action": "unreviewed",
+        "promotion_ready": false
+      },
+      "application_method": {
+        "mode": "unknown",
+        "channels": [],
+        "paper_delivery": "unknown",
+        "handwritten_signature": "unknown",
+        "deadline_basis": "unknown",
+        "note": "須核對申請、補件與核銷各步驟；線上報名不等於全程免紙本",
+        "refs": []
+      },
+      "field_applicability": {}
+    },
+    {
+      "candidate_id": "cand-issue-216-mofa-overseas-grant-rule-5b853f99",
+      "opportunity_id": "issue-216-mofa-overseas-grant-rule",
+      "program_key": "issue-216-mofa-overseas-grant-rule",
+      "title": "外交部及駐外館處補（捐）助海外機構、團體及個人作業要點",
+      "category": "international_conference",
+      "resource_kind": "travel_grant",
+      "scope": "nationwide",
+      "cycle": {
+        "kind": "policy_snapshot",
+        "label": "制度快照；版本依原文核對",
+        "year_system": "unknown",
+        "year": null,
+        "term_or_round": null,
+        "branch": null
+      },
+      "participants": {
+        "applicant": "unknown",
+        "beneficiary": "unknown",
+        "awardee": "unknown",
+        "payee": "unknown"
+      },
+      "institution_scope": {
+        "school": "unknown",
+        "college": null,
+        "department": null
+      },
+      "organizations": {
+        "funder": {
+          "text": "待查",
+          "refs": []
+        },
+        "announcer": {
+          "text": "待查",
+          "refs": []
+        },
+        "receiver": {
+          "text": "待查",
+          "refs": []
+        }
+      },
+      "eligibility": {
+        "degrees": [],
+        "institution": "unknown",
+        "nationality": "unknown",
+        "employment_status": "unknown",
+        "year_limit": {
+          "mode": "unknown",
+          "min": null,
+          "max": null,
+          "assessed_at": null,
+          "refs": []
+        },
+        "candidate": {
+          "mode": "unknown",
+          "assessed_at": null,
+          "refs": []
+        },
+        "graduation_requirement": "unknown",
+        "prior_funding_rule": "unknown",
+        "negated_conditions": [],
+        "identity": {
+          "text": "身分條件請至來源定位核對",
+          "refs": [
+            {
+              "source": "issue-216-mofa-overseas-grant-rule",
+              "locator": "#ctl00_cp_content_divLawContent08 / text-block 1"
+            }
+          ]
+        },
+        "other_conditions": []
+      },
+      "benefit": {
+        "summary": "金額請見來源",
+        "items": [],
+        "refs": []
+      },
+      "compatibility": {
+        "mode": "unknown",
+        "prohibited_schemes": [],
+        "overlap_period_rule": null,
+        "note": "須查雙方方案及重疊期間，未明示不代表可兼領。",
+        "refs": []
+      },
+      "hardship": {
+        "mode": "unknown",
+        "note": "未完成清寒限定條文查核。",
+        "refs": []
+      },
+      "schedule": {
+        "application_start": {
+          "kind": "unknown",
+          "value": null,
+          "timezone": "Asia/Taipei",
+          "note": "未記錄明確申請起日"
+        },
+        "steps": [
+          {
+            "actor": "student",
+            "action": "依公告規定申請",
+            "deadline": {
+              "kind": "unknown",
+              "value": null,
+              "timezone": "Asia/Taipei",
+              "note": "待確認"
+            },
+            "refs": [
+              {
+                "source": "issue-216-mofa-overseas-grant-rule",
+                "locator": "#ctl00_cp_content_divLawContent08 / text-block 1"
+              }
+            ]
+          }
+        ],
+        "result_date": {
+          "kind": "unknown",
+          "certainty": "unknown",
+          "value": null,
+          "end_value": null,
+          "timezone": "Asia/Taipei",
+          "note": "官方未公告明確結果公布日",
+          "refs": []
+        },
+        "relative_rule": {
+          "rule_type": "none",
+          "anchor_event": null,
+          "agency_rule": null,
+          "student_rule": null,
+          "supplement_rule": null,
+          "holiday_policy": "not_specified",
+          "calendar_status": "not_applicable"
+        }
+      },
+      "application": {
+        "state": "unknown",
+        "as_of": "2026-12-13",
+        "reason": "尚無足以確認學生收件窗口的資料。",
+        "refs": []
+      },
+      "policy_version": {
+        "promulgated_on": null,
+        "amended_on": null,
+        "effective_from": null,
+        "effective_to": null,
+        "note": "法規版本與生效日待覆核；修正日不自動當作生效日。",
+        "refs": []
+      },
+      "source_metadata": {
+        "source_id": "issue-216-mofa-overseas-grant-rule",
+        "revision_id": "5b853f992f1b50ed6ecbccb1ecdba3e94ab1169b2187db51b2287cbf735365b1",
+        "url": "https://law.mofa.gov.tw/LawContent.aspx?id=GL000033",
+        "observed_at": "2026-12-13T03:58:14+00:00",
+        "evidence_mode": "short_excerpt",
+        "context_sufficiency": "in_memory_full_blocks",
+        "extractor_version": "extractor-1.12.1",
+        "adapter_used": "deterministic_rule",
+        "prompt_version": null,
+        "normalizer_version": "document-ir-2",
+        "prepared_document_sha256": "17826e9030ed4d4da188924ca2f838835b5b1572386b3e97b371be74600f904c"
+      },
+      "field_evidence": [
+        {
+          "field_path": "eligibility.identity",
+          "source": "issue-216-mofa-overseas-grant-rule",
+          "revision_id": "5b853f992f1b50ed6ecbccb1ecdba3e94ab1169b2187db51b2287cbf735365b1",
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 1",
+          "evidence_mode": "short_excerpt",
+          "excerpt": "一、外交部（以下簡稱本部）及駐外館處為協助海外機構、團體及友我人",
+          "excerpt_sha256": "71451c3c8187aeb1400f53f734962cc7c233afb2d6f486c273e40e49fc604700",
+          "source_block_sha256": "71451c3c8187aeb1400f53f734962cc7c233afb2d6f486c273e40e49fc604700",
+          "extraction_method": "deterministic_rule"
+        }
+      ],
+      "gaps_and_conflicts": {
+        "missing_fields": [
+          "unextracted:schedule.application_start",
+          "unextracted:schedule.student_deadline",
+          "unextracted:benefit",
+          "unextracted:compatibility",
+          "unextracted:application_method"
+        ],
+        "conflicts": [],
+        "open_questions": [
+          "指定非原編輯者獨立覆核重大欄位（資格、金額、期限、兼領、法源版本）。"
+        ]
+      },
+      "evidence_status": "sufficient_for_draft",
+      "verification": {
+        "status": "passed_with_gaps",
+        "verifier_version": "verifier-1.4.0",
+        "checked_at": "2026-12-13T03:58:20+00:00",
+        "model_self_claim_ignored": true,
+        "checks": {
+          "schema_valid": true,
+          "evidence_supported": true,
+          "date_and_amount_units_valid": true,
+          "no_year_or_branch_mixing": true,
+          "negation_and_roles_valid": true,
+          "no_unresolved_conflicts": true,
+          "coverage_ok": false
+        },
+        "errors": [],
+        "warnings": [
+          "coverage_gap:fewer_than_2_field_evidence_entries",
+          "coverage_gap:eligibility.identity_not_extracted",
           "coverage_gap:unextracted:schedule.application_start",
           "coverage_gap:unextracted:schedule.student_deadline",
           "coverage_gap:unextracted:benefit",

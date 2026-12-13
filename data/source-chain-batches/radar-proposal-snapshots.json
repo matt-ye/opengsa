@@ -1,6 +1,6 @@
 {
   "schema_version": "source-chain-1",
-  "generated_at": "2026-12-12T20:19:08+00:00",
+  "generated_at": "2026-12-13T03:58:20+00:00",
   "model_calls": 0,
   "official_data_modified": false,
   "documents": [
@@ -4300,6 +4300,34 @@
       "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-api-pubmed-eutilities-c86679e2"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-2aa8481c03f99d1fc8131527",
+      "url": "https://law.mofa.gov.tw/LawContent.aspx?id=FL037920",
+      "format": "html",
+      "revision_id": "dd5506ced40c0bb4699334a25758e49941b19f19c972c9f215e853a3f0b4e6da",
+      "observed_at": "2026-12-13T03:58:14+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-issue-216-mofa-civil-exchange-rule-dd5506ce"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-ed501233a21400b0e4990988",
+      "url": "https://law.mofa.gov.tw/LawContent.aspx?id=GL000033",
+      "format": "html",
+      "revision_id": "5b853f992f1b50ed6ecbccb1ecdba3e94ab1169b2187db51b2287cbf735365b1",
+      "observed_at": "2026-12-13T03:58:14+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-issue-216-mofa-overseas-grant-rule-5b853f99"
       ],
       "events": [],
       "links": []

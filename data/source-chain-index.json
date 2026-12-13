@@ -2,7 +2,7 @@
   "schema_version": "source-chain-index-1",
   "as_of": "2026-12-13",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "4ccebcf293a64fcf2b96c4c8c24e32b0844bcac492c8afe2d37a3ab4607a4a67",
+  "candidate_sha256": "e2bbd9198cfb120054c57cfb3c211abee6b6cb88608364af13ea814b04c3e872",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
@@ -4319,6 +4319,34 @@
       ],
       "rules": [],
       "audited_batch": null
+    },
+    {
+      "key": "issue-216-mofa-civil-exchange-rule",
+      "title": "外交部補助民間團體從事國際交流及活動要點",
+      "candidate_ids": [
+        "cand-issue-216-mofa-civil-exchange-rule-dd5506ce"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "issue-216-mofa-overseas-grant-rule",
+      "title": "外交部及駐外館處補（捐）助海外機構、團體及個人作業要點",
+      "candidate_ids": [
+        "cand-issue-216-mofa-overseas-grant-rule-5b853f99"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
     }
   ],
   "included_links": [
@@ -4382,6 +4410,7 @@
     "第一批以13方案／19候選為基線；本次為64份候選文件／58組暫定方案，未完成跨URL語義別名整併。",
     "batch-01僅表示原第一批3方案的資訊鏈規則；全原始URL盤查見original-source-verification.json。",
     "全部規則與候選維持pending，不是人工發布核准。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",

@@ -3450,6 +3450,18 @@
       "program_key": "api-pubmed-eutilities",
       "phase": "all",
       "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-issue-216-mofa-civil-exchange-rule-dd5506ce",
+      "program_key": "issue-216-mofa-civil-exchange-rule",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-issue-216-mofa-overseas-grant-rule-5b853f99",
+      "program_key": "issue-216-mofa-overseas-grant-rule",
+      "phase": "all",
+      "historical_baseline_allowed": true
     }
   ],
   "http_requests": 15,

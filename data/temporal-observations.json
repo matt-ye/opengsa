@@ -406,6 +406,15 @@
         "https://support.nlm.nih.gov/kbArticle/?pn=KA-05317"
       ],
       "observed_at": "2026-12-12T20:19:08+00:00"
+    },
+    {
+      "http_requests": 0,
+      "kind": "same_round",
+      "attempted_urls": [
+        "https://law.mofa.gov.tw/LawContent.aspx?id=FL037920",
+        "https://law.mofa.gov.tw/LawContent.aspx?id=GL000033"
+      ],
+      "observed_at": "2026-12-13T03:58:20+00:00"
     }
   ],
   "records": {
@@ -60624,6 +60633,415 @@
       "diagnostics": [],
       "undetermined_subkind": "no_schedule_in_document",
       "candidate_sha256": "04431508b8db4ebe29ad5a07df2b25bea62373d651efc1ec4b5919943de6bd00"
+    },
+    "cand-issue-216-mofa-civil-exchange-rule-dd5506ce": {
+      "url": "https://law.mofa.gov.tw/LawContent.aspx?id=FL037920",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-13T03:58:14+00:00",
+      "raw_sha256": "bfccf660bd9dbe9c80ae780594a7ffc29aef2ea699c78d50ba6bf8c6b64b1560",
+      "revision_id": "427e54bd3191bacad0592e9e994e05575ba578c6a9e2ecde6aafa0bcce011d7f",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "dd5506ced40c0bb4699334a25758e49941b19f19c972c9f215e853a3f0b4e6da",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 3",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 4",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 5 + #ctl00_cp_content_divLawContent08 / text-block 6",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 9 + #ctl00_cp_content_divLawContent08 / text-block 10",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 10",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 12",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 13",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 16",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 17",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 24",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 25 + #ctl00_cp_content_divLawContent08 / text-block 26",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 26",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 27",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 29",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 30",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 32",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 33",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 36",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 44",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 46",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "unparsed_timing_clause",
+      "candidate_sha256": "f7e8f534b2ee073d44c59ad09db71deb8c7195a857290f13b0c9c00c71f6cb2e"
+    },
+    "cand-issue-216-mofa-overseas-grant-rule-5b853f99": {
+      "url": "https://law.mofa.gov.tw/LawContent.aspx?id=GL000033",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-13T03:58:14+00:00",
+      "raw_sha256": "bc71e290fc16d50eaca42883dd4770b967200e0a98cda46521d6d59115eb51bf",
+      "revision_id": "b0b0c90cdac566398fcb1b18654b1afefd372ac6b844b078ede5d4d002fe7be7",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "5b853f992f1b50ed6ecbccb1ecdba3e94ab1169b2187db51b2287cbf735365b1",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "reference",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": []
+      },
+      "diagnostics": [
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 26",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 27 + #ctl00_cp_content_divLawContent08 / text-block 28",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 28",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 29 + #ctl00_cp_content_divLawContent08 / text-block 30",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 30",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 42 + #ctl00_cp_content_divLawContent08 / text-block 43",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "#ctl00_cp_content_divLawContent08 / text-block 47 + #ctl00_cp_content_divLawContent08 / text-block 48",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "candidate_sha256": "69f3897fe267096eb514b9883b7d845a6d65dda06a93da27028d715362b08dda"
     }
   },
   "baseline": {

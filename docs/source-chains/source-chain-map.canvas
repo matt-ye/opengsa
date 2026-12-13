@@ -6531,6 +6531,46 @@
       "text": "### PubMed／NCBI E-utilities（Entrez 程式介面）\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-12\n\n[來源網站](https://support.nlm.nih.gov/kbArticle/?pn=KA-05317)\n\n`doc-fa32ccffdf15a5a848b9a409`"
     },
     {
+      "id": "704f0b7b6e4e129a",
+      "type": "text",
+      "x": 0,
+      "y": 119100,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## 外交部補助民間團體從事國際交流及活動要點\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "b6ce2906b5c59c73",
+      "type": "text",
+      "x": 430,
+      "y": 119100,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### 外交部補助民間團體從事國際交流及活動要點\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-13\n\n[來源網站](https://law.mofa.gov.tw/LawContent.aspx?id=FL037920)\n\n`doc-2aa8481c03f99d1fc8131527`"
+    },
+    {
+      "id": "47bf6d11f704d612",
+      "type": "text",
+      "x": 0,
+      "y": 119500,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## 外交部及駐外館處補（捐）助海外機構、團體及個人作業要點\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "058a0f9fbcd7eb4c",
+      "type": "text",
+      "x": 430,
+      "y": 119500,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### 外交部及駐外館處補（捐）助海外機構、團體及個人作業要點\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-13\n\n[來源網站](https://law.mofa.gov.tw/LawContent.aspx?id=GL000033)\n\n`doc-ed501233a21400b0e4990988`"
+    },
+    {
       "id": "f94a583d91ca7514",
       "type": "text",
       "x": 0,
@@ -10235,6 +10275,26 @@
       "id": "489f96d399b86475",
       "fromNode": "a80eb8fdf7490af7",
       "toNode": "a49c1cbe41b0f2bd",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "e26edc9783acec22",
+      "fromNode": "704f0b7b6e4e129a",
+      "toNode": "b6ce2906b5c59c73",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "17a9fc77f24d9cd4",
+      "fromNode": "47bf6d11f704d612",
+      "toNode": "058a0f9fbcd7eb4c",
       "fromSide": "right",
       "toSide": "left",
       "toEnd": "arrow",
