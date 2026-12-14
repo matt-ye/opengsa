@@ -8,13 +8,12 @@
       "id": "doc-79af60be2eedec9477f7a965",
       "url": "https://www.aca.ntu.edu.tw/w/aca/GAADService_21071211271211713",
       "format": "html",
-      "revision_id": "43434c5440fe3874c7b9c1ec08a4038b2ba6b2cd552486a75af52bf3bfdfdad3",
+      "revision_id": "96f3c4f92a2b827af0a6a39be324b838a7b75b7bb448e73cebcc3058bd51652c",
       "observed_at": "2026-10-31T19:34:54+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-ntu-nstc-phd-115-43434c54",
-        "cand-ntu-moe-phd-115-43434c54"
+        "cand-ntu-nstc-phd-115-96f3c4f9"
       ],
       "events": [],
       "links": []
@@ -52,12 +51,12 @@
       "id": "doc-71e6e9fae7c0dac56233106e",
       "url": "https://www.aca.ntu.edu.tw/w/aca/GAADService_23060908295960368",
       "format": "html",
-      "revision_id": "b06077346278f08ea8301b68e6dbf16a7b829924acfdd56e1fad3832be3d488d",
+      "revision_id": "6d00251dfe4a83029f745b27c165febc38ec5ecd70581a12b9ac9b40ead44a1c",
       "observed_at": "2026-10-31T19:41:12+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-ntu-president-114-call-b0607734"
+        "cand-ntu-president-114-call-6d00251d"
       ],
       "events": [],
       "links": []
@@ -66,12 +65,12 @@
       "id": "doc-3b59f5279df532cf4d9ee497",
       "url": "https://ord.ntu.edu.tw/w/ordntu/GW_20072012192817260",
       "format": "html",
-      "revision_id": "fc0900991973e46a96665752f95675ac45dda9afc979c49aa8389a43945cb48f",
+      "revision_id": "a943081a2458e9a427b0d252364328577925b2b42fd2c97697ec25c63c876ff6",
       "observed_at": "2026-10-31T19:41:12+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "short_excerpt",
       "candidate_ids": [
-        "cand-ntu-yuanxue-115-ordinary-fc090099"
+        "cand-ntu-yuanxue-115-ordinary-a943081a"
       ],
       "events": [],
       "links": []
@@ -160,7 +159,7 @@
       "etag": "\"691c7734-21f8\"",
       "last_modified": "Tue, 18 Nov 2025 13:40:04 GMT",
       "revision_id": "ffb0ac6cd0c1972bdf8fc5c6e586f4006bb81b424390faa3e972ee326e5a94b0",
-      "status": "unchanged"
+      "status": "newer_candidate_requires_chain_recheck"
     },
     {
       "id": "doc-9d2009cc5ee30fd247f7a177",
@@ -192,12 +191,12 @@
       "id": "doc-172426b6bcf93c62c2ec1925",
       "url": "https://www.sinica.edu.tw/news_content/56/3434",
       "format": "html",
-      "revision_id": "8aeb9c09b9bc80cd6d9c20395728a6a6c5d70f799f2fc6f4f803ddaf4e6da635",
+      "revision_id": "6165c00d39bd5b616433c77363b5e51b8058d97349b786e33fe133a0e5892e31",
       "observed_at": "2026-10-31T19:48:38+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "short_excerpt",
       "candidate_ids": [
-        "cand-sinica-phd-fellowship-8aeb9c09"
+        "cand-sinica-phd-fellowship-6165c00d"
       ],
       "events": [],
       "links": []
@@ -234,12 +233,12 @@
       "id": "doc-83da10adff378e11b1688002",
       "url": "https://law.nstc.gov.tw/LawContent.aspx?id=FL028686",
       "format": "html",
-      "revision_id": "38d1c24a8c10c69622ed2658694beed7153860b0db44c30d8331f645a7784943",
+      "revision_id": "d14f4d4e18e5c1952074472af9421b9f809097c76be7fbf7e82c82a71c5bdba2",
       "observed_at": "2026-10-31T19:48:38+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "short_excerpt",
       "candidate_ids": [
-        "cand-nstc-assistant-rule-38d1c24a"
+        "cand-nstc-assistant-rule-d14f4d4e"
       ],
       "events": [],
       "links": []
@@ -425,7 +424,7 @@
       "etag": null,
       "last_modified": null,
       "revision_id": "dff20b54708dec5020774a1ebae371f8a237ca62a3717beb4016b7ff41c91e43",
-      "status": "unchanged"
+      "status": "newer_candidate_requires_chain_recheck"
     },
     {
       "id": "doc-7cb8562c2b191beabfef7e46",
@@ -480,7 +479,7 @@
       "etag": null,
       "last_modified": null,
       "revision_id": "ecd377b6476616d3f17628f6518ce8dc51840b634b97aaf9ca3be61f93156207",
-      "status": "unchanged"
+      "status": "newer_candidate_requires_chain_recheck"
     },
     {
       "id": "doc-b06c2c6311fcda9c1461ceb5",

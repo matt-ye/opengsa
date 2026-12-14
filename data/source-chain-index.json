@@ -1,8 +1,8 @@
 {
   "schema_version": "source-chain-index-1",
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "b656e60940c998d6b13a6b626f1d1831c513cdfb393d24118c64522fdf5a5fe2",
+  "candidate_sha256": "b7fdcc9f0557a2afc1fdce1dcdfda80908edd7b40d67cff10960ce7efbffa3ef",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
@@ -18,8 +18,8 @@
       "key": "ntu-nstc-phd",
       "title": "臺大國科會博士生獎學金",
       "candidate_ids": [
-        "cand-ntu-nstc-phd-115-43434c54",
-        "cand-ntu-nstc-phd-rule-5e314130"
+        "cand-ntu-nstc-phd-rule-5e314130",
+        "cand-ntu-nstc-phd-115-96f3c4f9"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -34,7 +34,6 @@
       "title": "臺大教育部博士生獎學金",
       "candidate_ids": [
         "cand-ntu-moe-phd-unknown-5ec6eddc",
-        "cand-ntu-moe-phd-115-43434c54",
         "cand-ntu-moe-phd-rule-5e314130"
       ],
       "audit_status": "baseline_pending",
@@ -50,7 +49,7 @@
       "title": "臺大研究生校長獎",
       "candidate_ids": [
         "cand-ntu-president-unknown-rule-0ef18354",
-        "cand-ntu-president-114-call-b0607734"
+        "cand-ntu-president-114-call-6d00251d"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -64,7 +63,7 @@
       "key": "ntu-yuanxue",
       "title": "臺大遠學計畫",
       "candidate_ids": [
-        "cand-ntu-yuanxue-115-ordinary-fc090099"
+        "cand-ntu-yuanxue-115-ordinary-a943081a"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -78,8 +77,8 @@
       "key": "nstc-grad-conference-policy",
       "title": "國科會研究生國際會議補助",
       "candidate_ids": [
-        "cand-nstc-conference-rule-aa01fd94",
-        "cand-nstc-ntu-conference-004d30f5"
+        "cand-nstc-conference-rule-1b67cc16",
+        "cand-nstc-ntu-conference-f5477f6c"
       ],
       "audit_status": "partial",
       "source_contexts": [
@@ -115,7 +114,7 @@
       "key": "faos-student-conference",
       "title": "傑出人才基金會優秀學生出國開會補助",
       "candidate_ids": [
-        "cand-faos-student-conference-ffb0ac6c"
+        "cand-faos-student-conference-ccd80040"
       ],
       "audit_status": "partial",
       "source_contexts": [
@@ -148,58 +147,10 @@
         "秘書室提醒為2025-05-22版本；需承辦確認是否仍為現行校內流程。",
         "提醒第三節例示使用校內日期，與該節基金會兩個月基準不一致；不能把例示直接當基金會截止。",
         "前5日未明工作日或曆日及假日調整；職治所是否另有提前收件未查明。",
-        "推薦DOCX與請款流程PDF本批只發現連結，尚未解析。"
+        "推薦DOCX與請款流程PDF本批只發現連結，尚未解析。",
+        "本批候選來源已有新版本，舊規則先撤下待重核：faos-agency-months,faos-ntu-paper-days"
       ],
       "rules": [
-        {
-          "id": "faos-agency-months",
-          "kind": "relative_deadline",
-          "actor": "institution",
-          "scope": "nationwide",
-          "cycle": "current",
-          "summary": "學校負責人向基金會申請：會議開始前兩個月；不換算為60天。",
-          "value": {
-            "anchor": "conference_start",
-            "offset": -2,
-            "unit": "calendar_month",
-            "holiday_adjustment": "not_stated"
-          },
-          "evidence_refs": [
-            {
-              "document_id": "doc-8dbd63e96b3f5bba3534bc8b",
-              "revision_id": "ffb0ac6cd0c1972bdf8fc5c6e586f4006bb81b424390faa3e972ee326e5a94b0",
-              "locator": "body / text-block 20",
-              "block_sha256": "7312985328050df2ec04f6517abe0e14326dac557fc8817aca43174b3746b6d5"
-            }
-          ],
-          "review_status": "pending"
-        },
-        {
-          "id": "faos-ntu-paper-days",
-          "kind": "relative_deadline",
-          "actor": "student",
-          "scope": "ntu",
-          "cycle": "2025-05-22",
-          "summary": "臺大校內：基金會截止前5日將紙本送秘書室；日別與假日調整未載明。",
-          "value": {
-            "anchor_rule_id": "faos-agency-months",
-            "offset": -5,
-            "unit": "day",
-            "day_basis": "not_stated",
-            "holiday_adjustment": "not_stated",
-            "delivery": "paper_received",
-            "office": "臺大秘書室"
-          },
-          "evidence_refs": [
-            {
-              "document_id": "doc-c327b135dc202bdf07bef717",
-              "revision_id": "8f93b2438eb64b87e16334fbef726ad3ed17fab5418fa628dfab16c85a38738a",
-              "locator": "PDF page 1",
-              "block_sha256": "2a5bedaf1433ff3161df89dd81354d687f7e079890bcdb74760632fac97b1eee"
-            }
-          ],
-          "review_status": "pending"
-        },
         {
           "id": "faos-ntu-channel",
           "kind": "application_process",
@@ -252,7 +203,7 @@
       "key": "nstc-abroad-dragon",
       "title": "國科會博士生赴國外研究（千里馬）",
       "candidate_ids": [
-        "cand-nstc-abroad-dragon-rule-2ba1c668"
+        "cand-nstc-abroad-dragon-rule-81d5aeb0"
       ],
       "audit_status": "partial",
       "source_contexts": [
@@ -279,63 +230,17 @@
         "116補助年度對應2026申請，不代表2027年仍受理同一期。",
         "年度申請須知、操作說明等附件只發現連結，尚未下載；預定結果日不填入。",
         "沒有職治所另訂學生收件日期；不將校級與國科會期限互換。",
-        "本批候選來源已有新版本，舊規則先撤下待重核：dragon-116-ntu"
+        "本批候選來源已有新版本，舊規則先撤下待重核：dragon-116-ntu",
+        "本批候選來源已有新版本，舊規則先撤下待重核：dragon-116-central,dragon-116-letter"
       ],
-      "rules": [
-        {
-          "id": "dragon-116-central",
-          "kind": "date_window",
-          "actor": "institution",
-          "scope": "nationwide",
-          "cycle": "116",
-          "summary": "116補助年度／2026申請：國科會系統6月1日開放，機構7月31日12:00前完成確認及送出。",
-          "value": {
-            "application_year": 2026,
-            "funding_year": 2027,
-            "start": "2026-06-01",
-            "end": "2026-07-31T12:00:00+08:00",
-            "timezone": "Asia/Taipei"
-          },
-          "evidence_refs": [
-            {
-              "document_id": "doc-725ff2f8d770e4f19724edd7",
-              "revision_id": "dff20b54708dec5020774a1ebae371f8a237ca62a3717beb4016b7ff41c91e43",
-              "locator": "body / text-block 57",
-              "block_sha256": "ca56d71d4e29592ba59fe0e2fd7666ae657917f8c5950876495e6354542cd605"
-            }
-          ],
-          "review_status": "pending"
-        },
-        {
-          "id": "dragon-116-letter",
-          "kind": "fixed_deadline",
-          "actor": "institution",
-          "scope": "nationwide",
-          "cycle": "116",
-          "summary": "機構申請名冊公文另須於2026年8月6日前發文，與線上送件分開。",
-          "value": {
-            "deadline": "2026-08-06",
-            "deadline_basis": "official_letter_issue_date",
-            "timezone": "Asia/Taipei"
-          },
-          "evidence_refs": [
-            {
-              "document_id": "doc-725ff2f8d770e4f19724edd7",
-              "revision_id": "dff20b54708dec5020774a1ebae371f8a237ca62a3717beb4016b7ff41c91e43",
-              "locator": "body / text-block 57",
-              "block_sha256": "ca56d71d4e29592ba59fe0e2fd7666ae657917f8c5950876495e6354542cd605"
-            }
-          ],
-          "review_status": "pending"
-        }
-      ],
+      "rules": [],
       "audited_batch": "batch-01"
     },
     {
       "key": "sinica-phd-fellowship",
       "title": "中研院人社博士候選人培育",
       "candidate_ids": [
-        "cand-sinica-phd-fellowship-8aeb9c09"
+        "cand-sinica-phd-fellowship-6165c00d"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -377,7 +282,7 @@
       "key": "nstc-assistant-rule",
       "title": "國科會研究人力約用規範",
       "candidate_ids": [
-        "cand-nstc-assistant-rule-38d1c24a"
+        "cand-nstc-assistant-rule-d14f4d4e"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -529,20 +434,6 @@
       "audited_batch": null
     },
     {
-      "key": "discovery-r043",
-      "title": "AWS Educate",
-      "candidate_ids": [
-        "cand-discovery-r043-56b8abc9"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
       "key": "discovery-r044",
       "title": "AWS Cloud Credit for Research",
       "candidate_ids": [
@@ -588,21 +479,7 @@
       "key": "discovery-r110",
       "title": "Apply for Google Cloud research credits",
       "candidate_ids": [
-        "cand-discovery-r110-3abe4115"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-r113",
-      "title": "GitHub Student Developer Pack",
-      "candidate_ids": [
-        "cand-discovery-r113-4d3ea02c"
+        "cand-discovery-r110-9e16630d"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -630,7 +507,7 @@
       "key": "discovery-r192",
       "title": "國立臺灣大學文學院學生參與國際學術與教育活動獎學金事項說明",
       "candidate_ids": [
-        "cand-discovery-r192-6af32937"
+        "cand-discovery-r192-a8548643"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -644,7 +521,7 @@
       "key": "discovery-r193",
       "title": "財團法人孫哲生先生學術基金會115年度獎學金開放申請",
       "candidate_ids": [
-        "cand-discovery-r193-703352ec"
+        "cand-discovery-r193-ae2cf640"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -658,7 +535,7 @@
       "key": "discovery-r194",
       "title": "115學年度「財團法人俞國華文教基金會獎學金」開放申請",
       "candidate_ids": [
-        "cand-discovery-r194-99de45ff"
+        "cand-discovery-r194-b382c69d"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -672,7 +549,7 @@
       "key": "discovery-r195",
       "title": "115學年度「國立臺灣大學侯永雄校友進修碩博士醫護人員獎學金」開放申請",
       "candidate_ids": [
-        "cand-discovery-r195-b50c1901"
+        "cand-discovery-r195-6a4b471d"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -686,7 +563,7 @@
       "key": "discovery-r196",
       "title": "115學年度「國立臺灣大學文學院紀念鄧立登先生及鄧劉治妹女士清寒獎助學金」開放申請",
       "candidate_ids": [
-        "cand-discovery-r196-82f49fbb"
+        "cand-discovery-r196-33eaddb6"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -700,7 +577,7 @@
       "key": "discovery-r197",
       "title": "115學年度「錢思亮先生紀念獎學金」開放申請",
       "candidate_ids": [
-        "cand-discovery-r197-507b607d"
+        "cand-discovery-r197-180d56d5"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -714,7 +591,7 @@
       "key": "discovery-r198",
       "title": "115學年度「國立臺灣大學文學院國際學生獎學金」開放申請",
       "candidate_ids": [
-        "cand-discovery-r198-129757e0"
+        "cand-discovery-r198-703d1e16"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -728,7 +605,7 @@
       "key": "discovery-r199",
       "title": "115學年度中央研究院「傅斯年獎學金」開放申請",
       "candidate_ids": [
-        "cand-discovery-r199-373a18e7"
+        "cand-discovery-r199-a33268da"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -742,7 +619,7 @@
       "key": "discovery-r200",
       "title": "115學年度「國立臺灣大學亞細亞銀行獎學金」開放申請",
       "candidate_ids": [
-        "cand-discovery-r200-bbd47757"
+        "cand-discovery-r200-e5fcff81"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -756,21 +633,7 @@
       "key": "discovery-r241",
       "title": "Google AI 方案會員學生優惠條款",
       "candidate_ids": [
-        "cand-discovery-r241-0c1d79a4"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-r270",
-      "title": "Google PhD fellowship program",
-      "candidate_ids": [
-        "cand-discovery-r270-d8ad5103"
+        "cand-discovery-r241-00152ffa"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -812,7 +675,7 @@
       "key": "discovery-r425",
       "title": "115年國家科學及技術委員會博士生研究獎學金試辦方案",
       "candidate_ids": [
-        "cand-discovery-r425-68009666"
+        "cand-discovery-r425-ba341419"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -826,7 +689,7 @@
       "key": "discovery-r426",
       "title": "補助博士生赴國外研究作業要點 (115年申請, 116年出國)",
       "candidate_ids": [
-        "cand-discovery-r426-dff20b54"
+        "cand-discovery-r426-c52b1f28"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -840,7 +703,7 @@
       "key": "discovery-r432",
       "title": "NVIDIA Research: Graduate Fellows & Fellowship Opportunities",
       "candidate_ids": [
-        "cand-discovery-r432-ae4d5dfe"
+        "cand-discovery-r432-f8237752"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -854,7 +717,7 @@
       "key": "discovery-r448",
       "title": "中央研究院 | 中央研究院人文社會科學博士候選人培育計畫要點",
       "candidate_ids": [
-        "cand-discovery-r448-4a12438c"
+        "cand-discovery-r448-83e5761d"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -896,7 +759,7 @@
       "key": "discovery-r090",
       "title": "Access GitHub Copilot for free as a student",
       "candidate_ids": [
-        "cand-discovery-r090-b3a75d98"
+        "cand-discovery-r090-75d042c9"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -938,7 +801,7 @@
       "key": "discovery-r473",
       "title": "新北青年局「AI實戰職涯營」開跑 全額補助6.6萬課程 助攻AWS國際雙認證 優先媒合熱門職缺",
       "candidate_ids": [
-        "cand-discovery-r473-6beb562d"
+        "cand-discovery-r473-8c63575a"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -952,7 +815,7 @@
       "key": "discovery-r477",
       "title": "青年AI工具補助計畫 - 臺北市政府青年局",
       "candidate_ids": [
-        "cand-discovery-r477-49a7cad8"
+        "cand-discovery-r477-4638ca4f"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -966,7 +829,7 @@
       "key": "discovery-r136",
       "title": "【申請時程6/12-7/3】114學年度「教育部博士生獎學金」申請公告",
       "candidate_ids": [
-        "cand-discovery-r136-369fece6"
+        "cand-discovery-r136-d4437cd0"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -980,7 +843,7 @@
       "key": "discovery-r137",
       "title": "【申請時程6/12-7/3】114學年度「國科會核配博士生獎學金」申請公告",
       "candidate_ids": [
-        "cand-discovery-r137-066362bb"
+        "cand-discovery-r137-8e5d1fad"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -994,7 +857,7 @@
       "key": "discovery-r138",
       "title": "【申請時程6/15-7/10】115學年度「國科會核配博士生獎學金」申請公告",
       "candidate_ids": [
-        "cand-discovery-r138-5021d5eb"
+        "cand-discovery-r138-28a22f64"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1008,7 +871,7 @@
       "key": "discovery-r139",
       "title": "【申請時程6/15-7/10】115學年度「教育部博士生獎學金」申請公告",
       "candidate_ids": [
-        "cand-discovery-r139-bcf86c90"
+        "cand-discovery-r139-b9152cda"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1022,7 +885,7 @@
       "key": "discovery-r140",
       "title": "【6/22-6/26申請】電信所補助研究生出席國際會議經費申請 (5~7月會議)",
       "candidate_ids": [
-        "cand-discovery-r140-ecd377b6"
+        "cand-discovery-r140-d0788ec9"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1036,7 +899,7 @@
       "key": "discovery-r141",
       "title": "【115.10.12(一)止】115學年度「教育部博士生獎學金」第二階段申請公告",
       "candidate_ids": [
-        "cand-discovery-r141-028a44be"
+        "cand-discovery-r141-828861aa"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1078,7 +941,7 @@
       "key": "discovery-de19a3358a3348201",
       "title": "鴻海獎學鯨｜大專校院組獎學金計畫｜助力弱勢學生安心就學",
       "candidate_ids": [
-        "cand-discovery-de19a3358a3348201-33bed182"
+        "cand-discovery-de19a3358a3348201-5100b1ef"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1106,7 +969,7 @@
       "key": "discovery-da21797d782e64e6c",
       "title": "傑出及學行優良獎學金 OCAC Scholarship for Overseas Chinese Students with Outstanding Academic Performance",
       "candidate_ids": [
-        "cand-discovery-da21797d782e64e6c-853bc26f"
+        "cand-discovery-da21797d782e64e6c-7f2cec77"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1135,7 +998,7 @@
       "key": "discovery-issue-1fd3dbaebdf2",
       "title": "【重要】115年度(第76屆)獎學金申請即將於9月1日開放線上報名-歡迎踴躍申請",
       "candidate_ids": [
-        "cand-discovery-issue-1fd3dbaebdf2-f77a7b6b"
+        "cand-discovery-issue-1fd3dbaebdf2-410e13a4"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1177,7 +1040,7 @@
       "key": "discovery-d617568c93b125cbc",
       "title": "台南一中畢業校友就讀大學獎助學金",
       "candidate_ids": [
-        "cand-discovery-d617568c93b125cbc-8bc0c4c6"
+        "cand-discovery-d617568c93b125cbc-01e1b406"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1233,7 +1096,7 @@
       "key": "discovery-d0313ed46967bc291",
       "title": "教育部清寒優秀學生勵學獎學金",
       "candidate_ids": [
-        "cand-discovery-d0313ed46967bc291-d9340739"
+        "cand-discovery-d0313ed46967bc291-495f776a"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1303,7 +1166,7 @@
       "key": "discovery-issue-374f1e978f0b",
       "title": "南投市學生獎助學金發給實施要點",
       "candidate_ids": [
-        "cand-discovery-issue-374f1e978f0b-892264ea"
+        "cand-discovery-issue-374f1e978f0b-342771c4"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1317,7 +1180,7 @@
       "key": "discovery-d73e273ca1cd5040e",
       "title": "（含碩一新生）115-1本校「揚鷹生專題研究學習獎勵金」，請大二至碩班具揚鷹生身分，或所得、財產符合弱勢1~6級者，請於115.10.8（四）前，送件生輔組。",
       "candidate_ids": [
-        "cand-discovery-d73e273ca1cd5040e-9ae5aa13"
+        "cand-discovery-d73e273ca1cd5040e-dff6b58c"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1331,7 +1194,7 @@
       "key": "discovery-dc4ab0b42a5855fe7",
       "title": "115-1學期代辦『王金平先生、飛羚電機、勤學』等3項獎助學金，請於115.9.24傍晚5點前，送件生輔組（學院特色項目佐證資料，可於115/9/29前補件）",
       "candidate_ids": [
-        "cand-discovery-dc4ab0b42a5855fe7-003f542c"
+        "cand-discovery-dc4ab0b42a5855fe7-4f7771fd"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1345,7 +1208,7 @@
       "key": "discovery-d11f1efff6e6bd621",
       "title": "115年財團法人臺東縣林坤池基金會獎助學金",
       "candidate_ids": [
-        "cand-discovery-d11f1efff6e6bd621-1036dd15"
+        "cand-discovery-d11f1efff6e6bd621-d4a683f2"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1359,7 +1222,7 @@
       "key": "discovery-d9a614762aa399daf",
       "title": "聯合報系文化基金會115年「王惕吾先生新聞獎學金」「劉昌平先生紀念獎學金」",
       "candidate_ids": [
-        "cand-discovery-d9a614762aa399daf-76b535ba"
+        "cand-discovery-d9a614762aa399daf-efe78efc"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1373,7 +1236,7 @@
       "key": "discovery-d8c821029453648f2",
       "title": "祐生研究基金會2026年度碩士學位論文獎學金申請公告",
       "candidate_ids": [
-        "cand-discovery-d8c821029453648f2-8958f14f"
+        "cand-discovery-d8c821029453648f2-c44162ae"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1401,8 +1264,8 @@
       "key": "discovery-d993e01f8c0dadaef",
       "title": "全國台南一中校友總會-畢業校友獎助學金",
       "candidate_ids": [
-        "cand-discovery-d993e01f8c0dadaef-c2699006",
-        "cand-discovery-de3e9681cf72fa051-12a295ab"
+        "cand-discovery-de3e9681cf72fa051-12a295ab",
+        "cand-discovery-d993e01f8c0dadaef-709c9d08"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -2465,38 +2328,10 @@
       "audited_batch": null
     },
     {
-      "key": "discovery-issue-22c708ef0d30",
-      "title": "Notion for Education",
-      "candidate_ids": [
-        "cand-discovery-issue-22c708ef0d30-aa3bde7c"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
       "key": "discovery-issue-54288490a082",
       "title": "學生可免費使用 Premium 1 個月",
       "candidate_ids": [
         "cand-discovery-issue-54288490a082-3f2f59e8"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-issue-969bcc839ea7",
-      "title": "Tableau for Students",
-      "candidate_ids": [
-        "cand-discovery-issue-969bcc839ea7-b398833b"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -2539,20 +2374,6 @@
       "title": "急難救助  - 學生安全組",
       "candidate_ids": [
         "cand-discovery-d70bd5e659f05692a-87ca2a16"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-issue-883814ec5158",
-      "title": "Microsoft Research PhD Fellowship",
-      "candidate_ids": [
-        "cand-discovery-issue-883814ec5158-0214e241"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -2722,20 +2543,6 @@
       "title": "申請急難救助（新北市政府福利補助自己查）",
       "candidate_ids": [
         "cand-discovery-issue-c5e90b00ffff-26233524"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-issue-f89fa99d52cb",
-      "title": "Apple Music 學生方案",
-      "candidate_ids": [
-        "cand-discovery-issue-f89fa99d52cb-6ce721d0"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -4221,6 +4028,202 @@
       ],
       "rules": [],
       "audited_batch": null
+    },
+    {
+      "key": "perk-aws-educate",
+      "title": "Amazon AWS Educate & AWS Academy",
+      "candidate_ids": [
+        "cand-perk-aws-educate-a37e061a"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "perk-tableau-for-students",
+      "title": "Tableau for Students（Tableau Desktop & Prep 專業版）",
+      "candidate_ids": [
+        "cand-perk-tableau-for-students-15385212"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "ent-google-phd-fellowship",
+      "title": "Google PhD Fellowship Program (East Asia / Taiwan)",
+      "candidate_ids": [
+        "cand-ent-google-phd-fellowship-3327c4ee"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "ent-microsoft-research-fellowship",
+      "title": "Microsoft Research PhD Fellowship",
+      "candidate_ids": [
+        "cand-ent-microsoft-research-fellowship-1166878a"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "perk-notion-education",
+      "title": "Notion for Education（Notion Plus 方案個人免費）",
+      "candidate_ids": [
+        "cand-perk-notion-education-4a49e9e3"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "perk-github-student-pack",
+      "title": "GitHub Student Developer Pack（GitHub 學生開發者大禮包）",
+      "candidate_ids": [
+        "cand-perk-github-student-pack-57aca923"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "perk-apple-music-student",
+      "title": "Apple Music 學生方案（附贈 Apple TV+ 免費看）",
+      "candidate_ids": [
+        "cand-perk-apple-music-student-0e9b4491"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d4998c624975ba8f5",
+      "title": "國立嘉義大學內政部移民署「115學年度新住民及其子女培力與獎助（勵）學金計畫」請同學於116年02月26日前備妥相關資料向各校區生輔(學務)組提出申請。",
+      "candidate_ids": [
+        "cand-discovery-d4998c624975ba8f5-1e8efc1f"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d7fdab1dcc9c4293f",
+      "title": "社團法人中華民國扶濟慈善協會",
+      "candidate_ids": [
+        "cand-discovery-d7fdab1dcc9c4293f-bd64de50"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d42358af12208b1a1",
+      "title": "115學年度第1學期學雜費減免申請公告",
+      "candidate_ids": [
+        "cand-discovery-d42358af12208b1a1-22ae3bcf"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-da224de1f3be5bba4",
+      "title": "國立臺灣師範大學各學系(所)特色發展獎助學金分配作業要點",
+      "candidate_ids": [
+        "cand-discovery-da224de1f3be5bba4-b0d18309"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d45c97f583a77d4e7",
+      "title": "國立臺灣師範大學 STAR 星辰獎學金要點",
+      "candidate_ids": [
+        "cand-discovery-d45c97f583a77d4e7-5b94eb91"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d42d2729f5d61bb1b",
+      "title": "臺北市立大學學生急難慰助暨意外傷害補助實施要點",
+      "candidate_ids": [
+        "cand-discovery-d42d2729f5d61bb1b-e3452bf1"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-db263b4539c719e56",
+      "title": "臺北市立大學體育學系清寒急難救助金實施要點",
+      "candidate_ids": [
+        "cand-discovery-db263b4539c719e56-7a55ce4b"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
     }
   ],
   "included_links": [
@@ -4284,6 +4287,8 @@
     "第一批以13方案／19候選為基線；本次為64份候選文件／58組暫定方案，未完成跨URL語義別名整併。",
     "batch-01僅表示原第一批3方案的資訊鏈規則；全原始URL盤查見original-source-verification.json。",
     "全部規則與候選維持pending，不是人工發布核准。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
