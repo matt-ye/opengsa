@@ -93,13 +93,27 @@ def score_output(expected, output):
     return sum(detail.values()) / len(fields), detail
 
 
-def call_provider(cfg, api_key, text, timeout=60):
-    body = json.dumps({
+# OpenRouter 零價模型清單（status/model-catalog.json 的 zero_price_models）；
+# 用 models 陣列讓 OpenRouter 在上游限流時自動換下一個（2026-08-13 API 更新信）
+OPENROUTER_FREE_MODELS = [
+    "google/gemma-4-31b-it:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "nvidia/nemotron-3-super-120b-a12b:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "liquid/lfm-3-1.7b:free",
+]
+
+
+def call_provider(cfg, api_key, text, timeout=60, provider_name=""):
+    payload = {
         "model": cfg["model"],
         "temperature": 0,
         "max_tokens": 300,
         "messages": [{"role": "user", "content": PROMPT.format(text=text)}],
-    }).encode("utf-8")
+    }
+    if provider_name == "openrouter":
+        payload["models"] = OPENROUTER_FREE_MODELS
+    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         cfg["base_url"].rstrip("/") + "/chat/completions",
         data=body,
@@ -119,6 +133,7 @@ def call_provider(cfg, api_key, text, timeout=60):
     latency_ms = int((time.time() - started) * 1000)
     usage = payload.get("usage") or {}
     content = payload["choices"][0]["message"]["content"]
+    usage["served_model"] = payload.get("model")
     return content, usage, latency_ms
 
 
@@ -278,7 +293,7 @@ def main():
                 for attempt in range(2):
                     try:
                         output_text, usage, latency_ms = call_provider(
-                            cfg, api_key, text)
+                            cfg, api_key, text, provider_name=name)
                         error = None
                         break
                     except urllib.error.HTTPError as exc:
