@@ -219,7 +219,7 @@ def main():
             print("LANGFUSE keys missing; running without tracing")
 
     # OpenRouter 免費模型常被上游限流，評測可用環境變數換另一個零價模型
-    override = os.environ.get("OPENROUTER_EVAL_MODEL")
+    override = os.environ.get("OPENROUTER_EVAL_MODEL", "google/gemma-4-31b-it:free")
     if override and "openrouter" in providers:
         providers["openrouter"] = {**providers["openrouter"], "model": override}
 
