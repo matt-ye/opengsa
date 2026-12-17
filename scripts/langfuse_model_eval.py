@@ -95,11 +95,9 @@ def score_output(expected, output):
 
 # OpenRouter 零價模型清單（status/model-catalog.json 的 zero_price_models）；
 # 用 models 陣列讓 OpenRouter 在上游限流時自動換下一個（2026-08-13 API 更新信）
-OPENROUTER_FREE_MODELS = [
+OPENROUTER_FREE_MODELS = [  # models 陣列上限 3 個
     "google/gemma-4-31b-it:free",
-    "google/gemma-4-26b-a4b-it:free",
     "nvidia/nemotron-3-super-120b-a12b:free",
-    "nvidia/nemotron-3.5-lightning:free",
     "liquid/lfm-3-1.7b:free",
 ]
 
