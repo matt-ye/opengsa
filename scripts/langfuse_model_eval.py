@@ -111,6 +111,9 @@ def call_provider(cfg, api_key, text, timeout=60, provider_name=""):
     }
     if provider_name == "openrouter":
         payload["models"] = OPENROUTER_FREE_MODELS
+        # gemma 免費模型會把 token 花在 reasoning 上，300 上限會吃光且 content 為空
+        payload["max_tokens"] = 2000
+        payload["reasoning"] = {"exclude": True}
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         cfg["base_url"].rstrip("/") + "/chat/completions",
@@ -130,7 +133,7 @@ def call_provider(cfg, api_key, text, timeout=60, provider_name=""):
         payload = json.loads(resp.read().decode("utf-8"))
     latency_ms = int((time.time() - started) * 1000)
     usage = payload.get("usage") or {}
-    content = payload["choices"][0]["message"]["content"]
+    content = payload["choices"][0]["message"].get("content") or ""
     usage["served_model"] = payload.get("model")
     return content, usage, latency_ms
 
