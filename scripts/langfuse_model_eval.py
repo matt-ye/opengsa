@@ -93,19 +93,38 @@ def score_output(expected, output):
     return sum(detail.values()) / len(fields), detail
 
 
-def call_provider(cfg, api_key, text, timeout=60):
-    body = json.dumps({
+# OpenRouter 零價模型清單（status/model-catalog.json 的 zero_price_models）；
+# 用 models 陣列讓 OpenRouter 在上游限流時自動換下一個（2026-08-13 API 更新信）
+OPENROUTER_FREE_MODELS = [  # models 陣列上限 3 個
+    "google/gemma-4-31b-it:free",
+    "nvidia/nemotron-3-super-120b-a12b:free",
+    "liquid/lfm-3-1.7b:free",
+]
+
+
+def call_provider(cfg, api_key, text, timeout=60, provider_name=""):
+    payload = {
         "model": cfg["model"],
         "temperature": 0,
         "max_tokens": 300,
         "messages": [{"role": "user", "content": PROMPT.format(text=text)}],
-    }).encode("utf-8")
+    }
+    if provider_name == "openrouter":
+        payload["models"] = OPENROUTER_FREE_MODELS
+        # gemma 免費模型會把 token 花在 reasoning 上，300 上限會吃光且 content 為空
+        payload["max_tokens"] = 2000
+        payload["reasoning"] = {"exclude": True}
+    body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         cfg["base_url"].rstrip("/") + "/chat/completions",
         data=body,
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {api_key}",
+            # 部分供應商前面的 Cloudflare 會擋 python-urllib 預設 UA（403）
+            "User-Agent": "opengsa-eval/1.0 (+https://github.com/matt-ye/opengsa)",
+            "HTTP-Referer": "https://github.com/matt-ye/opengsa",
+            "X-Title": "OpenGSA model eval",
         },
         method="POST",
     )
@@ -114,7 +133,8 @@ def call_provider(cfg, api_key, text, timeout=60):
         payload = json.loads(resp.read().decode("utf-8"))
     latency_ms = int((time.time() - started) * 1000)
     usage = payload.get("usage") or {}
-    content = payload["choices"][0]["message"]["content"]
+    content = payload["choices"][0]["message"].get("content") or ""
+    usage["served_model"] = payload.get("model")
     return content, usage, latency_ms
 
 
@@ -159,32 +179,73 @@ class LangfuseClient:
 
     def send_trace(self, run_name, provider, model, fixture, output_text,
                    parsed, score, usage, latency_ms, error=None):
+        # Langfuse Cloud 已於 2026-11-16 關閉舊 ingestion API（僅剩 score），
+        # trace 改走 OTLP /api/public/otel/v1/traces，score 仍走 ingestion。
         trace_id = uuid.uuid4().hex
-        now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        events = [
-            {"id": uuid.uuid4().hex, "type": "trace-create", "timestamp": now,
-             "body": {"id": trace_id, "name": "opengsa-extraction-eval",
-                      "input": {"fixture_id": fixture["fixture_id"]},
-                      "output": parsed,
-                      "metadata": {"run": run_name, "provider": provider,
-                                   "fixture_id": fixture["fixture_id"]},
-                      "tags": ["opengsa", "eval", provider]}},
-            {"id": uuid.uuid4().hex, "type": "generation-create", "timestamp": now,
-             "body": {"id": uuid.uuid4().hex, "traceId": trace_id,
-                      "name": f"{provider}-extraction", "model": model,
-                      "input": fixture_text(fixture), "output": output_text,
-                      "usage": {"input": usage.get("prompt_tokens"),
-                                "output": usage.get("completion_tokens"),
-                                "total": usage.get("total_tokens")},
-                      "metadata": {"latency_ms": latency_ms, "error": error}}},
-        ]
+        span_id = uuid.uuid4().hex[:16]
+        now_ns = time.time_ns()
+        attrs = {
+            "langfuse.trace.name": "opengsa-extraction-eval",
+            "langfuse.trace.tags": json.dumps(["opengsa", "eval", provider]),
+            "langfuse.trace.metadata.run": run_name,
+            "langfuse.trace.metadata.provider": provider,
+            "langfuse.trace.metadata.fixture_id": fixture["fixture_id"],
+            "langfuse.observation.type": "generation",
+            "langfuse.observation.input": fixture_text(fixture),
+            "langfuse.observation.output": output_text or "",
+            "langfuse.observation.model.name": model,
+            "langfuse.observation.metadata.latency_ms": str(latency_ms),
+        }
+        usage_details = {k: v for k, v in {
+            "input": usage.get("prompt_tokens"),
+            "output": usage.get("completion_tokens"),
+            "total": usage.get("total_tokens")}.items() if v is not None}
+        if usage_details:
+            attrs["langfuse.observation.usage_details"] = json.dumps(usage_details)
+        if error:
+            attrs["langfuse.observation.level"] = "ERROR"
+            attrs["langfuse.observation.status_message"] = error[:200]
+        span = {
+            "traceId": trace_id,
+            "spanId": span_id,
+            "name": f"{provider}-extraction",
+            "kind": 3,
+            "startTimeUnixNano": str(now_ns - latency_ms * 1_000_000),
+            "endTimeUnixNano": str(now_ns),
+            "attributes": [
+                {"key": k, "value": {"stringValue": v}} for k, v in attrs.items()
+            ],
+            "status": {"code": 2 if error else 1},
+        }
+        payload = {"resourceSpans": [{
+            "resource": {"attributes": [
+                {"key": "service.name",
+                 "value": {"stringValue": "opengsa-eval"}}]},
+            "scopeSpans": [{"scope": {"name": "opengsa-eval"},
+                            "spans": [span]}],
+        }]}
+        req = urllib.request.Request(
+            self.base_url + "/api/public/otel/v1/traces",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={**self.headers, "x-langfuse-ingestion-version": "4"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                status = resp.status
+        except urllib.error.HTTPError as exc:
+            status = exc.code
+            print(f"langfuse otel {status}: "
+                  f"{exc.read().decode('utf-8', 'replace')[:300]}")
         if score is not None:
-            events.append(
-                {"id": uuid.uuid4().hex, "type": "score-create", "timestamp": now,
+            now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            self.post("/api/public/ingestion", {"batch": [
+                {"id": uuid.uuid4().hex, "type": "score-create",
+                 "timestamp": now,
                  "body": {"id": uuid.uuid4().hex, "traceId": trace_id,
+                          "observationId": span_id,
                           "name": "field_accuracy", "value": score,
-                          "dataType": "NUMERIC"}})
-        status, _ = self.post("/api/public/ingestion", {"batch": events})
+                          "dataType": "NUMERIC"}}]})
         return status
 
 
@@ -210,6 +271,11 @@ def main():
         else:
             print("LANGFUSE keys missing; running without tracing")
 
+    # OpenRouter 免費模型常被上游限流，評測可用環境變數換另一個零價模型
+    override = os.environ.get("OPENROUTER_EVAL_MODEL", "google/gemma-4-31b-it:free")
+    if override and "openrouter" in providers:
+        providers["openrouter"] = {**providers["openrouter"], "model": override}
+
     results = []
     for name, cfg in sorted(providers.items()):
         api_key = next(
@@ -225,12 +291,24 @@ def main():
             elif not api_key:
                 error = "missing_api_key"
             else:
-                try:
-                    output_text, usage, latency_ms = call_provider(cfg, api_key, text)
-                except urllib.error.HTTPError as exc:
-                    error = f"http_{exc.code}"  # 429 不重試
-                except Exception as exc:  # noqa: BLE001 - 記錄後繼續下一題
-                    error = type(exc).__name__
+                for attempt in range(2):
+                    try:
+                        output_text, usage, latency_ms = call_provider(
+                            cfg, api_key, text, provider_name=name)
+                        error = None
+                        break
+                    except urllib.error.HTTPError as exc:
+                        body = exc.read().decode("utf-8", "replace")[:200]
+                        error = f"http_{exc.code}:{body}"
+                        # 429 只退避重試一次，不連續重試
+                        if exc.code == 429 and attempt == 0:
+                            time.sleep(30)
+                            continue
+                        break
+                    except Exception as exc:  # noqa: BLE001 - 記錄後繼續下一題
+                        error = type(exc).__name__
+                        break
+                time.sleep(4)  # 免費層速率限制：題與題之間間隔
             parsed = parse_json_output(output_text) if output_text else None
             score, detail = score_output(fixture["expected"], parsed)
             results.append({
