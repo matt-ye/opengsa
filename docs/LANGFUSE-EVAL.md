@@ -33,3 +33,18 @@ GitHub Actions 手動觸發 `Langfuse model eval` workflow（僅 repo owner）�
 - Langfuse Cloud 會保存送出的合成公告文字與模型輸出；真實來源原文、
   `hash_only` 內容與個資不得送入。
 - 分數只反映合成邊界樣本，不代表真實公告的整體品質。
+
+## 2026-12-17 首次評測結果
+
+- Groq `qwen/qwen3.8-27b`：欄位正確率 92.9%（有評分 7 題中 6 題全對，
+  B12 明確時間題 0.5），平均延遲約 200–380ms，連續三次零錯誤。
+  含 prompt injection 樣本未被假指令影響。
+- OpenRouter 零價模型（gemma-4-26b／31b `:free`）：上游持續限流，
+  多數請求 429；改用 `models` 陣列在五個零價模型間自動 fallback
+  （OpenRouter 2026-08-13 API 更新）後再測。
+- Langfuse Cloud 已於 2026-11-16 關閉舊 ingestion API（僅剩 score），
+  trace 必須走 OTLP `/api/public/otel/v1/traces` 並帶
+  `x-langfuse-ingestion-version: 4`；已驗證 traces 與
+  `field_accuracy` 分數在後台可見。
+- Groq 403 排查：供應商前面的 Cloudflare 會擋 python-urllib 預設
+  User-Agent，呼叫時需帶自訂 UA。
