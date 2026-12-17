@@ -106,6 +106,10 @@ def call_provider(cfg, api_key, text, timeout=60):
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {api_key}",
+            # 部分供應商前面的 Cloudflare 會擋 python-urllib 預設 UA（403）
+            "User-Agent": "opengsa-eval/1.0 (+https://github.com/matt-ye/opengsa)",
+            "HTTP-Referer": "https://github.com/matt-ye/opengsa",
+            "X-Title": "OpenGSA model eval",
         },
         method="POST",
     )
@@ -173,9 +177,11 @@ class LangfuseClient:
              "body": {"id": uuid.uuid4().hex, "traceId": trace_id,
                       "name": f"{provider}-extraction", "model": model,
                       "input": fixture_text(fixture), "output": output_text,
-                      "usage": {"input": usage.get("prompt_tokens"),
-                                "output": usage.get("completion_tokens"),
-                                "total": usage.get("total_tokens")},
+                      "usage": {k: v for k, v in {
+                          "input": usage.get("prompt_tokens"),
+                          "output": usage.get("completion_tokens"),
+                          "total": usage.get("total_tokens")}.items()
+                          if v is not None},
                       "metadata": {"latency_ms": latency_ms, "error": error}}},
         ]
         if score is not None:
@@ -225,12 +231,24 @@ def main():
             elif not api_key:
                 error = "missing_api_key"
             else:
-                try:
-                    output_text, usage, latency_ms = call_provider(cfg, api_key, text)
-                except urllib.error.HTTPError as exc:
-                    error = f"http_{exc.code}"  # 429 不重試
-                except Exception as exc:  # noqa: BLE001 - 記錄後繼續下一題
-                    error = type(exc).__name__
+                for attempt in range(2):
+                    try:
+                        output_text, usage, latency_ms = call_provider(
+                            cfg, api_key, text)
+                        error = None
+                        break
+                    except urllib.error.HTTPError as exc:
+                        body = exc.read().decode("utf-8", "replace")[:200]
+                        error = f"http_{exc.code}:{body}"
+                        # 429 只退避重試一次，不連續重試
+                        if exc.code == 429 and attempt == 0:
+                            time.sleep(30)
+                            continue
+                        break
+                    except Exception as exc:  # noqa: BLE001 - 記錄後繼續下一題
+                        error = type(exc).__name__
+                        break
+                time.sleep(4)  # 免費層速率限制：題與題之間間隔
             parsed = parse_json_output(output_text) if output_text else None
             score, detail = score_output(fixture["expected"], parsed)
             results.append({
