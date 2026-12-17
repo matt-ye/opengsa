@@ -163,36 +163,73 @@ class LangfuseClient:
 
     def send_trace(self, run_name, provider, model, fixture, output_text,
                    parsed, score, usage, latency_ms, error=None):
+        # Langfuse Cloud 已於 2026-11-16 關閉舊 ingestion API（僅剩 score），
+        # trace 改走 OTLP /api/public/otel/v1/traces，score 仍走 ingestion。
         trace_id = uuid.uuid4().hex
-        now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        events = [
-            {"id": uuid.uuid4().hex, "type": "trace-create", "timestamp": now,
-             "body": {"id": trace_id, "name": "opengsa-extraction-eval",
-                      "input": {"fixture_id": fixture["fixture_id"]},
-                      "output": parsed,
-                      "metadata": {"run": run_name, "provider": provider,
-                                   "fixture_id": fixture["fixture_id"]},
-                      "tags": ["opengsa", "eval", provider]}},
-            {"id": uuid.uuid4().hex, "type": "generation-create", "timestamp": now,
-             "body": {"id": uuid.uuid4().hex, "traceId": trace_id,
-                      "name": f"{provider}-extraction", "model": model,
-                      "input": fixture_text(fixture), "output": output_text,
-                      "usage": {k: v for k, v in {
-                          "input": usage.get("prompt_tokens"),
-                          "output": usage.get("completion_tokens"),
-                          "total": usage.get("total_tokens")}.items()
-                          if v is not None},
-                      "metadata": {"latency_ms": latency_ms, "error": error}}},
-        ]
+        span_id = uuid.uuid4().hex[:16]
+        now_ns = time.time_ns()
+        attrs = {
+            "langfuse.trace.name": "opengsa-extraction-eval",
+            "langfuse.trace.tags": json.dumps(["opengsa", "eval", provider]),
+            "langfuse.trace.metadata.run": run_name,
+            "langfuse.trace.metadata.provider": provider,
+            "langfuse.trace.metadata.fixture_id": fixture["fixture_id"],
+            "langfuse.observation.type": "generation",
+            "langfuse.observation.input": fixture_text(fixture),
+            "langfuse.observation.output": output_text or "",
+            "langfuse.observation.model.name": model,
+            "langfuse.observation.metadata.latency_ms": str(latency_ms),
+        }
+        usage_details = {k: v for k, v in {
+            "input": usage.get("prompt_tokens"),
+            "output": usage.get("completion_tokens"),
+            "total": usage.get("total_tokens")}.items() if v is not None}
+        if usage_details:
+            attrs["langfuse.observation.usage_details"] = json.dumps(usage_details)
+        if error:
+            attrs["langfuse.observation.level"] = "ERROR"
+            attrs["langfuse.observation.status_message"] = error[:200]
+        span = {
+            "traceId": trace_id,
+            "spanId": span_id,
+            "name": f"{provider}-extraction",
+            "kind": 3,
+            "startTimeUnixNano": str(now_ns - latency_ms * 1_000_000),
+            "endTimeUnixNano": str(now_ns),
+            "attributes": [
+                {"key": k, "value": {"stringValue": v}} for k, v in attrs.items()
+            ],
+            "status": {"code": 2 if error else 1},
+        }
+        payload = {"resourceSpans": [{
+            "resource": {"attributes": [
+                {"key": "service.name",
+                 "value": {"stringValue": "opengsa-eval"}}]},
+            "scopeSpans": [{"scope": {"name": "opengsa-eval"},
+                            "spans": [span]}],
+        }]}
+        req = urllib.request.Request(
+            self.base_url + "/api/public/otel/v1/traces",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={**self.headers, "x-langfuse-ingestion-version": "4"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                status = resp.status
+        except urllib.error.HTTPError as exc:
+            status = exc.code
+            print(f"langfuse otel {status}: "
+                  f"{exc.read().decode('utf-8', 'replace')[:300]}")
         if score is not None:
-            events.append(
-                {"id": uuid.uuid4().hex, "type": "score-create", "timestamp": now,
+            now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            self.post("/api/public/ingestion", {"batch": [
+                {"id": uuid.uuid4().hex, "type": "score-create",
+                 "timestamp": now,
                  "body": {"id": uuid.uuid4().hex, "traceId": trace_id,
+                          "observationId": span_id,
                           "name": "field_accuracy", "value": score,
-                          "dataType": "NUMERIC"}})
-        status, body = self.post("/api/public/ingestion", {"batch": events})
-        if status not in (200, 207):
-            print(f"langfuse ingestion {status}: {body[:300]}")
+                          "dataType": "NUMERIC"}}]})
         return status
 
 
