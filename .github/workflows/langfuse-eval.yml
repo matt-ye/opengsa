@@ -1,0 +1,52 @@
+name: Langfuse model eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_name:
+        description: 'Langfuse run name (empty = timestamp)'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: langfuse-eval
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Install dependencies (no secrets)
+        run: python -m pip install -r requirements-model.txt
+      - name: Run extraction eval and send traces to Langfuse
+        env:
+          OPENGSA_MODEL_API_KEY: ${{ secrets.OPENGSA_MODEL_API_KEY }}
+          OPENGSA_GROQ_API_KEY: ${{ secrets.OPENGSA_GROQ_API_KEY }}
+          OPENGSA_OPENROUTER_API_KEY: ${{ secrets.OPENGSA_OPENROUTER_API_KEY }}
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_BASE_URL: https://cloud.langfuse.com
+        run: |
+          if [ -n "${{ inputs.run_name }}" ]; then
+            python scripts/langfuse_model_eval.py --run-name "${{ inputs.run_name }}"
+          else
+            python scripts/langfuse_model_eval.py
+          fi
+      - name: Upload eval report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: langfuse-eval-report
+          path: work/eval/langfuse-report.*
+          if-no-files-found: ignore
