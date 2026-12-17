@@ -48,3 +48,9 @@ GitHub Actions 手動觸發 `Langfuse model eval` workflow（僅 repo owner）�
   `field_accuracy` 分數在後台可見。
 - Groq 403 排查：供應商前面的 Cloudflare 會擋 python-urllib 預設
   User-Agent，呼叫時需帶自訂 UA。
+- OpenRouter 後續排查：`models` 陣列上限 3 個；gemma 免費模型會把
+  token 花在 reasoning 上（max_tokens 300 時 content 為空），提高到
+  2000 並 `reasoning.exclude` 後可用性恢復（零錯誤），但欄位正確率
+  僅 14.3%、平均延遲約 7.6 秒，遠不如 Groq。
+- 結論：OpenGSA 萃取主力用 Groq；OpenRouter 零價模型只適合當
+  最後備援，不適合當主力或交叉驗證。
