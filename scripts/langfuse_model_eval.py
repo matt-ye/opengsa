@@ -190,7 +190,9 @@ class LangfuseClient:
                  "body": {"id": uuid.uuid4().hex, "traceId": trace_id,
                           "name": "field_accuracy", "value": score,
                           "dataType": "NUMERIC"}})
-        status, _ = self.post("/api/public/ingestion", {"batch": events})
+        status, body = self.post("/api/public/ingestion", {"batch": events})
+        if status not in (200, 207):
+            print(f"langfuse ingestion {status}: {body[:300]}")
         return status
 
 
@@ -215,6 +217,11 @@ def main():
             print(f"langfuse dataset items upserted={created}")
         else:
             print("LANGFUSE keys missing; running without tracing")
+
+    # OpenRouter 免費模型常被上游限流，評測可用環境變數換另一個零價模型
+    override = os.environ.get("OPENROUTER_EVAL_MODEL")
+    if override and "openrouter" in providers:
+        providers["openrouter"] = {**providers["openrouter"], "model": override}
 
     results = []
     for name, cfg in sorted(providers.items()):
