@@ -10195,7 +10195,7 @@
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-d2ac839a1e8e95969",

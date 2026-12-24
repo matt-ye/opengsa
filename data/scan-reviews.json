@@ -260,6 +260,16 @@
       "reason": "校內分配經費給系所的作業要點，學生無法直接申請",
       "problem_source": "not_a_program",
       "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "21aa6eb66024325657c9ce65c341ebf2ed1e4685cb762ca7811e223990f2f391",
+      "source_id": "discovery-d42358af12208b1a1",
+      "candidate_id": "cand-discovery-d42358af12208b1a1-21aa6eb6",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "卡片金額每學期1,200元是生理用品專項補助，不是學雜費減免",
+      "problem_source": "extraction",
+      "reviewed_on": "2026-12-25"
     }
   ]
 }
