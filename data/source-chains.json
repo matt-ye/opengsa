@@ -65,12 +65,12 @@
       "id": "doc-3b59f5279df532cf4d9ee497",
       "url": "https://ord.ntu.edu.tw/w/ordntu/GW_20072012192817260",
       "format": "html",
-      "revision_id": "a943081a2458e9a427b0d252364328577925b2b42fd2c97697ec25c63c876ff6",
+      "revision_id": "796bcf20d478f907e34434f4f78ed577f57b782c65182a99c71f14fe9f794dcc",
       "observed_at": "2026-10-31T19:41:12+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "short_excerpt",
       "candidate_ids": [
-        "cand-ntu-yuanxue-115-ordinary-a943081a"
+        "cand-ntu-yuanxue-116-ordinary-796bcf20"
       ],
       "events": [],
       "links": []
@@ -1532,18 +1532,6 @@
       "historical_baseline_allowed": true
     },
     {
-      "candidate_id": "cand-discovery-d5e071c47d65fc06b-e470f988",
-      "program_key": "discovery-d5e071c47d65fc06b",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-discovery-d68dbf24967e5108a-66d496de",
-      "program_key": "discovery-d68dbf24967e5108a",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
       "candidate_id": "cand-discovery-dc7cb133a31314489-30b87392",
       "program_key": "discovery-dc7cb133a31314489",
       "phase": "all",
@@ -1564,12 +1552,6 @@
     {
       "candidate_id": "cand-discovery-d352a37c66ee12ff2-716ac368",
       "program_key": "discovery-d352a37c66ee12ff2",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-discovery-dc8bfa0a27ab4059d-0cfcd7ef",
-      "program_key": "discovery-dc8bfa0a27ab4059d",
       "phase": "all",
       "historical_baseline_allowed": true
     },
@@ -1774,12 +1756,6 @@
     {
       "candidate_id": "cand-discovery-db6ce7313f9a3c97f-f56966fa",
       "program_key": "discovery-db6ce7313f9a3c97f",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-discovery-d9b21414e41a33c84-5dfa64ea",
-      "program_key": "discovery-d9b21414e41a33c84",
       "phase": "all",
       "historical_baseline_allowed": true
     },
@@ -2882,20 +2858,8 @@
       "historical_baseline_allowed": true
     },
     {
-      "candidate_id": "cand-discovery-r426-c52b1f28",
-      "program_key": "discovery-r426",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
       "candidate_id": "cand-discovery-r473-8c63575a",
       "program_key": "discovery-r473",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-discovery-r425-ba341419",
-      "program_key": "discovery-r425",
       "phase": "all",
       "historical_baseline_allowed": true
     },
@@ -2914,12 +2878,6 @@
     {
       "candidate_id": "cand-ntu-president-114-call-6d00251d",
       "program_key": "ntu-president",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-ntu-yuanxue-115-ordinary-a943081a",
-      "program_key": "ntu-yuanxue",
       "phase": "all",
       "historical_baseline_allowed": true
     },
@@ -3026,12 +2984,6 @@
       "historical_baseline_allowed": true
     },
     {
-      "candidate_id": "cand-discovery-d617568c93b125cbc-01e1b406",
-      "program_key": "discovery-d617568c93b125cbc",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
       "candidate_id": "cand-discovery-d73e273ca1cd5040e-dff6b58c",
       "program_key": "discovery-d73e273ca1cd5040e",
       "phase": "all",
@@ -3048,12 +3000,6 @@
       "program_key": "ntu-nstc-phd",
       "phase": "all",
       "historical_baseline_allowed": false
-    },
-    {
-      "candidate_id": "cand-discovery-r448-83e5761d",
-      "program_key": "discovery-r448",
-      "phase": "all",
-      "historical_baseline_allowed": true
     },
     {
       "candidate_id": "cand-discovery-da21797d782e64e6c-7f2cec77",
@@ -3160,18 +3106,6 @@
     {
       "candidate_id": "cand-discovery-r090-75d042c9",
       "program_key": "discovery-r090",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-perk-github-student-pack-57aca923",
-      "program_key": "perk-github-student-pack",
-      "phase": "all",
-      "historical_baseline_allowed": true
-    },
-    {
-      "candidate_id": "cand-perk-apple-music-student-0e9b4491",
-      "program_key": "perk-apple-music-student",
       "phase": "all",
       "historical_baseline_allowed": true
     },
@@ -3298,6 +3232,90 @@
     {
       "candidate_id": "cand-discovery-dcd5d7eb2fabb05f1-beb5cc09",
       "program_key": "discovery-dcd5d7eb2fabb05f1",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-r425-5ebaf32c",
+      "program_key": "discovery-r425",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-r426-6419e0f8",
+      "program_key": "discovery-r426",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d5e071c47d65fc06b-d1755f0a",
+      "program_key": "discovery-d5e071c47d65fc06b",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d68dbf24967e5108a-f7658542",
+      "program_key": "discovery-d68dbf24967e5108a",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d617568c93b125cbc-27cf7631",
+      "program_key": "discovery-d617568c93b125cbc",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-dc8bfa0a27ab4059d-9ac19e36",
+      "program_key": "discovery-dc8bfa0a27ab4059d",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-ntu-yuanxue-116-ordinary-796bcf20",
+      "program_key": "ntu-yuanxue",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-r448-3b253019",
+      "program_key": "discovery-r448",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d9b21414e41a33c84-739b18f5",
+      "program_key": "discovery-d9b21414e41a33c84",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-perk-github-student-pack-73a4eb8d",
+      "program_key": "perk-github-student-pack",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-perk-apple-music-student-f3a3e570",
+      "program_key": "perk-apple-music-student",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-dfef79f8f1a249abd-a01103ce",
+      "program_key": "discovery-dbbe75ceefa13337d",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-de27f20bc40ae553e-eb0cd8e9",
+      "program_key": "discovery-de4491b6c138bb8fa",
+      "phase": "all",
+      "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-d8c8c7b38691658b3-ecae2936",
+      "program_key": "discovery-de4491b6c138bb8fa",
       "phase": "all",
       "historical_baseline_allowed": true
     }

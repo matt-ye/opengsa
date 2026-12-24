@@ -10421,6 +10421,51 @@
       "resource_kind": "scholarship",
       "scope": "nationwide",
       "enabled": true
+    },
+    {
+      "id": "discovery-dfef79f8f1a249abd",
+      "title": "生活助學金作業要點",
+      "url": "https://scholarship.ntut.edu.tw/p/405-1043-87868%2Cc13154.php",
+      "body_selector": "body",
+      "required_markers": [],
+      "pdf_include": [],
+      "max_pdfs": 0,
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。",
+      "evidence_mode": "hash_only",
+      "category": "living_tuition",
+      "resource_kind": "scholarship",
+      "scope": "nationwide",
+      "enabled": true
+    },
+    {
+      "id": "discovery-de27f20bc40ae553e",
+      "title": "國立臺北科技大學研究生獎助學金辦法",
+      "url": "https://scholarship.ntut.edu.tw/var/file/43/1043/img/2399/202676719.pdf",
+      "body_selector": "body",
+      "required_markers": [],
+      "pdf_include": [],
+      "max_pdfs": 0,
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。",
+      "evidence_mode": "hash_only",
+      "category": "living_tuition",
+      "resource_kind": "scholarship",
+      "scope": "nationwide",
+      "enabled": true
+    },
+    {
+      "id": "discovery-d8c8c7b38691658b3",
+      "title": "研究生獎助學金同意書",
+      "url": "https://scholarship.ntut.edu.tw/var/file/43/1043/img/620041233.odt",
+      "body_selector": "body",
+      "required_markers": [],
+      "pdf_include": [],
+      "max_pdfs": 0,
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。",
+      "evidence_mode": "hash_only",
+      "category": "living_tuition",
+      "resource_kind": "scholarship",
+      "scope": "nationwide",
+      "enabled": true
     }
   ],
   "deferred_sources": [

@@ -1,8 +1,8 @@
 {
   "schema_version": "source-chain-index-1",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-25",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "e85e7602ac213ba3dfe4c7d9850dbce27c676ff8b22416a56b24c9b87467cfc4",
+  "candidate_sha256": "7bee984f165f7c44fb467a829acd550a4422d7b872e5912e4dc64bd9d6e473c1",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
@@ -63,7 +63,7 @@
       "key": "ntu-yuanxue",
       "title": "臺大遠學計畫",
       "candidate_ids": [
-        "cand-ntu-yuanxue-115-ordinary-a943081a"
+        "cand-ntu-yuanxue-116-ordinary-796bcf20"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -675,7 +675,7 @@
       "key": "discovery-r425",
       "title": "115年國家科學及技術委員會博士生研究獎學金試辦方案",
       "candidate_ids": [
-        "cand-discovery-r425-ba341419"
+        "cand-discovery-r425-5ebaf32c"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -689,7 +689,7 @@
       "key": "discovery-r426",
       "title": "補助博士生赴國外研究作業要點 (115年申請, 116年出國)",
       "candidate_ids": [
-        "cand-discovery-r426-c52b1f28"
+        "cand-discovery-r426-6419e0f8"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -717,7 +717,7 @@
       "key": "discovery-r448",
       "title": "中央研究院 | 中央研究院人文社會科學博士候選人培育計畫要點",
       "candidate_ids": [
-        "cand-discovery-r448-83e5761d"
+        "cand-discovery-r448-3b253019"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -913,7 +913,7 @@
       "key": "discovery-d5e071c47d65fc06b",
       "title": "金門縣政府代辦獎學金",
       "candidate_ids": [
-        "cand-discovery-d5e071c47d65fc06b-e470f988"
+        "cand-discovery-d5e071c47d65fc06b-d1755f0a"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -927,7 +927,7 @@
       "key": "discovery-d68dbf24967e5108a",
       "title": "廖有章獎助學金資訊(2026)",
       "candidate_ids": [
-        "cand-discovery-d68dbf24967e5108a-66d496de"
+        "cand-discovery-d68dbf24967e5108a-f7658542"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1040,7 +1040,7 @@
       "key": "discovery-d617568c93b125cbc",
       "title": "台南一中畢業校友就讀大學獎助學金",
       "candidate_ids": [
-        "cand-discovery-d617568c93b125cbc-01e1b406"
+        "cand-discovery-d617568c93b125cbc-27cf7631"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1054,7 +1054,7 @@
       "key": "discovery-dc8bfa0a27ab4059d",
       "title": "財團法人綠產業發展教育基金會第十二屆中等以上學校急難救助暨優秀學生獎學金辦法",
       "candidate_ids": [
-        "cand-discovery-dc8bfa0a27ab4059d-0cfcd7ef"
+        "cand-discovery-dc8bfa0a27ab4059d-9ac19e36"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1630,7 +1630,7 @@
       "key": "discovery-d9b21414e41a33c84",
       "title": "1-32研究所優秀僑生獎學金 Outstanding Overseas Chinese Student Scholarship  for Graduate Students",
       "candidate_ids": [
-        "cand-discovery-d9b21414e41a33c84-5dfa64ea"
+        "cand-discovery-d9b21414e41a33c84-739b18f5"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -4103,7 +4103,7 @@
       "key": "perk-github-student-pack",
       "title": "GitHub Student Developer Pack（GitHub 學生開發者大禮包）",
       "candidate_ids": [
-        "cand-perk-github-student-pack-57aca923"
+        "cand-perk-github-student-pack-73a4eb8d"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -4117,7 +4117,7 @@
       "key": "perk-apple-music-student",
       "title": "Apple Music 學生方案（附贈 Apple TV+ 免費看）",
       "candidate_ids": [
-        "cand-perk-apple-music-student-0e9b4491"
+        "cand-perk-apple-music-student-f3a3e570"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -4420,6 +4420,35 @@
       ],
       "rules": [],
       "audited_batch": null
+    },
+    {
+      "key": "discovery-dbbe75ceefa13337d",
+      "title": "生活助學金作業要點",
+      "candidate_ids": [
+        "cand-discovery-dfef79f8f1a249abd-a01103ce"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-de4491b6c138bb8fa",
+      "title": "國立臺北科技大學研究生獎助學金辦法",
+      "candidate_ids": [
+        "cand-discovery-de27f20bc40ae553e-eb0cd8e9",
+        "cand-discovery-d8c8c7b38691658b3-ecae2936"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
     }
   ],
   "included_links": [
@@ -4483,6 +4512,8 @@
     "第一批以13方案／19候選為基線；本次為64份候選文件／58組暫定方案，未完成跨URL語義別名整併。",
     "batch-01僅表示原第一批3方案的資訊鏈規則；全原始URL盤查見original-source-verification.json。",
     "全部規則與候選維持pending，不是人工發布核准。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
