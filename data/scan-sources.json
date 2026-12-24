@@ -10120,7 +10120,7 @@
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-d45c97f583a77d4e7",
@@ -10240,7 +10240,7 @@
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-d80cb48b006cdc910",
@@ -10255,7 +10255,7 @@
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-da322960b16062d03",
@@ -10270,7 +10270,7 @@
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-d830add03fd092f8b",
@@ -10285,7 +10285,7 @@
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-da22e94a7d76df1b4",
@@ -10300,7 +10300,7 @@
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-db4ccd119e622efa6",
@@ -10315,7 +10315,7 @@
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-da80d1c4882cab6d1",
@@ -10330,7 +10330,7 @@
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "discovery-df9615c23956ec7fc",
