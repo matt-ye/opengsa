@@ -180,6 +180,96 @@
       "reason": "與04036d12（115學年度不利處境助學金公告）同一方案，保留有申請期間的那張",
       "problem_source": "other",
       "reviewed_on": "2026-11-19"
+    },
+    {
+      "revision_id": "595c42d681d6497859347c6f3e132412bd143270ed72c91b38cc336836a97b61",
+      "source_id": "discovery-d232e4ce0e36c72d1",
+      "candidate_id": "cand-discovery-d232e4ce0e36c72d1-595c42d6",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "分類列表頁，不是單一方案",
+      "problem_source": "not_a_program",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "4e38aea2b723ac49b74d1287aa0868ab14504dba4f0145cc1b86f68a955e16f8",
+      "source_id": "discovery-d80cb48b006cdc910",
+      "candidate_id": "cand-discovery-d80cb48b006cdc910-4e38aea2",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "分類列表頁，不是單一方案",
+      "problem_source": "not_a_program",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "c6cea54219324c290ae0a8cfce66f3799b9812302c65f7effce58220794a937f",
+      "source_id": "discovery-da322960b16062d03",
+      "candidate_id": "cand-discovery-da322960b16062d03-c6cea542",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "分類列表頁，混入多個方案的截止日",
+      "problem_source": "not_a_program",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "8d609a5aff25b82010a2783197cc6e641f2be3af6bef34d8b2b837b9c7f793b2",
+      "source_id": "discovery-d830add03fd092f8b",
+      "candidate_id": "cand-discovery-d830add03fd092f8b-8d609a5a",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "分類頁，沒有方案內容",
+      "problem_source": "not_a_program",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "e166a11f3a212f8c72ccb106193758c93c73b3f1c6b364c7e80ca0773a3543b8",
+      "source_id": "discovery-da22e94a7d76df1b4",
+      "candidate_id": "cand-discovery-da22e94a7d76df1b4-e166a11f",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "分類頁，沒有方案內容",
+      "problem_source": "not_a_program",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "d326e5e542716b7315bd66c39a7e1a4273fd4c9db7e553577b8acdb0825b172e",
+      "source_id": "discovery-db4ccd119e622efa6",
+      "candidate_id": "cand-discovery-db4ccd119e622efa6-d326e5e5",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "行政公告，不是方案",
+      "problem_source": "not_a_program",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "4ce2f76f7ad8f09d68cfbdc5d27c786455217d92e95d59a99509c70228827be1",
+      "source_id": "discovery-da80d1c4882cab6d1",
+      "candidate_id": "cand-discovery-da80d1c4882cab6d1-4ce2f76f",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "行政公告，不是方案",
+      "problem_source": "not_a_program",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "b0d183097c90acb21c8922fcb45f94bae1a0e3c1ca32e2d7a708201a97cdc638",
+      "source_id": "discovery-da224de1f3be5bba4",
+      "candidate_id": "cand-discovery-da224de1f3be5bba4-b0d18309",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "校內分配經費給系所的作業要點，學生無法直接申請",
+      "problem_source": "not_a_program",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "21aa6eb66024325657c9ce65c341ebf2ed1e4685cb762ca7811e223990f2f391",
+      "source_id": "discovery-d42358af12208b1a1",
+      "candidate_id": "cand-discovery-d42358af12208b1a1-21aa6eb6",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "卡片金額每學期1,200元是生理用品專項補助，不是學雜費減免",
+      "problem_source": "extraction",
+      "reviewed_on": "2026-12-25"
     }
   ]
 }

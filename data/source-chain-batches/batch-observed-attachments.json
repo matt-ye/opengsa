@@ -24,13 +24,13 @@
       "id": "doc-0914831510fd14fd5030ff21",
       "url": "https://liberal.ntu.edu.tw/web/student/student_in.jsp?dm_id=DM1656910432608&np_id=NP1787888998694",
       "format": "html",
-      "revision_id": "b50c190164aad10327aa0d273b4ca19745de0d3ba391dcb297fc3c7ba969b7a4",
+      "revision_id": "6a4b471d1889abfecfc7623901d50986bb116fcbc193d92f8de87565bb892495",
       "raw_sha256": "7b6e5750c41f300d8555bbd0cd71dff13ba27672190c330cfea0e9b9d5b04137",
       "observed_at": "2026-11-03T09:03:59+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-discovery-r195-b50c1901"
+        "cand-discovery-r195-6a4b471d"
       ],
       "events": [],
       "links": [
@@ -76,13 +76,13 @@
       "id": "doc-0a357de2059f16964c5c3acf",
       "url": "https://liberal.ntu.edu.tw/web/student/student_in.jsp?dm_id=DM1656910432608&np_id=NP1788249360727",
       "format": "html",
-      "revision_id": "507b607d68584783117dc083dd7310856a664560fc8633c08cf4c834fc0afbf4",
+      "revision_id": "180d56d5c70045ee0530d7dfb26579f50217a0b8d4ac8254fbd6fc0d0cb7b254",
       "raw_sha256": "b127873c60fdb34041e2746b414ccae2f1ec7efed8916bab8318ba24e715f9d2",
       "observed_at": "2026-11-03T09:03:59+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-discovery-r197-507b607d"
+        "cand-discovery-r197-180d56d5"
       ],
       "events": [],
       "links": [
@@ -168,13 +168,13 @@
       "id": "doc-2117db637f1a2f916bb16689",
       "url": "https://www.nstc.gov.tw/sci/ch/detail/24ad4e4a-bd37-4ba0-9955-5b2e2ffd5ac6",
       "format": "html",
-      "revision_id": "68009666fd3922cd3dfb046e525d7b9b6fce1d2d9c2bb51c850b367df61c4b79",
+      "revision_id": "ba341419605560195aa645cad5333d9f1e89d56fe20a1a0810a9b90cca3ec64a",
       "raw_sha256": "dddd20ad58b546a58d96a9a273ad82bc06dfa8e92252e4fedfb4140aab8fc3ad",
       "observed_at": "2026-12-03T09:23:05+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "short_excerpt",
       "candidate_ids": [
-        "cand-discovery-r425-68009666"
+        "cand-discovery-r425-ba341419"
       ],
       "events": [],
       "links": [
@@ -188,13 +188,13 @@
       "id": "doc-272705eb4956ae8fe5c764ee",
       "url": "https://liberal.ntu.edu.tw/web/student/student_in.jsp?dm_id=DM1656910432608&np_id=NP1786692862536",
       "format": "html",
-      "revision_id": "703352ec0d84971cedc73fddced9d5a418d51c3a6a31b706fa3da24a7d712bc3",
+      "revision_id": "ae2cf640d1be0516cf761d028b43e0ad55ec2aa3c88595df8664ee2fa1d4b954",
       "raw_sha256": "b1730fee70fd0720095456d5bf1240f6e7698813983a29028b4d96932037393b",
       "observed_at": "2026-11-03T09:03:59+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-discovery-r193-703352ec"
+        "cand-discovery-r193-ae2cf640"
       ],
       "events": [],
       "links": [
@@ -428,13 +428,13 @@
       "id": "doc-725ff2f8d770e4f19724edd7",
       "url": "https://www.nstc.gov.tw/sci/ch/detail/9fea56ff-9a28-4304-abb3-192109491942",
       "format": "html",
-      "revision_id": "dff20b54708dec5020774a1ebae371f8a237ca62a3717beb4016b7ff41c91e43",
+      "revision_id": "c52b1f28322777640b5f956220ebfcb5dc905f3d18c040547f21e583945e771d",
       "raw_sha256": "a2d3eb6667a76797d17be89ebcc86ea6b790c7d26c6344e795d26e7fe5be429a",
       "observed_at": "2026-11-03T15:50:27+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-discovery-r426-dff20b54"
+        "cand-discovery-r426-c52b1f28"
       ],
       "events": [],
       "links": [
@@ -568,13 +568,13 @@
       "id": "doc-abad54288b36d356550402ea",
       "url": "https://liberal.ntu.edu.tw/web/student/student_in.jsp?dm_id=DM1656910432608&np_id=NP1787024420703",
       "format": "html",
-      "revision_id": "99de45ff7c14032555c8947cde0b158b1a279f0fb1b154d559ffee1a4dd20cca",
+      "revision_id": "b382c69d0981d626b2b7341d6945c44d490c580527e23b34e6a4192cf8772920",
       "raw_sha256": "db8d69c3f71fd51fb27d0b8fdc423792ee2b0503f97d144847def8502e805bc9",
       "observed_at": "2026-11-03T09:03:59+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-discovery-r194-99de45ff"
+        "cand-discovery-r194-b382c69d"
       ],
       "events": [],
       "links": [
@@ -604,13 +604,13 @@
       "id": "doc-b2ddc736a09e0d21a4a88580",
       "url": "https://liberal.ntu.edu.tw/web/student/student_in.jsp?dm_id=DM1656910432608&np_id=NP1789609156448",
       "format": "html",
-      "revision_id": "129757e068fa11b3e8e2135f10352a7b7fee9104fa4f56e3a04b50c70b9939f6",
+      "revision_id": "703d1e164c5beb0a4862b61ebb6190b19f5701b82d12325dcfeb8aafe4ba468d",
       "raw_sha256": "840275973f9eec19c42c3df584d6ef055dccd6f167fcff6145e25275e49142e7",
       "observed_at": "2026-11-03T09:03:59+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-discovery-r198-129757e0"
+        "cand-discovery-r198-703d1e16"
       ],
       "events": [],
       "links": [
@@ -624,13 +624,13 @@
       "id": "doc-c9372e6c20701eb43d713eaa",
       "url": "https://liberal.ntu.edu.tw/web/student/student_in.jsp?dm_id=DM1656910432608&np_id=NP1789609268938",
       "format": "html",
-      "revision_id": "373a18e7564bb8ed6bc90d63c3a2230969d4614531f4ce7a2c6466f6d204a782",
+      "revision_id": "a33268da016d2913e124bdd394b4788a08e94cb33dcccca39c5b1009a55465e0",
       "raw_sha256": "e278796f94192513041ef810567e06e0f2b466d5395814aec7c708bc57c91bc2",
       "observed_at": "2026-11-03T09:03:59+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-discovery-r199-373a18e7"
+        "cand-discovery-r199-a33268da"
       ],
       "events": [],
       "links": [
@@ -684,13 +684,13 @@
       "id": "doc-e28c85a591b743c31b503bc1",
       "url": "https://liberal.ntu.edu.tw/web/student/student_in.jsp?dm_id=DM1656910432608&np_id=NP1787889215831",
       "format": "html",
-      "revision_id": "82f49fbbec7543ee09222f90db673cd1c4e9a68bb9a55f0ad3cc087acf301f78",
+      "revision_id": "33eaddb6a5ce22114a73cbfc45aa312760a2ff83aaab97c0a7e093a17cec352a",
       "raw_sha256": "5013134393fa851cbf8e8e4f205a725f572e1816f84a17bdbd0a5543575e82f2",
       "observed_at": "2026-11-03T09:03:59+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-discovery-r196-82f49fbb"
+        "cand-discovery-r196-33eaddb6"
       ],
       "events": [],
       "links": [
@@ -720,13 +720,13 @@
       "id": "doc-e93d72909ca9499e738ddf9f",
       "url": "https://liberal.ntu.edu.tw/web/student/student_in.jsp?dm_id=DM1656910432608&np_id=NP1790153625329",
       "format": "html",
-      "revision_id": "bbd477571c8e827db029e15db8af95f47fecde5c4a37e6cf7825ca979370c33b",
+      "revision_id": "e5fcff812eff6c02352cd15d0dd1857ce955118ade92f610f18e90c8212f7c70",
       "raw_sha256": "87569d554e29468f478d40997a3e040423186808bd8ba1a5e5218f7a21c2af90",
       "observed_at": "2026-11-03T09:03:59+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-discovery-r200-bbd47757"
+        "cand-discovery-r200-e5fcff81"
       ],
       "events": [],
       "links": [
