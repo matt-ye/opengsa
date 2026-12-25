@@ -486,7 +486,8 @@ def discover_identity(blocks,category=None):
         if not student:continue
         if re.search(r'鼓勵|吸引|發揮潛能|目的',text) and not re.search(r'申請資格|凡|應具|須具|現正就讀',text):continue
         positive=[part for part in re.split(r'[，,；;。]',text)
-            if not re.search(r'不得|不含|不包括|排除|不適用',part)]
+            # 「本校全體學生（碩專班、博士班學生除外）」：被排除的學制不能算成申請對象。
+            if not re.search(r'不得|不含|不包括|排除|不適用|除外|不開放|不受理',part)]
         degrees=degree_terms('；'.join(positive))
         parts=[_degree_summary(degrees)]
         # 「限本院在學或畢業三年內之學生」：校友也能申請，只寫「在學學生」會把資格說窄。
@@ -498,7 +499,7 @@ def discover_identity(blocks,category=None):
         elif re.search(r'國內.{0,12}大學',text):parts.append('國內大學學籍範圍')
         if '在學一年以上' in text:parts.append('在學須滿一年')
         if '系所推薦' in text:parts.append('須經系所推薦')
-        if re.search(r'不含|不得|排除|非在職',text):parts.append('另有排除條件')
+        if re.search(r'不含|不得|排除|非在職|除外|不開放|不受理',text):parts.append('另有排除條件')
         parts.append('其餘資格、排除與文件要求請核對來源')
         score=3*bool(re.search(r'資格|凡|現正就讀|應具|須具|eligib',text,re.I))+bool(degrees)
         options.append((score,{'text':'；'.join(parts),'degrees':degrees,'units':units,'kind':'eligibility_clause'}))
