@@ -550,9 +550,13 @@ class ThreadsDigestTests(unittest.TestCase):
         self.assertIn("workflow_dispatch:", raw)
         self.assertIn("verify_auth", raw)
         self.assertIn("refresh_token", raw)
-        self.assertIn("47 1 * * 1", raw)
-        self.assertIn("47 1 * * 3", raw)
-        self.assertIn("47 1 * * 5", raw)
+        # 每週三則草稿改由 Cloudflare Worker 準時啟動；workflow 自己不再排，Worker 的排程要留著。
+        self.assertNotRegex(raw, r"cron: '47 1 \* \* [135]'")
+        trigger = (ROOT / "workers/threads-trigger/wrangler.toml").read_text(encoding="utf-8")
+        self.assertIn('crons = ["47 1 * * MON", "47 1 * * WED", "47 1 * * FRI"]', trigger)
+        for topic in ("auto_mon", "auto_wed", "auto_fri"):
+            self.assertIn(f"- {topic}\n", raw)
+            self.assertIn(topic, (ROOT / "workers/threads-trigger/src/index.js").read_text(encoding="utf-8"))
         self.assertIn("23 3 1,15 * *", raw)
         self.assertIn("--allow-deadline-fallback", raw)
         self.assertIn("\n  verify_auth:\n", raw)
