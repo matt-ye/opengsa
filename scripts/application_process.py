@@ -14,7 +14,9 @@ def infer_process(blocks, record=None):
         online = bool(re.search(r"線上(?:申請|申辦|報名)|上傳.{0,12}(?:平台|系統)|(?:平台|系統).{0,8}上傳|電子郵件申請", text))
         if paper or online:
             evidence[f"application_method/{index}"] = block
-        for channel, matched in [("post", "郵寄" in text),("in_person",bool(re.search(r"親送|親自送達",text))),
+        # 「郵寄」要和申請送件的寫法出現在同一段才算申請管道；「免費郵寄發票」這種句子不算，
+        # 否則會留下一個沒有依據的管道，整張卡被證據檢核扣下。
+        for channel, matched in [("post", "郵寄" in text and (paper or online)),("in_person",bool(re.search(r"親送|親自送達",text))),
                                  ("portal", online and "電子郵件申請" not in text),("email","電子郵件申請" in text),
                                  ("paper",paper)]:
             if matched and channel not in method["channels"]:method["channels"].append(channel)

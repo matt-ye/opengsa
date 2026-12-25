@@ -23,6 +23,16 @@ class ApplicationProcessTests(unittest.TestCase):
                 if 'signature' in case:self.assertEqual(method['handwritten_signature'],case['signature'])
                 if 'na' in case:self.assertEqual(set(app),set(case['na']))
 
+    def test_mailing_an_invoice_is_not_a_postal_application(self):
+        # 2026-12-25：學研 GPU 額度頁的「免費郵寄發票」被記成郵寄申請，留下沒有依據的管道，整張卡被扣下。
+        method,_,evidence=infer_process([{'locator':'0','text':'單筆滿 NT$3,000 免費郵寄手寫三聯式發票，款項確認後 5 個工作日內寄出。'}])
+        self.assertEqual(method['channels'],[])
+        self.assertEqual(evidence,{})
+        # 真的要郵寄申請文件時，管道和依據都在。
+        method,_,evidence=infer_process([{'locator':'0','text':'申請文件請於期限內以掛號郵寄至本會。'}])
+        self.assertIn('post',method['channels'])
+        self.assertIn('application_method/0',evidence)
+
     def test_process_survives_candidate_pilot_and_hash_changes(self):
         source={'id':'sinica-phd-fellowship','url':'https://example.test/synthetic','title':'SYNTH程序測試','evidence_mode':'short_excerpt'}
         blocks=[{'locator':'id','text':'博士候選人，每月新臺幣43000元。'},
