@@ -46,6 +46,14 @@
 - **Repository Secrets**：`OPENGSA_THREADS_USER_ID`、`OPENGSA_THREADS_ACCESS_TOKEN`、`OPENGSA_SECRET_ROTATE_TOKEN`。
 - **唯讀檢核**：手動執行 `workflow_dispatch` 選 `action=verify_auth` 可同時驗證 Threads 憑證與 `OPENGSA_SECRET_ROTATE_TOKEN` 對 Secrets API 的存取權，全程不發任何公開貼文。
 
+## 準時啟動（`workers/threads-trigger`）
+
+GitHub 的排程實測會晚 5 到 15 小時，所以每週三則草稿由 Cloudflare Worker 的定時觸發在臺北時間週一、三、五 09:47 呼叫 `workflow_dispatch`，依星期帶 `auto_mon`／`auto_wed`／`auto_fri`。Worker 只會啟動「產生草稿」，不會發文。權杖續期仍用 GitHub 自己的排程。
+
+- 部署：在 `workers/threads-trigger/` 執行 `npx wrangler deploy`。
+- 密鑰：`npx wrangler secret put GITHUB_TOKEN`，貼上只限本 repo、只有 Actions 讀寫權限的 fine-grained token。權杖不進版控。
+- 檢查：`node workers/threads-trigger/test.mjs`。
+
 ## 成效彙整與手動產生特定主題
 
 **看哪個主題有人看**：`scripts/threads_insights.py` 從已發布草稿 Issue 的留言取出貼文 ID，讀每則的觀看、讚、回覆、轉發與分享，整理成一張表，最後依主題的主文平均觀看排序。只讀不寫，不發文。

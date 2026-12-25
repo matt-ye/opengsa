@@ -1,0 +1,11 @@
+# GitHub 的排程常晚好幾個小時；這個 Worker 準時去啟動 Threads 草稿的 workflow。
+# 部署：npx wrangler deploy（在這個資料夾）。密鑰：npx wrangler secret put GITHUB_TOKEN
+# 權杖是只限 matt-ye/opengsa、只有 Actions 讀寫權限的 fine-grained token，不進版控。
+name = "opengsa-threads-trigger"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[triggers]
+# UTC。臺北時間週一、三、五 09:47。
+crons = ["47 1 * * MON", "47 1 * * WED", "47 1 * * FRI"]
