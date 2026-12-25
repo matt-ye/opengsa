@@ -160,12 +160,16 @@ class ThreadsDigestTests(unittest.TestCase):
 
         seen_fri = {resolve_topic("auto_fri", as_of=f"2026-12-{day:02d}") for day in (4, 11, 18, 25)}
         self.assertEqual(seen_fri, set(FRIDAY_ROTATION))
+        # 同一週的週一與週五不會是同一個主題；急難與 K-12 不在任何每週輪播裡。
+        for day in (7, 14, 21):
+            monday = resolve_topic("auto", as_of=f"2026-12-{day:02d}", event_schedule="47 1 * * 1")
+            friday = resolve_topic("auto_fri", as_of=f"2026-12-{day + 4:02d}", event_schedule="47 1 * * 5")
+            self.assertEqual({monday, friday}, {"tools", "overseas"})
         seen_wed = {resolve_topic("auto_wed", as_of=f"2026-12-{day:02d}") for day in (2, 9)}
         self.assertEqual(seen_wed, set(WEDNESDAY_ROTATION))
-        self.assertEqual(resolve_topic("auto", event_schedule="47 1 * * 1"), "deadlines")
         self.assertEqual(resolve_topic("auto_wed", as_of="2026-12-09", event_schedule="47 1 * * 3"), "undergrad")
         self.assertEqual(resolve_topic("auto_wed", as_of="2026-12-16", event_schedule="47 1 * * 3"), "grad")
-        self.assertEqual(resolve_topic("auto_fri", as_of="2026-12-11", event_schedule="47 1 * * 5"), "overseas")
+        self.assertEqual(resolve_topic("auto_fri", as_of="2026-12-11", event_schedule="47 1 * * 5"), "tools")
 
     def test_overseas_emergency_recent_and_deadline_fallback(self):
         bundle = {
@@ -231,9 +235,10 @@ class ThreadsDigestTests(unittest.TestCase):
             self.assertLessEqual(len(p), THREADS_HARD_CHAR_LIMIT)
             self.assertNotIn("👇", p)
             self.assertNotIn("🏷️", p)
-        self.assertTrue(casual_posts[0].startswith("[OpenGSA] #近期截止獎助\n\n"))
+        self.assertNotIn("[OpenGSA]", casual_posts[0])
+        self.assertIn("\n\n▸ ", casual_posts[0])
         self.assertNotIn("http", casual_posts[0])
-        self.assertTrue(casual_posts[1].startswith("[OpenGSA] "))
+        self.assertNotIn("[OpenGSA]", casual_posts[1])
         self.assertIn("\n\n", casual_posts[1])
         self.assertIn("1. ", casual_posts[1])
         self.assertRegex(casual_posts[1], r"\n(?:⏰ |▸ )")
@@ -259,9 +264,9 @@ class ThreadsDigestTests(unittest.TestCase):
         for tname, expected_prefix in topic_prefixes.items():
             td = collect_digest_items(as_of="2026-12-05", candidates_bundle={"candidates": topic_cands}, observations={"records": {}}, unverified_ids=set(), topic=tname)
             tposts = build_thread_posts(td, tone="casual")
-            self.assertTrue(tposts[0].startswith(f"{expected_prefix}\n\n"), (tname, tposts[0]))
+            self.assertNotIn("[OpenGSA]", tposts[0], (tname, expected_prefix))
             self.assertNotIn("http", tposts[0])
-            self.assertTrue(tposts[1].startswith("[OpenGSA] "))
+            self.assertNotIn("[OpenGSA]", tposts[1])
             self.assertTrue(tposts[-1].startswith("[OpenGSA] "))
             for p in tposts:
                 self.assertLessEqual(len(p), THREADS_HARD_CHAR_LIMIT)
@@ -310,13 +315,7 @@ class ThreadsDigestTests(unittest.TestCase):
         from datetime import date, timedelta
 
         for topic in DATA_TOPICS:
-            step_weeks = (
-                len(WEDNESDAY_ROTATION)
-                if topic in WEDNESDAY_ROTATION
-                else len(FRIDAY_ROTATION)
-                if topic in FRIDAY_ROTATION
-                else 1
-            )
+            step_weeks = len(WEDNESDAY_ROTATION) if topic in WEDNESDAY_ROTATION else 1
             base = date(2026, 2, 2)
             dates = [(base + timedelta(weeks=step_weeks * i)).isoformat() for i in range(4)]
             digests = [

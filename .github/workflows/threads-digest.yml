@@ -20,6 +20,7 @@ on:
         required: false
         default: 'deadlines'
         options:
+          - auto_mon
           - auto_wed
           - auto_fri
           - deadlines
@@ -66,11 +67,11 @@ on:
         required: false
         default: ''
   schedule:
-    # 每週一 09:47（臺北時間 01:47 UTC）：近期截止提醒（deadlines；0 筆到期自動改發 recent／tools）。
+    # 每週一 09:47（臺北時間 01:47 UTC）：工具算力／出國補助輪播（tools / overseas），7 天內截止的項目附一行提醒。
     - cron: '47 1 * * 1'
     # 每週三 09:47（臺北時間 01:47 UTC）：主力學制軌輪播（grad / undergrad）。
     - cron: '47 1 * * 3'
-    # 每週五 09:47（臺北時間 01:47 UTC）：特色專題軌輪播（tools / overseas / emergency / k12）。
+    # 每週五 09:47（臺北時間 01:47 UTC）：出國補助／工具算力輪播（與週一錯開）。急難、K-12、近期截止改為手動產生。
     - cron: '47 1 * * 5'
     # 每月 1 日、15 日 11:23（臺北時間 03:23 UTC）：自動刷新 60 天長效權杖並回寫 Secret。
     - cron: '23 3 1,15 * *'
@@ -190,7 +191,7 @@ jobs:
         run: |
           if [ "$EVENT_NAME" = "schedule" ]; then
             if [ "$EVENT_SCHEDULE" = "47 1 * * 1" ]; then
-              TOPIC="deadlines"
+              TOPIC="auto_mon"
             elif [ "$EVENT_SCHEDULE" = "47 1 * * 3" ]; then
               TOPIC="auto_wed"
             else
