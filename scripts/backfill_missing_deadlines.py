@@ -48,6 +48,10 @@ DEFAULT_OUTPUT_DIR = ROOT / "work/temporal-backfill"
 DEFAULT_TOKENIZER_PATH = ROOT / "work/tokenizers/qwen3.8-27b.json"
 _DATED_ANNOUNCEMENT_RE = re.compile(r"11[456]年|11[456]學年|202[567]|截止|受理|報名|deadline|apply", re.I)
 _LAW_TITLE_RE = re.compile(r"辦法|要點|法規|附表")
+# 同一個來源、同一版內容，補抽幾次都沒有通過核驗的日期就不再挑它；來源內容改版後重新計算。
+ATTEMPT_LIMIT = 3
+# 額度用完、被限流而延後的不算一次嘗試：模型根本沒看到這份文件。
+_NOT_AN_ATTEMPT_RE = re.compile(r"deferred|exhausted|rate_limited|429")
 
 
 def confirmed_free_providers(providers: Mapping[str, dict] | None = None) -> tuple[str, ...]:
@@ -77,6 +81,51 @@ def _is_missing_explicit_deadline(candidate: dict, observations: dict | None) ->
     return not any(rule.get("value") for rule in (policy.get("rules") or []))
 
 
+def read_attempts(path: Path | None) -> dict:
+    """Load the per-source attempt ledger; a missing or unreadable file means no history."""
+    if not path or not Path(path).is_file():
+        return {}
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _attempts_exhausted(attempts: Mapping[str, dict] | None, candidate: dict) -> bool:
+    meta = candidate.get("source_metadata") or {}
+    entry = (attempts or {}).get(meta.get("source_id")) or {}
+    return entry.get("revision_id") == meta.get("revision_id") and int(entry.get("count", 0)) >= ATTEMPT_LIMIT
+
+
+def update_attempts(
+    attempts: Mapping[str, dict] | None,
+    selected: Iterable[dict],
+    review_statuses: Mapping[str, list[str]],
+    verified_ids: Iterable[str],
+    replay_statuses: Mapping[str, dict],
+) -> dict:
+    """Count one attempt per source that was really tried and produced no verified date."""
+    updated = {sid: dict(entry) for sid, entry in (attempts or {}).items()}
+    verified = set(verified_ids)
+    for cand in selected:
+        meta = cand["source_metadata"]
+        sid, revision = meta["source_id"], meta.get("revision_id")
+        if cand["candidate_id"] in verified:
+            updated.pop(sid, None)
+            continue
+        statuses = review_statuses.get(cand["candidate_id"]) or []
+        tried = any(not _NOT_AN_ATTEMPT_RE.search(status or "") for status in statuses) if statuses else (
+            (replay_statuses.get(sid) or {}).get("status") == "blocked"
+        )
+        if not tried:
+            continue
+        previous = updated.get(sid) or {}
+        count = int(previous.get("count", 0)) + 1 if previous.get("revision_id") == revision else 1
+        updated[sid] = {"revision_id": revision, "count": count}
+    return updated
+
+
 def _host_sort_key(candidate: dict) -> tuple[int, int, str, str]:
     title = candidate.get("title") or ""
     is_law = bool(_LAW_TITLE_RE.search(title))
@@ -96,8 +145,11 @@ def select_missing_deadline_candidates(
     hand_ids: set[str] | None = None,
     max_sources: int = 12,
     explicit_source_ids: Iterable[str] | None = None,
+    attempts: Mapping[str, dict] | None = None,
 ) -> dict:
-    """Select missing-deadline candidates allowed under source_allowed(), blocking all hash_only."""
+    """Select missing-deadline candidates allowed under source_allowed(), blocking all hash_only.
+
+    Sources already tried ATTEMPT_LIMIT times on the same revision are skipped unless named explicitly."""
     capped_sources = max(1, min(int(max_sources), MAX_SOURCES_HARD_CAP))
     hand = known_hand_authored() if hand_ids is None else set(hand_ids)
     requested = {sid.strip() for sid in (explicit_source_ids or []) if sid.strip()}
@@ -105,6 +157,7 @@ def select_missing_deadline_candidates(
     total_missing = 0
     blocked_hash_only = 0
     eligible_by_source: dict[str, dict] = {}
+    skipped_after_attempts: set[str] = set()
 
     for cand in candidates:
         if cand["candidate_id"] in hand:
@@ -119,6 +172,9 @@ def select_missing_deadline_candidates(
             continue
         if requested and sid not in requested:
             continue
+        if not requested and _attempts_exhausted(attempts, cand):
+            skipped_after_attempts.add(sid)
+            continue
         eligible_by_source.setdefault(sid, cand)
 
     ordered = sorted(eligible_by_source.values(), key=_host_sort_key)
@@ -127,6 +183,7 @@ def select_missing_deadline_candidates(
         "selected_source_ids": [c["source_metadata"]["source_id"] for c in selected],
         "selected_candidates": selected,
         "eligible_total": len(ordered),
+        "skipped_after_attempts": sorted(skipped_after_attempts - set(eligible_by_source)),
         "blocked_hash_only_count": blocked_hash_only,
         "total_missing_deadline": total_missing,
     }
@@ -219,6 +276,7 @@ def render_issue_markdown(report: dict) -> str:
         f"| 供應商池 | `{report.get('provider_pool')}`（{prov_text}） |",
         f"| 缺日期總候選 / 受 `hash_only` 擋下 | {report.get('total_missing_deadline', 0)} / {report.get('blocked_hash_only_count', 0)} |",
         f"| 本輪選出 `short_excerpt` 試點來源 | {len(report.get('source_ids') or [])} / {report.get('max_sources')} |",
+        f"| 同一版內容已試滿 {ATTEMPT_LIMIT} 次而略過的來源 | {len(report.get('skipped_after_attempts') or [])} |",
         f"| 來源 HTTP 請求 | {report.get('source_http_requests', 0)} / {report.get('max_requests')} |",
         f"| 免費 LLM 推論次數 | {usage.get('calls', 0)} / {report.get('max_calls')} |",
         f"| 受限原文外送位元組（`hash_only_bytes_sent`） | {usage.get('hash_only_bytes_sent', 0)} |",
@@ -339,6 +397,7 @@ def run_backfill(
     attachments: bool = False,
     dry_run: bool = False,
     source_ids: Iterable[str] | None = None,
+    attempts_path: Path | None = None,
     environ: Mapping[str, str] | None = None,
     adapter_factory: Callable | None = None,
     replay_fn: Callable = replay,
@@ -358,12 +417,14 @@ def run_backfill(
     config = read(ROOT / "data/scan-sources.json")
     profiles = {s["id"]: s for s in config["sources"]}
 
+    attempts = read_attempts(attempts_path)
     selection = select_missing_deadline_candidates(
         bundle["candidates"],
         profiles,
         baseline,
         max_sources=capped_sources,
         explicit_source_ids=source_ids,
+        attempts=attempts,
     )
     selected_cands = selection["selected_candidates"]
     selected_ids = selection["selected_source_ids"]
@@ -390,6 +451,7 @@ def run_backfill(
             for c in selected_cands
         ],
         "eligible_total": selection["eligible_total"],
+        "skipped_after_attempts": selection["skipped_after_attempts"],
         "blocked_hash_only_count": selection["blocked_hash_only_count"],
         "total_missing_deadline": selection["total_missing_deadline"],
         "source_http_requests": 0,
@@ -418,6 +480,7 @@ def run_backfill(
     harness = TemporalBatchHarness(adapter, checkpoint_path=out_dir / "checkpoint.json")
     harness.pre_batch_hook({"planned_count": len(selected_cands)})
     verified_by_candidate: dict[str, list[dict]] = {}
+    review_statuses: dict[str, list[str]] = {}
 
     def on_document(candidate, blocks, revision, observed, doc_url=None, doc_raw_sha256=None):
         profile = profiles[candidate["source_metadata"]["source_id"]]
@@ -436,6 +499,7 @@ def run_backfill(
                 "claims": [],
             }
         report["model_reviews"].append(row)
+        review_statuses.setdefault(candidate["candidate_id"], []).append(str(row.get("status") or ""))
         if row.get("claims"):
             verified_by_candidate.setdefault(candidate["candidate_id"], []).append(row)
 
@@ -532,6 +596,11 @@ def run_backfill(
             "attachment_reason": latest_att.get("reason"),
             "attachment_url": latest_att.get("url"),
         }
+    if attempts_path:
+        # 只記來源 id、版本雜湊與次數，不含原文。
+        ledger = update_attempts(attempts, selected_cands, review_statuses, verified_by_candidate, report["replay_statuses"])
+        Path(attempts_path).parent.mkdir(parents=True, exist_ok=True)
+        save(Path(attempts_path), ledger)
     save(out_dir / "report.json", report)
     (out_dir / "issue.md").write_text(render_issue_markdown(report), encoding="utf-8")
     return report
@@ -549,6 +618,7 @@ def main(argv: list[str] | None = None) -> int:
         default="auto_pool",
     )
     parser.add_argument("--source-ids", default="")
+    parser.add_argument("--attempts", type=Path, default=None, help="每個來源的嘗試次數紀錄；同一版內容試滿上限就略過")
     parser.add_argument("--attachments", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
@@ -563,6 +633,7 @@ def main(argv: list[str] | None = None) -> int:
         attachments=args.attachments,
         dry_run=args.dry_run,
         source_ids=explicit,
+        attempts_path=args.attempts,
     )
     print(
         json.dumps(
