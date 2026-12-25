@@ -18,12 +18,14 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.audit_providers import NoRedirect
+from scripts.propose_radar_update import GENERIC_TITLE  # noqa: E402
 from scripts.build_pages import (
     CATEGORY_LABELS,
     K12_DEGREES,
@@ -353,6 +355,49 @@ def _clean_display_title(raw_title):
     return title.rstrip("。.")
 
 
+SCHOOL_ROSTER_PATH = ROOT / "data/source-expansion/university-source-inventory.json"
+_PLACEHOLDER_ORGS = {"", "待查", "未確認", "unknown"}
+_school_names_cache = {}
+
+
+def _registrable_domain(host):
+    parts = (host or "").lower().split(".")
+    return ".".join(parts[-3:] if parts[-1] == "tw" else parts[-2:])
+
+
+def _school_names(root=ROOT):
+    """大專校院名冊：註冊網域 -> 校名。讀不到名冊就當成沒有，草稿照樣產生。"""
+    key = str(root)
+    if key not in _school_names_cache:
+        names = {}
+        try:
+            rows = json.loads((Path(root) / SCHOOL_ROSTER_PATH.relative_to(ROOT)).read_text(encoding="utf-8"))
+            for row in rows if isinstance(rows, list) else next((v for v in rows.values() if isinstance(v, list)), []):
+                host = urlsplit(row.get("url") or "").hostname
+                if host and row.get("name"):
+                    names[_registrable_domain(host)] = row["name"]
+        except (OSError, ValueError, AttributeError):
+            names = {}
+        _school_names_cache[key] = names
+    return _school_names_cache[key]
+
+
+def _source_label(cand, root=ROOT):
+    """這筆資料是誰公告的：卡片有公告單位就用它，否則用來源網站對應的校名，再不然用網域。不猜主辦單位。"""
+    announcer = (((cand.get("organizations") or {}).get("announcer") or {}).get("text") or "").strip()
+    if announcer not in _PLACEHOLDER_ORGS:
+        return announcer
+    host = (urlsplit((cand.get("source_metadata") or {}).get("url") or "").hostname or "").lower()
+    if not host:
+        return ""
+    school = _school_names(root).get(_registrable_domain(host))
+    if school:
+        return school
+    bare = re.sub(r"^www\.", "", host)
+    # www.edu.tw 去掉 www 只剩「edu.tw」會看不出是哪個網站，這種保留原樣。
+    return host if re.fullmatch(r"(?:edu|gov|org|com|net)\.tw", bare) else bare
+
+
 def _title_stem(title):
     s = re.sub(r"（[^）]*）|\([^)]*\)", "", title)
     s = re.sub(r"^(?:財團法人|社團法人|中華民國|教育部)", "", s.strip())
@@ -468,6 +513,7 @@ def collect_digest_items(
                 "slug": slug,
                 "title": clean_title,
                 "stem": _title_stem(clean_title),
+                "source": _source_label(cand, root),
                 "category": cand.get("category") or "other",
                 "category_label": CATEGORY_LABELS.get(cand.get("category"), "獎助"),
                 "short_label": SHORT_CATEGORY_LABELS.get(cand.get("category"), "獎助"),
@@ -495,6 +541,8 @@ def collect_digest_items(
             "slug": slot["slug"],
             "title": slot["title"],
             "stem": slot["stem"],
+            "source": slot["source"],
+            "generic_title": bool(GENERIC_TITLE.search(slot["title"])),
             "category": slot["category"],
             "category_label": slot["category_label"],
             "short_label": slot["short_label"],
@@ -526,6 +574,8 @@ def collect_digest_items(
         candidates_pool = list(pool)
     candidates_pool.sort(
         key=lambda x: (
+            # 標題看不出是哪個方案的列表頁排最後，有明確名稱的方案先上。
+            1 if x["generic_title"] else 0,
             0 if x["deadline"] else 1,
             x["deadline"] or "9999-99-99",
             0 if (resolved_topic == "grad" and x["category"] in GRAD_CATEGORIES) else 1,
@@ -538,6 +588,7 @@ def collect_digest_items(
     deduped = []
     seen_stems = set()
     for item in candidates_pool:
+        # 不同單位的同名方案（各校的「急難慰助金」）是不同方案，但一則貼文裡同名只列一個。
         stem = item["stem"] or item["slug"]
         if stem in seen_stems:
             continue
@@ -625,10 +676,27 @@ def collect_digest_with_fallback(
     return digest
 
 
+def _source_for_line(item):
+    """標題已經寫出單位名稱就不重複。"""
+    source = item.get("source") or ""
+    title = item.get("title") or ""
+    if not source or source in title:
+        return ""
+    # 來源只剩網域時，標題已經有品牌名（microsoft.com 對「Microsoft Office 365」）就不重複。
+    if re.fullmatch(r"[a-z0-9.-]+", source):
+        brand = max(source.split(".")[:-1] or [source], key=len)
+        if len(brand) >= 4 and brand in title.lower():
+            return ""
+    return source
+
+
 def _format_casual_item_line(item, index=None, max_title_len=52):
+    source = _source_for_line(item)
     if item.get("deadline"):
         mm_dd = item["deadline"][5:].replace("-", "/")
-        meta = f"⏰ {mm_dd} 截止"
+        meta = f"⏰ {mm_dd} 截止" + (f"｜{source}" if source else "")
+    elif source:
+        meta = f"▸ {source}｜{item.get('short_label') or '獎助'}"
     elif item.get("scope") in ("ntu", "local"):
         meta = "▸ 校內／地方" if item.get("scope") == "local" else "▸ 校內方案"
     else:
@@ -643,7 +711,8 @@ def _format_casual_item_line(item, index=None, max_title_len=52):
 def _format_formal_item_line(item, max_line_len=140):
     tag = f"{item['deadline']} 截止" if item.get("deadline") else (item.get("short_label") or "獎助")
     prefix = f"• {tag}｜"
-    suffix = f"\n{item['url']}"
+    source = _source_for_line(item)
+    suffix = (f"（{source}）" if source else "") + f"\n{item['url']}"
     avail = max(12, max_line_len - len(prefix) - len(suffix))
     title = item["title"]
     if len(title) > avail:
