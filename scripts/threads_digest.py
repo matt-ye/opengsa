@@ -25,7 +25,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.audit_providers import NoRedirect
-from scripts.propose_radar_update import GENERIC_TITLE  # noqa: E402
 from scripts.build_pages import (
     CATEGORY_LABELS,
     K12_DEGREES,
@@ -444,6 +443,12 @@ def _classify_card_topics(cand, clean_title):
     return topics
 
 
+def _generic_title(title):
+    # 驗證、續期、發布這幾個步驟不裝套件；這條規則的模組要 bs4，所以用到才載入。
+    from scripts.propose_radar_update import GENERIC_TITLE
+    return bool(GENERIC_TITLE.search(title))
+
+
 def collect_digest_items(
     period="weekly",
     as_of=None,
@@ -542,7 +547,7 @@ def collect_digest_items(
             "title": slot["title"],
             "stem": slot["stem"],
             "source": slot["source"],
-            "generic_title": bool(GENERIC_TITLE.search(slot["title"])),
+            "generic_title": _generic_title(slot["title"]),
             "category": slot["category"],
             "category_label": slot["category_label"],
             "short_label": slot["short_label"],

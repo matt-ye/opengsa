@@ -460,6 +460,21 @@ class ThreadsDigestTests(unittest.TestCase):
         self.assertFalse(bad["ok"])
         self.assertNotIn(old_token, bad["reason"])
 
+    def test_script_starts_without_third_party_packages(self):
+        # verify_auth、refresh_token、publish 三個 job 不跑 pip install，載入階段只能用標準函式庫。
+        import subprocess
+        code = (
+            "import sys, importlib.abc\n"
+            "class Block(importlib.abc.MetaPathFinder):\n"
+            "    def find_spec(self, name, path=None, target=None):\n"
+            "        if name.split('.')[0] in ('bs4', 'pypdf', 'requests'):\n"
+            "            raise ModuleNotFoundError(name)\n"
+            "sys.meta_path.insert(0, Block())\n"
+            "import scripts.threads_digest\n"
+        )
+        done = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr[-400:])
+
     def test_verify_threads_auth_validates_id_and_redacts_errors(self):
         token = "THQW-VERIFY-TOKEN-777"
         self.assertEqual(verify_threads_auth("", token)["reason"], "missing_threads_credentials")
