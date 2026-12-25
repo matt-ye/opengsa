@@ -37,6 +37,7 @@
 - **免費供應商故障轉移池**：預設 `auto_pool` 啟用維護者確認為免費層的 8 家供應商故障轉移池（`groq` → `gemini` → `cerebras` → `mistral` → `sambanova` → `openrouter` → `siliconflow` → `nvidia`），遇 429 立即切換不重試；亦可手動選 `free_verified` 僅限定 `groq + openrouter`。
 - **硬上限**：單輪最多 `15` 個來源（預設 `12`）、`40` 次來源站 HTTP 請求（預設 `30`，每微批 `<= 8` 來源／`<= 20` 請求並追蹤有限官方附件）、`24` 次免費 LLM 推論。
 - **逐字引文核驗**：任何 LLM 抽取出的起訖日必須能精準對應到原文短片段並由本地規則再次解析驗證；未通過者一律丟棄，且模型原始長文不入庫、不進 Artifact。
+- **試滿 3 次就不再挑**：每個來源記下嘗試次數與當時的版本雜湊（`--attempts`，Actions 用快取在各輪之間保存，只存來源 id、版本雜湊與次數）。同一版內容試滿 3 次仍沒有通過核驗的日期就略過，來源內容改版後重新計算；用 `source_ids` 指名的來源不受限。額度用完或被限流而延後的不算一次。
 - **手動觸發、絕不自動改版**：`.github/workflows/temporal-backfill.yml` 不設 `schedule:`，僅由 repo 擁有者手動 `workflow_dispatch`，結果先開立 GitHub Issue「缺失截止日免費 LLM 補抽待審報告」並上傳 `temporal-observations.proposed.json` Artifact，經人工確認後才另開資料 PR 套用。
 
 ---
