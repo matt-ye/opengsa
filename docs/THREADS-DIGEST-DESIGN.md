@@ -45,3 +45,17 @@
 - **Meta App 必備 Scope**：`threads_basic`、`threads_content_publish`、`threads_manage_replies`。
 - **Repository Secrets**：`OPENGSA_THREADS_USER_ID`、`OPENGSA_THREADS_ACCESS_TOKEN`、`OPENGSA_SECRET_ROTATE_TOKEN`。
 - **唯讀檢核**：手動執行 `workflow_dispatch` 選 `action=verify_auth` 可同時驗證 Threads 憑證與 `OPENGSA_SECRET_ROTATE_TOKEN` 對 Secrets API 的存取權，全程不發任何公開貼文。
+
+## 成效彙整與手動產生特定主題
+
+**看哪個主題有人看**：`scripts/threads_insights.py` 從已發布草稿 Issue 的留言取出貼文 ID，讀每則的觀看、讚、回覆、轉發與分享，整理成一張表，最後依主題的主文平均觀看排序。只讀不寫，不發文。
+
+```bash
+gh issue list --label threads-published --state all --limit 100 --json number,title,comments > work/threads-published.json
+python scripts/threads_insights.py --issues work/threads-published.json
+```
+
+- 權杖要有洞察權限：`python scripts/threads_digest.py --verify-auth` 輸出的 `insights_access` 為 `true`。
+- 結果預設印在終端機。`work/` 不進版控，成效數字與據此做的主題決策不寫進 repo。
+
+**想發某個不在每週輪播裡的主題**（例如急難、K-12）：Actions 頁 → Threads digest → Run workflow，`action` 選 `draft`、`topic` 選主題。會開一則草稿 Issue，加上 `threads-approved` 才發布。
