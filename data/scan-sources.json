@@ -10616,6 +10616,21 @@
       "resource_kind": "tool_subscription",
       "scope": "nationwide",
       "enabled": false
+    },
+    {
+      "id": "discovery-issue-230",
+      "title": "學研 GPU 額度：免費額度與實驗室團隊管理 | 造序科技 ZaoSeq Technologies",
+      "url": "https://compute.zaoseq.com/research/",
+      "body_selector": "body",
+      "required_markers": [],
+      "pdf_include": [],
+      "max_pdfs": 0,
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。",
+      "evidence_mode": "hash_only",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "enabled": false
     }
   ],
   "deferred_sources": [

@@ -7071,6 +7071,26 @@
       "text": "### Get two years of 1Password for free with the GitHub Student Developer Pack\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-25\n\n[來源網站](https://1password.com/developers/students)\n\n`doc-51a2632b5353aa3c6c2636ea`"
     },
     {
+      "id": "92066f20a4883d68",
+      "type": "text",
+      "x": 0,
+      "y": 129900,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## 學研 GPU 額度：免費額度與實驗室團隊管理 | 造序科技 ZaoSeq Technologies\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "ef18f2d02f168755",
+      "type": "text",
+      "x": 430,
+      "y": 129900,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### 學研 GPU 額度：免費額度與實驗室團隊管理 | 造序科技 ZaoSeq Technologies\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-25\n\n[來源網站](https://compute.zaoseq.com/research/)\n\n`doc-4f18b81040456fdc9b95a956`"
+    },
+    {
       "id": "f94a583d91ca7514",
       "type": "text",
       "x": 0,
@@ -11045,6 +11065,16 @@
       "id": "46fc948ca186e55b",
       "fromNode": "df1ffb4c488027bb",
       "toNode": "4e874cc00b4e18ca",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "702d68f8e1d1c1e0",
+      "fromNode": "92066f20a4883d68",
+      "toNode": "ef18f2d02f168755",
       "fromSide": "right",
       "toSide": "left",
       "toEnd": "arrow",
