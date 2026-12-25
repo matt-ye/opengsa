@@ -168,13 +168,13 @@
       "id": "doc-2117db637f1a2f916bb16689",
       "url": "https://www.nstc.gov.tw/sci/ch/detail/24ad4e4a-bd37-4ba0-9955-5b2e2ffd5ac6",
       "format": "html",
-      "revision_id": "ba341419605560195aa645cad5333d9f1e89d56fe20a1a0810a9b90cca3ec64a",
+      "revision_id": "5ebaf32c6f6c9fd139092e67494bb9cc094acbc34815dd851854f169e7f1c301",
       "raw_sha256": "dddd20ad58b546a58d96a9a273ad82bc06dfa8e92252e4fedfb4140aab8fc3ad",
       "observed_at": "2026-12-03T09:23:05+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "short_excerpt",
       "candidate_ids": [
-        "cand-discovery-r425-ba341419"
+        "cand-discovery-r425-5ebaf32c"
       ],
       "events": [],
       "links": [
@@ -428,13 +428,13 @@
       "id": "doc-725ff2f8d770e4f19724edd7",
       "url": "https://www.nstc.gov.tw/sci/ch/detail/9fea56ff-9a28-4304-abb3-192109491942",
       "format": "html",
-      "revision_id": "c52b1f28322777640b5f956220ebfcb5dc905f3d18c040547f21e583945e771d",
+      "revision_id": "6419e0f8d0ee6596ed463e03333a396ff40447bf30edb197ceadf7654a4afef4",
       "raw_sha256": "a2d3eb6667a76797d17be89ebcc86ea6b790c7d26c6344e795d26e7fe5be429a",
       "observed_at": "2026-11-03T15:50:27+00:00",
       "status": "candidate_snapshot",
       "evidence_mode": "hash_only",
       "candidate_ids": [
-        "cand-discovery-r426-c52b1f28"
+        "cand-discovery-r426-6419e0f8"
       ],
       "events": [],
       "links": [

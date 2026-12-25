@@ -1,6 +1,6 @@
 {
   "schema_version": "source-chain-1",
-  "generated_at": "2026-12-21T07:28:16+00:00",
+  "generated_at": "2026-12-24T19:42:31+00:00",
   "model_calls": 0,
   "official_data_modified": false,
   "documents": [
@@ -370,34 +370,6 @@
       "links": []
     },
     {
-      "id": "doc-5e071c47d65fc06b14fe5e11",
-      "url": "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd5TDNCMFlWOHpOalEyT0Y4Mk5UTTNPVEV6WHpNME16RXdMbkJrWmc9PQ==&fname=WSGG01QKUSPO11HH50POSWXW143025RLRKFGDCICCCJDLK40KPROSTFGEC54OKGHSSCCGGMPA4NOLOYWMOMOQL00",
-      "format": "pdf",
-      "revision_id": "e470f9882694f9267e5c3a19ed2dfe80277b702b6a0b7656a356573c84872f9e",
-      "observed_at": "2026-11-07T21:31:36+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-d5e071c47d65fc06b-e470f988"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-68dbf24967e5108aeda4a271",
-      "url": "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelUxTDNCMFlWOHpNakExTjE4Mk5UQXdNRGs1WHpJd05UZzVMbkJrWmc9PQ==&fname=WSGG01QKUSPO11HH50POSWXW143025RLRKFGDCICTXZTCC40USNKOPUWEC54OKGHSSCCGGMPA4NOLOYWMOMOQL00",
-      "format": "pdf",
-      "revision_id": "66d496de374c6f9b4436fa76b149428b24b48db518986a9eb0bc899c5cb8d6c8",
-      "observed_at": "2026-11-07T21:31:46+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-d68dbf24967e5108a-66d496de"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
       "id": "doc-c7cb133a313144890d0cf5ff",
       "url": "https://www.foxconnfoundation.org/news/807445EF6B20",
       "format": "html",
@@ -449,20 +421,6 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-discovery-d352a37c66ee12ff2-716ac368"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-c8bfa0a27ab4059db011d7a7",
-      "url": "https://niuosa.niu.edu.tw/p/406-1004-75986%2Cr1440.php",
-      "format": "html",
-      "revision_id": "0cfcd7ef1c3d830caa4b354d9186c2c974a9a6d72134e3b07c1306ccba365f4b",
-      "observed_at": "2026-11-07T21:37:38+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
-      "candidate_ids": [
-        "cand-discovery-dc8bfa0a27ab4059d-0cfcd7ef"
       ],
       "events": [],
       "links": []
@@ -939,20 +897,6 @@
       "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-db6ce7313f9a3c97f-f56966fa"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-9b21414e41a33c842e7d3aa0",
-      "url": "https://admissionu01.usc.edu.tw/var/file/45/1045/img/508/777240027.pdf",
-      "format": "pdf",
-      "revision_id": "5dfa64ea3ea74bef9cc1fb6471a79cf95218f49ab6307ecd600b062f2091aa79",
-      "observed_at": "2026-11-07T21:34:15+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-d9b21414e41a33c84-5dfa64ea"
       ],
       "events": [],
       "links": []
@@ -3520,20 +3464,6 @@
       "links": []
     },
     {
-      "id": "doc-725ff2f8d770e4f19724edd7",
-      "url": "https://www.nstc.gov.tw/sci/ch/detail/9fea56ff-9a28-4304-abb3-192109491942",
-      "format": "html",
-      "revision_id": "c52b1f28322777640b5f956220ebfcb5dc905f3d18c040547f21e583945e771d",
-      "observed_at": "2026-11-11T07:47:53+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
-      "candidate_ids": [
-        "cand-discovery-r426-c52b1f28"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
       "id": "doc-0c93b2f3f44ee9d1b9d82e21",
       "url": "https://www.youth.ntpc.gov.tw/youth/ch/app/news/view?id=104&module=headnews&serno=e4415b82-9eca-45ca-aee5-d91edc32610f",
       "format": "html",
@@ -3543,20 +3473,6 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-discovery-r473-8c63575a"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-2117db637f1a2f916bb16689",
-      "url": "https://www.nstc.gov.tw/sci/ch/detail/24ad4e4a-bd37-4ba0-9955-5b2e2ffd5ac6",
-      "format": "html",
-      "revision_id": "ba341419605560195aa645cad5333d9f1e89d56fe20a1a0810a9b90cca3ec64a",
-      "observed_at": "2026-12-10T15:26:59+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-r425-ba341419"
       ],
       "events": [],
       "links": []
@@ -3599,20 +3515,6 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-ntu-president-114-call-6d00251d"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-3b59f5279df532cf4d9ee497",
-      "url": "https://ord.ntu.edu.tw/w/ordntu/GW_20072012192817260",
-      "format": "html",
-      "revision_id": "a943081a2458e9a427b0d252364328577925b2b42fd2c97697ec25c63c876ff6",
-      "observed_at": "2026-11-05T07:55:22+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-ntu-yuanxue-115-ordinary-a943081a"
       ],
       "events": [],
       "links": []
@@ -3856,20 +3758,6 @@
       "links": []
     },
     {
-      "id": "doc-617568c93b125cbc1d3584c8",
-      "url": "https://niuosa.niu.edu.tw/p/406-1004-76041%2Cr1440.php",
-      "format": "html",
-      "revision_id": "01e1b4060883ae8a52b225995c20afd9add0d29e29ccafd104e06e06c6877a25",
-      "observed_at": "2026-11-13T08:07:11+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
-      "candidate_ids": [
-        "cand-discovery-d617568c93b125cbc-01e1b406"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
       "id": "doc-73e273ca1cd5040e7771dda1",
       "url": "https://stuaffweb.ncue.edu.tw/p/405-1039-34832%2Cc1014.php",
       "format": "html",
@@ -3907,20 +3795,6 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-ntu-nstc-phd-115-96f3c4f9"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-d3ddf6c45d153bc6e148050d",
-      "url": "https://www.sinica.edu.tw/cp/332",
-      "format": "html",
-      "revision_id": "83e5761df556c5b7408133ffd207d8aeadc9605be66e5c55f386098381ef08c1",
-      "observed_at": "2026-12-10T15:26:59+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-r448-83e5761d"
       ],
       "events": [],
       "links": []
@@ -4173,34 +4047,6 @@
       "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-r090-75d042c9"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-f8aabc115cc7b9d441989fde",
-      "url": "https://education.github.com/pack",
-      "format": "html",
-      "revision_id": "57aca9238848a0ae64d8a621c8198c85e236c769bacc360b1cab437f2c3afe5c",
-      "observed_at": "2026-12-10T15:26:59+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-perk-github-student-pack-57aca923"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-f89fa99d52cbeba9f8e1738a",
-      "url": "https://www.apple.com/tw/apple-music/",
-      "format": "html",
-      "revision_id": "0e9b449104a666405b3fb529297d5f4417b27055418a17567726554b9a238cf1",
-      "observed_at": "2026-12-11T16:30:36+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-perk-apple-music-student-0e9b4491"
       ],
       "events": [],
       "links": []
@@ -4495,6 +4341,202 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-discovery-dcd5d7eb2fabb05f1-beb5cc09"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-2117db637f1a2f916bb16689",
+      "url": "https://www.nstc.gov.tw/sci/ch/detail/24ad4e4a-bd37-4ba0-9955-5b2e2ffd5ac6",
+      "format": "html",
+      "revision_id": "5ebaf32c6f6c9fd139092e67494bb9cc094acbc34815dd851854f169e7f1c301",
+      "observed_at": "2026-12-24T07:30:14+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-discovery-r425-5ebaf32c"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-725ff2f8d770e4f19724edd7",
+      "url": "https://www.nstc.gov.tw/sci/ch/detail/9fea56ff-9a28-4304-abb3-192109491942",
+      "format": "html",
+      "revision_id": "6419e0f8d0ee6596ed463e03333a396ff40447bf30edb197ceadf7654a4afef4",
+      "observed_at": "2026-12-24T07:30:14+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-r426-6419e0f8"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-5e071c47d65fc06b14fe5e11",
+      "url": "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Memd5TDNCMFlWOHpOalEyT0Y4Mk5UTTNPVEV6WHpNME16RXdMbkJrWmc9PQ==&fname=WSGG01QKUSPO11HH50POSWXW143025RLRKFGDCICCCJDLK40KPROSTFGEC54OKGHSSCCGGMPA4NOLOYWMOMOQL00",
+      "format": "pdf",
+      "revision_id": "d1755f0a26a3cf39afb1d2292472f0357551bd5d1de00ef5c29728dfb4e1fa0d",
+      "observed_at": "2026-12-24T19:37:03+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-discovery-d5e071c47d65fc06b-d1755f0a"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-68dbf24967e5108aeda4a271",
+      "url": "https://osa.nqu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MelUxTDNCMFlWOHpNakExTjE4Mk5UQXdNRGs1WHpJd05UZzVMbkJrWmc9PQ==&fname=WSGG01QKUSPO11HH50POSWXW143025RLRKFGDCICTXZTCC40USNKOPUWEC54OKGHSSCCGGMPA4NOLOYWMOMOQL00",
+      "format": "pdf",
+      "revision_id": "f76585422198d1ec745d5b26ec74f877b1971ed1c20fcee471c937927fbaf206",
+      "observed_at": "2026-12-24T19:37:03+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-discovery-d68dbf24967e5108a-f7658542"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-617568c93b125cbc1d3584c8",
+      "url": "https://niuosa.niu.edu.tw/p/406-1004-76041%2Cr1440.php",
+      "format": "html",
+      "revision_id": "27cf76310b298ccba43b2fa11c388d5eba898e9e85b0f3df161bb6c8da591e63",
+      "observed_at": "2026-12-24T19:37:03+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d617568c93b125cbc-27cf7631"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-c8bfa0a27ab4059db011d7a7",
+      "url": "https://niuosa.niu.edu.tw/p/406-1004-75986%2Cr1440.php",
+      "format": "html",
+      "revision_id": "9ac19e36f0045192daa19f7e792979949315c4ec25b50d48ac72da507f62f2a3",
+      "observed_at": "2026-12-24T19:37:03+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dc8bfa0a27ab4059d-9ac19e36"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-3b59f5279df532cf4d9ee497",
+      "url": "https://ord.ntu.edu.tw/w/ordntu/GW_20072012192817260",
+      "format": "html",
+      "revision_id": "796bcf20d478f907e34434f4f78ed577f57b782c65182a99c71f14fe9f794dcc",
+      "observed_at": "2026-12-23T07:20:38+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-ntu-yuanxue-116-ordinary-796bcf20"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-d3ddf6c45d153bc6e148050d",
+      "url": "https://www.sinica.edu.tw/cp/332",
+      "format": "html",
+      "revision_id": "3b253019d0e0f614c289df0e6a37ad586c943bb066681d16d630c35dc9efe810",
+      "observed_at": "2026-12-24T07:30:14+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-discovery-r448-3b253019"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-9b21414e41a33c842e7d3aa0",
+      "url": "https://admissionu01.usc.edu.tw/var/file/45/1045/img/508/777240027.pdf",
+      "format": "pdf",
+      "revision_id": "739b18f5dcbaaadbb426552c488d69d83001c72b9876d4603a03be1f002e2b47",
+      "observed_at": "2026-12-24T19:37:03+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-discovery-d9b21414e41a33c84-739b18f5"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-f8aabc115cc7b9d441989fde",
+      "url": "https://education.github.com/pack",
+      "format": "html",
+      "revision_id": "73a4eb8d0d9fe3469b6b4e914e068e3e1fbd9955e0e8f753227640681bf9ce9f",
+      "observed_at": "2026-12-24T19:37:03+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-perk-github-student-pack-73a4eb8d"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-f89fa99d52cbeba9f8e1738a",
+      "url": "https://www.apple.com/tw/apple-music/",
+      "format": "html",
+      "revision_id": "f3a3e570f7f7c229f5996ffbca402100bf17a8ac3cda12531dcfe1e34314c5c5",
+      "observed_at": "2026-12-24T19:37:03+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-perk-apple-music-student-f3a3e570"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-fef79f8f1a249abd468ea77c",
+      "url": "https://scholarship.ntut.edu.tw/p/405-1043-87868%2Cc13154.php",
+      "format": "html",
+      "revision_id": "a01103cee7d1b15bfa686ff6d2266586df0712981d90ead63613ecc632f6303a",
+      "observed_at": "2026-12-24T19:52:18+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dfef79f8f1a249abd-a01103ce"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-e27f20bc40ae553ee63593da",
+      "url": "https://scholarship.ntut.edu.tw/var/file/43/1043/img/2399/202676719.pdf",
+      "format": "pdf",
+      "revision_id": "eb0cd8e9980b844b416e9f26d139749bff8c1793f79d5891fef0a159dc2abc82",
+      "observed_at": "2026-12-24T19:52:39+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-de27f20bc40ae553e-eb0cd8e9"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-8c8c7b38691658b3f3b281c1",
+      "url": "https://scholarship.ntut.edu.tw/var/file/43/1043/img/620041233.odt",
+      "format": "html",
+      "revision_id": "ecae2936beb225cde394b74f1f8d578f5111c14d1e97e28c621dd43d705f7d4c",
+      "observed_at": "2026-12-24T19:52:44+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d8c8c7b38691658b3-ecae2936"
       ],
       "events": [],
       "links": []
