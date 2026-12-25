@@ -10601,6 +10601,21 @@
       "resource_kind": "scholarship",
       "scope": "nationwide",
       "enabled": true
+    },
+    {
+      "id": "discovery-issue-235",
+      "title": "Get two years of 1Password for free with the GitHub Student Developer Pack",
+      "url": "https://1password.com/developers/students",
+      "body_selector": "body",
+      "required_markers": [],
+      "pdf_include": [],
+      "max_pdfs": 0,
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。",
+      "evidence_mode": "hash_only",
+      "category": "research_tools",
+      "resource_kind": "tool_subscription",
+      "scope": "nationwide",
+      "enabled": false
     }
   ],
   "deferred_sources": [
