@@ -561,6 +561,14 @@
         "https://1password.com/developers/students"
       ],
       "observed_at": "2026-12-25T07:00:42+00:00"
+    },
+    {
+      "http_requests": 0,
+      "kind": "same_round",
+      "attempted_urls": [
+        "https://compute.zaoseq.com/research/"
+      ],
+      "observed_at": "2026-12-25T08:24:48+00:00"
     }
   ],
   "records": {
@@ -60110,6 +60118,95 @@
       ],
       "undetermined_subkind": "no_schedule_in_document",
       "candidate_sha256": "529e9372db2e7fd30d3b7504bdd2998f145f28544dfd087d21972bdc23f1d272"
+    },
+    "cand-discovery-issue-230-0f67c69d": {
+      "url": "https://compute.zaoseq.com/research/",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T08:24:44+00:00",
+      "raw_sha256": "711131f26d6382e70ee026f566b6d5575bf4c16e43465ffee09497239371d25b",
+      "revision_id": "d999a20bcc3663509268d26e5300f1038fbfa57f89f3e6c5d09abd7fd7ea9b4e",
+      "format": "html",
+      "parser_sha256": "15533869d2fbbc275d4ce892ca373c8de1bfb0b5805647bca27f307be78b3bd7",
+      "card_revision_id": "0f67c69d928d71dc3412fb93778002f0b467e95f1cb176f88a64d8f8d36e6f16",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "article / text-block 4",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 8",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 23 + article / text-block 24",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 24",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "article / text-block 32",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "7a4d7dddda95f3bf3977a0656c65a3c0b6a8a43e8ae074c33098c03c6d80b267"
     }
   },
   "baseline": {

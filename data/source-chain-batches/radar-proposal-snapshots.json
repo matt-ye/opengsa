@@ -1,6 +1,6 @@
 {
   "schema_version": "source-chain-1",
-  "generated_at": "2026-12-25T07:00:42+00:00",
+  "generated_at": "2026-12-25T08:24:48+00:00",
   "model_calls": 0,
   "official_data_modified": false,
   "documents": [
@@ -4677,6 +4677,20 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-discovery-issue-235-d708a118"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-4f18b81040456fdc9b95a956",
+      "url": "https://compute.zaoseq.com/research/",
+      "format": "html",
+      "revision_id": "0f67c69d928d71dc3412fb93778002f0b467e95f1cb176f88a64d8f8d36e6f16",
+      "observed_at": "2026-12-25T08:24:44+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-issue-230-0f67c69d"
       ],
       "events": [],
       "links": []
