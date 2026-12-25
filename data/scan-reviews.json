@@ -270,6 +270,16 @@
       "reason": "卡片金額每學期1,200元是生理用品專項補助，不是學雜費減免",
       "problem_source": "extraction",
       "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "ecae2936beb225cde394b74f1f8d578f5111c14d1e97e28c621dd43d705f7d4c",
+      "source_id": "discovery-d8c8c7b38691658b3",
+      "candidate_id": "cand-discovery-d8c8c7b38691658b3-ecae2936",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "是同意書表單，不是方案說明",
+      "problem_source": "not_a_program",
+      "reviewed_on": "2026-12-25"
     }
   ]
 }

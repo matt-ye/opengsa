@@ -10465,7 +10465,7 @@
       "category": "living_tuition",
       "resource_kind": "scholarship",
       "scope": "nationwide",
-      "enabled": true
+      "enabled": false
     }
   ],
   "deferred_sources": [
