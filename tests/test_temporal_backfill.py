@@ -88,6 +88,42 @@ class TemporalBackfillTests(unittest.TestCase):
             sid = cand["source_metadata"]["source_id"]
             self.assertTrue(source_allowed(cand, profiles[sid]), sid)
 
+    def test_sources_tried_three_times_on_the_same_revision_are_skipped_until_the_page_changes(self):
+        bundle = read(ROOT / "data/candidates/source-review.json")
+        obs = read(ROOT / "data/temporal-observations.json")
+        profiles = {s["id"]: s for s in read(ROOT / "data/scan-sources.json")["sources"]}
+        select = backfill_missing_deadlines.select_missing_deadline_candidates
+        first = select(bundle["candidates"], profiles, obs, max_sources=1)["selected_candidates"][0]
+        sid, revision = first["source_metadata"]["source_id"], first["source_metadata"]["revision_id"]
+
+        tried = {sid: {"revision_id": revision, "count": 3}}
+        skipped = select(bundle["candidates"], profiles, obs, max_sources=15, attempts=tried)
+        self.assertNotIn(sid, skipped["selected_source_ids"])
+        self.assertIn(sid, skipped["skipped_after_attempts"])
+        # 兩次還沒到上限；內容改版（版本雜湊不同）重新計算；指名要跑的不受限。
+        for attempts in ({sid: {"revision_id": revision, "count": 2}}, {sid: {"revision_id": "older", "count": 9}}):
+            self.assertEqual(select(bundle["candidates"], profiles, obs, max_sources=1, attempts=attempts)["selected_source_ids"], [sid])
+        named = select(bundle["candidates"], profiles, obs, max_sources=1, attempts=tried, explicit_source_ids=[sid])
+        self.assertEqual(named["selected_source_ids"], [sid])
+
+    def test_attempts_count_real_tries_only_and_reset_on_success_or_new_revision(self):
+        update = backfill_missing_deadlines.update_attempts
+        cand = lambda cid, sid, rev: {"candidate_id": cid, "source_metadata": {"source_id": sid, "revision_id": rev}}
+        selected = [cand("c-tried", "s-tried", "r1"), cand("c-quota", "s-quota", "r1"), cand("c-blocked", "s-blocked", "r1"),
+                    cand("c-ok", "s-ok", "r1"), cand("c-changed", "s-changed", "r2"), cand("c-unreached", "s-unreached", "r1")]
+        before = {"s-tried": {"revision_id": "r1", "count": 2}, "s-ok": {"revision_id": "r1", "count": 2},
+                  "s-changed": {"revision_id": "r1", "count": 3}, "s-quota": {"revision_id": "r1", "count": 1}}
+        statuses = {"c-tried": ["model_no_verified_claims"], "c-quota": ["model_budget_or_quota_deferred"],
+                    "c-ok": ["model_verified_proposal"], "c-changed": ["model_no_verified_claims"]}
+        after = update(before, selected, statuses, {"c-ok"}, {"s-blocked": {"status": "blocked"}, "s-unreached": {"status": None}})
+        self.assertEqual(after["s-tried"], {"revision_id": "r1", "count": 3})
+        self.assertEqual(after["s-quota"], {"revision_id": "r1", "count": 1})
+        self.assertEqual(after["s-blocked"], {"revision_id": "r1", "count": 1})
+        self.assertNotIn("s-ok", after)
+        self.assertEqual(after["s-changed"], {"revision_id": "r2", "count": 1})
+        self.assertNotIn("s-unreached", after)
+        self.assertEqual(before["s-tried"]["count"], 2)
+
     def test_source_allowed_defaults_missing_enabled_to_true_and_blocks_disabled(self):
         """省略 enabled 視為啟用；明確設為 False 才擋下。合成資料。"""
         from scripts.temporal_model import source_allowed
@@ -278,6 +314,7 @@ class TemporalBackfillTests(unittest.TestCase):
         self.assertIn("github.actor == github.repository_owner", raw)
         self.assertIn("persist-credentials: false", raw)
         self.assertIn("python scripts/backfill_missing_deadlines.py", raw)
+        self.assertIn("--attempts work/temporal-backfill-attempts/attempts.json", raw)
 
         # Must never interpolate workflow inputs directly inside run blocks.
         run_blocks = "\n".join(re.findall(r"(?s)run:\s*\|\n(.*?)(?=\n\s*- |\Z)", raw))
