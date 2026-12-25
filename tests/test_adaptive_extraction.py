@@ -72,6 +72,7 @@ class AdaptiveExtractionTests(unittest.TestCase):
         self.assertTrue(GENERIC_TITLE.search("急難救助"))
         self.assertFalse(GENERIC_TITLE.search("臺北市急難救助金核發作業要點"))
         self.assertTrue(FORM_DOCUMENT.search("家庭經濟條件應計列範圍說明及切結書"))
+        self.assertTrue(FORM_DOCUMENT.search("研究生獎助學金同意書"))
 
     def test_school_category_pages_and_admin_notices_do_not_become_cards(self):
         for title in ("校內(校友)獎學金", "校外獎學金(統一辦理)", "校外獎學金(自行辦理)", "勞僱型工讀助學金", "學務處獎(助)學金",

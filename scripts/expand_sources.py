@@ -29,7 +29,8 @@ VERSION='expansion-1'
 DENIED=re.compile(r'robots_|http_403|http_429|service_retry_after')
 RESOURCE=re.compile(r'獎學金|獎助學金|論文獎|著作獎|培育計畫|研究獎勵|人社論文獎勵|撰寫博士論文|補助博士生赴國外研究|出席.*會議.*補助|(?:scholarship|fellowship|travel grant)',re.I)
 # 急難救助、家庭補助與學生優惠的頁面不寫「獎學金」。只在這兩類來源放寬，獎學金來源維持原規則，排程掃描不多出雜卡。
-AI_RESOURCE=re.compile(r'學生|教師|教育|研究人員|研究者|students?|educat|academic|campus|scientists?|researchers?|\bAPIs?\b|REST\s*API|Web\s*API|Workers\s*AI|\bNIM\b|Rate\s*Limits?|Usage\s+and\s+rate\s+limits?|Pricing|Developers?',re.I)
+# 「學研 GPU 額度」這種學研算力方案不寫學生或教育，靠「學研」或「GPU／算力額度」認。
+AI_RESOURCE=re.compile(r'學生|教師|教育|研究人員|研究者|學研|(?:GPU|算力)\s*(?:使用|免費)?額度|students?|educat|academic|campus|scientists?|researchers?|\bAPIs?\b|REST\s*API|Web\s*API|Workers\s*AI|\bNIM\b|Rate\s*Limits?|Usage\s+and\s+rate\s+limits?|Pricing|Developers?',re.I)
 GENERIC_DOCS_HEADING=re.compile(r'^(?:pricing|rate\s*limits?|limits?|usage\s+and\s+rate\s+limits?|documentation|api\s*reference|overview|quickstart|authentication)$',re.I)
 CATEGORY_RESOURCE={
     'living':re.compile(r'急難|慰助|濟助|慰問金|紓困|助學金|就學(?:金|補助)|學雜費減免|托教補助|扶助|生活津貼|培力計畫|助學計畫|幼兒園|托育|獎學|學金|補助'),

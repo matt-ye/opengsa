@@ -20,6 +20,10 @@ class ReliefAndPerkTests(unittest.TestCase):
         self.assertFalse(resource_title("學生急難濟助實施辦法", "scholarship"))
         self.assertTrue(resource_title("Tableau for Students", "ai"))
         self.assertFalse(resource_title("Tableau for Students", None))
+        # 學研算力方案的標題不寫學生或教育；只在人工挑的工具／算力來源放寬。
+        self.assertTrue(resource_title("學研 GPU 額度：免費額度與實驗室團隊管理 | 造序科技 ZaoSeq Technologies", "ai"))
+        self.assertFalse(resource_title("學研 GPU 額度：免費額度與實驗室團隊管理", "scholarship"))
+        self.assertFalse(resource_title("GPU 租用價目表", "ai"))
         # 給研究人員的方案也算 AI 優惠；只在 ai 類別放寬。
         self.assertTrue(resource_title("Claude Team plan for scientists", "ai"))
         self.assertTrue(resource_title("研究人員方案", "ai"))
