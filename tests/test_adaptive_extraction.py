@@ -33,6 +33,17 @@ class AdaptiveExtractionTests(unittest.TestCase):
                 "<h3>學生方案</h3><h3>是否提供學生方案？</h3></main></body></html>")
         self.assertEqual(page(html, "ai")["title"], "Music 學生方案")
 
+    def test_excluded_degrees_are_not_claimed_as_the_audience(self):
+        # 2026-12-25 的錯報：來源排除博士班，卡片卻寫成「博士班學生」。
+        campus = [{"locator": "a", "text": "一、申請對象：本校全體學生 (碩專班、博士班學生除外；另為配合政府法令不開放陸生申請)。", "kind": "paragraph"}]
+        found = discover_identity(campus, "living")
+        self.assertEqual(found["degrees"], [])
+        self.assertNotIn("博士", found["text"])
+        self.assertIn("另有排除條件", found["text"])
+        # 排除寫在另一個子句時，前面正面列出的學制照樣保留。
+        kept = [{"locator": "a", "text": "申請資格：本校碩士班及博士班在學學生，在職專班除外。", "kind": "paragraph"}]
+        self.assertEqual(discover_identity(kept, "scholarship")["degrees"], ["master", "phd"])
+
     def test_eligibility_under_a_heading_and_apply_wording(self):
         under = [{"locator": "a", "text": "四、申請資格", "kind": "heading"},
                  {"locator": "b", "text": "家境清寒之國小、國中、高中在學學生。", "kind": "paragraph"}]
