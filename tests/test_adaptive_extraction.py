@@ -73,6 +73,17 @@ class AdaptiveExtractionTests(unittest.TestCase):
         self.assertFalse(GENERIC_TITLE.search("臺北市急難救助金核發作業要點"))
         self.assertTrue(FORM_DOCUMENT.search("家庭經濟條件應計列範圍說明及切結書"))
 
+    def test_school_category_pages_and_admin_notices_do_not_become_cards(self):
+        for title in ("校內(校友)獎學金", "校外獎學金(統一辦理)", "校外獎學金(自行辦理)", "勞僱型工讀助學金", "學務處獎(助)學金",
+                      "107學年起甘霖助學金將整併於還願助學金，還願助學金於107學年起每學期辦理申請。",
+                      "由學校審查推薦獎學金需先至獎助學金申請系統登錄後才得辦理",
+                      "國立臺灣師範大學各學系(所)特色發展獎助學金分配作業要點"):
+            self.assertTrue(GENERIC_TITLE.search(title), title)
+        # 整句當標題的公告裡常是真的方案，句號結尾不能當成不成卡的理由。
+        for title in ("隆玉獎學金", "國立臺北科技大學還願助學金【須面談】", "辦理115學年度第2學期學雜費減免申請事宜。",
+                      "宋恭源獎學金，是一份陪伴學生向前走的支持。", "國立臺灣藝術大學弱勢學生生活助學金申請要點"):
+            self.assertFalse(GENERIC_TITLE.search(title), title)
+
     def test_one_title_inside_another_on_the_same_site_is_one_program(self):
         card = lambda i, title, url: {"candidate_id": i, "title": title, "source_metadata": {"url": url}}
         kept, dropped = distinct_named_cards([card("a", "不利處境學生助學金", "https://x.test/a"),

@@ -25,7 +25,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 VERSION = "scanner-2"
 AGENT = "OpenGSA/0.1 (+https://github.com/matt-ye/opengsa)"
-SKIP = re.compile(r"名冊|名單|獲獎|得獎|姓名|學號|身分證|jsessionid|password|token=|login|登入", re.I)
+SKIP = re.compile(r"名冊|名單|獲獎|得獎|姓名|學號|身分證|jsessionid|(?<!1)password|token=|login|登入", re.I)
 CONTACT = re.compile(r"@|電話|聯絡|承辦|傳真|住址|通訊地址|\b0\d{1,3}[- ]\d{6,}")
 KINDS = {
     "deadline_text": r"截止|期限|四週|兩個月|申請時間|受理期間|送達|彙送",
