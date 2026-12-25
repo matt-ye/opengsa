@@ -286,6 +286,26 @@ class ThreadsDigestTests(unittest.TestCase):
         extracted = extract_posts_from_issue_markdown(md)
         self.assertEqual(extracted, casual_posts)
 
+    def test_item_lines_say_who_announced_the_programme(self):
+        from scripts.threads_digest import _format_casual_item_line, _format_formal_item_line, _source_label
+        card = lambda url, announcer="待查": {"organizations": {"announcer": {"text": announcer}}, "source_metadata": {"url": url}}
+        # 公告單位有寫就用；沒寫用來源網站對應的校名；名冊沒有的用網域，不猜主辦單位。
+        self.assertEqual(_source_label(card("https://x.test/a", "臺北市政府青年局")), "臺北市政府青年局")
+        self.assertEqual(_source_label(card("https://osa.nccu.edu.tw/p/1")), "國立政治大學")
+        self.assertEqual(_source_label(card("https://www.ht.org.tw/a")), "ht.org.tw")
+        self.assertEqual(_source_label(card("https://www.edu.tw/a")), "www.edu.tw")
+        self.assertEqual(_source_label({}), "")
+
+        item = {"title": "急難慰助金", "source": "國立成功大學", "short_label": "急難支持", "deadline": None, "scope": "nationwide", "url": "https://opengsa.mattye.dev/p/x/"}
+        self.assertEqual(_format_casual_item_line(item, index=2), "2. 急難慰助金\n▸ 國立成功大學｜急難支持")
+        self.assertEqual(_format_casual_item_line({**item, "deadline": "2026-12-31"}, index=1), "1. 急難慰助金\n⏰ 12/31 截止｜國立成功大學")
+        self.assertIn("急難慰助金（國立成功大學）", _format_formal_item_line(item))
+        # 標題已經寫出單位或品牌就不重複。
+        named = {**item, "title": "國立成功大學學生急難慰助金實施辦法"}
+        self.assertEqual(_format_casual_item_line(named, index=1), "1. 國立成功大學學生急難慰助金實施辦法\n▸ 急難支持")
+        brand = {**item, "title": "Microsoft Research PhD Fellowship", "source": "microsoft.com", "short_label": "博士研究"}
+        self.assertEqual(_format_casual_item_line(brand, index=1), "1. Microsoft Research PhD Fellowship\n▸ 博士研究")
+
     def test_intro_and_outro_rotate_by_iso_week(self):
         from datetime import date, timedelta
 
