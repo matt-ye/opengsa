@@ -1,6 +1,6 @@
 {
   "schema_version": "source-chain-1",
-  "generated_at": "2026-12-25T04:00:52+00:00",
+  "generated_at": "2026-12-25T07:00:42+00:00",
   "model_calls": 0,
   "official_data_modified": false,
   "documents": [
@@ -4663,6 +4663,20 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-discovery-d7931c4225ec2d413-89d3d7cb"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-51a2632b5353aa3c6c2636ea",
+      "url": "https://1password.com/developers/students",
+      "format": "html",
+      "revision_id": "d708a118917de4550da53999530f72aa9eb195f9392b444857ba5ae24fa37299",
+      "observed_at": "2026-12-25T07:00:39+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-issue-235-d708a118"
       ],
       "events": [],
       "links": []

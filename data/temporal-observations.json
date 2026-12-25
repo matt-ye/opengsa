@@ -553,6 +553,14 @@
         "https://web-ch.scu.edu.tw/life/web_page/2473"
       ],
       "observed_at": "2026-12-25T04:00:52+00:00"
+    },
+    {
+      "http_requests": 0,
+      "kind": "same_round",
+      "attempted_urls": [
+        "https://1password.com/developers/students"
+      ],
+      "observed_at": "2026-12-25T07:00:42+00:00"
     }
   ],
   "records": {
@@ -60065,6 +60073,43 @@
       ],
       "undetermined_subkind": "unparsed_timing_clause",
       "candidate_sha256": "b71afc817f468c90047b5fa94c1305a0d81fa24d9ffeb4f8cde7098a2f7b3da5"
+    },
+    "cand-discovery-issue-235-d708a118": {
+      "url": "https://1password.com/developers/students",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T07:00:39+00:00",
+      "raw_sha256": "f63af16c50f18143842b5cc40d3a8f83d8f86ef2aaacb2bf01883e402ca1a82a",
+      "revision_id": "e59995f2dcdcca6e637230092a24d9043594a34a1bd5a31ae6d5e31d5c1d7f5c",
+      "format": "html",
+      "parser_sha256": "15533869d2fbbc275d4ce892ca373c8de1bfb0b5805647bca27f307be78b3bd7",
+      "card_revision_id": "d708a118917de4550da53999530f72aa9eb195f9392b444857ba5ae24fa37299",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "main / text-block 2 + main / text-block 3",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "529e9372db2e7fd30d3b7504bdd2998f145f28544dfd087d21972bdc23f1d272"
     }
   },
   "baseline": {

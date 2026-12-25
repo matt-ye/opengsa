@@ -7051,6 +7051,26 @@
       "text": "### 德育中心 - 原住民族委員會大專校院獎助學金\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-25\n\n[來源網站](https://web-ch.scu.edu.tw/life/opinion/14527)\n\n`doc-7931c4225ec2d413608f5104`"
     },
     {
+      "id": "df1ffb4c488027bb",
+      "type": "text",
+      "x": 0,
+      "y": 129500,
+      "width": 350,
+      "height": 175,
+      "color": "5",
+      "text": "## Get two years of 1Password for free with the GitHub Student Developer Pack\n\n1筆候選｜baseline_pending\n\n沿用基線；待下一批查核"
+    },
+    {
+      "id": "4e874cc00b4e18ca",
+      "type": "text",
+      "x": 430,
+      "y": 129500,
+      "width": 350,
+      "height": 260,
+      "color": "3",
+      "text": "### Get two years of 1Password for free with the GitHub Student Developer Pack\n\n原候選來源 · html · candidate_snapshot\n\n查核：2026-12-25\n\n[來源網站](https://1password.com/developers/students)\n\n`doc-51a2632b5353aa3c6c2636ea`"
+    },
+    {
       "id": "f94a583d91ca7514",
       "type": "text",
       "x": 0,
@@ -11015,6 +11035,16 @@
       "id": "c0851372a31c96c3",
       "fromNode": "f5d3749146b6f5a3",
       "toNode": "1c5007199dd5b5a0",
+      "fromSide": "right",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "5",
+      "label": "方案引用"
+    },
+    {
+      "id": "46fc948ca186e55b",
+      "fromNode": "df1ffb4c488027bb",
+      "toNode": "4e874cc00b4e18ca",
       "fromSide": "right",
       "toSide": "left",
       "toEnd": "arrow",

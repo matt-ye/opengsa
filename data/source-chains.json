@@ -3372,6 +3372,12 @@
       "program_key": "discovery-d7931c4225ec2d413",
       "phase": "all",
       "historical_baseline_allowed": true
+    },
+    {
+      "candidate_id": "cand-discovery-issue-235-d708a118",
+      "program_key": "discovery-issue-235",
+      "phase": "all",
+      "historical_baseline_allowed": true
     }
   ],
   "http_requests": 15,
