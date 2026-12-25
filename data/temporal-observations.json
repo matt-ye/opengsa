@@ -521,6 +521,38 @@
         "https://scholarship.ntut.edu.tw/var/file/43/1043/img/620041233.odt"
       ],
       "observed_at": "2026-12-24T19:42:31+00:00"
+    },
+    {
+      "http_requests": 0,
+      "kind": "same_round",
+      "attempted_urls": [
+        "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-%E8%81%AF%E5%90%88%E5%A0%B1%E7%B3%BB%E6%96%87%E5%8C%96%E5%9F%BA%E9%87%91%E6%9C%83115%E5%B9%B4-%E7%8E%8B%E6%83%95%E5%90%BE%E5%85%88%E7%94%9F%E6%96%B0%E8%81%9E%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%8A%89%E6%98%8C%E5%B9%B3%E5%85%88%E7%94%9F%E7%B4%80%E5%BF%B5%E7%8D%8E%E5%AD%B8%E9%87%91-80450293",
+        "https://staf-life.nptu.edu.tw/p/406-1074-191722%2Cr3893.php?Lang=zh-tw",
+        "https://staf-life.nptu.edu.tw/p/406-1074-194408%2Cr3893.php?Lang=zh-tw",
+        "https://stuaffweb.ncue.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mekk1TDNCMFlWOHlNVEV6TlY4eE5UazVORGc0WHpreE1ETXlMbkJrWmc9PQ==&fname=WW54RPOKIC44VXMPGGVWFCMOSTNK35WSWSJCGCGCNP25WSB5A0JCA0B4LOLKA0OKPOCCEH00DG04EGHC34XSTSA1DG24QLMOLPJDOODCYSROPOFGECOKYWFCMK000015TSJCSW14XSHCDGICKL240020ZTGDIGB0LKUS30TWFGA4FCTWROXW21ZXEDB0JCJGFC30ZTRLOP2414WSZTA130B514YWJGA4DGDCWXUSWW40NPYXIGXSNKMOZS30A13520UWYSHC00RLWSB5SSQOLLUWB0OOJGUWPKPOCD3500ZSLKLO14NKICLK34ROWTICTXJDKOB014B0GHKLSSPOUWPKPKLKLL25VSJCA0SXTW30USYS14B024KKUT35A4A5YSDCSWSWDGTSCDQKVWPOUX0520B0MOJCOO30TS34KLMOXSKKQPUXPOB0NK2030OKWSDCVWA0YWWWCDLLHC10ROWWSTNKXWYSUSUW35MPA1UXPOVSA0B01145",
+        "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=MUpvTmFnbnZnNERWSVlmejk1cVhmVVVQamVXenRTaW1GWTRIMWxYMWE4ZVhldmgxNk85UHNOV09JajFtektTRGhVTDdpdHNjcUw5MXlseTFlQ1pHM0RMcHdWVnQxbTNyamZBbkNUZHhsMVk9&fname=UCswNzF6VFpJRzFqTVlHS2pJRmk3OTNqQ1UzRGZIa2pGOGZkaE8wOEp4U2VuamhjZlYvQkEwSXRZVGJtTFUxamd2Y0IwWjFqcm1LU25YTmIrbGo4WHkyL3orV3pjQkVQOVJQSnZqV3o3OW1vUkE1ZGZYZ283WHMrcFdYT2lvaTNsdTFzR3loSjVqWUR2V1NUUFRnVHFwLzhXSUU1dStvay9GYlRmZzIzNVBXWE5Hb24wbmVKMWdzbGVXb0lDa2pQeXk3MWJJcjNtZ2xpckt2eFlJdms4MG5xTzgrVzBxMHlyVUZvRzNtdURZK2dhVitIajFLQUxBczVGYkZhT2dqMktWUWY0aE5oY0RwazhuRUFjZlZrR1E9PQ==",
+        "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=Ums4ckNOcG91SHJod0x3dTRZQmQvWFpXYXMxejJmV2o1WmtvZzdkT3c2SE02d0dZNnFsQ0x6eXVNcThCZjdRZkk3Sms2R0dWb3JLMWpUSit0WVkwdENsVUgrSVRZWEE2WlBKeEFISDFaQms9&fname=RE5IZ01Ldkc4S1pUY1hTaVdVbFpWdE94aVRGZGR4M2RXT0lSdEhTWmVCekxMdlZzaXZlYUNXS3NxL0ZnaStUekZmamc1WllqRWZLcnp0WGZQcnVpTHFCcFg0ZVBVb0FzQ3prVnNWbzZDUFlwVkIvaUUyRndPbVR5Y1FCeDlXUVo=",
+        "https://www.chtf.org.tw/news/912",
+        "https://www.chtf.org.tw/news/928",
+        "https://www.osa.nchu.edu.tw/osa/laa/sys/uploads/tadnews/file/nsn_2092_1_77H.pdf"
+      ],
+      "observed_at": "2026-12-25T03:58:12+00:00"
+    },
+    {
+      "http_requests": 0,
+      "kind": "same_round",
+      "attempted_urls": [
+        "https://service.utaipei.edu.tw/p/405-1034-136762%2Cc63.php?Lang=zh-tw",
+        "https://web-ch.scu.edu.tw/life/file/7440",
+        "https://web-ch.scu.edu.tw/life/opinion/14527",
+        "https://web-ch.scu.edu.tw/life/web_page/14925",
+        "https://web-ch.scu.edu.tw/life/web_page/15975",
+        "https://web-ch.scu.edu.tw/life/web_page/17009",
+        "https://web-ch.scu.edu.tw/life/web_page/2468",
+        "https://web-ch.scu.edu.tw/life/web_page/2471",
+        "https://web-ch.scu.edu.tw/life/web_page/2473"
+      ],
+      "observed_at": "2026-12-25T04:00:52+00:00"
     }
   ],
   "records": {
@@ -7252,1105 +7284,6 @@
       "undetermined_subkind": "unparsed_timing_clause",
       "candidate_sha256": "f741c7f59e79dbdd7e08351ceb7df66b9a2ad40e4b265ad55f9fd3e7615ddd57"
     },
-    "cand-discovery-dd7bfefdcdf675a66-186a4596": {
-      "candidate_sha256": "87067e105284006958ddaefdac278dd50a0a4cdd071d05fbceb7b0cc3818d82b",
-      "url": "https://stuaffweb.ncue.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mekk1TDNCMFlWOHlNVEV6TlY4eE5UazVORGc0WHpreE1ETXlMbkJrWmc9PQ==&fname=WW54RPOKIC44VXMPGGVWFCMOSTNK35WSWSJCGCGCNP25WSB5A0JCA0B4LOLKA0OKPOCCEH00DG04EGHC34XSTSA1DG24QLMOLPJDOODCYSROPOFGECOKYWFCMK000015TSJCSW14XSHCDGICKL240020ZTGDIGB0LKUS30TWFGA4FCTWROXW21ZXEDB0JCJGFC30ZTRLOP2414WSZTA130B514YWJGA4DGDCWXUSWW40NPYXIGXSNKMOZS30A13520UWYSHC00RLWSB5SSQOLLUWB0OOJGUWPKPOCD3500ZSLKLO14NKICLK34ROWTICTXJDKOB014B0GHKLSSPOUWPKPKLKLL25VSJCA0SXTW30USYS14B024KKUT35A4A5YSDCSWSWDGTSCDQKVWPOUX0520B0MOJCOO30TS34KLMOXSKKQPUXPOB0NK2030OKWSDCVWA0YWWWCDLLHC10ROWWSTNKXWYSUSUW35MPA1UXPOVSA0B01145",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-12-03T11:19:22+00:00",
-      "raw_sha256": "93b70d8fea3d080d5cc46cf2f75ec1a23b7a020079db705c9e6e32aa955cc737",
-      "revision_id": "5d413b4486c97f1265cf9e02c371c4b6feaa66f9ae4bfded3c9353478e8fd19d",
-      "format": "pdf",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "recurring",
-        "review_mode": "not_stated",
-        "rules": [
-          {
-            "rule_id": "replay/0",
-            "kind": "recurring",
-            "actor": "student",
-            "stage": "submission",
-            "summary": "來源明示週期性受理；當期具體日期另查",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-dd7bfefdcdf675a66",
-                "revision_id": "5d413b4486c97f1265cf9e02c371c4b6feaa66f9ae4bfded3c9353478e8fd19d",
-                "locator": "PDF page 1 + PDF page 1",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          }
-        ],
-        "gaps": []
-      },
-      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
-      "diagnostics": [
-        {
-          "locator": "PDF page 1 + PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2 + PDF page 2 + PDF page 2",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        }
-      ]
-    },
-    "cand-discovery-de3e9681cf72fa051-12a295ab": {
-      "candidate_sha256": "548b1e063a2f36cd4cb8416fadbfa033ea1e5da2afe3b118d1221f4bbc41f593",
-      "url": "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=MUpvTmFnbnZnNERWSVlmejk1cVhmVVVQamVXenRTaW1GWTRIMWxYMWE4ZVhldmgxNk85UHNOV09JajFtektTRGhVTDdpdHNjcUw5MXlseTFlQ1pHM0RMcHdWVnQxbTNyamZBbkNUZHhsMVk9&fname=UCswNzF6VFpJRzFqTVlHS2pJRmk3OTNqQ1UzRGZIa2pGOGZkaE8wOEp4U2VuamhjZlYvQkEwSXRZVGJtTFUxamd2Y0IwWjFqcm1LU25YTmIrbGo4WHkyL3orV3pjQkVQOVJQSnZqV3o3OW1vUkE1ZGZYZ283WHMrcFdYT2lvaTNsdTFzR3loSjVqWUR2V1NUUFRnVHFwLzhXSUU1dStvay9GYlRmZzIzNVBXWE5Hb24wbmVKMWdzbGVXb0lDa2pQeXk3MWJJcjNtZ2xpckt2eFlJdms4MG5xTzgrVzBxMHlyVUZvRzNtdURZK2dhVitIajFLQUxBczVGYkZhT2dqMktWUWY0aE5oY0RwazhuRUFjZlZrR1E9PQ==",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-12-03T11:19:22+00:00",
-      "raw_sha256": "d3872a455ad62938e40aa6471efb92f8ba6535c18ca80c87fd2f2ee15ed7966c",
-      "revision_id": "513c761d46e9158c9b10839a53f13617ee836616e8ab5fb121610da2e5660ff6",
-      "format": "pdf",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "mixed",
-        "review_mode": "not_stated",
-        "rules": [
-          {
-            "rule_id": "replay/0",
-            "kind": "recurring",
-            "actor": "student",
-            "stage": "submission",
-            "summary": "來源明示週期性受理；當期具體日期另查",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-de3e9681cf72fa051",
-                "revision_id": "513c761d46e9158c9b10839a53f13617ee836616e8ab5fb121610da2e5660ff6",
-                "locator": "PDF page 1 + PDF page 1",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          },
-          {
-            "rule_id": "replay/1",
-            "kind": "text_rule",
-            "actor": "student",
-            "stage": "submission",
-            "summary": "來源列示月日：11月30日；年份與起訖角色須查原文",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-de3e9681cf72fa051",
-                "revision_id": "513c761d46e9158c9b10839a53f13617ee836616e8ab5fb121610da2e5660ff6",
-                "locator": "PDF page 1 + PDF page 1",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          }
-        ],
-        "gaps": []
-      },
-      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
-      "diagnostics": [
-        {
-          "locator": "PDF page 1 + PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "date",
-            "2026-11-30"
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2 + PDF page 2",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "date",
-            "2026-12-20"
-          ]
-        }
-      ]
-    },
-    "cand-discovery-d376138e497a55cd5-1d73398e": {
-      "candidate_sha256": "99d228160816c9aad77f0ea5f756446d647e67e1aace8b98b193c3bc2023a622",
-      "url": "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=Ums4ckNOcG91SHJod0x3dTRZQmQvWFpXYXMxejJmV2o1WmtvZzdkT3c2SE02d0dZNnFsQ0x6eXVNcThCZjdRZkk3Sms2R0dWb3JLMWpUSit0WVkwdENsVUgrSVRZWEE2WlBKeEFISDFaQms9&fname=RE5IZ01Ldkc4S1pUY1hTaVdVbFpWdE94aVRGZGR4M2RXT0lSdEhTWmVCekxMdlZzaXZlYUNXS3NxL0ZnaStUekZmamc1WllqRWZLcnp0WGZQcnVpTHFCcFg0ZVBVb0FzQ3prVnNWbzZDUFlwVkIvaUUyRndPbVR5Y1FCeDlXUVo=",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-12-03T11:19:22+00:00",
-      "raw_sha256": "c17384212e8dbf33eacbbb242a27edcaae42d28051a5a540c3ce7ea67820892b",
-      "revision_id": "3e7c5befece50bfbf9b786d4f4979faab40bf72f8c1fb08903887b363417a3b7",
-      "format": "pdf",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "recurring",
-        "review_mode": "not_stated",
-        "rules": [
-          {
-            "rule_id": "schedule.steps/1/deadline",
-            "kind": "recurring",
-            "actor": "unit",
-            "stage": "submission",
-            "summary": "來源常態月日：4月1日；5月31日；10月1日；11月30日；不換算為當期日期，起訖與程序依原文確認",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-d376138e497a55cd5",
-                "revision_id": "3e7c5befece50bfbf9b786d4f4979faab40bf72f8c1fb08903887b363417a3b7",
-                "locator": "PDF page 2",
-                "evidence_path": "schedule.steps/1/deadline"
-              }
-            ]
-          }
-        ],
-        "gaps": [
-          "student_window_not_recorded"
-        ]
-      },
-      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
-      "diagnostics": [
-        {
-          "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2 + PDF page 2 + PDF page 2",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2 + PDF page 2",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2 + PDF page 2 + PDF page 2",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2 + PDF page 2",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2 + PDF page 2",
-          "has_deadline": true,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2 + PDF page 2 + PDF page 2",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        }
-      ]
-    },
-    "cand-discovery-dd1d73643a940d42a-7f946974": {
-      "candidate_sha256": "31bca77e686eb128bcea6ed679181ae39c7f77e30cad257a355ebadb09c4073d",
-      "url": "https://www.chtf.org.tw/news/928",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-12-03T08:15:10+00:00",
-      "raw_sha256": "e5e8043594ad8cc528307e880a416b8a2101faa3954f88d533eab70e1a62234f",
-      "revision_id": "4568f9c78d3690a53ee81c2858f3742b90f12f827712b398ef1a003f4313e720",
-      "format": "html",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "rule_text",
-        "review_mode": "not_stated",
-        "rules": [
-          {
-            "rule_id": "replay/0",
-            "kind": "text_rule",
-            "actor": "student",
-            "stage": "submission",
-            "summary": "來源列示月日：10月16日；年份與起訖角色須查原文",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-dd1d73643a940d42a",
-                "revision_id": "4568f9c78d3690a53ee81c2858f3742b90f12f827712b398ef1a003f4313e720",
-                "locator": "#content / text-block 1",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          },
-          {
-            "rule_id": "replay/1",
-            "kind": "text_rule",
-            "actor": "student",
-            "stage": "submission",
-            "summary": "來源列示月日：10月5日、10月16日；年份與起訖角色須查原文",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-dd1d73643a940d42a",
-                "revision_id": "4568f9c78d3690a53ee81c2858f3742b90f12f827712b398ef1a003f4313e720",
-                "locator": "#content / text-block 13",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          }
-        ],
-        "gaps": []
-      },
-      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
-      "diagnostics": [
-        {
-          "locator": "#content / text-block 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "#content / text-block 13",
-          "has_deadline": true,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "date",
-            "2026-10-05"
-          ]
-        },
-        {
-          "locator": "#content / text-block 14",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        }
-      ],
-      "attachment_attempts": [
-        {
-          "parent_url": "https://www.chtf.org.tw/news/928",
-          "status": "blocked",
-          "parent_reused": true,
-          "reason": "no_direct_announcement_pdf"
-        }
-      ]
-    },
-    "cand-discovery-d99ba8e3f9603e40f-75f8ff4d": {
-      "url": "https://www.chtf.org.tw/news/912",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-11-07T21:50:50+00:00",
-      "raw_sha256": "d0bbfc82dc5a696c697e9849bfe1484603ed9c0df8049e802fdebaae75f3aad3",
-      "revision_id": "e66ab0bf70613eea30b9b6c6fe9808eaac2ccd86c1112b0f3c83f083f7262493",
-      "format": "html",
-      "parser_sha256": "4ebbfb6d4d36a1b423d0466be1276004bc2da196fcaef1a4d8526b691de237ea",
-      "card_revision_id": "75f8ff4d33d9222da51898c8dea5e676800e7f48c78620f7a89144d87894a049",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "deadline_only",
-        "review_mode": "not_stated",
-        "rules": [
-          {
-            "rule_id": "replay/0",
-            "kind": "absolute",
-            "actor": "student",
-            "stage": "submission",
-            "summary": "來源明示收件截止",
-            "value": "2026-10-05",
-            "precision": "date",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-d99ba8e3f9603e40f",
-                "revision_id": "e66ab0bf70613eea30b9b6c6fe9808eaac2ccd86c1112b0f3c83f083f7262493",
-                "locator": "#content / text-block 13",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          }
-        ],
-        "gaps": []
-      },
-      "diagnostics": [
-        {
-          "locator": "#content / text-block 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "#content / text-block 13",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "date",
-            "2026-07-31"
-          ]
-        }
-      ],
-      "candidate_sha256": "8d2f2b6bf2530c126dcabb7246268f6d629e221e69331197a71bca25fcf7893f"
-    },
-    "cand-discovery-d0e185fee797c8aeb-62197fae": {
-      "url": "https://staf-life.nptu.edu.tw/p/406-1074-194408%2Cr3893.php?Lang=zh-tw",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-11-07T22:50:30+00:00",
-      "raw_sha256": "54576662a9100e3bfc3342d607eaed3063de915207db359eea9ac22df382b57c",
-      "revision_id": "56f99f630a3f3f1ab971fbd5a738f561b7e48e98d328918df7a3db7da85e17fe",
-      "format": "html",
-      "parser_sha256": "c991a93c6ea47313d6ea359014a611251a928edff0d7731f9353429b0b246cb9",
-      "card_revision_id": "62197faef7ebf0b16cc76b6ebab76f79d88ef4986be9e517393bf3197cd5d3b0",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "rule_text",
-        "review_mode": "not_stated",
-        "rules": [
-          {
-            "rule_id": "replay/0",
-            "kind": "text_rule",
-            "actor": "student",
-            "stage": "submission",
-            "summary": "來源列示月日：12月31日；年份與起訖角色須查原文",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-d0e185fee797c8aeb",
-                "revision_id": "56f99f630a3f3f1ab971fbd5a738f561b7e48e98d328918df7a3db7da85e17fe",
-                "locator": "main / text-block 32 + main / text-block 33 + main / text-block 34",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          },
-          {
-            "rule_id": "replay/1",
-            "kind": "absolute",
-            "actor": "unit",
-            "stage": "submission",
-            "summary": "來源明示收件截止",
-            "value": "2026-12-31",
-            "precision": "date",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-d0e185fee797c8aeb",
-                "revision_id": "56f99f630a3f3f1ab971fbd5a738f561b7e48e98d328918df7a3db7da85e17fe",
-                "locator": "main / text-block 45",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          }
-        ],
-        "gaps": []
-      },
-      "diagnostics": [
-        {
-          "locator": "main / text-block 31",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 32 + main / text-block 33 + main / text-block 34",
-          "has_deadline": true,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "date",
-            "2026-04-20"
-          ]
-        },
-        {
-          "locator": "main / text-block 34",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 35 + main / text-block 36",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 39 + main / text-block 40",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 40",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 41",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 42 + main / text-block 43",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 45",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "date",
-            "2026-12-31"
-          ]
-        },
-        {
-          "locator": "main / text-block 46",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        }
-      ],
-      "candidate_sha256": "90ff26d6a10eceb008c0474dabb285d4635e43951fcfd8e2e5bb47ea915d0631"
-    },
-    "cand-discovery-d6b37b7e5a1345b0c-e5c1f6ce": {
-      "url": "https://staf-life.nptu.edu.tw/p/406-1074-191722%2Cr3893.php?Lang=zh-tw",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-11-07T22:50:33+00:00",
-      "raw_sha256": "574881eace0d832ba729b42955884d9262d64ec7fc0c09125826b971f68a3473",
-      "revision_id": "aa43511e10da6eff89028031323ec2d688cf130f8cf8b59cdcd85b75aee2a861",
-      "format": "html",
-      "parser_sha256": "c991a93c6ea47313d6ea359014a611251a928edff0d7731f9353429b0b246cb9",
-      "card_revision_id": "e5c1f6ceb952a6465e6cefeb920e7f6cf9d61df551c36214770302ffbe645af9",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "deadline_only",
-        "review_mode": "not_stated",
-        "rules": [
-          {
-            "rule_id": "replay/0",
-            "kind": "text_rule",
-            "actor": "student",
-            "stage": "submission",
-            "summary": "來源列示月日：12月31日；年份與起訖角色須查原文",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-d6b37b7e5a1345b0c",
-                "revision_id": "aa43511e10da6eff89028031323ec2d688cf130f8cf8b59cdcd85b75aee2a861",
-                "locator": "main / text-block 32 + main / text-block 33 + main / text-block 34 + main / text-block 35",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          },
-          {
-            "rule_id": "replay/1",
-            "kind": "absolute",
-            "actor": "student",
-            "stage": "submission",
-            "summary": "來源明示收件截止",
-            "value": "2026-12-31",
-            "precision": "date",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-d6b37b7e5a1345b0c",
-                "revision_id": "aa43511e10da6eff89028031323ec2d688cf130f8cf8b59cdcd85b75aee2a861",
-                "locator": "main / text-block 48",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          }
-        ],
-        "gaps": []
-      },
-      "diagnostics": [
-        {
-          "locator": "main / text-block 31",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 32 + main / text-block 33 + main / text-block 34 + main / text-block 35",
-          "has_deadline": true,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "date",
-            "2026-02-02"
-          ]
-        },
-        {
-          "locator": "main / text-block 34 + main / text-block 35 + main / text-block 36",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 35 + main / text-block 36",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 38",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 41",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 42 + main / text-block 43",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 45",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 46",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 48",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "date",
-            "2026-12-31"
-          ]
-        },
-        {
-          "locator": "main / text-block 49",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "main / text-block 50 + main / text-block 51 + main / text-block 52",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        }
-      ],
-      "candidate_sha256": "dfea4f7496536566a697bbf00a595dae676c4d7f6b568163ce2bd3264fb8039d"
-    },
     "cand-discovery-issue-580a5041a60d-4250bda9": {
       "url": "https://www.auden.com.tw/2026scholarship/",
       "status": "replayed",
@@ -12799,175 +11732,6 @@
           "status": "blocked",
           "parent_reused": true,
           "reason": "no_direct_announcement_pdf"
-        }
-      ]
-    },
-    "cand-discovery-dd9aa03af8249f283-a93f73f4": {
-      "candidate_sha256": "998710aa6fc14ed16a227661893b8a39de1f87db10c375108a239deae9ab1398",
-      "url": "https://www.osa.nchu.edu.tw/osa/laa/sys/uploads/tadnews/file/nsn_2092_1_77H.pdf",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-12-03T08:17:12+00:00",
-      "raw_sha256": "61d49e72118dc2347c0eb2b61356be266e0dea95dfbbd66f3ebc3beb55134e0a",
-      "revision_id": "8a6d98d3ae5f4d5c44d976a78f07efde0dc0a7b4c70f75fcabc7e83dcb116b5d",
-      "format": "pdf",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "recurring",
-        "review_mode": "not_stated",
-        "rules": [
-          {
-            "rule_id": "replay/0",
-            "kind": "recurring",
-            "actor": "student",
-            "stage": "submission",
-            "summary": "來源明示週期性受理；當期具體日期另查",
-            "value": null,
-            "precision": "rule",
-            "anchor_event": null,
-            "source_refs": [
-              {
-                "source": "discovery-dd9aa03af8249f283",
-                "revision_id": "8a6d98d3ae5f4d5c44d976a78f07efde0dc0a7b4c70f75fcabc7e83dcb116b5d",
-                "locator": "PDF page 2",
-                "evidence_path": "temporal_replay/submission"
-              }
-            ]
-          }
-        ],
-        "gaps": []
-      },
-      "parser_sha256": "b17f0d86c3a078030bdf8e335b936c05b66993e9f7190a291b0bc7276003fa35",
-      "diagnostics": [
-        {
-          "locator": "PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 1 + PDF page 1",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2 + PDF page 2",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "PDF page 2",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
         }
       ]
     },
@@ -51475,329 +50239,6 @@
       "undetermined_subkind": "no_schedule_in_document",
       "candidate_sha256": "f785fa0e47b182bc9147b4310cb0665dbb1c07726977482b91310b4d11061594"
     },
-    "cand-discovery-d9a614762aa399daf-efe78efc": {
-      "url": "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-%E8%81%AF%E5%90%88%E5%A0%B1%E7%B3%BB%E6%96%87%E5%8C%96%E5%9F%BA%E9%87%91%E6%9C%83115%E5%B9%B4-%E7%8E%8B%E6%83%95%E5%90%BE%E5%85%88%E7%94%9F%E6%96%B0%E8%81%9E%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%8A%89%E6%98%8C%E5%B9%B3%E5%85%88%E7%94%9F%E7%B4%80%E5%BF%B5%E7%8D%8E%E5%AD%B8%E9%87%91-80450293",
-      "status": "replayed",
-      "reason": null,
-      "observed_at": "2026-12-11T16:30:36+00:00",
-      "raw_sha256": "dcf5ab614db34314d92cc4b9a67c51be0808ec07f30f07bda8c68a3dd4af8d2c",
-      "revision_id": "ac96e2ef8fba2cb050c558d179acb2cda583ff72351790cab6c0bf2b182554cc",
-      "format": "html",
-      "parser_sha256": "625ae308823902d50f8437800cabed91af09738884c3636ec9a30dff349f3415",
-      "card_revision_id": "efe78efca24eb5d71e65b5c4da23cc38071b6717d4a813d80836c7c66e458008",
-      "policy": {
-        "version": "time-policy-1",
-        "submission_mode": "undetermined",
-        "review_mode": "not_stated",
-        "rules": [],
-        "gaps": [
-          "time_not_projected"
-        ]
-      },
-      "diagnostics": [
-        {
-          "locator": "body / text-block 51 + body / text-block 52 + body / text-block 53 + body / text-block 54",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 52 + body / text-block 53 + body / text-block 54 + body / text-block 55",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 70 + body / text-block 71 + body / text-block 72 + body / text-block 73",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 86 + body / text-block 87 + body / text-block 88 + body / text-block 89",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 121 + body / text-block 122 + body / text-block 123 + body / text-block 124",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 125 + body / text-block 126 + body / text-block 127 + body / text-block 128",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 132 + body / text-block 133 + body / text-block 134",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 133 + body / text-block 134",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 140 + body / text-block 141 + body / text-block 142 + body / text-block 143",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 146",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 151",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 152 + body / text-block 153 + body / text-block 154",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "date",
-            "2026-10-15"
-          ]
-        },
-        {
-          "locator": "body / text-block 153 + body / text-block 154",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "date",
-            "2026-10-15"
-          ]
-        },
-        {
-          "locator": "body / text-block 154",
-          "has_deadline": true,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 155",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 164",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 165",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "date",
-            "2026-10-15"
-          ]
-        },
-        {
-          "locator": "body / text-block 166",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 170",
-          "has_deadline": false,
-          "has_student": true,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 173",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 174",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 175",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        },
-        {
-          "locator": "body / text-block 185 + body / text-block 186 + body / text-block 187 + body / text-block 188",
-          "has_deadline": false,
-          "has_student": false,
-          "parsed_range": [
-            null,
-            null
-          ],
-          "parsed_date": [
-            "unknown",
-            null
-          ]
-        }
-      ],
-      "undetermined_subkind": "unparsed_timing_clause",
-      "candidate_sha256": "62af5b24ec6b1b0b6b8a3ad1a06cda247bbc571376bac088f1b970207a6b777c"
-    },
     "cand-discovery-d8c821029453648f2-c44162ae": {
       "url": "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-%E7%A5%90%E7%94%9F%E7%A0%94%E7%A9%B6%E5%9F%BA%E9%87%91%E6%9C%832026%E5%B9%B4%E5%BA%A6%E7%A2%A9%E5%A3%AB%E5%AD%B8%E4%BD%8D%E8%AB%96%E6%96%87%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E5%85%AC%E5%91%8A-72173792",
       "status": "replayed",
@@ -58269,6 +56710,3361 @@
       "diagnostics": [],
       "undetermined_subkind": "no_schedule_in_document",
       "candidate_sha256": "6a6e7d41650880081e9924c133e7131a908aa0a2388896f400f9ca160be3fe79"
+    },
+    "cand-discovery-dd1d73643a940d42a-6d602c63": {
+      "url": "https://www.chtf.org.tw/news/928",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "raw_sha256": "543fd0798b6221561b1137eeed704b597a254b8c48b2d5ab71d168b257a14b45",
+      "revision_id": "f7251d57866ba66c504495b18cd7985f9ba3c30dd3c5d3b796e8334857798aa4",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "6d602c63b329519e43b7391a2953dc2beaab6011df0b4abe98bbb79e07a6e9ec",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "rule_text",
+        "review_mode": "not_stated",
+        "rules": [
+          {
+            "rule_id": "replay/0",
+            "kind": "text_rule",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源列示月日：10月16日；年份與起訖角色須查原文",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-dd1d73643a940d42a",
+                "revision_id": "f7251d57866ba66c504495b18cd7985f9ba3c30dd3c5d3b796e8334857798aa4",
+                "locator": "body / text-block 35",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          },
+          {
+            "rule_id": "replay/1",
+            "kind": "text_rule",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源列示月日：10月5日、10月16日；年份與起訖角色須查原文",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-dd1d73643a940d42a",
+                "revision_id": "f7251d57866ba66c504495b18cd7985f9ba3c30dd3c5d3b796e8334857798aa4",
+                "locator": "body / text-block 47",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "diagnostics": [
+        {
+          "locator": "body / text-block 10 + body / text-block 11 + body / text-block 12 + body / text-block 13",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 35",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 47",
+          "has_deadline": true,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-10-05"
+          ]
+        },
+        {
+          "locator": "body / text-block 48",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 61 + body / text-block 62 + body / text-block 63 + body / text-block 64",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "candidate_sha256": "97ee1714ad9b1462ce65102ef2d3a5f815dd4880452aa05a1d0b471bcbe30500"
+    },
+    "cand-discovery-d99ba8e3f9603e40f-d27fc877": {
+      "url": "https://www.chtf.org.tw/news/912",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "raw_sha256": "4c11167a3ff716d952663ec419d999e960974b00a18b9ad0c41c8295c5106f59",
+      "revision_id": "6191750a00fe710d510f6511c6eda9312f53ff2062d082471da55b4e61c96d2b",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "d27fc877c4dd0b268028724486632a18938c633cdda1df13e3d69a88355f7188",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "b2d7e87f73893742bb26970bc122753194991dc4e603546bac999b1b10d4f63b"
+    },
+    "cand-discovery-d9a614762aa399daf-8696ea09": {
+      "url": "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-%E8%81%AF%E5%90%88%E5%A0%B1%E7%B3%BB%E6%96%87%E5%8C%96%E5%9F%BA%E9%87%91%E6%9C%83115%E5%B9%B4-%E7%8E%8B%E6%83%95%E5%90%BE%E5%85%88%E7%94%9F%E6%96%B0%E8%81%9E%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%8A%89%E6%98%8C%E5%B9%B3%E5%85%88%E7%94%9F%E7%B4%80%E5%BF%B5%E7%8D%8E%E5%AD%B8%E9%87%91-80450293",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "raw_sha256": "0aa3bc2343f775babebd0350a83d00915836229576910551e2608cb2b077b159",
+      "revision_id": "337a96d45212e688aece0b3bdf7ab63f90dee110ac475f931f8f8472a7ede09c",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "8696ea09faea84484555aaf748d395e6386ac0e0ea408fb3363242da2a31b020",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "body / text-block 51 + body / text-block 52 + body / text-block 53 + body / text-block 54",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 52 + body / text-block 53 + body / text-block 54 + body / text-block 55",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 70 + body / text-block 71 + body / text-block 72 + body / text-block 73",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 86 + body / text-block 87 + body / text-block 88 + body / text-block 89",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 121 + body / text-block 122 + body / text-block 123 + body / text-block 124",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 125 + body / text-block 126 + body / text-block 127 + body / text-block 128",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 132 + body / text-block 133 + body / text-block 134",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 133 + body / text-block 134",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 140 + body / text-block 141 + body / text-block 142 + body / text-block 143",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 146",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 151",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 152 + body / text-block 153 + body / text-block 154",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-10-15"
+          ]
+        },
+        {
+          "locator": "body / text-block 153 + body / text-block 154",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-10-15"
+          ]
+        },
+        {
+          "locator": "body / text-block 154",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 155",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 164",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 165",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-10-15"
+          ]
+        },
+        {
+          "locator": "body / text-block 166",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 170",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 173",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 174",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 175",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 185 + body / text-block 186 + body / text-block 187 + body / text-block 188",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "unparsed_timing_clause",
+      "candidate_sha256": "a40107c41925e8051d22adf42abcccd62ded90fbd4d2d5112efd7066d877a220"
+    },
+    "cand-discovery-dd7bfefdcdf675a66-71cad7c5": {
+      "url": "https://stuaffweb.ncue.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mekk1TDNCMFlWOHlNVEV6TlY4eE5UazVORGc0WHpreE1ETXlMbkJrWmc9PQ==&fname=WW54RPOKIC44VXMPGGVWFCMOSTNK35WSWSJCGCGCNP25WSB5A0JCA0B4LOLKA0OKPOCCEH00DG04EGHC34XSTSA1DG24QLMOLPJDOODCYSROPOFGECOKYWFCMK000015TSJCSW14XSHCDGICKL240020ZTGDIGB0LKUS30TWFGA4FCTWROXW21ZXEDB0JCJGFC30ZTRLOP2414WSZTA130B514YWJGA4DGDCWXUSWW40NPYXIGXSNKMOZS30A13520UWYSHC00RLWSB5SSQOLLUWB0OOJGUWPKPOCD3500ZSLKLO14NKICLK34ROWTICTXJDKOB014B0GHKLSSPOUWPKPKLKLL25VSJCA0SXTW30USYS14B024KKUT35A4A5YSDCSWSWDGTSCDQKVWPOUX0520B0MOJCOO30TS34KLMOXSKKQPUXPOB0NK2030OKWSDCVWA0YWWWCDLLHC10ROWWSTNKXWYSUSUW35MPA1UXPOVSA0B01145",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "raw_sha256": "93b70d8fea3d080d5cc46cf2f75ec1a23b7a020079db705c9e6e32aa955cc737",
+      "revision_id": "18b83c0609a1f3d52842e30528faf9238a0aa9561ab6d5926507577956b4d0ec",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "71cad7c5a0c8bf7856b50df0d7fc63c9ed537df75411c4747a8b5648425697d7",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "recurring",
+        "review_mode": "not_stated",
+        "rules": [
+          {
+            "rule_id": "replay/0",
+            "kind": "recurring",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源明示週期性受理；當期具體日期另查",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-dd7bfefdcdf675a66",
+                "revision_id": "18b83c0609a1f3d52842e30528faf9238a0aa9561ab6d5926507577956b4d0ec",
+                "locator": "PDF page 1 + PDF page 1",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "diagnostics": [
+        {
+          "locator": "PDF page 1 + PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2 + PDF page 2 + PDF page 2",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "candidate_sha256": "bd5cd76261a6199d56d9ca9c1f592646b9d6af867fbd1b1a80d7ee5179c70f0d"
+    },
+    "cand-discovery-de3e9681cf72fa051-67b4972d": {
+      "url": "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=MUpvTmFnbnZnNERWSVlmejk1cVhmVVVQamVXenRTaW1GWTRIMWxYMWE4ZVhldmgxNk85UHNOV09JajFtektTRGhVTDdpdHNjcUw5MXlseTFlQ1pHM0RMcHdWVnQxbTNyamZBbkNUZHhsMVk9&fname=UCswNzF6VFpJRzFqTVlHS2pJRmk3OTNqQ1UzRGZIa2pGOGZkaE8wOEp4U2VuamhjZlYvQkEwSXRZVGJtTFUxamd2Y0IwWjFqcm1LU25YTmIrbGo4WHkyL3orV3pjQkVQOVJQSnZqV3o3OW1vUkE1ZGZYZ283WHMrcFdYT2lvaTNsdTFzR3loSjVqWUR2V1NUUFRnVHFwLzhXSUU1dStvay9GYlRmZzIzNVBXWE5Hb24wbmVKMWdzbGVXb0lDa2pQeXk3MWJJcjNtZ2xpckt2eFlJdms4MG5xTzgrVzBxMHlyVUZvRzNtdURZK2dhVitIajFLQUxBczVGYkZhT2dqMktWUWY0aE5oY0RwazhuRUFjZlZrR1E9PQ==",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "raw_sha256": "d3872a455ad62938e40aa6471efb92f8ba6535c18ca80c87fd2f2ee15ed7966c",
+      "revision_id": "e214b41762c3dcd7d7a94bf849f74bdd1fd59034e9d388af7376fa483d26e17c",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "67b4972df7234d2b8854ca982971848e7bc58e251ce9abce12d3efbc19d9a3f9",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "mixed",
+        "review_mode": "not_stated",
+        "rules": [
+          {
+            "rule_id": "replay/0",
+            "kind": "recurring",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源明示週期性受理；當期具體日期另查",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-de3e9681cf72fa051",
+                "revision_id": "e214b41762c3dcd7d7a94bf849f74bdd1fd59034e9d388af7376fa483d26e17c",
+                "locator": "PDF page 1 + PDF page 1",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          },
+          {
+            "rule_id": "replay/1",
+            "kind": "text_rule",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源列示月日：11月30日；年份與起訖角色須查原文",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-de3e9681cf72fa051",
+                "revision_id": "e214b41762c3dcd7d7a94bf849f74bdd1fd59034e9d388af7376fa483d26e17c",
+                "locator": "PDF page 1 + PDF page 1",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "diagnostics": [
+        {
+          "locator": "PDF page 1 + PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-11-30"
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2 + PDF page 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-12-20"
+          ]
+        }
+      ],
+      "candidate_sha256": "b00e07842b537dca21a1039a6dca7553c5a2c3db177dac4ff0de971efcda65a9"
+    },
+    "cand-discovery-d376138e497a55cd5-6fbe0d57": {
+      "url": "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=Ums4ckNOcG91SHJod0x3dTRZQmQvWFpXYXMxejJmV2o1WmtvZzdkT3c2SE02d0dZNnFsQ0x6eXVNcThCZjdRZkk3Sms2R0dWb3JLMWpUSit0WVkwdENsVUgrSVRZWEE2WlBKeEFISDFaQms9&fname=RE5IZ01Ldkc4S1pUY1hTaVdVbFpWdE94aVRGZGR4M2RXT0lSdEhTWmVCekxMdlZzaXZlYUNXS3NxL0ZnaStUekZmamc1WllqRWZLcnp0WGZQcnVpTHFCcFg0ZVBVb0FzQ3prVnNWbzZDUFlwVkIvaUUyRndPbVR5Y1FCeDlXUVo=",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "raw_sha256": "c17384212e8dbf33eacbbb242a27edcaae42d28051a5a540c3ce7ea67820892b",
+      "revision_id": "c65bcf28d3d6623035252eb4d8c9ab218d261f6ed98638f4e0b11db2df9cdc61",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "6fbe0d571518789a231322a472cd12dcd2d7cb3a744e510538fcd973a7957b94",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "recurring",
+        "review_mode": "not_stated",
+        "rules": [
+          {
+            "rule_id": "schedule.steps/1/deadline",
+            "kind": "recurring",
+            "actor": "unit",
+            "stage": "submission",
+            "summary": "來源常態月日：4月1日；5月31日；10月1日；11月30日；不換算為當期日期，起訖與程序依原文確認",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-d376138e497a55cd5",
+                "revision_id": "c65bcf28d3d6623035252eb4d8c9ab218d261f6ed98638f4e0b11db2df9cdc61",
+                "locator": "PDF page 2",
+                "evidence_path": "schedule.steps/1/deadline"
+              }
+            ]
+          }
+        ],
+        "gaps": [
+          "student_window_not_recorded"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2 + PDF page 2 + PDF page 2",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2 + PDF page 2",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2 + PDF page 2 + PDF page 2",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2 + PDF page 2",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2 + PDF page 2",
+          "has_deadline": true,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2 + PDF page 2 + PDF page 2",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "candidate_sha256": "a4f4ad6a634e4feb4cf1903cc81001fd44e60c291136e8a01df7a0e3adf82c41"
+    },
+    "cand-discovery-d0e185fee797c8aeb-c97b0979": {
+      "url": "https://staf-life.nptu.edu.tw/p/406-1074-194408%2Cr3893.php?Lang=zh-tw",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "raw_sha256": "3e73bd1f989696ba9eda9b75f047dea599324f8336dbe902d64e4781827d5aae",
+      "revision_id": "d878af7c06c523e45eaf53e61a61fa846c26c0fafec90a57e4c3d4ce6148bbc5",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "c97b0979a3c74f728adaa7bcb9b7d17cb320920f75c13c69ca818a7538e25237",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "deadline_only",
+        "review_mode": "not_stated",
+        "rules": [
+          {
+            "rule_id": "replay/0",
+            "kind": "text_rule",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源列示月日：12月31日；年份與起訖角色須查原文",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-d0e185fee797c8aeb",
+                "revision_id": "d878af7c06c523e45eaf53e61a61fa846c26c0fafec90a57e4c3d4ce6148bbc5",
+                "locator": "body / text-block 43 + body / text-block 44 + body / text-block 45",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          },
+          {
+            "rule_id": "replay/1",
+            "kind": "absolute",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源明示收件截止",
+            "value": "2026-12-31",
+            "precision": "date",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-d0e185fee797c8aeb",
+                "revision_id": "d878af7c06c523e45eaf53e61a61fa846c26c0fafec90a57e4c3d4ce6148bbc5",
+                "locator": "body / text-block 56",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "diagnostics": [
+        {
+          "locator": "body / text-block 42",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 43 + body / text-block 44 + body / text-block 45",
+          "has_deadline": true,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-04-20"
+          ]
+        },
+        {
+          "locator": "body / text-block 45",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 46 + body / text-block 47",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 50 + body / text-block 51",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 51",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 52",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 53 + body / text-block 54",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 56",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-12-31"
+          ]
+        },
+        {
+          "locator": "body / text-block 57",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "candidate_sha256": "d26884b12e3395d1eee18f9a44ee27fe633c9761d233ef9c72064a3b718fe287"
+    },
+    "cand-discovery-d6b37b7e5a1345b0c-164219bb": {
+      "url": "https://staf-life.nptu.edu.tw/p/406-1074-191722%2Cr3893.php?Lang=zh-tw",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "raw_sha256": "2f6327a635c15a85cf2197f8dfbacfa45b2f70c1168f04fbb005e4a304004cc1",
+      "revision_id": "0c667addd106bdeb0507f62c845d14eb8b24f90109fdf22b5bb072384d62179b",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "164219bb179527a48cba81a307bad6edd1cd58bf3538eca88a10172d0fa6955a",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "deadline_only",
+        "review_mode": "not_stated",
+        "rules": [
+          {
+            "rule_id": "replay/0",
+            "kind": "text_rule",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源列示月日：12月31日；年份與起訖角色須查原文",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-d6b37b7e5a1345b0c",
+                "revision_id": "0c667addd106bdeb0507f62c845d14eb8b24f90109fdf22b5bb072384d62179b",
+                "locator": "body / text-block 43 + body / text-block 44 + body / text-block 45 + body / text-block 46",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          },
+          {
+            "rule_id": "replay/1",
+            "kind": "absolute",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源明示收件截止",
+            "value": "2026-12-31",
+            "precision": "date",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-d6b37b7e5a1345b0c",
+                "revision_id": "0c667addd106bdeb0507f62c845d14eb8b24f90109fdf22b5bb072384d62179b",
+                "locator": "body / text-block 59",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "diagnostics": [
+        {
+          "locator": "body / text-block 42",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 43 + body / text-block 44 + body / text-block 45 + body / text-block 46",
+          "has_deadline": true,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-02-02"
+          ]
+        },
+        {
+          "locator": "body / text-block 45 + body / text-block 46 + body / text-block 47",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 46 + body / text-block 47",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 49",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 52",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 53 + body / text-block 54",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 56",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 57",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 59",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-12-31"
+          ]
+        },
+        {
+          "locator": "body / text-block 60",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "body / text-block 61 + body / text-block 62 + body / text-block 63 + body / text-block 64",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "candidate_sha256": "2eb871826630749961131fc28677708dcd2c26752f2d0d14a33afe0809793762"
+    },
+    "cand-discovery-dd9aa03af8249f283-3e8e997b": {
+      "url": "https://www.osa.nchu.edu.tw/osa/laa/sys/uploads/tadnews/file/nsn_2092_1_77H.pdf",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "raw_sha256": "61d49e72118dc2347c0eb2b61356be266e0dea95dfbbd66f3ebc3beb55134e0a",
+      "revision_id": "42cdf835af4fdf8aa1833bf8062c1fb7c29074dca283586be8333b1d028c532e",
+      "format": "pdf",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "3e8e997b3aa44c08283ea32be3468d0845823e64289540f9f8387b3b7cf7de31",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "recurring",
+        "review_mode": "not_stated",
+        "rules": [
+          {
+            "rule_id": "replay/0",
+            "kind": "recurring",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源明示週期性受理；當期具體日期另查",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-dd9aa03af8249f283",
+                "revision_id": "42cdf835af4fdf8aa1833bf8062c1fb7c29074dca283586be8333b1d028c532e",
+                "locator": "PDF page 2",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "diagnostics": [
+        {
+          "locator": "PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1 + PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 1 + PDF page 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2 + PDF page 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "PDF page 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "candidate_sha256": "71a1d2ffd0e15d12e216ba589508f20137e2ee5a06bf2e0ecd1d69c251b64266"
+    },
+    "cand-discovery-dc06596d42d8700b2-bfb76e2b": {
+      "url": "https://service.utaipei.edu.tw/p/405-1034-136762%2Cc63.php?Lang=zh-tw",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T04:10:04+00:00",
+      "raw_sha256": "738bba61a3f7fb61886958b5bc3301f0ce07a1bdd56e57a163894f4431ff4881",
+      "revision_id": "028695621a3e872f02b4d8b211534baa1b3e1d42248f06a43da3b0679aa61cbf",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "bfb76e2b1a55a0a577674ed66fa7d03920641a5fb904882d19c104fc8e7241f7",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "deadline_only",
+        "review_mode": "not_stated",
+        "rules": [
+          {
+            "rule_id": "replay/0",
+            "kind": "absolute",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源明示收件截止",
+            "value": "2027-02-19",
+            "precision": "date",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-dc06596d42d8700b2",
+                "revision_id": "028695621a3e872f02b4d8b211534baa1b3e1d42248f06a43da3b0679aa61cbf",
+                "locator": "main / text-block 5 + main / text-block 6 + main / text-block 7",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          },
+          {
+            "rule_id": "replay/1",
+            "kind": "text_rule",
+            "actor": "unit",
+            "stage": "submission",
+            "summary": "來源列示月日：2月19日；年份與起訖角色須查原文",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-dc06596d42d8700b2",
+                "revision_id": "028695621a3e872f02b4d8b211534baa1b3e1d42248f06a43da3b0679aa61cbf",
+                "locator": "main / text-block 11 + main / text-block 12 + main / text-block 13 + main / text-block 14",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "diagnostics": [
+        {
+          "locator": "main / text-block 5 + main / text-block 6 + main / text-block 7",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2027-02-19"
+          ]
+        },
+        {
+          "locator": "main / text-block 6 + main / text-block 7",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 9 + main / text-block 10",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 10",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 11 + main / text-block 12 + main / text-block 13 + main / text-block 14",
+          "has_deadline": true,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2027-02-19"
+          ]
+        },
+        {
+          "locator": "main / text-block 12 + main / text-block 13 + main / text-block 14",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2027-02-19"
+          ]
+        },
+        {
+          "locator": "main / text-block 13 + main / text-block 14",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2027-03-10"
+          ]
+        },
+        {
+          "locator": "main / text-block 14",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 15",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 19",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 20 + main / text-block 21 + main / text-block 22 + main / text-block 23",
+          "has_deadline": true,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2027-02-19"
+          ]
+        },
+        {
+          "locator": "main / text-block 23",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 24 + main / text-block 25 + main / text-block 26 + main / text-block 27",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 28 + main / text-block 29",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-12-08"
+          ]
+        },
+        {
+          "locator": "main / text-block 33",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 59",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2027-02-19"
+          ]
+        },
+        {
+          "locator": "main / text-block 72",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 79 + main / text-block 80 + main / text-block 81",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 80 + main / text-block 81",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 86",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 87 + main / text-block 88",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 90",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 91 + main / text-block 92 + main / text-block 93",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2027-03-10"
+          ]
+        },
+        {
+          "locator": "main / text-block 92 + main / text-block 93",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2027-03-10"
+          ]
+        },
+        {
+          "locator": "main / text-block 110",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": "main / text-block 111",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "candidate_sha256": "5bbca0a07aba989e66c4c6a6577e9fc3189e83ad8a107c456fcdc5acf15da4bf"
+    },
+    "cand-discovery-d428020d1d9e03579-0693f5d4": {
+      "url": "https://web-ch.scu.edu.tw/life/web_page/2471",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T04:16:39+00:00",
+      "raw_sha256": "715ff1c05f4fb4044578d8961c5d97f7227b7c2024416ce3588c4bbf4411a8fb",
+      "revision_id": "7483d6a151bfb18d6d708ff2fc55c10af92f625f662e721ccbe22bad207dd20d",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "0693f5d47c885a189b3d84a11bdf3616423918b973e124ff0922406b4451f92d",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "rule_text",
+        "review_mode": "not_stated",
+        "rules": [
+          {
+            "rule_id": "replay/0",
+            "kind": "text_rule",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源列示月日：10月20日、10月21日；年份與起訖角色須查原文",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-d428020d1d9e03579",
+                "revision_id": "7483d6a151bfb18d6d708ff2fc55c10af92f625f662e721ccbe22bad207dd20d",
+                "locator": ".content / text-block 15",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "diagnostics": [
+        {
+          "locator": ".content / text-block 1 + .content / text-block 2 + .content / text-block 3",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 2 + .content / text-block 3",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 3",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 9",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 11",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            "2026-10-01",
+            "2026-10-20"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-10-01"
+          ]
+        },
+        {
+          "locator": ".content / text-block 13",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 15",
+          "has_deadline": true,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 16",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 18",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 19",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 47",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 58",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 59",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 60",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 61",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 62",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 63",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 64",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "candidate_sha256": "1090cbd44fa5021c6566c1890ab4cc55d7c8ef73eda6fb8df699598dac477992"
+    },
+    "cand-discovery-d530a068ef0e9b2f3-2921acf7": {
+      "url": "https://web-ch.scu.edu.tw/life/web_page/2473",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T04:16:42+00:00",
+      "raw_sha256": "edb7eb11a3f380d0d9e87677b3358c742e128ca3db41823f3a922ee0069b1332",
+      "revision_id": "fbc5d84e9010c8e395dd559acc4e0aa9f65a39919569fc73858d3fca05af0795",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "2921acf75c54e0e61e4eb64ac010db1d029544748b78932e69bf47281eb3257a",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": ".content / text-block 1",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 3",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 4 + .content / text-block 5",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 5",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 6 + .content / text-block 7 + .content / text-block 8 + .content / text-block 9",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-05-19",
+            "2026-06-17"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-05-19"
+          ]
+        },
+        {
+          "locator": ".content / text-block 7 + .content / text-block 8 + .content / text-block 9",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-05-19",
+            "2026-06-17"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-05-19"
+          ]
+        },
+        {
+          "locator": ".content / text-block 8 + .content / text-block 9",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-08-18",
+            "2026-09-17"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-18"
+          ]
+        },
+        {
+          "locator": ".content / text-block 9",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "unparsed_timing_clause",
+      "candidate_sha256": "a3bdcfcec825b6f32e7733eb206def86047c252700bafc153bfbf725a658876b"
+    },
+    "cand-discovery-da7c99211b9047b26-960e6371": {
+      "url": "https://web-ch.scu.edu.tw/life/web_page/2468",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T04:16:45+00:00",
+      "raw_sha256": "75b527169289467337a1fadff31f572794e372a04502d2c8d4bee4cdec2363cf",
+      "revision_id": "f42c5888ae817c0f22723c6f7d1b55966ee40e48320176319e23b23b837dbe72",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "960e63716ab9af5a6a59e26266205588e4f2e3519c11856d3bd73ad067ebbe98",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": ".content / text-block 1",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "0bdc1eaeb6f45e53a174207823c6e0c4560b09df56cf7fc6953c517f16ef9525"
+    },
+    "cand-discovery-db77ba2156f89aae3-75c1f18c": {
+      "url": "https://web-ch.scu.edu.tw/life/web_page/17009",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T04:16:51+00:00",
+      "raw_sha256": "ca119ac80c3f323fca4f3fe01dfac13c2dd6ba579b8457ba29ca17e92ee4654c",
+      "revision_id": "657e0b3e86e204f6bbc53010187a12d53b777576a27dd4f4bd5f419924568711",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "75c1f18cd77e03ed6899e06dd67c29e2a1abe193abaf1ce8099dddcaf1b67142",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": ".content / text-block 8 + .content / text-block 9",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 9",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 10",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 11",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 12 + .content / text-block 13",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2026-11-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 14 + .content / text-block 15 + .content / text-block 16 + .content / text-block 17",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "unparsed_timing_clause",
+      "candidate_sha256": "1469698b8f962bcba8fbc64cfae41891693d593a5096debc3d2356e157b7f333"
+    },
+    "cand-discovery-de27cc1cc3ae68745-ef77a92e": {
+      "url": "https://web-ch.scu.edu.tw/life/file/7440",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T04:16:54+00:00",
+      "raw_sha256": "7b75708808bc248f1852610a81185930b661fb1fa048aa465e73dd5bb5e4dba0",
+      "revision_id": "000080f4508660d008a9b6e6480976e7c597568418002c607909a211272e983f",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "ef77a92e504aea2620eeef07b1f540942270423ac2f71f86221b575338f89294",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "mixed",
+        "review_mode": "not_stated",
+        "rules": [
+          {
+            "rule_id": "schedule.steps/1/deadline",
+            "kind": "recurring",
+            "actor": "unit",
+            "stage": "submission",
+            "summary": "來源常態月日：12月23日；不換算為當期日期，起訖與程序依原文確認",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-de27cc1cc3ae68745",
+                "revision_id": "000080f4508660d008a9b6e6480976e7c597568418002c607909a211272e983f",
+                "locator": ".content / text-block 102",
+                "evidence_path": "schedule.steps/1/deadline"
+              }
+            ]
+          },
+          {
+            "rule_id": "replay/1",
+            "kind": "text_rule",
+            "actor": "unit",
+            "stage": "submission",
+            "summary": "來源列示月日：8月17日、9月16日、9月18日、9月29日；年份與起訖角色須查原文",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-de27cc1cc3ae68745",
+                "revision_id": "000080f4508660d008a9b6e6480976e7c597568418002c607909a211272e983f",
+                "locator": ".content / text-block 27",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          },
+          {
+            "rule_id": "replay/2",
+            "kind": "text_rule",
+            "actor": "unit",
+            "stage": "submission",
+            "summary": "來源列示月日：8月17日、9月16日；年份與起訖角色須查原文",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-de27cc1cc3ae68745",
+                "revision_id": "000080f4508660d008a9b6e6480976e7c597568418002c607909a211272e983f",
+                "locator": ".content / text-block 50",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          },
+          {
+            "rule_id": "replay/3",
+            "kind": "recurring",
+            "actor": "unit",
+            "stage": "submission",
+            "summary": "來源明示週期性受理；當期具體日期另查",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-de27cc1cc3ae68745",
+                "revision_id": "000080f4508660d008a9b6e6480976e7c597568418002c607909a211272e983f",
+                "locator": ".content / text-block 160",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          },
+          {
+            "rule_id": "replay/4",
+            "kind": "recurring",
+            "actor": "student",
+            "stage": "submission",
+            "summary": "來源明示週期性受理；當期具體日期另查",
+            "value": null,
+            "precision": "rule",
+            "anchor_event": null,
+            "source_refs": [
+              {
+                "source": "discovery-de27cc1cc3ae68745",
+                "revision_id": "000080f4508660d008a9b6e6480976e7c597568418002c607909a211272e983f",
+                "locator": ".content / text-block 179",
+                "evidence_path": "temporal_replay/submission"
+              }
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "diagnostics": [
+        {
+          "locator": ".content / text-block 9 + .content / text-block 10 + .content / text-block 11",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-01-01",
+            "2026-12-31"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-01-01"
+          ]
+        },
+        {
+          "locator": ".content / text-block 18",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 19",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 20",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 21",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 22",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 23",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 24",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 25",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 26",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 27",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 28",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 29",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 30",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 31",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 32",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 33",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 34",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 45",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 46",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 47",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 48",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 49",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 50",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 51",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 52",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 53",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            "2026-08-17",
+            "2026-09-16"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-08-17"
+          ]
+        },
+        {
+          "locator": ".content / text-block 64",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 65",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 66",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "candidate_sha256": "20ba869bfc699731a80108e9511e6ceee2fdcf1d5ac16da0aac09314b1a065ab"
+    },
+    "cand-discovery-db0ae334ac814ac36-1d1514cc": {
+      "url": "https://web-ch.scu.edu.tw/life/web_page/14925",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T04:17:12+00:00",
+      "raw_sha256": "29e3b66a2d1dc11e4528126ca70ec6a706ca9ac0732041ab070d817540801e34",
+      "revision_id": "6480458fed1ad440151c7bac2fc19a979fd1aa6b5d294ef096f8e6df5714b388",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "1d1514cc420808640a278e2af4608c82f89dbadd80a16d3b13e1002c55b6c798",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": ".content / text-block 2 + .content / text-block 3",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "no_schedule_in_document",
+      "candidate_sha256": "ccc69838372d6d33f6458d495e2103ec150bea42c5955a22199504b265801fbb"
+    },
+    "cand-discovery-d94a1d291e01c5b18-ae4f2f42": {
+      "url": "https://web-ch.scu.edu.tw/life/web_page/15975",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T04:17:18+00:00",
+      "raw_sha256": "f2555fee74eae610fde4ab25d0476a14788ae88de4727539df7aa6d13c5c7e34",
+      "revision_id": "1a7720540ba4db2dffd8d4d9d4f913fd09000fb132deb8cb1eecb518f8caac8f",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "ae4f2f4240d2ddb59e961a8a96fe2d082adb096f4aeb5259de6f61301143c0e8",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": ".content / text-block 2",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 10",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 11",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 12",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 17 + .content / text-block 18",
+          "has_deadline": true,
+          "has_student": true,
+          "parsed_range": [
+            "2026-10-12",
+            "2026-10-30"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-10-12"
+          ]
+        },
+        {
+          "locator": ".content / text-block 18",
+          "has_deadline": true,
+          "has_student": true,
+          "parsed_range": [
+            "2026-10-12",
+            "2026-10-30"
+          ],
+          "parsed_date": [
+            "date",
+            "2026-10-12"
+          ]
+        },
+        {
+          "locator": ".content / text-block 24",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 27 + .content / text-block 28",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        }
+      ],
+      "undetermined_subkind": "unparsed_timing_clause",
+      "candidate_sha256": "b311ab218bd16a395ca5cfcecaa9620e7001aa47a85cd6e7cb3382c78f7633e0"
+    },
+    "cand-discovery-d7931c4225ec2d413-89d3d7cb": {
+      "url": "https://web-ch.scu.edu.tw/life/opinion/14527",
+      "status": "replayed",
+      "reason": null,
+      "observed_at": "2026-12-25T04:17:33+00:00",
+      "raw_sha256": "597e618282f2189b3dc29a64df399576e72d1060699f8c1bd5fe9f130af68c13",
+      "revision_id": "c846eb09e27f7e3dbdfe90b42c4586ecb7e26283bc6be03c6128e2d03dbfd5c0",
+      "format": "html",
+      "parser_sha256": "4e93a099537c53d27fcd61c17139ff14e5887ed8bee44e5863c5a35566e627d8",
+      "card_revision_id": "89d3d7cb1f033a4b98f3adc49f3d0b2a11514614546f36fa8aaebf5dd571ff9e",
+      "policy": {
+        "version": "time-policy-1",
+        "submission_mode": "undetermined",
+        "review_mode": "not_stated",
+        "rules": [],
+        "gaps": [
+          "time_not_projected"
+        ]
+      },
+      "diagnostics": [
+        {
+          "locator": ".content / text-block 1 + .content / text-block 2 + .content / text-block 3",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 2 + .content / text-block 3",
+          "has_deadline": false,
+          "has_student": true,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 4",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 5",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 11 + .content / text-block 12 + .content / text-block 13",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 13",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 14",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 15",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 17 + .content / text-block 18",
+          "has_deadline": true,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "unknown",
+            null
+          ]
+        },
+        {
+          "locator": ".content / text-block 23",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2025-10-08"
+          ]
+        },
+        {
+          "locator": ".content / text-block 24",
+          "has_deadline": false,
+          "has_student": false,
+          "parsed_range": [
+            null,
+            null
+          ],
+          "parsed_date": [
+            "date",
+            "2025-10-08"
+          ]
+        }
+      ],
+      "undetermined_subkind": "unparsed_timing_clause",
+      "candidate_sha256": "b71afc817f468c90047b5fa94c1305a0d81fa24d9ffeb4f8cde7098a2f7b3da5"
     }
   },
   "baseline": {
