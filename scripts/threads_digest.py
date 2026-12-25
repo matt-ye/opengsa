@@ -1262,6 +1262,19 @@ def verify_threads_auth(user_id, access_token, transport=_default_urlopen):
     }
     if not id_matches:
         result["diagnostics"] = diag
+        return result
+    # 成效彙整要讀貼文觀看數，需要 threads_manage_insights 權限；這裡只讀不寫，讀不到不算驗證失敗。
+    insights_req = urllib.request.Request(
+        f"{THREADS_GRAPH_BASE}/{user_segment}/threads_insights?"
+        + urllib.parse.urlencode({"metric": "views", "access_token": token}),
+        headers={"User-Agent": "OpenGSA-Threads/0.1 (+https://github.com/matt-ye/opengsa)"},
+        method="GET",
+    )
+    try:
+        with transport(insights_req, timeout=DEFAULT_TIMEOUT_SECONDS) as resp:
+            result["insights_access"] = "data" in json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        result["insights_access"] = False
     return result
 
 

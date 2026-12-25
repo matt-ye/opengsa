@@ -466,11 +466,23 @@ class ThreadsDigestTests(unittest.TestCase):
         self.assertEqual(verify_threads_auth("123", "")["reason"], "missing_threads_credentials")
 
         def match_transport(req, timeout=25):
+            if "/threads_insights?" in req.full_url:
+                return FakeHTTPResponse({"data": []})
             self.assertIn("fields=id%2Cusername", req.full_url)
             return FakeHTTPResponse({"id": "123456789", "username": "opengsa.tw"})
 
         ok = verify_threads_auth("123456789", token, transport=match_transport)
         self.assertTrue(ok["ok"])
+        self.assertTrue(ok["insights_access"])
+
+        def no_insights_transport(req, timeout=25):
+            if "/threads_insights?" in req.full_url:
+                raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(b"{}"))
+            return FakeHTTPResponse({"id": "123456789", "username": "opengsa.tw"})
+
+        without = verify_threads_auth("123456789", token, transport=no_insights_transport)
+        self.assertTrue(without["ok"])
+        self.assertFalse(without["insights_access"])
         self.assertEqual(ok["username"], "opengsa.tw")
         self.assertEqual(ok["user_id"], "123456789")
 
