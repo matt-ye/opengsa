@@ -219,6 +219,12 @@ class ScannerTests(unittest.TestCase):
             with self.subTest(url=url), self.assertRaises(ScanError):
                 safe_url(url, CONFIG['allowed_hosts'])
 
+    def test_1password_product_domain_is_not_a_login_page(self):
+        self.assertEqual(safe_url('https://1password.com/developers/students', {'1password.com'}), 'https://1password.com/developers/students')
+        for url in ['https://x.test/password/reset', 'https://x.test/a?password=1']:
+            with self.subTest(url=url), self.assertRaises(ScanError):
+                safe_url(url, {'x.test'})
+
     def test_redirect_cannot_leave_allowlist(self):
         calls = []
         def transport(url, headers, limit):
