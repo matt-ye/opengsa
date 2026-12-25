@@ -1,6 +1,6 @@
 {
   "schema_version": "source-chain-1",
-  "generated_at": "2026-12-24T19:42:31+00:00",
+  "generated_at": "2026-12-25T04:00:52+00:00",
   "model_calls": 0,
   "official_data_modified": false,
   "documents": [
@@ -510,104 +510,6 @@
       "links": []
     },
     {
-      "id": "doc-d7bfefdcdf675a661d3ef394",
-      "url": "https://stuaffweb.ncue.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mekk1TDNCMFlWOHlNVEV6TlY4eE5UazVORGc0WHpreE1ETXlMbkJrWmc9PQ==&fname=WW54RPOKIC44VXMPGGVWFCMOSTNK35WSWSJCGCGCNP25WSB5A0JCA0B4LOLKA0OKPOCCEH00DG04EGHC34XSTSA1DG24QLMOLPJDOODCYSROPOFGECOKYWFCMK000015TSJCSW14XSHCDGICKL240020ZTGDIGB0LKUS30TWFGA4FCTWROXW21ZXEDB0JCJGFC30ZTRLOP2414WSZTA130B514YWJGA4DGDCWXUSWW40NPYXIGXSNKMOZS30A13520UWYSHC00RLWSB5SSQOLLUWB0OOJGUWPKPOCD3500ZSLKLO14NKICLK34ROWTICTXJDKOB014B0GHKLSSPOUWPKPKLKLL25VSJCA0SXTW30USYS14B024KKUT35A4A5YSDCSWSWDGTSCDQKVWPOUX0520B0MOJCOO30TS34KLMOXSKKQPUXPOB0NK2030OKWSDCVWA0YWWWCDLLHC10ROWWSTNKXWYSUSUW35MPA1UXPOVSA0B01145",
-      "format": "pdf",
-      "revision_id": "186a4596b87e7c242e39a094dbbeee9ce9fa7627dd21d2cd1778e7c797bb9387",
-      "observed_at": "2026-11-07T21:47:53+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-dd7bfefdcdf675a66-186a4596"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-e3e9681cf72fa0516b4f964a",
-      "url": "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=MUpvTmFnbnZnNERWSVlmejk1cVhmVVVQamVXenRTaW1GWTRIMWxYMWE4ZVhldmgxNk85UHNOV09JajFtektTRGhVTDdpdHNjcUw5MXlseTFlQ1pHM0RMcHdWVnQxbTNyamZBbkNUZHhsMVk9&fname=UCswNzF6VFpJRzFqTVlHS2pJRmk3OTNqQ1UzRGZIa2pGOGZkaE8wOEp4U2VuamhjZlYvQkEwSXRZVGJtTFUxamd2Y0IwWjFqcm1LU25YTmIrbGo4WHkyL3orV3pjQkVQOVJQSnZqV3o3OW1vUkE1ZGZYZ283WHMrcFdYT2lvaTNsdTFzR3loSjVqWUR2V1NUUFRnVHFwLzhXSUU1dStvay9GYlRmZzIzNVBXWE5Hb24wbmVKMWdzbGVXb0lDa2pQeXk3MWJJcjNtZ2xpckt2eFlJdms4MG5xTzgrVzBxMHlyVUZvRzNtdURZK2dhVitIajFLQUxBczVGYkZhT2dqMktWUWY0aE5oY0RwazhuRUFjZlZrR1E9PQ==",
-      "format": "pdf",
-      "revision_id": "12a295ab06938dacef8358ee27534a69cbb424eb906f00e5523c93c38c3c6150",
-      "observed_at": "2026-11-07T21:50:00+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-de3e9681cf72fa051-12a295ab"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-376138e497a55cd5a81568b9",
-      "url": "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=Ums4ckNOcG91SHJod0x3dTRZQmQvWFpXYXMxejJmV2o1WmtvZzdkT3c2SE02d0dZNnFsQ0x6eXVNcThCZjdRZkk3Sms2R0dWb3JLMWpUSit0WVkwdENsVUgrSVRZWEE2WlBKeEFISDFaQms9&fname=RE5IZ01Ldkc4S1pUY1hTaVdVbFpWdE94aVRGZGR4M2RXT0lSdEhTWmVCekxMdlZzaXZlYUNXS3NxL0ZnaStUekZmamc1WllqRWZLcnp0WGZQcnVpTHFCcFg0ZVBVb0FzQ3prVnNWbzZDUFlwVkIvaUUyRndPbVR5Y1FCeDlXUVo=",
-      "format": "pdf",
-      "revision_id": "1d73398e57514fe220e06a06abffaaf0b032890adb46bcc6334e08b7eef2ed5c",
-      "observed_at": "2026-11-07T21:50:06+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-d376138e497a55cd5-1d73398e"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-d1d73643a940d42a805a89cc",
-      "url": "https://www.chtf.org.tw/news/928",
-      "format": "html",
-      "revision_id": "7f946974edc984af2118b8797f49046f721c56de7a43933b193555486f8a22b5",
-      "observed_at": "2026-11-07T21:50:40+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-dd1d73643a940d42a-7f946974"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-99ba8e3f9603e40fb364680b",
-      "url": "https://www.chtf.org.tw/news/912",
-      "format": "html",
-      "revision_id": "75f8ff4d33d9222da51898c8dea5e676800e7f48c78620f7a89144d87894a049",
-      "observed_at": "2026-11-07T21:50:50+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
-      "candidate_ids": [
-        "cand-discovery-d99ba8e3f9603e40f-75f8ff4d"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-0e185fee797c8aeba9bff39b",
-      "url": "https://staf-life.nptu.edu.tw/p/406-1074-194408%2Cr3893.php?Lang=zh-tw",
-      "format": "html",
-      "revision_id": "62197faef7ebf0b16cc76b6ebab76f79d88ef4986be9e517393bf3197cd5d3b0",
-      "observed_at": "2026-11-07T22:50:30+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
-      "candidate_ids": [
-        "cand-discovery-d0e185fee797c8aeb-62197fae"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-6b37b7e5a1345b0c6e23ecad",
-      "url": "https://staf-life.nptu.edu.tw/p/406-1074-191722%2Cr3893.php?Lang=zh-tw",
-      "format": "html",
-      "revision_id": "e5c1f6ceb952a6465e6cefeb920e7f6cf9d61df551c36214770302ffbe645af9",
-      "observed_at": "2026-11-07T22:50:33+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "hash_only",
-      "candidate_ids": [
-        "cand-discovery-d6b37b7e5a1345b0c-e5c1f6ce"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
       "id": "doc-580a5041a60dbf4eee8e77b6",
       "url": "https://www.auden.com.tw/2026scholarship/",
       "format": "html",
@@ -897,20 +799,6 @@
       "evidence_mode": "short_excerpt",
       "candidate_ids": [
         "cand-discovery-db6ce7313f9a3c97f-f56966fa"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
-      "id": "doc-d9aa03af8249f2838e835488",
-      "url": "https://www.osa.nchu.edu.tw/osa/laa/sys/uploads/tadnews/file/nsn_2092_1_77H.pdf",
-      "format": "pdf",
-      "revision_id": "a93f73f43724b0510eeaa143ceea3aa594f9a2737866669cf9284c0d7af567bc",
-      "observed_at": "2026-11-07T21:44:18+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-dd9aa03af8249f283-a93f73f4"
       ],
       "events": [],
       "links": []
@@ -3856,20 +3744,6 @@
       "links": []
     },
     {
-      "id": "doc-9a614762aa399daf6d9363f9",
-      "url": "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-%E8%81%AF%E5%90%88%E5%A0%B1%E7%B3%BB%E6%96%87%E5%8C%96%E5%9F%BA%E9%87%91%E6%9C%83115%E5%B9%B4-%E7%8E%8B%E6%83%95%E5%90%BE%E5%85%88%E7%94%9F%E6%96%B0%E8%81%9E%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%8A%89%E6%98%8C%E5%B9%B3%E5%85%88%E7%94%9F%E7%B4%80%E5%BF%B5%E7%8D%8E%E5%AD%B8%E9%87%91-80450293",
-      "format": "html",
-      "revision_id": "efe78efca24eb5d71e65b5c4da23cc38071b6717d4a813d80836c7c66e458008",
-      "observed_at": "2026-12-11T16:30:36+00:00",
-      "status": "candidate_snapshot",
-      "evidence_mode": "short_excerpt",
-      "candidate_ids": [
-        "cand-discovery-d9a614762aa399daf-efe78efc"
-      ],
-      "events": [],
-      "links": []
-    },
-    {
       "id": "doc-8c821029453648f2f83d352a",
       "url": "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-%E7%A5%90%E7%94%9F%E7%A0%94%E7%A9%B6%E5%9F%BA%E9%87%91%E6%9C%832026%E5%B9%B4%E5%BA%A6%E7%A2%A9%E5%A3%AB%E5%AD%B8%E4%BD%8D%E8%AB%96%E6%96%87%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E5%85%AC%E5%91%8A-72173792",
       "format": "html",
@@ -4537,6 +4411,258 @@
       "evidence_mode": "hash_only",
       "candidate_ids": [
         "cand-discovery-d8c8c7b38691658b3-ecae2936"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-d1d73643a940d42a805a89cc",
+      "url": "https://www.chtf.org.tw/news/928",
+      "format": "html",
+      "revision_id": "6d602c63b329519e43b7391a2953dc2beaab6011df0b4abe98bbb79e07a6e9ec",
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-discovery-dd1d73643a940d42a-6d602c63"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-99ba8e3f9603e40fb364680b",
+      "url": "https://www.chtf.org.tw/news/912",
+      "format": "html",
+      "revision_id": "d27fc877c4dd0b268028724486632a18938c633cdda1df13e3d69a88355f7188",
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d99ba8e3f9603e40f-d27fc877"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-9a614762aa399daf6d9363f9",
+      "url": "https://osa.nfu.edu.tw/zh_tw/4/sclink/scholarship/-%E7%94%9F%E6%B4%BB%E7%B5%84%E5%85%AC%E5%91%8A-%E8%81%AF%E5%90%88%E5%A0%B1%E7%B3%BB%E6%96%87%E5%8C%96%E5%9F%BA%E9%87%91%E6%9C%83115%E5%B9%B4-%E7%8E%8B%E6%83%95%E5%90%BE%E5%85%88%E7%94%9F%E6%96%B0%E8%81%9E%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%8A%89%E6%98%8C%E5%B9%B3%E5%85%88%E7%94%9F%E7%B4%80%E5%BF%B5%E7%8D%8E%E5%AD%B8%E9%87%91-80450293",
+      "format": "html",
+      "revision_id": "8696ea09faea84484555aaf748d395e6386ac0e0ea408fb3363242da2a31b020",
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-discovery-d9a614762aa399daf-8696ea09"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-d7bfefdcdf675a661d3ef394",
+      "url": "https://stuaffweb.ncue.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9Mekk1TDNCMFlWOHlNVEV6TlY4eE5UazVORGc0WHpreE1ETXlMbkJrWmc9PQ==&fname=WW54RPOKIC44VXMPGGVWFCMOSTNK35WSWSJCGCGCNP25WSB5A0JCA0B4LOLKA0OKPOCCEH00DG04EGHC34XSTSA1DG24QLMOLPJDOODCYSROPOFGECOKYWFCMK000015TSJCSW14XSHCDGICKL240020ZTGDIGB0LKUS30TWFGA4FCTWROXW21ZXEDB0JCJGFC30ZTRLOP2414WSZTA130B514YWJGA4DGDCWXUSWW40NPYXIGXSNKMOZS30A13520UWYSHC00RLWSB5SSQOLLUWB0OOJGUWPKPOCD3500ZSLKLO14NKICLK34ROWTICTXJDKOB014B0GHKLSSPOUWPKPKLKLL25VSJCA0SXTW30USYS14B024KKUT35A4A5YSDCSWSWDGTSCDQKVWPOUX0520B0MOJCOO30TS34KLMOXSKKQPUXPOB0NK2030OKWSDCVWA0YWWWCDLLHC10ROWWSTNKXWYSUSUW35MPA1UXPOVSA0B01145",
+      "format": "pdf",
+      "revision_id": "71cad7c5a0c8bf7856b50df0d7fc63c9ed537df75411c4747a8b5648425697d7",
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-discovery-dd7bfefdcdf675a66-71cad7c5"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-e3e9681cf72fa0516b4f964a",
+      "url": "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=MUpvTmFnbnZnNERWSVlmejk1cVhmVVVQamVXenRTaW1GWTRIMWxYMWE4ZVhldmgxNk85UHNOV09JajFtektTRGhVTDdpdHNjcUw5MXlseTFlQ1pHM0RMcHdWVnQxbTNyamZBbkNUZHhsMVk9&fname=UCswNzF6VFpJRzFqTVlHS2pJRmk3OTNqQ1UzRGZIa2pGOGZkaE8wOEp4U2VuamhjZlYvQkEwSXRZVGJtTFUxamd2Y0IwWjFqcm1LU25YTmIrbGo4WHkyL3orV3pjQkVQOVJQSnZqV3o3OW1vUkE1ZGZYZ283WHMrcFdYT2lvaTNsdTFzR3loSjVqWUR2V1NUUFRnVHFwLzhXSUU1dStvay9GYlRmZzIzNVBXWE5Hb24wbmVKMWdzbGVXb0lDa2pQeXk3MWJJcjNtZ2xpckt2eFlJdms4MG5xTzgrVzBxMHlyVUZvRzNtdURZK2dhVitIajFLQUxBczVGYkZhT2dqMktWUWY0aE5oY0RwazhuRUFjZlZrR1E9PQ==",
+      "format": "pdf",
+      "revision_id": "67b4972df7234d2b8854ca982971848e7bc58e251ce9abce12d3efbc19d9a3f9",
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-discovery-de3e9681cf72fa051-67b4972d"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-376138e497a55cd5a81568b9",
+      "url": "https://student.tnnua.edu.tw/app/index.php?Action=downloadfile&file=Ums4ckNOcG91SHJod0x3dTRZQmQvWFpXYXMxejJmV2o1WmtvZzdkT3c2SE02d0dZNnFsQ0x6eXVNcThCZjdRZkk3Sms2R0dWb3JLMWpUSit0WVkwdENsVUgrSVRZWEE2WlBKeEFISDFaQms9&fname=RE5IZ01Ldkc4S1pUY1hTaVdVbFpWdE94aVRGZGR4M2RXT0lSdEhTWmVCekxMdlZzaXZlYUNXS3NxL0ZnaStUekZmamc1WllqRWZLcnp0WGZQcnVpTHFCcFg0ZVBVb0FzQ3prVnNWbzZDUFlwVkIvaUUyRndPbVR5Y1FCeDlXUVo=",
+      "format": "pdf",
+      "revision_id": "6fbe0d571518789a231322a472cd12dcd2d7cb3a744e510538fcd973a7957b94",
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-discovery-d376138e497a55cd5-6fbe0d57"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-0e185fee797c8aeba9bff39b",
+      "url": "https://staf-life.nptu.edu.tw/p/406-1074-194408%2Cr3893.php?Lang=zh-tw",
+      "format": "html",
+      "revision_id": "c97b0979a3c74f728adaa7bcb9b7d17cb320920f75c13c69ca818a7538e25237",
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d0e185fee797c8aeb-c97b0979"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-6b37b7e5a1345b0c6e23ecad",
+      "url": "https://staf-life.nptu.edu.tw/p/406-1074-191722%2Cr3893.php?Lang=zh-tw",
+      "format": "html",
+      "revision_id": "164219bb179527a48cba81a307bad6edd1cd58bf3538eca88a10172d0fa6955a",
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d6b37b7e5a1345b0c-164219bb"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-d9aa03af8249f2838e835488",
+      "url": "https://www.osa.nchu.edu.tw/osa/laa/sys/uploads/tadnews/file/nsn_2092_1_77H.pdf",
+      "format": "pdf",
+      "revision_id": "3e8e997b3aa44c08283ea32be3468d0845823e64289540f9f8387b3b7cf7de31",
+      "observed_at": "2026-12-25T03:56:56+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "short_excerpt",
+      "candidate_ids": [
+        "cand-discovery-dd9aa03af8249f283-3e8e997b"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-c06596d42d8700b28b434c4d",
+      "url": "https://service.utaipei.edu.tw/p/405-1034-136762%2Cc63.php?Lang=zh-tw",
+      "format": "html",
+      "revision_id": "bfb76e2b1a55a0a577674ed66fa7d03920641a5fb904882d19c104fc8e7241f7",
+      "observed_at": "2026-12-25T04:10:04+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-dc06596d42d8700b2-bfb76e2b"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-428020d1d9e0357987198af2",
+      "url": "https://web-ch.scu.edu.tw/life/web_page/2471",
+      "format": "html",
+      "revision_id": "0693f5d47c885a189b3d84a11bdf3616423918b973e124ff0922406b4451f92d",
+      "observed_at": "2026-12-25T04:16:39+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d428020d1d9e03579-0693f5d4"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-530a068ef0e9b2f33cf4bb20",
+      "url": "https://web-ch.scu.edu.tw/life/web_page/2473",
+      "format": "html",
+      "revision_id": "2921acf75c54e0e61e4eb64ac010db1d029544748b78932e69bf47281eb3257a",
+      "observed_at": "2026-12-25T04:16:42+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d530a068ef0e9b2f3-2921acf7"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-a7c99211b9047b26b083029d",
+      "url": "https://web-ch.scu.edu.tw/life/web_page/2468",
+      "format": "html",
+      "revision_id": "960e63716ab9af5a6a59e26266205588e4f2e3519c11856d3bd73ad067ebbe98",
+      "observed_at": "2026-12-25T04:16:45+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-da7c99211b9047b26-960e6371"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-b77ba2156f89aae3796750eb",
+      "url": "https://web-ch.scu.edu.tw/life/web_page/17009",
+      "format": "html",
+      "revision_id": "75c1f18cd77e03ed6899e06dd67c29e2a1abe193abaf1ce8099dddcaf1b67142",
+      "observed_at": "2026-12-25T04:16:51+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-db77ba2156f89aae3-75c1f18c"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-e27cc1cc3ae687450ce8c31b",
+      "url": "https://web-ch.scu.edu.tw/life/file/7440",
+      "format": "html",
+      "revision_id": "ef77a92e504aea2620eeef07b1f540942270423ac2f71f86221b575338f89294",
+      "observed_at": "2026-12-25T04:16:54+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-de27cc1cc3ae68745-ef77a92e"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-b0ae334ac814ac36aa0990c7",
+      "url": "https://web-ch.scu.edu.tw/life/web_page/14925",
+      "format": "html",
+      "revision_id": "1d1514cc420808640a278e2af4608c82f89dbadd80a16d3b13e1002c55b6c798",
+      "observed_at": "2026-12-25T04:17:12+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-db0ae334ac814ac36-1d1514cc"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-94a1d291e01c5b184d155110",
+      "url": "https://web-ch.scu.edu.tw/life/web_page/15975",
+      "format": "html",
+      "revision_id": "ae4f2f4240d2ddb59e961a8a96fe2d082adb096f4aeb5259de6f61301143c0e8",
+      "observed_at": "2026-12-25T04:17:18+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d94a1d291e01c5b18-ae4f2f42"
+      ],
+      "events": [],
+      "links": []
+    },
+    {
+      "id": "doc-7931c4225ec2d413608f5104",
+      "url": "https://web-ch.scu.edu.tw/life/opinion/14527",
+      "format": "html",
+      "revision_id": "89d3d7cb1f033a4b98f3adc49f3d0b2a11514614546f36fa8aaebf5dd571ff9e",
+      "observed_at": "2026-12-25T04:17:33+00:00",
+      "status": "candidate_snapshot",
+      "evidence_mode": "hash_only",
+      "candidate_ids": [
+        "cand-discovery-d7931c4225ec2d413-89d3d7cb"
       ],
       "events": [],
       "links": []

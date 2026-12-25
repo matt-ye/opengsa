@@ -2,7 +2,7 @@
   "schema_version": "source-chain-index-1",
   "as_of": "2026-12-25",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "7bee984f165f7c44fb467a829acd550a4422d7b872e5912e4dc64bd9d6e473c1",
+  "candidate_sha256": "07ad19578e1eaf2b7f696c64c310c0ba949f5388eb2b8212bfa528fded55870a",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
@@ -1222,7 +1222,7 @@
       "key": "discovery-d9a614762aa399daf",
       "title": "聯合報系文化基金會115年「王惕吾先生新聞獎學金」「劉昌平先生紀念獎學金」",
       "candidate_ids": [
-        "cand-discovery-d9a614762aa399daf-efe78efc"
+        "cand-discovery-d9a614762aa399daf-8696ea09"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1250,7 +1250,7 @@
       "key": "discovery-dd7bfefdcdf675a66",
       "title": "公告修正「國立彰化師範大學揚鷹生專題研究學習獎勵金作業要點」，並自即日起施行。",
       "candidate_ids": [
-        "cand-discovery-dd7bfefdcdf675a66-186a4596"
+        "cand-discovery-dd7bfefdcdf675a66-71cad7c5"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1264,7 +1264,6 @@
       "key": "discovery-d993e01f8c0dadaef",
       "title": "全國台南一中校友總會-畢業校友獎助學金",
       "candidate_ids": [
-        "cand-discovery-de3e9681cf72fa051-12a295ab",
         "cand-discovery-d993e01f8c0dadaef-709c9d08"
       ],
       "audit_status": "baseline_pending",
@@ -1279,7 +1278,7 @@
       "key": "discovery-d376138e497a55cd5",
       "title": "廖有章先生獎學金設置要點",
       "candidate_ids": [
-        "cand-discovery-d376138e497a55cd5-1d73398e"
+        "cand-discovery-d376138e497a55cd5-6fbe0d57"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1293,7 +1292,7 @@
       "key": "discovery-dd1d73643a940d42a",
       "title": "115學年度「中華電信方賢齊先生獎學金」延長申請至10月16日",
       "candidate_ids": [
-        "cand-discovery-dd1d73643a940d42a-7f946974"
+        "cand-discovery-dd1d73643a940d42a-6d602c63"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1307,7 +1306,7 @@
       "key": "discovery-d99ba8e3f9603e40f",
       "title": "115學年度中華電信方賢齊先生獎學金開放申請囉!!",
       "candidate_ids": [
-        "cand-discovery-d99ba8e3f9603e40f-75f8ff4d"
+        "cand-discovery-d99ba8e3f9603e40f-d27fc877"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1321,7 +1320,7 @@
       "key": "discovery-d0e185fee797c8aeb",
       "title": "114-2 財團法人褒忠亭義民中學財團-大學院校客家信仰文化研究生獎學金(截止日12/31)",
       "candidate_ids": [
-        "cand-discovery-d0e185fee797c8aeb-62197fae"
+        "cand-discovery-d0e185fee797c8aeb-c97b0979"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1335,7 +1334,7 @@
       "key": "discovery-d6b37b7e5a1345b0c",
       "title": "114-2 財團法人中華開發文教基金會-115年技藝職能獎學金(截止日12/31)",
       "candidate_ids": [
-        "cand-discovery-d6b37b7e5a1345b0c-e5c1f6ce"
+        "cand-discovery-d6b37b7e5a1345b0c-164219bb"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1644,7 +1643,7 @@
       "key": "discovery-dd9aa03af8249f283",
       "title": "114學年度周惠慈副教授奬助學金申請公告(收件期間:11月3日至11月21日17時止)Assistant Professor Chou Hui-Tzu Memorial Scholarship App",
       "candidate_ids": [
-        "cand-discovery-dd9aa03af8249f283-a93f73f4"
+        "cand-discovery-dd9aa03af8249f283-3e8e997b"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -4449,6 +4448,146 @@
       ],
       "rules": [],
       "audited_batch": null
+    },
+    {
+      "key": "discovery-de3e9681cf72fa051",
+      "title": "全國台南一中校友總會修正母校畢業目前就讀大學系所之獎助學金設置辦法",
+      "candidate_ids": [
+        "cand-discovery-de3e9681cf72fa051-67b4972d"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-dc06596d42d8700b2",
+      "title": "116年外交獎學金申請公告",
+      "candidate_ids": [
+        "cand-discovery-dc06596d42d8700b2-bfb76e2b"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d428020d1d9e03579",
+      "title": "德育中心 - 不利處境學生助學計畫助學金(原弱勢學生助學金)",
+      "candidate_ids": [
+        "cand-discovery-d428020d1d9e03579-0693f5d4"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d530a068ef0e9b2f3",
+      "title": "德育中心 - 工讀助學金",
+      "candidate_ids": [
+        "cand-discovery-d530a068ef0e9b2f3-2921acf7"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-da7c99211b9047b26",
+      "title": "德育中心 - 研究生獎助學金",
+      "candidate_ids": [
+        "cand-discovery-da7c99211b9047b26-960e6371"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-db77ba2156f89aae3",
+      "title": "德育中心 - 多元生理用品補助",
+      "candidate_ids": [
+        "cand-discovery-db77ba2156f89aae3-75c1f18c"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-de27cc1cc3ae68745",
+      "title": "德育中心 - 扶助攻頂計畫",
+      "candidate_ids": [
+        "cand-discovery-de27cc1cc3ae68745-ef77a92e"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-db0ae334ac814ac36",
+      "title": "德育中心",
+      "candidate_ids": [
+        "cand-discovery-db0ae334ac814ac36-1d1514cc"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d94a1d291e01c5b18",
+      "title": "德育中心 - 教育部清寒優秀學生勵學獎學金",
+      "candidate_ids": [
+        "cand-discovery-d94a1d291e01c5b18-ae4f2f42"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d7931c4225ec2d413",
+      "title": "德育中心 - 原住民族委員會大專校院獎助學金",
+      "candidate_ids": [
+        "cand-discovery-d7931c4225ec2d413-89d3d7cb"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
     }
   ],
   "included_links": [
@@ -4512,6 +4651,8 @@
     "第一批以13方案／19候選為基線；本次為64份候選文件／58組暫定方案，未完成跨URL語義別名整併。",
     "batch-01僅表示原第一批3方案的資訊鏈規則；全原始URL盤查見original-source-verification.json。",
     "全部規則與候選維持pending，不是人工發布核准。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",

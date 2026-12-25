@@ -280,6 +280,36 @@
       "reason": "是同意書表單，不是方案說明",
       "problem_source": "not_a_program",
       "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "2921acf75c54e0e61e4eb64ac010db1d029544748b78932e69bf47281eb3257a",
+      "source_id": "discovery-d530a068ef0e9b2f3",
+      "candidate_id": "cand-discovery-d530a068ef0e9b2f3-2921acf7",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "來源寫「碩專班、博士班學生除外」，卡片卻寫成博士班學生",
+      "problem_source": "extraction",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "1d1514cc420808640a278e2af4608c82f89dbadd80a16d3b13e1002c55b6c798",
+      "source_id": "discovery-db0ae334ac814ac36",
+      "candidate_id": "cand-discovery-db0ae334ac814ac36-1d1514cc",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "是單位首頁，不是方案",
+      "problem_source": "not_a_program",
+      "reviewed_on": "2026-12-25"
+    },
+    {
+      "revision_id": "75c1f18cd77e03ed6899e06dd67c29e2a1abe193abaf1ce8099dddcaf1b67142",
+      "source_id": "discovery-db77ba2156f89aae3",
+      "candidate_id": "cand-discovery-db77ba2156f89aae3-75c1f18c",
+      "action": "dismissed",
+      "reviewer": "matt-ye",
+      "reason": "卡片寫限大學部，來源頁沒有這個限制",
+      "problem_source": "extraction",
+      "reviewed_on": "2026-12-25"
     }
   ]
 }
