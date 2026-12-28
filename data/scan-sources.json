@@ -10631,6 +10631,51 @@
       "resource_kind": "tool_subscription",
       "scope": "nationwide",
       "enabled": false
+    },
+    {
+      "id": "discovery-d7fdab1dcc9c4293f",
+      "title": "社團法人中華民國扶濟慈善協會",
+      "url": "https://service.utaipei.edu.tw/p/405-1034-136452%2Cc3994.php?Lang=zh-tw",
+      "body_selector": "body",
+      "required_markers": [],
+      "pdf_include": [],
+      "max_pdfs": 0,
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。",
+      "evidence_mode": "hash_only",
+      "category": "living_emergency",
+      "resource_kind": "scholarship",
+      "scope": "nationwide",
+      "enabled": true
+    },
+    {
+      "id": "discovery-d74f6069de92457be",
+      "title": "福清青年獎學金 申請資訊",
+      "url": "https://service.utaipei.edu.tw/p/405-1034-136567%2Cc63.php?Lang=zh-tw",
+      "body_selector": "body",
+      "required_markers": [],
+      "pdf_include": [],
+      "max_pdfs": 0,
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。",
+      "evidence_mode": "hash_only",
+      "category": "living_tuition",
+      "resource_kind": "scholarship",
+      "scope": "nationwide",
+      "enabled": true
+    },
+    {
+      "id": "discovery-da277f3efab60985b",
+      "title": "大專青年築夢助學金資訊",
+      "url": "https://service.utaipei.edu.tw/p/405-1034-136526%2Cc63.php?Lang=zh-tw",
+      "body_selector": "body",
+      "required_markers": [],
+      "pdf_include": [],
+      "max_pdfs": 0,
+      "review_note": "自動發現候選；具名／角色／範圍尚待覆核，不因本站網址推定個人資格。",
+      "evidence_mode": "hash_only",
+      "category": "living_tuition",
+      "resource_kind": "scholarship",
+      "scope": "nationwide",
+      "enabled": true
     }
   ],
   "deferred_sources": [

@@ -1,8 +1,8 @@
 {
   "schema_version": "source-chain-index-1",
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-28",
   "candidate_file": "data/candidates/source-review.json",
-  "candidate_sha256": "4e2a3e601f7559a741ab878b8521b23ada728adf47be8ba44e1cd6441bcb7a40",
+  "candidate_sha256": "9d8f3a39a1cbd00c6efdf7e236c7499c0bbdafd293c87d283db32ea27e7a0846",
   "bundles": [
     "data/source-chains.json",
     "data/source-chain-batches/batch-01.json",
@@ -1348,7 +1348,7 @@
       "key": "discovery-issue-580a5041a60d",
       "title": "『2026耀登炳南大專院校優秀人才獎學金』歡迎各界踴躍推薦報名！ | 耀登集團-Auden Techno Corp.",
       "candidate_ids": [
-        "cand-discovery-issue-580a5041a60d-4250bda9"
+        "cand-discovery-issue-580a5041a60d-f31245f3"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1362,7 +1362,7 @@
       "key": "discovery-d5d92172b72d6e6a4",
       "title": "財團法人念慈文教基金會獎助學金(學校統一收件申請) “Only for Taiwanese students with an R.O.C. passport.”",
       "candidate_ids": [
-        "cand-discovery-d5d92172b72d6e6a4-24227f81"
+        "cand-discovery-d5d92172b72d6e6a4-4e3a1021"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1376,7 +1376,7 @@
       "key": "discovery-dc25ec292544242b4",
       "title": "2026 鴻海科技獎申請辦法｜碩博士論文獎金最高 25 萬，享實習與業師指導",
       "candidate_ids": [
-        "cand-discovery-dc25ec292544242b4-985c156b"
+        "cand-discovery-dc25ec292544242b4-9b3e4635"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1390,7 +1390,7 @@
       "key": "discovery-issue-7ad357da7e5d",
       "title": "【財團法人罕見疾病基金會】【訊息公告】第28屆罕見疾病博碩士論文獎助，徵件開始，歡迎研究生申請！",
       "candidate_ids": [
-        "cand-discovery-issue-7ad357da7e5d-3e8d6467"
+        "cand-discovery-issue-7ad357da7e5d-ba8f8483"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1404,7 +1404,7 @@
       "key": "discovery-issue-85ca26f6d5fb",
       "title": "財團法人榮民榮眷基金會清寒榮民子女獎學金申請",
       "candidate_ids": [
-        "cand-discovery-issue-85ca26f6d5fb-96eb14be"
+        "cand-discovery-issue-85ca26f6d5fb-ffbc579a"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1671,7 +1671,7 @@
       "key": "discovery-dac2549c752cd21c6",
       "title": "中原大學研究生及大學部優秀學生獎助學金辦法",
       "candidate_ids": [
-        "cand-discovery-dac2549c752cd21c6-f2c45c11"
+        "cand-discovery-dac2549c752cd21c6-e04f3922"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1685,7 +1685,7 @@
       "key": "discovery-de87d72b167c9e5f9",
       "title": "國立中央大學羅家倫校長紀念獎學金",
       "candidate_ids": [
-        "cand-discovery-de87d72b167c9e5f9-63bce62a"
+        "cand-discovery-de87d72b167c9e5f9-025b5f52"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1699,7 +1699,7 @@
       "key": "discovery-d8ccaeb0eb01e2291",
       "title": "方頌仁校友獎學金",
       "candidate_ids": [
-        "cand-discovery-d8ccaeb0eb01e2291-66aff236"
+        "cand-discovery-d8ccaeb0eb01e2291-bb65dc0b"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1713,7 +1713,7 @@
       "key": "discovery-d2be18ab5aae99321",
       "title": "國立中央大學林鄧碧鳳女士紀念獎學金",
       "candidate_ids": [
-        "cand-discovery-d2be18ab5aae99321-c21f7d6c"
+        "cand-discovery-d2be18ab5aae99321-506f2f27"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1727,7 +1727,7 @@
       "key": "discovery-d91f548e16a930748",
       "title": "李國鼎先生紀念獎學金",
       "candidate_ids": [
-        "cand-discovery-d91f548e16a930748-0b409be8"
+        "cand-discovery-d91f548e16a930748-7f014607"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1741,7 +1741,7 @@
       "key": "discovery-d7b51095478c91c4c",
       "title": "上詮光纖興學獎學金",
       "candidate_ids": [
-        "cand-discovery-d7b51095478c91c4c-f2f540ee"
+        "cand-discovery-d7b51095478c91c4c-86c8677b"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1755,7 +1755,7 @@
       "key": "discovery-df3f52c1d57bd2662",
       "title": "陳鴻俊先生紀念獎學金",
       "candidate_ids": [
-        "cand-discovery-df3f52c1d57bd2662-005c5fc2"
+        "cand-discovery-df3f52c1d57bd2662-ed117f9b"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1769,7 +1769,7 @@
       "key": "discovery-de9900f197759567a",
       "title": "大立光電股份有限公司獎學金",
       "candidate_ids": [
-        "cand-discovery-de9900f197759567a-35bf21df"
+        "cand-discovery-de9900f197759567a-b88e1dce"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1783,7 +1783,7 @@
       "key": "discovery-d1d265b53107eaba9",
       "title": "校友總會獎學金",
       "candidate_ids": [
-        "cand-discovery-d1d265b53107eaba9-5a9618a8"
+        "cand-discovery-d1d265b53107eaba9-145432b6"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1797,7 +1797,7 @@
       "key": "discovery-d2b69504aaf71f1f2",
       "title": "麗裕慈善基金會獎學金",
       "candidate_ids": [
-        "cand-discovery-d2b69504aaf71f1f2-74c26293"
+        "cand-discovery-d2b69504aaf71f1f2-374ab08f"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1811,7 +1811,7 @@
       "key": "discovery-dd5866e6984764aa2",
       "title": "建程科學科技工程數學獎學金",
       "candidate_ids": [
-        "cand-discovery-dd5866e6984764aa2-9a194951"
+        "cand-discovery-dd5866e6984764aa2-7ddbf115"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1839,7 +1839,7 @@
       "key": "discovery-da849eeb39a974954",
       "title": "達達國際企業股份有限公司(Lagoon)弱勢獎學金",
       "candidate_ids": [
-        "cand-discovery-da849eeb39a974954-42eaa9f1"
+        "cand-discovery-da849eeb39a974954-a3cdf837"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1853,7 +1853,7 @@
       "key": "discovery-dbfe4dc951ff15b8c",
       "title": "謝武志先生獎助學金辦法",
       "candidate_ids": [
-        "cand-discovery-dbfe4dc951ff15b8c-95cba3f4"
+        "cand-discovery-dbfe4dc951ff15b8c-5e973ca6"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1867,21 +1867,7 @@
       "key": "discovery-d69d82e9a50a8496d",
       "title": "國立中興大學學生學術論文獎勵辦法",
       "candidate_ids": [
-        "cand-discovery-d69d82e9a50a8496d-fab23005"
-      ],
-      "audit_status": "baseline_pending",
-      "source_contexts": [],
-      "gaps": [
-        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
-      ],
-      "rules": [],
-      "audited_batch": null
-    },
-    {
-      "key": "discovery-issue-678c91a6928e",
-      "title": "資訊人社會關懷獎學金設置辦法-20250502",
-      "candidate_ids": [
-        "cand-discovery-d38c03063a5cb2023-d51d4ba8"
+        "cand-discovery-d69d82e9a50a8496d-e5128570"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1923,7 +1909,7 @@
       "key": "discovery-d70002660ff6cdd9b",
       "title": "王振祖先生獎學金",
       "candidate_ids": [
-        "cand-discovery-d70002660ff6cdd9b-e69f7ced"
+        "cand-discovery-d70002660ff6cdd9b-a125345f"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1937,7 +1923,7 @@
       "key": "discovery-d13a5de507dff5e53",
       "title": "彰友獎學金",
       "candidate_ids": [
-        "cand-discovery-d13a5de507dff5e53-38a11cee"
+        "cand-discovery-d13a5de507dff5e53-594a03d2"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1951,7 +1937,7 @@
       "key": "discovery-d14f6cf95d036b358",
       "title": "安心就學獎助學金",
       "candidate_ids": [
-        "cand-discovery-d14f6cf95d036b358-04ed3807"
+        "cand-discovery-d14f6cf95d036b358-571e8ea1"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1965,7 +1951,7 @@
       "key": "discovery-d78a948d1602878e3",
       "title": "2026第十四屆崇友實業獎學金＿申請辦法及常見問題",
       "candidate_ids": [
-        "cand-discovery-d78a948d1602878e3-499575b1"
+        "cand-discovery-d78a948d1602878e3-9384719b"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1979,7 +1965,7 @@
       "key": "discovery-d921519d76b7ee73e",
       "title": "國立成功大學王唯農校長紀念獎學金辦法",
       "candidate_ids": [
-        "cand-discovery-d921519d76b7ee73e-aea70954"
+        "cand-discovery-d921519d76b7ee73e-984e5397"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -1993,7 +1979,7 @@
       "key": "discovery-d4271890a2df7a262",
       "title": "國立成功大學百瀨五十教授與泉美代子女士紀念獎學金設置要點",
       "candidate_ids": [
-        "cand-discovery-d4271890a2df7a262-c222c1a3"
+        "cand-discovery-d4271890a2df7a262-faa6cc26"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -2007,7 +1993,7 @@
       "key": "discovery-dc99ef4ccf647a528",
       "title": "國立成功大學柯陳麗莉女士清寒學生獎助學金申請要點",
       "candidate_ids": [
-        "cand-discovery-dc99ef4ccf647a528-c21f57a8"
+        "cand-discovery-dc99ef4ccf647a528-fd9de3b7"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -2021,7 +2007,7 @@
       "key": "discovery-d43006e7fa6a88893",
       "title": "國立成功大學黃乙卯教授紀念獎學金申請要點",
       "candidate_ids": [
-        "cand-discovery-d43006e7fa6a88893-c88f29af"
+        "cand-discovery-d43006e7fa6a88893-46d88d73"
       ],
       "audit_status": "baseline_pending",
       "source_contexts": [],
@@ -4616,6 +4602,62 @@
       ],
       "rules": [],
       "audited_batch": null
+    },
+    {
+      "key": "discovery-d38c03063a5cb2023",
+      "title": "資訊人社會關懷獎學金設置辦法-20250502",
+      "candidate_ids": [
+        "cand-discovery-d38c03063a5cb2023-9dadf711"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d7fdab1dcc9c4293f",
+      "title": "社團法人中華民國扶濟慈善協會",
+      "candidate_ids": [
+        "cand-discovery-d7fdab1dcc9c4293f-a81f3d0c"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-d74f6069de92457be",
+      "title": "福清青年獎學金 申請資訊",
+      "candidate_ids": [
+        "cand-discovery-d74f6069de92457be-153c803c"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
+    },
+    {
+      "key": "discovery-da277f3efab60985b",
+      "title": "大專青年築夢助學金資訊",
+      "candidate_ids": [
+        "cand-discovery-da277f3efab60985b-f703f00e"
+      ],
+      "audit_status": "baseline_pending",
+      "source_contexts": [],
+      "gaps": [
+        "新發現雷達候選；資訊鏈與方案別名尚待核對，不代表完整閉合。"
+      ],
+      "rules": [],
+      "audited_batch": null
     }
   ],
   "included_links": [
@@ -4679,6 +4721,8 @@
     "第一批以13方案／19候選為基線；本次為64份候選文件／58組暫定方案，未完成跨URL語義別名整併。",
     "batch-01僅表示原第一批3方案的資訊鏈規則；全原始URL盤查見original-source-verification.json。",
     "全部規則與候選維持pending，不是人工發布核准。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
+    "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
     "本提案僅產生待審雷達快照；新來源未啟用排程，人工核准仍為0。",
