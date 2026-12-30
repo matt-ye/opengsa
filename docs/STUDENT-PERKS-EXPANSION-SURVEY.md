@@ -41,7 +41,7 @@ flowchart TD
         C1["Overleaf Professional (LaTeX 雲端協作)"]
         C2["Grammarly for Education (學術英文潤飾)"]
         C3["EndNote & Zotero Storage (書目管理)"]
-        C4["Notion Plus / Figma Professional 免費"]
+        C4["Notion Education Plan / Figma Professional 免費"]
         C5["Microsoft 365 (A3/A5 授權 + 1TB)"]
     end
 
@@ -171,14 +171,15 @@ flowchart TD
 
 #### 10. Miro for Education（雲端視覺協作白板與研究架構圖）
 - **官方連結**：[https://miro.com/education/](https://miro.com/education/)
-- **福利類型**：**100% 完全免費 Education 專業團隊方案**（原價約 \$8/月，年省 NT\$3,600）
+- **目前狀態**：**不收新的 Education 方案申請**（2026-12-30 查核，見 [Miro 說明頁](https://help.miro.com/hc/en-us/articles/360017730473-Education-plan)；重新開放時間未確認）
+- **方案原有條件**：學生團隊免費兩年、上限 10 人，每個信箱限一個教育團隊。既有方案能否續期未確認。
 - **核心亮點**：
   - 專為學術研究、系統架構設計與教學討論打造之無界限雲端白板。
-  - 支援無限制白板數量（Unlimited Boards）、無限制外部瀏覽與編輯協作者。
+  - 白板數量不限，外部瀏覽者與留言者人數不限。
   - 內建豐富研究模板：論文研究流程圖、心智圖、使用者旅程圖、研究問題樹與敏捷看板。
   - 完整匯出高解析向量圖（PDF/SVG），方便直接貼入 LaTeX 論文或研究簡報。
   - *註：Apple 臺灣教育優惠與 Back to School (BTS) 返校加贈已完整收錄於第 18 項基準方案（`perk-apple-education-pricing`），全年常態教育價與暑期加贈一併涵蓋。*
-- **認證方式**：以具備有效大專學籍之教育信箱（.edu / .edu.tw）線上填報申請，檢附在學證明或學生證照片，通常於數小時至 24 小時內核准。
+- **認證方式**：目前不收新申請。
 
 #### 11. ASUS / Dell 學生教育商城與筆電專案折扣
 - **官方連結**：[https://www.asus.com/tw/store/events/education/](https://www.asus.com/tw/store/events/education/)
@@ -204,7 +205,7 @@ flowchart LR
     STUDENT(["學生欲申請 Perks 優惠"]) --> PLATFORM{"第三方驗證平臺分流"}
 
     PLATFORM -->|硬體與生活品牌| UNIDAYS["UNiDAYS<br/>(Apple BTS / Samsung / Nike)"]
-    PLATFORM -->|商業軟體與串流| SHEERID["SheerID<br/>(Spotify / YouTube / Notion / Autodesk)"]
+    PLATFORM -->|商業軟體與串流| SHEERID["SheerID<br/>(Spotify / YouTube / Autodesk)"]
     PLATFORM -->|開發者與算力工具| GITHUB_EDU["GitHub Education<br/>(Copilot / Azure / JetBrains)"]
 
     UNIDAYS --> U_CHECK["1. .edu.tw 信箱驗證<br/>2. 上傳有效在學證明<br/>3. 每學年自動重簽"]
