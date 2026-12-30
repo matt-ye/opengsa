@@ -98,20 +98,19 @@
     {
       "id": "perk-notion-education",
       "category": "creative_design_and_office",
-      "name": "Notion for Education（Notion Plus 方案個人免費）",
+      "name": "Notion for Education（Education Plan，個人工作區免費）",
       "provider": "Notion Labs",
       "official_url": "https://www.notion.com/product/notion-for-education",
-      "benefit_type": "100% 免費（原價 $10/月）",
-      "value_estimate": "約 NT$3,800 / 年",
-      "verification_method": "將 Notion 帳號登入信箱設定為 .edu 學校信箱後一鍵升級",
+      "benefit_type": "免費（Education Plan，每個工作區限一名成員）",
+      "value_estimate": "未確認",
+      "verification_method": "以大專院校學校信箱作為 Notion 帳號的主要信箱，學校須列於 World Higher Education Database（WHED）；不收學生證或其他文件",
       "target_audience": [
-        "K-12 中小學及高中生",
         "大專院校生",
         "碩博士生",
-        "教職員"
+        "大專院校教師"
       ],
-      "summary": "將個人工作區免費升級為 Plus 方案，享有無限頁面與區塊（Blocks）、無限制單檔上傳大小、90 天版本歷史記錄，並支援多裝置無縫同步，筆記與研究整理神器。",
-      "renewal_cycle": "維持學校信箱綁定期間永久有效"
+      "summary": "大專院校學生與教師可免費使用 Education Plan：每個工作區限一名成員、最多 100 位訪客、檔案儲存空間共 10 GB、30 天頁面編輯歷史。中小學與高中師生不適用。每個學校信箱限領一次、用於一個工作區；升級到付費方案後，該工作區不能再使用教育方案。說明頁：https://www.notion.com/help/notion-for-education （2026-12-30 查核）",
+      "renewal_cycle": "每年以學校信箱重新驗證一次；無法驗證時，工作區轉為免費版"
     },
     {
       "id": "perk-figma-education",
@@ -635,17 +634,17 @@
       "name": "Miro for Education（雲端視覺協作白板與研究架構圖教育版）",
       "provider": "Miro",
       "official_url": "https://miro.com/education/",
-      "benefit_type": "100% 完全免費 Education 專業團隊方案（原價約 $8/月，年省 NT$3,600）",
-      "value_estimate": "約 NT$3,600 / 年",
-      "verification_method": "以具備有效大專學籍之教育信箱（.edu / .edu.tw）線上申請，上傳學生證或在學證明",
+      "benefit_type": "目前不收新的 Education 方案申請",
+      "value_estimate": "未確認",
+      "verification_method": "目前不收新申請；官方說明未寫重新開放的時間",
       "target_audience": [
         "大專院校學生",
         "碩士研究生",
         "博士班學生",
         "學術研究團隊"
       ],
-      "summary": "全球學術研究與設計思考領域最普及之雲端白板協同平台，提供無限白板畫布、無限外部協作者、Mermaid 流程圖繪製、文獻架構腦力激盪與論文發想討論看板。",
-      "renewal_cycle": "每年以教育信箱線上驗證續期"
+      "summary": "Miro 說明頁載明目前不接受新的 Education 方案申請。方案原有條件為學生團隊免費兩年、上限 10 人、白板數量不限，每個信箱限一個教育團隊。既有方案能否續期未確認。說明頁：https://help.miro.com/hc/en-us/articles/360017730473-Education-plan （2026-12-30 查核）",
+      "renewal_cycle": "未確認（學生方案效期兩年）"
     },
     {
       "id": "perk-asus-dell-education",

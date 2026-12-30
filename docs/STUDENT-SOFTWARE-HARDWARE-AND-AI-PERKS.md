@@ -19,7 +19,7 @@ flowchart TD
     subgraph PERKS["學生身分六大福利支柱 (Student Perks Ecosystem)"]
         P1["1. AI 工具與雲端算力<br>• GitHub Copilot Student 免費<br>• Azure for Students $100 額度 (免信用卡)<br>• AWS Educate / Google Cloud 實驗室<br>• Perplexity Pro 學生折扣"]
         P2["2. 開發者大禮包與工程軟體<br>• GitHub Student Pack (全套 > $1,000)<br>• JetBrains All Products Pack 100% 免費<br>• Autodesk (AutoCAD/Maya) 免費<br>• MATLAB & Simulink 校園全校授權<br>• Tableau for Students 免費 1 年"]
-        P3["3. 創意設計與辦公套件<br>• Figma for Education 專業版全免<br>• Microsoft 365 (A3/A5 授權 + 1TB OneDrive)<br>• Adobe Creative Cloud 學生 6 折<br>• Notion Plus 學生版 100% 免費"]
+        P3["3. 創意設計與辦公套件<br>• Figma for Education 專業版全免<br>• Microsoft 365 (A3/A5 授權 + 1TB OneDrive)<br>• Adobe Creative Cloud 學生 6 折<br>• Notion Education Plan 免費（限大專院校）"]
         P4["4. 線上課程與學術文獻庫<br>• Coursera for Campus / 助學金減免<br>• DataCamp 課堂 6 個月實戰<br>• IEEE Xplore / ScienceDirect 校園下載"]
         P5["5. 硬體與電子設備教育商店<br>• Apple 教育價 + BTS 返校季送耳機/筆<br>• Samsung 學生教育商城 7 折~85 折<br>• Lenovo ThinkPad 學生專案 8 折<br>• Logitech 羅技學生 75 折~8 折"]
         P6["6. 影音串流與生活交通<br>• Spotify 學生方案 NT$75/月 (半價)<br>• Apple Music 學生 NT$70/月 (送 Apple TV+)<br>• YouTube Premium 學生 NT$119/月<br>• ISIC 國際學生證 (全球景點/機票特惠)"]
@@ -140,15 +140,17 @@ flowchart TD
 
 ### 2.3 支柱三：創意設計、UI/UX 與文書辦公套件（Design, Office & Creative Suites）
 
-#### 11. Notion for Education（個人工作區免費升級 Plus）
+#### 11. Notion for Education（個人工作區免費使用 Education Plan）
 - **提供者**：Notion Labs
 - **官方連結**：[https://www.notion.com/product/notion-for-education](https://www.notion.com/product/notion-for-education)
-- **福利類型**：**100% 免費升級 Plus 方案（原價 $10/月，年省 NT$3,800）**
+- **福利類型**：**免費使用 Education Plan**（2026-12-30 查核，見 [Notion 說明頁](https://www.notion.com/help/notion-for-education)）
+- **適用對象**：大專院校學生與教師；中小學與高中師生不適用。
 - **核心亮點**：
-  - 個人工作區解除 1,000 區塊限制，享有無上限頁面與 Blocks。
-  - 單一檔案上傳容量無上限（一般免費版限 5MB）。
-  - 提供 90 天完整的版本歷史記錄（Version History），誤刪筆記可一鍵還原。
-- **驗證方式**：將 Notion 登入電子郵件更換為學校 `.edu` / `.edu.tw` 信箱，至設定中點選「Get free education plan」即刻開通。
+  - 每個工作區限一名成員，最多可邀請 100 位訪客。
+  - 檔案儲存空間共 10 GB。
+  - 保留 30 天的頁面編輯歷史。
+- **驗證方式**：以學校信箱作為 Notion 帳號的主要信箱，學校須列於 World Higher Education Database（WHED），在電腦版或網頁版的設定中選「Get free education plan」。不收學生證或其他文件。
+- **續期**：每年以學校信箱重新驗證一次；無法驗證時，工作區轉為免費版。
 
 #### 12. Figma for Education（Figma Professional 專業版免費）
 - **提供者**：Figma
